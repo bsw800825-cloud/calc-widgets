@@ -338,7 +338,9 @@
       if (st === 'c') {
         sumB.textContent = past
           ? '기한이 지났습니다. 지금은 관할 고용센터에 직권 제출을 요청할 단계입니다.'
-          : '제출일 기준으로는 아직 ' + fmt(deadline) + '까지 ' + (left === 0 ? '오늘이' : 'D-' + left + '일이') + ' 남아 있습니다. 제출일이 맞는지 확인하세요.';
+          : (left === 0
+              ? '제출일 기준으로 오늘이 기한 마지막 날입니다. 제출일이 맞는지 확인하세요.'
+              : '제출일 기준으로는 아직 D-' + left + '일(' + fmt(deadline) + '까지) 남아 있습니다. 제출일이 맞는지 확인하세요.');
       } else {
         sumB.textContent = past
           ? '제출일 기준으로 기한이 이미 지났습니다. 아래 상태를 ③으로 바꾸면 다음 단계 지침이 나옵니다.'
@@ -368,7 +370,10 @@
         + '<span class="t">' + items[i][0] + (items[i][1] ? '<em>' + items[i][1] + '</em>' : '') + '</span></label></li>';
     }
     $('chk').innerHTML = html;
-    $('actLead').textContent = (st === 'b' && past) ? '기한이 지났습니다. 상태 ③ 지침을 보세요.' : LEAD[st];
+    var lead = LEAD[st];
+    if (st === 'b' && past) lead = '기한이 지났습니다. 상태 ③ 지침을 보세요.';
+    if (st === 'c' && !past) lead = '아직 기한이 남아 있습니다. 제출일을 확인하세요.';
+    $('actLead').textContent = lead;
     updateProg();
   }
 
