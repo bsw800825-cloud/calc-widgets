@@ -229,11 +229,16 @@
   chipRow(preBox, BASE_RATES, baseRate, function (r) { baseRate = r; });
   chipRow(earlyBox, EARLY_RATES, earlyRate, function (r) { earlyRate = r; });
 
-  function render() {
-    var payMan = Math.max(10, Math.min(70, num(payT.value) || 50));
-    payT.value = payMan; payR.value = payMan;
-    var n = Math.max(1, Math.min(60, num(monT.value) || 1));
-    monT.value = n; monR.value = n;
+  var lastPay = 50, lastMon = 30;
+
+  function render(normalize) {
+    var pv = num(payT.value), mv = num(monT.value);
+    var payMan = pv ? Math.max(10, Math.min(70, pv)) : lastPay;
+    var n = mv ? Math.max(1, Math.min(60, mv)) : lastMon;
+    lastPay = payMan; lastMon = n;
+    payR.value = payMan; monR.value = n;
+    if (normalize || document.activeElement !== payT) { payT.value = payMan; }
+    if (normalize || document.activeElement !== monT) { monT.value = n; }
     var tier = parseInt(tierS.value, 10) || 2;
     var kind = kindS.value;   // u3 | o3 | sp
     var pay = payMan * 10000;
@@ -303,12 +308,12 @@
     cond.innerHTML = out.join('');
   }
 
-  payR.addEventListener('input', function () { payT.value = payR.value; render(); });
-  payT.addEventListener('input', render);
-  payT.addEventListener('blur', render);
-  monR.addEventListener('input', function () { monT.value = monR.value; render(); });
-  monT.addEventListener('input', render);
-  monT.addEventListener('blur', render);
+  payR.addEventListener('input', function () { payT.value = payR.value; render(true); });
+  payT.addEventListener('input', function () { render(false); });
+  payT.addEventListener('blur', function () { render(true); });
+  monR.addEventListener('input', function () { monT.value = monR.value; render(true); });
+  monT.addEventListener('input', function () { render(false); });
+  monT.addEventListener('blur', function () { render(true); });
   kindS.addEventListener('change', render);
   tierS.addEventListener('change', render);
 
