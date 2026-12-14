@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전동킥보드 범칙금·보유 자동차 면허 정지/취소 진단기 (2026)</title>
+<meta name="description" content="전동킥보드(개인형 이동장치) 음주·무면허·측정거부·동승·안전모 위반의 범칙금 합산액과, 보유한 1종·2종 보통 등 자동차 면허의 정지 100일·취소·결격기간을 도로교통법 제44조·제93조·제156조 기준으로 판정합니다.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:760px;margin:12px auto;padding:14px 14px 13px;background:#fff;
+        border:1px solid #d7e0ea;border-radius:14px}
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid #e6edf4}
+  .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.3px}
+  .head span{font-size:11px;color:#7b8797}
+  .sec{margin-top:10px}
+  .lbl{font-size:11.5px;color:#475569;font-weight:700;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .hint{font-size:10.5px;color:#94a3b8;font-weight:400}
+  .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:5px;margin-top:5px}
+  .seg label{display:block;cursor:pointer}
+  .seg input{position:absolute;opacity:0;width:0;height:0}
+  .seg span{display:block;text-align:center;padding:7px 4px;font-size:11.5px;font-weight:600;color:#475569;
+            background:#f7f9fc;border:1px solid #dbe4ee;border-radius:8px;line-height:1.25}
+  .seg input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+  .cbs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+  .cb{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#475569;font-weight:600;cursor:pointer}
+  .cb input{width:14px;height:14px;margin:0;accent-color:#1e3a5f;flex:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row2 > *{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:700}
+  select{
+    width:100%;margin-top:4px;padding:7px 22px 7px 8px;font-size:12.5px;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;border:1px solid #cbd5e1;border-radius:7px;font-family:inherit;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;text-overflow:ellipsis;
+  }
+  select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  .result{margin-top:12px;border:1px solid #e2e8f0;border-radius:11px;overflow:hidden}
+  .sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+       padding:10px 12px 9px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+  .sum .k{font-size:12px;color:#475569;font-weight:600}
+  .sum .v{font-size:20px;font-weight:700;color:#1e3a5f;letter-spacing:-0.5px}
+  .sum .b{width:100%;font-size:11px;color:#64748b;line-height:1.5}
+  .rows{display:grid}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid #eef2f7}
+  .r .k{font-size:11.5px;color:#475569}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;white-space:nowrap}
+  .r.none{color:#94a3b8}
+  .r.none .v{color:#94a3b8;font-weight:600}
+  .verdict{padding:9px 12px 10px;border-top:1px solid #eef2f7;background:#fcfdfe}
+  .vt{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .badge{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:-0.1px;white-space:nowrap}
+  .badge.ok{background:#eaf6ee;color:#1c6b3c}
+  .badge.susp{background:#fdf3e3;color:#8a5a12}
+  .badge.rev{background:#fdeeec;color:#a83226}
+  .badge.none{background:#eef1f5;color:#5b6779}
+  .vt .t{font-size:13px;font-weight:700;color:#1f2937}
+  .vb{margin-top:5px;font-size:11.5px;color:#5b6779;line-height:1.6}
+  .vb b{color:#1e3a5f;font-weight:700}
+  .action{margin-top:9px;padding:9px 12px 10px;border-top:1px solid #eef2f7;background:#f8fafc}
+  .action .ah{font-size:11px;font-weight:700;color:#1e3a5f;letter-spacing:-0.1px}
+  .action ul{margin:4px 0 0;padding-left:14px}
+  .action li{font-size:11px;color:#5b6779;line-height:1.6;margin-top:2px}
+  .action li b{color:#a83226;font-weight:700}
+  .note{padding:8px 12px 9px;font-size:10.5px;color:#7b8797;line-height:1.55;border-top:1px solid #eef2f7}
+  .note b{color:#64748b;font-weight:600}
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{margin:8px auto;padding:11px 11px 10px;border-radius:12px}
+    .head h1{font-size:13px}
+    .head span{font-size:10px}
+    .lbl{font-size:10.5px}
+    .hint{font-size:9.5px}
+    .seg{grid-template-columns:1fr 1fr;gap:4px}
+    .seg span{font-size:10.5px;padding:6px 3px}
+    .cb{font-size:10.5px}
+    .cbs{gap:5px 11px}
+    .row2{gap:6px}
+    label.f{font-size:10.5px}
+    select{font-size:11.5px;padding:6px 20px 6px 7px}
+    .sum{padding:8px 10px}
+    .sum .v{font-size:17px}
+    .sum .b{font-size:10.5px}
+    .r{padding:5px 10px}
+    .r .k{font-size:10.5px}
+    .r .v{font-size:12px}
+    .verdict{padding:8px 10px}
+    .vt .t{font-size:12px}
+    .vb{font-size:10.5px}
+    .action{padding:8px 10px}
+    .action li{font-size:10.5px}
+    .note{padding:7px 10px;font-size:10px}
+  }
+  @media (max-width:380px){
+    .seg{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>전동킥보드 범칙금·보유 자동차 면허 정지/취소 진단기</h1>
+    <span>도로교통법 시행 2026.12.3 기준</span>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">① 음주·측정 상태 <span class="hint">하나만 선택</span></div>
+    <div class="seg" role="radiogroup" aria-label="음주 상태">
+      <label><input type="radio" name="alcohol" value="none" checked><span>해당 없음</span></label>
+      <label><input type="radio" name="alcohol" value="low"><span>0.03% 이상<br>0.08% 미만</span></label>
+      <label><input type="radio" name="alcohol" value="high"><span>0.08% 이상</span></label>
+      <label><input type="radio" name="alcohol" value="refuse"><span>음주측정 불응</span></label>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lbl">② 함께 적발된 위반 <span class="hint">복수 선택</span></div>
+    <div class="cbs">
+      <label class="cb"><input type="checkbox" id="noLicense"><span>무면허·면허 정지 중 운전</span></label>
+      <label class="cb"><input type="checkbox" id="passenger"><span>2인 이상 탑승</span></label>
+      <label class="cb"><input type="checkbox" id="helmet"><span>안전모 미착용</span></label>
+    </div>
+  </div>
+
+  <div class="sec row2">
+    <label class="f">③ 보유 운전면허
+      <select id="hasLicense">
+        <option value="yes" selected>1종·2종 보통 등 자동차 면허 보유</option>
+        <option value="no">없음(원동기 면허도 없음)</option>
+      </select>
+    </label>
+    <label class="f">④ 과거 음주운전·측정거부 전력
+      <select id="past">
+        <option value="no" selected>없음</option>
+        <option value="yes">1회 이상 있음</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="result">
+    <div class="sum">
+      <div class="k">총 범칙금 합산액</div>
+      <div class="v" id="sumV">-</div>
+      <div class="b" id="sumB"></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="verdict">
+      <div class="vt"><span class="badge none" id="vBadge">-</span><span class="t" id="vTitle">-</span></div>
+      <div class="vb" id="vBody"></div>
+    </div>
+    <div class="action">
+      <div class="ah" id="aHead">지금 해야 할 일</div>
+      <ul id="aList"></ul>
+    </div>
+    <div class="note">
+      <b>참고</b> 개인형 이동장치는 벌칙에서 '자전거등'(제156조), 면허 처분에서 '자동차등'(제93조)으로 다뤄집니다.
+      음주 상태로 사고가 나면 범칙금 대상에서 빠지고 교통사고처리 특례법·특정범죄가중처벌법의 형사처벌로 다뤄지며, 취소 시 결격기간이 2년 이상으로 늘어납니다.
+      본 진단기는 도로교통법 제44조·제93조·제156조 기준 참고용이며, 실제 처분은 경찰청 통지서 및 관할 기관 판단을 따릅니다.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var FEE = {
+    low: 100000, high: 100000, refuse: 130000,
+    noLicense: 100000, passenger: 40000, helmet: 20000
+  };
+  var NAME = {
+    low: '음주운전(0.03% 이상 0.08% 미만)',
+    high: '음주운전(0.08% 이상)',
+    refuse: '음주측정 불응',
+    noLicense: '무면허·면허 정지 중 운전',
+    passenger: '2인 이상 탑승(승차정원 초과)',
+    helmet: '안전모 미착용'
+  };
+  var el = function (id) { return document.getElementById(id); };
+  var noLicenseC = el('noLicense'), passengerC = el('passenger'), helmetC = el('helmet'),
+      licS = el('hasLicense'), pastS = el('past');
+  var radios = document.querySelectorAll('input[name="alcohol"]');
+
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function alcoholValue() {
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) return radios[i].value; }
+    return 'none';
+  }
+
+  /* ---- 판정 로직 ---- */
+  function judge(o) {
+    var fee = 0, items = [];
+    if (o.alcohol !== 'none') { fee += FEE[o.alcohol]; items.push({ k: NAME[o.alcohol], v: FEE[o.alcohol] }); }
+    if (o.noLicense) { fee += FEE.noLicense; items.push({ k: NAME.noLicense, v: FEE.noLicense }); }
+    if (o.passenger) { fee += FEE.passenger; items.push({ k: NAME.passenger, v: FEE.passenger }); }
+    if (o.helmet) { fee += FEE.helmet; items.push({ k: NAME.helmet, v: FEE.helmet }); }
+
+    var out = { fee: fee, items: items };
+
+    /* 면허 자체가 없으면 취소·정지할 면허가 없다 */
+    if (!o.hasLicense) {
+      out.verdict = 'nolicense';
+      out.badge = 'none';
+      out.badgeText = '행정처분 없음';
+      out.title = '취소·정지할 보유 면허가 없습니다';
+      out.body = '원동기장치자전거면허도 없다면 처분 대상 면허가 없어 범칙금만 부과됩니다. ' +
+        '다만 음주 위반 기록은 남아, 나중에 면허를 취득한 뒤 다시 음주로 적발되면 ' +
+        '<b>2회 이상 위반</b>이 되어 <b>필요적 취소·결격 2년</b>이 될 수 있습니다.';
+      return out;
+    }
+
+    /* 음주·측정거부가 없으면 보유 면허 처분 없음 */
+    if (o.alcohol === 'none') {
+      out.verdict = 'ok';
+      out.badge = 'ok';
+      out.badgeText = '정상';
+      out.title = '보유 자동차 면허 행정처분 없음';
+      out.body = '안전모 미착용·2인 이상 탑승만으로는 음주 관련 면허 정지·취소 사유가 아닙니다. ' +
+        (o.noLicense
+          ? '다만 무면허로 적발된 경우라면, 실제로 <b>면허 효력 정지 기간 중</b> 운전이었는지 통지서로 확인해야 합니다. 정지 기간 중 운전은 면허 취소 사유가 됩니다.'
+          : '범칙금 납부와 별개로 면허 벌점은 통지서에서 확인하세요.');
+      return out;
+    }
+
+    /* 취소 사유 */
+    var revoke = (o.alcohol === 'refuse' || o.alcohol === 'high' || (o.alcohol === 'low' && o.past));
+    if (!revoke) {
+      out.verdict = 'suspend';
+      out.badge = 'susp';
+      out.badgeText = '면허 정지';
+      out.title = '100일 면허 정지(벌점 100점)';
+      out.body = '0.03% 이상 0.08% 미만은 도로교통법 시행규칙 별표 28에 따라 <b>벌점 100점</b>이 붙고, ' +
+        '1점을 1일로 계산해 <b>100일 정지</b>가 기준입니다. 사고가 없고 과거 음주 전력이 없을 때의 처분입니다. ' +
+        '음주 상태로 사고를 내면 정지가 아닌 취소로 바뀔 수 있습니다.';
+      return out;
+    }
+
+    var period = o.past ? '2년' : '1년(원동기장치자전거면허만 받으려면 6개월)';
+    out.verdict = 'revoke';
+    out.badge = 'rev';
+    if (o.alcohol === 'refuse') {
+      out.badgeText = '면허 취소(필요적)';
+      out.title = '면허 취소 · 결격 ' + period;
+      out.body = '음주측정 불응은 도로교통법 제93조 제1항 제3호에 따라 <b>취소가 의무</b>인 사유입니다. ' +
+        '보유한 모든 범위의 운전면허(1종·2종 보통 포함)가 취소됩니다. ' +
+        (o.past ? '과거 음주운전·측정거부 전력이 1회 이상이라 2회 이상 위반에 해당해 <b>결격기간 2년</b>입니다.' : '');
+    } else if (o.alcohol === 'high') {
+      out.badgeText = o.past ? '면허 취소(필요적)' : '면허 취소';
+      out.title = '면허 취소 · 결격 ' + period;
+      out.body = '0.08% 이상은 시행규칙 별표 28의 <b>취소 기준</b>입니다. ' +
+        (o.past
+          ? '과거 전력이 1회 이상이라 제93조 제1항 제2호에 따라 <b>취소가 의무</b>이고 결격기간은 2년입니다.'
+          : '사고가 없고 과거 전력이 없으면 취소 후 <b>결격기간 1년</b>입니다.');
+    } else {
+      out.badgeText = '면허 취소(필요적)';
+      out.title = '면허 취소 · 결격 2년';
+      out.body = '과거 음주운전·측정거부 전력이 있는 사람이 다시 0.03% 이상으로 적발되면 ' +
+        '도로교통법 제93조 제1항 제2호에 따라 <b>취소가 의무</b>입니다. 수치가 낮아도 정지가 아니라 취소이며, ' +
+        '결격기간은 <b>2년</b>입니다.';
+    }
+    return out;
+  }
+
+  /* ---- 안내 문구 ---- */
+  function actions(r) {
+    var list = [];
+    if (r.verdict === 'revoke' || r.verdict === 'suspend') {
+      list.push('처분이 있음을 안 날부터 <b>90일</b>, 처분이 있었던 날부터 <b>180일</b> 이내에 행정심판을 청구할 수 있습니다. 이의신청은 처분받은 날부터 60일 이내입니다(도로교통법 제94조).');
+      list.push('집행정지 결정이 나오기 전에 운전하면 <b>무면허 운전</b>입니다. 정지·취소 기간 중 운전은 범칙금 10만 원에 그치지 않고 면허 취소 사유가 됩니다.');
+      if (r.verdict === 'revoke') {
+        list.push('결격기간이 지나도 <b>특별교통안전 의무교육</b>을 이수하지 않으면 면허를 다시 받을 수 없습니다(제82조 제3항).');
+      } else {
+        list.push('정지 기간은 시행규칙 별표 28의 감경 기준(생계 유지에 운전이 꼭 필요한 경우 등)으로 줄어들 수 있으니 통지서와 함께 확인하세요.');
+      }
+    } else if (r.verdict === 'nolicense') {
+      list.push('범칙금은 통고서에 적힌 납부기간 안에 내야 하며, 기간을 넘기면 가산되어 즉결심판으로 넘어갑니다. 납부기간·감경 여부는 통고서에서 확인하세요.');
+      list.push('지금은 운전할 면허가 없으므로, 원동기장치자전거면허(만 16세 이상)를 새로 취득해야 전동킥보드를 탈 수 있습니다.');
+    } else {
+      list.push('범칙금을 냈다고 행정처분까지 정리되는 것은 아닙니다. 면허 정지·취소는 별도 통지서로 오니 처분 사유와 대상 면허 범위를 확인하세요.');
+      list.push('같은 위반이 반복되면 벌점이 누산되어 40점 이상에서 정지, 1년 121점 이상에서 취소로 이어질 수 있습니다.');
+    }
+    return list;
+  }
+
+  function render() {
+    var r = judge({
+      alcohol: alcoholValue(),
+      noLicense: noLicenseC.checked,
+      passenger: passengerC.checked,
+      helmet: helmetC.checked,
+      hasLicense: licS.value === 'yes',
+      past: pastS.value === 'yes'
+    });
+
+    el('sumV').textContent = won(r.fee);
+    var cnt = r.items.length;
+    el('sumB').textContent = cnt === 0
+      ? '위반을 선택하면 항목별 범칙금이 합산됩니다.'
+      : cnt + '개 항목 합산 · 범칙금은 납부기간 안에 내면 감경될 수 있습니다.';
+
+    var rows = el('rows'), html = '';
+    if (cnt === 0) {
+      html = '<div class="r none"><div class="k">선택한 위반이 없습니다</div><div class="v">0원</div></div>';
+    } else {
+      for (var i = 0; i < cnt; i++) {
+        html += '<div class="r"><div class="k">' + r.items[i].k + '</div><div class="v">' + won(r.items[i].v) + '</div></div>';
+      }
+    }
+    rows.innerHTML = html;
+
+    var badge = el('vBadge');
+    badge.className = 'badge ' + r.badge;
+    badge.textContent = r.badgeText;
+    el('vTitle').textContent = r.title;
+    el('vBody').innerHTML = r.body;
+
+    el('aHead').textContent = (r.verdict === 'revoke' || r.verdict === 'suspend') ? '지금 해야 할 일 — 불복 기한과 주의' : '지금 해야 할 일';
+    var acts = actions(r), lis = '';
+    for (var j = 0; j < acts.length; j++) { lis += '<li>' + acts[j] + '</li>'; }
+    el('aList').innerHTML = lis;
+  }
+
+  for (var i = 0; i < radios.length; i++) { radios[i].addEventListener('change', render); }
+  [noLicenseC, passengerC, helmetC].forEach(function (c) { c.addEventListener('change', render); });
+  [licS, pastS].forEach(function (s) { s.addEventListener('change', render); });
+
+  window.__judge = judge;   // 검증용
+  render();
+})();
+</script>
+</body>
+</html>
