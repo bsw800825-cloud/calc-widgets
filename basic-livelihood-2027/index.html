@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026·2027 기초생활수급자 자가진단 계산기</title>
+<meta name="description" content="소득인정액을 계산해 생계·의료·주거·교육급여 4종의 선정기준 충족 여부를 확인하는 모의계산기">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .row2.three{grid-template-columns:1fr 1fr 1fr}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  select,input[type=text]{
+    width:100%;margin-top:3px;padding:7px 8px;font-size:13px;color:#111827;background:#fff;
+    border:1px solid #cbd5e1;border-radius:7px;font-family:inherit;font-variant-numeric:tabular-nums;
+  }
+  select:focus,input[type=text]:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  .tabs{display:flex;gap:6px;margin-top:12px}
+  .tab{
+    flex:1;padding:7px 6px;font-size:12.5px;font-weight:600;color:#475569;background:#f8fafc;
+    border:1px solid #e2e8f0;border-radius:7px;cursor:pointer;font-family:inherit;
+  }
+  .tab.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .panel{margin-top:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+  .grid .full{grid-column:1 / -1}
+  .chk{display:flex;align-items:center;gap:6px;margin-top:19px;font-size:12px;color:#334155;font-weight:500;cursor:pointer}
+  .chk input{width:14px;height:14px;accent-color:#1e3a5f;cursor:pointer}
+  .hint{font-size:10.5px;color:#94a3b8;font-weight:400}
+  .result{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+       padding:10px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+  .sum .k{font-size:12px;color:#475569;font-weight:600}
+  .sum .v{font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.3px}
+  .sum .b{width:100%;font-size:11px;color:#64748b}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .bg{padding:9px 10px;border-right:1px solid #eef2f7}
+  .bg:last-child{border-right:0}
+  .bg .nm{font-size:11.5px;font-weight:700;color:#1e3a5f}
+  .bg .st{margin-top:4px;display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700}
+  .ok{background:#eaf5ee;color:#1c6b3c}
+  .no{background:#fdf0ef;color:#a83226}
+  .bg .mt{margin-top:5px;font-size:11px;color:#475569}
+  .bg .mt b{font-weight:600;color:#1f2937}
+  .pay{padding:9px 12px;border-top:1px solid #e2e8f0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pay .k{font-size:12px;color:#475569;font-weight:600}
+  .pay .v{font-size:14px;font-weight:700;color:#1e3a5f}
+  .pay .e{font-size:11px;color:#64748b}
+  .note{padding:8px 12px 10px;font-size:10.5px;color:#7b8797;line-height:1.5;border-top:1px solid #eef2f7}
+  @media (max-width:560px){
+    .row2,.row2.three{grid-template-columns:1fr}
+    .badges{grid-template-columns:1fr 1fr}
+    .bg{border-bottom:1px solid #eef2f7}
+    .bg:nth-child(2n){border-right:0}
+    .bg:nth-child(n+3){border-bottom:0}
+    .chk{margin-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>기초생활수급자 자가진단 계산기</h1>
+    <span>소득인정액으로 생계·의료·주거·교육급여 판정</span>
+  </div>
+
+  <div class="row2">
+    <label class="f">기준 연도
+      <select id="year">
+        <option value="2027" selected>2027년 (1월 시행)</option>
+        <option value="2026">2026년</option>
+      </select>
+    </label>
+    <label class="f">가구원 수
+      <select id="hh">
+        <option value="1">1인</option><option value="2">2인</option><option value="3">3인</option>
+        <option value="4" selected>4인</option><option value="5">5인</option><option value="6">6인</option>
+        <option value="7">7인</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tabA" type="button">간편 모의계산</button>
+    <button class="tab" id="tabB" type="button">소득인정액 직접 입력</button>
+  </div>
+
+  <div class="panel" id="panelA">
+    <div class="grid">
+      <label class="f">월 근로·사업소득 (원)
+        <input type="text" id="income" inputmode="numeric" value="0">
+      </label>
+      <label class="chk"><input type="checkbox" id="ded" checked> 근로소득 30% 공제 적용</label>
+      <label class="f">주거용 재산 <span class="hint">전월세 보증금·자가 (만원)</span>
+        <input type="text" id="house" inputmode="numeric" value="0">
+      </label>
+      <label class="f">금융재산 <span class="hint">예금·적금 (만원)</span>
+        <input type="text" id="fin" inputmode="numeric" value="0">
+      </label>
+      <label class="f full">거주 지역
+        <select id="region">
+          <option value="seoul">서울 (기본재산액 9,900만원)</option>
+          <option value="gyeonggi">경기 (기본재산액 8,000만원)</option>
+          <option value="metro">광역시·세종·창원 (기본재산액 7,700만원)</option>
+          <option value="etc" selected>그 외 지역 (기본재산액 5,300만원)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="panel" id="panelB" style="display:none">
+    <label class="f">월 소득인정액 (원) <span class="hint">주민센터·복지로에서 확인한 금액</span>
+      <input type="text" id="direct" inputmode="numeric" value="0">
+    </label>
+  </div>
+
+  <div class="result">
+    <div class="sum">
+      <span class="k">소득인정액</span>
+      <span class="v" id="recog">0원</span>
+      <span class="b" id="detail">소득평가액 0원 + 재산 소득환산액 0원</span>
+    </div>
+    <div class="badges" id="badges"></div>
+    <div class="pay">
+      <span class="k">생계급여 예상 수령액</span>
+      <span class="v" id="pay">0원</span>
+      <span class="e" id="payExpr"></span>
+    </div>
+    <p class="note">
+      모의계산입니다. 실제 수급 여부는 주민센터 조사 결과에 따라 달라집니다. 자동차(월 100% 환산), 부채, 가구특성별 지출,
+      부양의무자 기준 예외, 주거용재산 인정 한도 초과분은 반영하지 않았거나 단순화했습니다.
+      기본재산액·소득환산율은 2026년 국민기초생활보장 사업안내 기준입니다.
+    </p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var MEDIAN={
+    2026:[2564238,4199292,5359036,6494738,7556719,8555952,9515150],
+    2027:[2736042,4480645,5718091,6929885,8063019,9129201,10152665]
+  };
+  // 선정기준 비율: 생계 32% / 의료 40% / 주거 48% / 교육 50%
+  var BENEFITS=[
+    {key:'live', name:'생계급여', ratio:0.32},
+    {key:'med',  name:'의료급여', ratio:0.40},
+    {key:'house',name:'주거급여', ratio:0.48},
+    {key:'edu',  name:'교육급여', ratio:0.50}
+  ];
+  var REGION={
+    seoul:   {base:99000000, limit:172000000},
+    gyeonggi:{base:80000000, limit:151000000},
+    metro:   {base:77000000, limit:146000000},
+    etc:     {base:53000000, limit:112000000}
+  };
+  var RATE={house:0.0104, general:0.0417, fin:0.0626};
+  var FIN_PREP=5000000;   // 금융재산 생활준비금 공제
+
+  var $=function(id){return document.getElementById(id);};
+  var state={tab:'A'};
+
+  function num(el){
+    var v=(el.value||'').replace(/[^0-9]/g,'');
+    return v===''?0:parseInt(v,10);
+  }
+  function fmt(n){
+    n=Math.round(n);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  }
+  function fmtInput(el){
+    var raw=(el.value||'').replace(/[^0-9]/g,'');
+    el.value = raw===''?'':fmt(parseInt(raw,10));
+  }
+
+  // 재산의 소득환산액: 주거용재산 한도 초과분 → 일반재산, 기본재산액은 주거→일반→금융 순 차감
+  function propertyIncome(houseProp, finProp, region){
+    var r=REGION[region];
+    var h=Math.max(0, houseProp);
+    var g=0;
+    if(h>r.limit){ g=h-r.limit; h=r.limit; }
+    var f=Math.max(0, finProp-FIN_PREP);
+
+    var ded=r.base;
+    var d1=Math.min(h,ded); h-=d1; ded-=d1;
+    var d2=Math.min(g,ded); g-=d2; ded-=d2;
+    var d3=Math.min(f,ded); f-=d3; ded-=d3;
+
+    var val=h*RATE.house + g*RATE.general + f*RATE.fin;
+    return {total:Math.round(val), house:h, general:g, fin:f};
+  }
+
+  function calc(){
+    var year=$('year').value;
+    var n=parseInt($('hh').value,10);
+    var median=MEDIAN[year][n-1];
+
+    var incomePart=0, propTotal=0, propDetail='"소득인정액 직접 입력"';
+    if(state.tab==='A'){
+      var earned=num($('income'));
+      incomePart = $('ded').checked ? Math.round(earned*0.7) : earned;
+      var p=propertyIncome(num($('house'))*10000, num($('fin'))*10000, $('region').value);
+      propTotal=p.total;
+      propDetail='재산 소득환산액 '+fmt(propTotal)+'원';
+    }else{
+      var direct=num($('direct'));
+      incomePart=direct; propTotal=0; propDetail='소득인정액 직접 입력';
+    }
+    var recog=Math.round(incomePart+propTotal);
+
+    $('recog').textContent=fmt(recog)+'원';
+    $('detail').textContent = state.tab==='A'
+      ? '소득평가액 '+fmt(incomePart)+'원 + 재산 소득환산액 '+fmt(propTotal)+'원'
+      : '직접 입력한 소득인정액 · '+year+'년 '+n+'인 기준';
+
+    var html='';
+    BENEFITS.forEach(function(b){
+      var std=Math.round(median*b.ratio);
+      var ok=recog<=std;
+      html+='<div class="bg">'
+        + '<div class="nm">'+b.name+'</div>'
+        + '<span class="st '+(ok?'ok':'no')+'">'+(ok?'충족':'초과')+'</span>'
+        + '<div class="mt">기준 <b>'+fmt(std)+'</b>원<br><span style="color:#94a3b8">'+(b.ratio*100)+'%</span></div>'
+        + '</div>';
+    });
+    $('badges').innerHTML=html;
+
+    var stdLive=Math.round(median*0.32);
+    if(recog<=stdLive){
+      var pay=stdLive-recog;
+      $('pay').textContent=fmt(pay)+'원';
+      $('payExpr').textContent='선정기준 '+fmt(stdLive)+'원 − 소득인정액 '+fmt(recog)+'원';
+    }else{
+      $('pay').textContent='대상 아님';
+      $('payExpr').textContent='소득인정액이 생계급여 선정기준 '+fmt(stdLive)+'원을 넘습니다';
+    }
+  }
+
+  function setTab(t){
+    state.tab=t;
+    $('tabA').className='tab'+(t==='A'?' on':'');
+    $('tabB').className='tab'+(t==='B'?' on':'');
+    $('panelA').style.display=(t==='A'?'':'none');
+    $('panelB').style.display=(t==='B'?'':'none');
+    calc();
+  }
+
+  $('tabA').addEventListener('click',function(){setTab('A');});
+  $('tabB').addEventListener('click',function(){setTab('B');});
+  ['income','house','fin','direct'].forEach(function(id){
+    var el=$(id);
+    el.addEventListener('input',function(){
+      var pos=el.value.length;
+      fmtInput(el);
+      calc();
+    });
+    el.addEventListener('focus',function(){ if(el.value==='0') el.value=''; });
+    el.addEventListener('blur',function(){ if(el.value==='') el.value='0'; });
+  });
+  ['year','hh','region','ded'].forEach(function(id){
+    $(id).addEventListener('change',calc);
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
