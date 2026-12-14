@@ -20,9 +20,11 @@
   .head span{font-size:11.5px;color:#64748b}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
   .row2.daysrow{grid-template-columns:1.25fr 1fr;align-items:start}
+  .row2 > *{min-width:0}
   label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
   select,input[type=text]{
     width:100%;margin-top:3px;padding:7px 8px;font-size:13px;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
     border:1px solid #cbd5e1;border-radius:7px;font-family:inherit;font-variant-numeric:tabular-nums;
   }
   select:focus,input[type=text]:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
@@ -57,9 +59,28 @@
   .cond b{color:#1e3a5f;font-weight:700}
   .note{padding:8px 12px 9px;font-size:10.5px;color:#7b8797;line-height:1.55;border-top:1px solid #eef2f7}
   .note b{color:#64748b;font-weight:600}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+         background-repeat:no-repeat;background-position:right 8px center;padding-right:22px;text-overflow:ellipsis}
   @media (max-width:560px){
-    .row2,.row2.daysrow{grid-template-columns:1fr}
-    .sum .v{font-size:17.5px}
+    body{font-size:12.5px}
+    .wrap{margin:8px auto;padding:11px 11px 12px}
+    .head h1{font-size:13.5px}
+    .head span{font-size:10.5px}
+    label.f{font-size:10.5px}
+    .hint{font-size:9.5px;display:inline}
+    select,input[type=text]{font-size:12px;padding:6px 7px}
+    select{padding-right:20px}
+    .row2,.row2.daysrow{gap:6px;margin-top:7px}
+    .daybox{grid-template-columns:1fr 52px;gap:5px}
+    .pre{font-size:10px;padding:2px 7px}
+    .sum{padding:8px 10px}
+    .sum .v{font-size:16.5px}
+    .sum .b{font-size:10.5px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px}
+    .r .v{font-size:12.5px}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .note{padding:7px 10px;font-size:10px}
   }
 </style>
 </head>
@@ -71,12 +92,12 @@
   </div>
 
   <div class="row2">
-    <label class="f">간병인 배치 단계 <span class="hint">간병인 1인당 환자수</span>
+    <label class="f">간병인 배치 단계 <span class="hint">1인당 환자수</span>
       <select id="tier">
-        <option value="1">1단계 · 1:1.2 이하 (일 85,873원)</option>
-        <option value="2">2단계 · 1:1.4 이하 (일 73,605원)</option>
-        <option value="3">3단계 · 1:1.6 이하 (일 64,404원)</option>
-        <option value="4" selected>4단계 · 1:1.8 이하 (일 57,248원)</option>
+        <option value="1">1단계 · 1:1.2 이하</option>
+        <option value="2">2단계 · 1:1.4 이하</option>
+        <option value="3">3단계 · 1:1.6 이하</option>
+        <option value="4" selected>4단계 · 1:1.8 이하</option>
       </select>
     </label>
     <label class="f">본인부담률 <span class="hint">정부안 검토 범위 20~30%</span>
@@ -179,7 +200,8 @@
     sumK.textContent = '시범사업 적용 시 본인부담금 (' + days + '일)';
     sumV.textContent = won(r.total);
     var baseDaily = FEE[tier] + MGMT;
-    var b = '일당 ' + won(baseDaily) + ' × ' + days + '일 × ' + r.minRate + '~' + r.maxRate + '%';
+    var rateTxt = (r.minRate === r.maxRate) ? (r.minRate + '%') : (r.minRate + '~' + r.maxRate + '%');
+    var b = '일당 ' + won(baseDaily) + ' × ' + days + '일 × ' + rateTxt;
     if (days !== 30) b += ' · 월(30일) 환산 ' + won(perMonth);
     if (r.minRate !== r.maxRate) b += ' · 121일부터 부담률 상향';
     sumB.textContent = b;
