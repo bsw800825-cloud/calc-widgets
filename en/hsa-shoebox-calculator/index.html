@@ -1,1 +1,134 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSA Shoebox Strategy &amp; Tax-Free Reimbursement Calculator</title>
+<meta name="description" content="Calculate how much tax-free HSA reimbursement power you build by paying medical bills out of pocket and letting your HSA compound.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+  .field input,.field select{width:100%;padding:7px 9px;font-size:13px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{border:1px solid #e2e8f0;border-radius:9px;padding:10px 11px;background:#f8fafc}
+  .card.hi{background:#ecfdf5;border-color:#a7f3d0}
+  .card .lbl{font-size:11px;font-weight:600;color:#475569}
+  .card .val{font-size:18px;font-weight:800;color:#0f172a;margin-top:2px}
+  .card.hi .val{color:#065f46}
+  .card .sub{font-size:11px;color:#64748b;margin-top:2px}
+  .alert{margin-top:10px;padding:9px 11px;border-radius:8px;font-size:12px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;display:none}
+  .alert.show{display:block}
+  .note{margin-top:9px;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>HSA Shoebox Strategy &amp; Tax-Free Withdrawal Calculator</h1>
+    <span>IRS Pub. 969 &amp; Form 8889 Planner</span>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="bal">Current HSA Balance ($)</label>
+      <input type="number" id="bal" value="5000" min="0" step="100">
+    </div>
+    <div class="field">
+      <label for="contrib">Annual HSA Contribution ($)</label>
+      <input type="number" id="contrib" value="4300" min="0" step="100">
+    </div>
+    <div class="field">
+      <label for="med">Annual Medical Bills Paid Out of Pocket ($)</label>
+      <input type="number" id="med" value="1500" min="0" step="100">
+    </div>
+    <div class="field">
+      <label for="years">Years Left Invested</label>
+      <input type="number" id="years" value="15" min="1" max="45" step="1">
+    </div>
+    <div class="field">
+      <label for="ret">Expected Annual Return (%)</label>
+      <input type="number" id="ret" value="7" min="0" max="15" step="0.5">
+    </div>
+    <div class="field">
+      <label for="state">State Income Tax Status</label>
+      <select id="state">
+        <option value="conform">Other States (HSA Tax-Free)</option>
+        <option value="nonconform">California or New Jersey (State-Taxed)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card hi">
+      <div class="lbl">Projected HSA Value</div>
+      <div class="val" id="outBal">$0</div>
+      <div class="sub">Compounded tax-free federally</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Saved Receipt "Bank"</div>
+      <div class="val" id="outBank">$0</div>
+      <div class="sub">Penalty-free, tax-free withdrawals anytime</div>
+    </div>
+    <div class="card">
+      <div class="lbl">If Withdrawn Without Receipts (&lt;65)</div>
+      <div class="val" id="outPen">$0</div>
+      <div class="sub">20% penalty + ~22% est. federal tax</div>
+    </div>
+  </div>
+
+  <div class="alert" id="stateAlert">
+    <strong>California &amp; New Jersey Note:</strong> These two states do not conform to federal HSA rules. HSA contributions and earnings are subject to state income tax—keep separate state-level cost-basis records.
+  </div>
+
+  <div class="note">Only qualified expenses incurred <strong>after</strong> your HSA was legally established qualify. Always keep itemized bills, EOBs, and proof of payment.</div>
+</div>
+
+<script>
+(function(){
+  const els = ['bal','contrib','med','years','ret','state'].map(id=>document.getElementById(id));
+  const outBal = document.getElementById('outBal');
+  const outBank = document.getElementById('outBank');
+  const outPen = document.getElementById('outPen');
+  const stateAlert = document.getElementById('stateAlert');
+  const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+  function calc(){
+    const bal = Math.max(0, Number(els[0].value)||0);
+    const contrib = Math.max(0, Number(els[1].value)||0);
+    const med = Math.max(0, Number(els[2].value)||0);
+    const yrs = Math.max(1, Math.min(45, Number(els[3].value)||1));
+    const r = Math.max(0, Number(els[4].value)||0)/100;
+    const isNonConform = els[5].value === 'nonconform';
+
+    let fv = bal;
+    for(let i=0;i<yrs;i++){
+      fv = (fv + contrib) * (1 + r);
+    }
+    const receiptBank = med * yrs;
+    const taxAndPenalty = fv * 0.42; // 20% IRS penalty + 22% illustrative federal tax bracket
+
+    outBal.textContent = fmt(fv);
+    outBank.textContent = fmt(receiptBank);
+    outPen.textContent = '-' + fmt(taxAndPenalty);
+    stateAlert.classList.toggle('show', isNonConform);
+  }
+
+  els.forEach(e=>e.addEventListener('input', calc));
+  els.forEach(e=>e.addEventListener('change', calc));
+  calc();
+})();
+</script>
+</body>
+</html>
