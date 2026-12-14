@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Ingredient Conflict &amp; Layering Checker</title>
+<meta name="description" content="Select two or more K-beauty active ingredients to check for irritation conflicts, AM/PM split rules, and safe layering order.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .sub{font-size:12px;color:#475569;margin-top:8px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chip{
+    padding:6px 10px;font-size:12px;font-weight:600;border-radius:99px;cursor:pointer;
+    border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:inherit;transition:.12s;
+  }
+  .chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .skin-row{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .skin-row label{font-size:12px;font-weight:600;color:#475569}
+  .skin-row select{padding:6px 9px;font-size:12.5px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .box{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .banner{padding:10px 12px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+  .banner.ok{background:#ecfdf5;color:#065f46;border-bottom:1px solid #a7f3d0}
+  .banner.warn{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a}
+  .banner.bad{background:#fef2f2;color:#991b1b;border-bottom:1px solid #fecaca}
+  .banner.neutral{background:#f8fafc;color:#475569;border-bottom:1px solid #e2e8f0}
+  .body{padding:10px 12px;font-size:12.5px;color:#334155}
+  .rule{padding:6px 0;border-bottom:1px dashed #e2e8f0}
+  .rule:last-child{border-bottom:none}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:5px}
+  .tag.bad{background:#fee2e2;color:#991b1b}
+  .tag.warn{background:#fef3c7;color:#92400e}
+  .tag.ok{background:#d1fae5;color:#065f46}
+  .order{margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:7px;font-size:12px;color:#1e293b}
+  .note{margin-top:10px;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>K-Beauty Ingredient Conflict &amp; Layering Checker</h1>
+    <span>Select 2+ actives to check AM/PM safety</span>
+  </div>
+
+  <div class="sub">Pick active ingredients in your routine:</div>
+  <div class="chips" id="chips"></div>
+
+  <div class="skin-row">
+    <label for="skin">Skin Condition:</label>
+    <select id="skin">
+      <option value="normal">Balanced / Normal</option>
+      <option value="oily">Oily / Acne-Prone</option>
+      <option value="dry">Dry / Dehydrated</option>
+      <option value="sensitive">Sensitive / Damaged Barrier</option>
+    </select>
+  </div>
+
+  <div class="box" id="out"></div>
+
+  <div class="note">
+    Educational routine guide only — individual formulations and concentrations vary. Always patch-test new actives before full-face application.
+  </div>
+</div>
+
+<script>
+const ACTIVES = [
+  { id: "retinol", name: "Retinol / Retinal", slot: "PM", step: 4 },
+  { id: "vitc", name: "Vitamin C (L-AA)", slot: "AM", step: 2 },
+  { id: "aha", name: "AHA (Glycolic / Lactic)", slot: "PM", step: 1 },
+  { id: "bha", name: "BHA (Salicylic Acid)", slot: "PM", step: 1 },
+  { id: "niacin", name: "Niacinamide", slot: "AM/PM", step: 3 },
+  { id: "bp", name: "Benzoyl Peroxide", slot: "AM", step: 2 },
+  { id: "copper", name: "Copper Peptides", slot: "AM/PM", step: 3 },
+  { id: "azelaic", name: "Azelaic Acid", slot: "AM/PM", step: 3 },
+  { id: "pdrn", name: "PDRN / Exosomes", slot: "AM/PM", step: 3 },
+  { id: "centella", name: "Centella / Ceramides", slot: "AM/PM", step: 5 }
+];
+
+const RULES = [
+  { a: "retinol", b: "aha", lvl: "bad", msg: "High barrier-burn risk. Alternate nights (AHA one evening, Retinol the next) instead of layering." },
+  { a: "retinol", b: "bha", lvl: "bad", msg: "Over-exfoliation & peeling risk. Use BHA in the morning or on non-retinol nights." },
+  { a: "retinol", b: "bp", lvl: "bad", msg: "Benzoyl Peroxide oxidizes traditional retinol and causes severe dryness. Split AM (BP) and PM (Retinol)." },
+  { a: "retinol", b: "vitc", lvl: "warn", msg: "Low-pH Vitamin C + Retinol in one routine increases stinging. Keep Vitamin C in AM and Retinol in PM." },
+  { a: "vitc", b: "aha", lvl: "warn", msg: "Stacking two low-pH acids can irritate sensitive skin. Use Vitamin C in AM and AHA in PM." },
+  { a: "vitc", b: "bha", lvl: "warn", msg: "Acid stacking may sting. Split Vitamin C (AM) and BHA (PM)." },
+  { a: "vitc", b: "copper", lvl: "warn", msg: "Strong acidic L-Ascorbic Acid can destabilize copper peptides. Use in separate routines (AM vs PM)." },
+  { a: "vitc", b: "bp", lvl: "bad", msg: "Benzoyl Peroxide oxidizes Vitamin C on contact, canceling antioxidant benefits. Use on alternate mornings." },
+  { a: "aha", b: "bha", lvl: "warn", msg: "Combining AHA + BHA separately spikes irritation unless pre-formulated in a single gentle toner." },
+  { a: "aha", b: "copper", lvl: "warn", msg: "Low-pH acids can reduce copper peptide efficacy. Split AM/PM." },
+  { a: "bha", b: "bp", lvl: "warn", msg: "Both are drying acne actives. Alternating days prevents flaky, compromised skin." },
+  { a: "retinol", b: "niacin", lvl: "ok", msg: "Great pairing: Niacinamide strengthens the lipid barrier and buffers retinol dryness." },
+  { a: "retinol", b: "centella", lvl: "ok", msg: "Ideal buffer: Apply Centella/Ceramides after or sandwiching Retinol to calm irritation." },
+  { a: "pdrn", b: "centella", lvl: "ok", msg: "Soothing recovery match: Centella + Ceramides lock in PDRN/Exosome hydration safely." },
+  { a: "pdrn", b: "aha", lvl: "warn", msg: "If your PDRN/Exosome serum uses spicule/microneedle delivery, skip strong AHA/BHA on the same night." }
+];
+
+const selected = new Set(["retinol", "vitc"]);
+
+function renderChips() {
+  const el = document.getElementById("chips");
+  el.innerHTML = ACTIVES.map(a =>
+    `<button type="button" class="chip ${selected.has(a.id) ? "on" : ""}" data-id="${a.id}">${a.name}</button>`
+  ).join("");
+  el.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      if (selected.has(id)) selected.delete(id); else selected.add(id);
+      renderChips();
+      evaluate();
+    });
+  });
+}
+
+function evaluate() {
+  const out = document.getElementById("out");
+  const skin = document.getElementById("skin").value;
+  const ids = Array.from(selected);
+
+  if (ids.length < 2) {
+    out.innerHTML = `<div class="banner neutral">Select at least 2 ingredients above</div><div class="body">Tap two or more actives to see conflict alerts and your AM/PM split plan.</div>`;
+    return;
+  }
+
+  const hits = [];
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      const x = ids[i], y = ids[j];
+      const r = RULES.find(u => (u.a === x && u.b === y) || (u.a === y && u.b === x));
+      if (r) hits.push(r);
+    }
+  }
+
+  const hasBad = hits.some(h => h.lvl === "bad");
+  const hasWarn = hits.some(h => h.lvl === "warn");
+  let bannerCls = hasBad ? "bad" : hasWarn ? "warn" : "ok";
+  let bannerTxt = hasBad
+    ? "Conflict Detected — Do Not Layer Together"
+    : hasWarn
+      ? "Caution — Split Between AM & PM"
+      : "Safe Combination — Compatible to Layer";
+
+  if (skin === "sensitive" && (ids.includes("aha") || ids.includes("bha") || ids.includes("retinol") || ids.includes("bp"))) {
+    if (bannerCls === "ok") { bannerCls = "warn"; bannerTxt = "Sensitive Skin Caution — Start Slowly"; }
+  }
+
+  const items = ids.map(id => ACTIVES.find(a => a.id === id)).sort((a, b) => a.step - b.step);
+  const am = items.filter(i => i.slot.includes("AM")).map(i => i.name);
+  const pm = items.filter(i => i.slot.includes("PM")).map(i => i.name);
+
+  let rulesHtml = hits.length
+    ? hits.map(h => {
+        const na = ACTIVES.find(x => x.id === h.a).name;
+        const nb = ACTIVES.find(x => x.id === h.b).name;
+        const label = h.lvl === "bad" ? "AVOID" : h.lvl === "warn" ? "SPLIT" : "SYNERGY";
+        return `<div class="rule"><span class="tag ${h.lvl}">${label}</span><strong>${na} + ${nb}:</strong> ${h.msg}</div>`;
+      }).join("")
+    : `<div class="rule"><span class="tag ok">SAFE</span>No major chemical conflicts detected among your selected actives.</div>`;
+
+  if (skin === "sensitive") {
+    rulesHtml += `<div class="rule"><span class="tag warn">BARRIER</span>For sensitive or barrier-damaged skin, limit strong exfoliants/retinoids to 1–2 nights per week and buffer with Ceramides.</div>`;
+  }
+
+  out.innerHTML = `
+    <div class="banner ${bannerCls}"><span>${bannerTxt}</span><span>${ids.length} selected</span></div>
+    <div class="body">
+      ${rulesHtml}
+      <div class="order">
+        <strong>Suggested Split Order:</strong><br>
+        <strong>AM:</strong> ${am.length ? am.join(" → ") + " → Sunscreen" : "Gentle Cleanser → Moisturizer → Sunscreen"}<br>
+        <strong>PM:</strong> ${pm.length ? pm.join(" → ") + " → Barrier Cream" : "Cleanser → Barrier Cream"}
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById("skin").addEventListener("change", evaluate);
+renderChips();
+evaluate();
+</script>
+</body>
+</html>
