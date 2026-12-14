@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이직확인서 10일 만료·고용센터 직권처리 D-Day 진단기</title>
+<meta name="description" content="이직확인서 발급요청서 제출일과 진행 상태를 넣으면 법정 10일 기한, 고용센터 직접 제출요청 가능일, 실업급여 수급기간 만료일과 지금 할 일을 계산하는 진단기">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:14px 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid #dde5ee}
+  .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px;line-height:1.35}
+  .head span{font-size:11px;color:#7d8ea6}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600;margin-top:8px}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .grid2 label.f{margin-top:0}
+  input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  select{
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;
+    text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  }
+  input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  input[type=date]:disabled{background:#f1f5f9;color:#9aa8b8;border-color:#dbe3ec}
+  label.f.off{opacity:.62}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .sum{padding:10px 12px 9px;background:#f4f7fb;border-bottom:1px solid #e3eaf3}
+  .sum .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sum .k{font-size:12px;color:#475569;font-weight:600}
+  .sum .v{font-size:20px;font-weight:700;color:#1e3a5f;letter-spacing:-0.5px;line-height:1.2}
+  .sum .v small{font-size:11.5px;font-weight:600;letter-spacing:0;margin-left:5px;color:#64748b}
+  .sum.past{background:#fdf6f4}
+  .sum.past .v{color:#b23a26}
+  .sum .b{width:100%;margin-top:5px;font-size:11px;color:#5b6b80;line-height:1.55}
+  .bar{margin-top:8px;height:5px;border-radius:3px;background:#e3eaf3;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#1e3a5f;border-radius:3px;transition:width .2s ease}
+  .bar.past i{background:#c2543c}
+  .bar.none{display:none}
+
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r.hot{background:#fdf6f4}
+  .r.hot .v{color:#b23a26}
+  .r.hide{display:none}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6}
+  .cond b{color:#1e3a5f;font-weight:700}
+  .fine{padding:7px 12px 8px;border-top:1px solid #eef2f7;background:#fefaf3;font-size:10.5px;color:#8a6d3b;line-height:1.55}
+  .fine b{color:#7a5a20;font-weight:700}
+
+  .act{margin-top:11px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .actH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#f4f7fb;border-bottom:1px solid #e3eaf3}
+  .actH b{font-size:12px;color:#1e3a5f;font-weight:700}
+  .actH span{font-size:10.5px;color:#64748b}
+  ul.chk{list-style:none;padding:2px 0}
+  ul.chk li{border-bottom:1px solid #f1f4f8}
+  ul.chk li:last-child{border-bottom:0}
+  ul.chk label{display:flex;align-items:flex-start;gap:8px;padding:7px 12px;cursor:pointer}
+  ul.chk input[type=checkbox]{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;width:15px;height:15px;margin-top:1px;
+    border:1.5px solid #b8c6d6;border-radius:4px;background:#fff;cursor:pointer;position:relative;
+  }
+  ul.chk input[type=checkbox]:checked{background:#1e3a5f;border-color:#1e3a5f}
+  ul.chk input[type=checkbox]:checked::after{
+    content:"";position:absolute;left:4px;top:0.5px;width:4px;height:8px;
+    border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(43deg);
+  }
+  ul.chk .t{font-size:11.5px;color:#334155;line-height:1.5;min-width:0}
+  ul.chk .t em{display:block;font-style:normal;font-size:10.5px;color:#8b98a9;margin-top:1px}
+  ul.chk input:checked ~ .t{color:#9aa8b8;text-decoration:line-through}
+  ul.chk input:checked ~ .t em{color:#b6c0cc}
+  .prog{padding:7px 12px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:10.5px;color:#7d8ea6}
+  .prog b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding:11px 11px 11px;border-radius:12px}
+    .head h1{font-size:13.5px}
+    .head span{font-size:10px}
+    label.f{font-size:10.5px}
+    input[type=date],select{font-size:12.5px;padding:6px 7px}
+    select{padding-right:21px;background-position:right 7px center}
+    .sum{padding:9px 10px 8px}
+    .sum .v{font-size:18px}
+    .sum .b{font-size:10.5px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v span{font-size:10px}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .fine{padding:6px 10px;font-size:10px}
+    .actH{padding:7px 10px}
+    ul.chk label{padding:6px 10px;gap:7px}
+    ul.chk .t{font-size:11px}
+    ul.chk .t em{font-size:10px}
+    .prog{padding:6px 10px}
+  }
+  @media (max-width:360px){
+    .grid2{grid-template-columns:1fr}
+    .sum .v{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>이직확인서 10일 만료·고용센터 직권처리 D-Day 진단기</h1>
+    <span>고용보험법 제42조·시행규칙 제82조의2 기준</span>
+  </div>
+
+  <div class="grid2">
+    <label class="f" for="quitDate">퇴사일 <span class="hint">마지막 근무일</span>
+      <input type="date" id="quitDate">
+    </label>
+    <label class="f" for="submitDate" id="submitWrap">발급요청서 제출일 <span class="hint">서면·이메일·등기</span>
+      <input type="date" id="submitDate">
+    </label>
+  </div>
+
+  <label class="f" for="status">현재 진행 상태
+    <select id="status">
+      <option value="a">① 아직 전화·말로만 요청함</option>
+      <option value="b" selected>② 발급요청서(서면·이메일·등기) 제출 완료</option>
+      <option value="c">③ 제출 후 10일 지났는데 미발급</option>
+      <option value="d">④ 회사 폐업·연락두절</option>
+    </select>
+  </label>
+
+  <div class="result">
+    <div class="sum" id="sumBox">
+      <div class="top">
+        <div class="k" id="sumK">법정 10일 기한</div>
+        <div class="v" id="sumV">-</div>
+      </div>
+      <div class="b" id="sumB"></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+    </div>
+
+    <div class="rows">
+      <div class="r"><div class="k">발급요청서 제출일</div><div class="v" id="r1">-</div></div>
+      <div class="r" id="row2"><div class="k">법정 발급기한 <i>제출일+10일</i></div><div class="v" id="r2">-</div></div>
+      <div class="r" id="row3"><div class="k">고용센터 직접 요청 가능 <i>기한 다음 날</i></div><div class="v" id="r3">-</div></div>
+      <div class="r" id="row4"><div class="k">고용센터 요청 시 제출기한 <i>요청일+10일</i></div><div class="v" id="r4">-</div></div>
+      <div class="r" id="row5"><div class="k">실업급여 수급기간 만료 <i>퇴사일+1일부터 12개월</i></div><div class="v" id="r5">-</div></div>
+    </div>
+
+    <div class="cond" id="cond"></div>
+    <div class="fine" id="fine" style="display:none"></div>
+  </div>
+
+  <div class="act">
+    <div class="actH"><b>지금 할 행동</b><span id="actLead"></span></div>
+    <ul class="chk" id="chk"></ul>
+    <div class="prog" id="prog"><b>0</b> / 5 완료</div>
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 고용보험법 제42조·제118조 및 시행규칙 제82조의2 기준으로 계산하며, 개별 사안은 관할 고용센터(국번 없이 1350) 안내가 우선합니다.
+  </div>
+</div>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  var $ = function (id) { return document.getElementById(id); };
+  var quitI = $('quitDate'), submitI = $('submitDate'), statusS = $('status');
+  var submitWrap = $('submitWrap');
+
+  function mk(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
+  function today() {
+    var n = new Date();
+    return mk(n.getFullYear(), n.getMonth() + 1, n.getDate());
+  }
+  var TODAY = today();
+
+  function parseDate(v) {
+    if (!v) return null;
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || !m || !d) return null;
+    return mk(y, m, d);
+  }
+  function iso(d) {
+    var m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+    return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+  }
+  function fmt(d) {
+    var m = d.getUTCMonth() + 1, dd = d.getUTCDate();
+    return d.getUTCFullYear() + '.' + (m < 10 ? '0' : '') + m + '.' + (dd < 10 ? '0' : '') + dd;
+  }
+  function addDays(d, n) { return new Date(d.getTime() + n * DAY); }
+  function addMonths(d, n) {
+    var day = d.getUTCDate();
+    var base = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+    var last = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate();
+    return mk(base.getUTCFullYear(), base.getUTCMonth() + 1, Math.min(day, last));
+  }
+  function diff(a, b) { return Math.round((b.getTime() - a.getTime()) / DAY); }
+
+  var CHK = {
+    a: [
+      ['이직확인서 발급요청서(별지 제75호의3) 작성', '고용24 또는 고용센터에서 서식을 내려받아 작성'],
+      ['회사에 서면·이메일·내용증명으로 제출', '전화·구두 요청은 10일 기산이 되지 않습니다'],
+      ['발송 증빙 보관', '등기 영수증·메일 캡처·팩스 확인 — 기산일을 증명할 자료'],
+      ['인사담당자에게 10일 내 발급 요청을 문자로 통보', '회신 요청 문구를 남겨 두면 뒤에 증거가 됩니다'],
+      ['퇴사일·근로기간·이직 사유 정리', '수급자격 신청서에 그대로 기재할 내용']
+    ],
+    b: [
+      ['위 계산으로 10일 기한 도과 여부 확인', '제출일 다음 날을 1일째로 계산'],
+      ['기한 내 미도착이면 관할 고용센터에 미발급 신고', '국번 없이 1350 또는 관할 고용센터 담당자'],
+      ['근로계약서·급여이체 내역 준비', '회사가 버틸 때 근무 사실을 입증할 자료'],
+      ['4대보험 가입이력(고용24) 출력 보관', '피보험기간·상실일 확인용'],
+      ['수급자격 신청 일정 미루지 않기', '이직확인서 없이도 신청할 수 있습니다']
+    ],
+    c: [
+      ['관할 고용센터에 미발급 신고·직권 제출 요청', '사업장 소재지 관할 고용센터 이직확인서 담당자'],
+      ['발급요청서 사본과 발송 증빙 제출', '기산일과 회사 미이행을 함께 증명'],
+      ['근로계약서·급여이체 내역·4대보험 가입이력 제출', '근무 사실과 이직 사유 확인용'],
+      ['신분증 지참 방문, 수급자격 신청 먼저 접수', '신청일을 확보해야 수급기간 손실이 없습니다'],
+      ['고용센터 요청 후 다시 10일이 지나면 과태료 부과 문의', '불이행이 반복되면 부과기준이 올라갑니다']
+    ],
+    d: [
+      ['사업장 폐업 여부 확인', '국세청 사업자 상태·고용24 사업장 정보 조회'],
+      ['급여이체 내역·4대보험 가입이력으로 근무 사실 증빙', '이직확인서를 대신할 핵심 자료'],
+      ['고용센터에 직권 작성(사실조사) 요청 + 경위서 제출', '연락두절 경위와 시도 기록을 함께 정리'],
+      ['수급자격 신청 먼저 접수', '신청일이 급여 기산의 기준이 됩니다'],
+      ['대표 연락처·주소 자료가 있으면 함께 제출', '사실조사가 빨라집니다']
+    ]
+  };
+
+  var LEAD = {
+    a: '발급요청서를 내야 10일 기한이 시작됩니다.',
+    b: '기한까지 기다리되 증빙은 미리 모으세요.',
+    c: '기한이 지났습니다. 고용센터 직권 요청이 다음 단계입니다.',
+    d: '발급요청서 없이도 직권 처리를 요청할 수 있습니다.'
+  };
+
+  var COND = {
+    a: '<b>기산점</b> 발급요청서를 회사가 받은 날부터 10일입니다. 내용증명·등기·이메일 가운데 도달이 남는 방법으로 보내야 기한을 주장할 수 있습니다.',
+    b: '<b>계산 기준</b> 제출일 다음 날을 1일째로 세었습니다. 기한 안에 발급되지 않으면 고용센터에 미발급을 신고하고 사업주에게 직접 제출을 요구하게 할 수 있습니다.',
+    c: '<b>다음 단계</b> 고용센터가 사업주에게 직접 제출을 요구할 수 있고, 요구를 받은 사업주는 다시 10일 이내에 내야 합니다. 정당한 사유 없이 미제출·거짓 작성이면 고용보험법 제118조에 따라 과태료가 부과됩니다.',
+    d: '<b>직권 처리</b> 발급요청서가 없어도 고용센터가 직접 요구할 수 있습니다. 이직확인서가 없어도 수급자격 신청은 가능하므로(시행규칙 제82조의2 제3항) 근무 사실 증빙을 들고 먼저 신청하세요.'
+  };
+
+  var FINE = '과태료 <b>1차 10만 원 → 2차 20만 원 → 3차 이상 30만 원</b> (최근 1년 위반 횟수 기준, 최대 300만 원 이하 · 고용보험법 제118조)';
+
+  function render() {
+    var q = parseDate(quitI.value) || addDays(TODAY, -14);
+    var s = parseDate(submitI.value) || addDays(TODAY, -7);
+    var st = statusS.value;
+    var needsSubmit = (st === 'b' || st === 'c');
+
+    submitI.disabled = !needsSubmit;
+    submitWrap.className = 'f' + (needsSubmit ? '' : ' off');
+
+    var sumBox = $('sumBox'), sumK = $('sumK'), sumV = $('sumV'), sumB = $('sumB');
+    var bar = $('bar'), barFill = $('barFill');
+    var r1 = $('r1'), r2 = $('r2'), r3 = $('r3'), r4 = $('r4'), r5 = $('r5');
+    var row2 = $('row2'), row4 = $('row4'), row5 = $('row5');
+    var fine = $('fine'), cond = $('cond');
+
+    var deadline = addDays(s, 10);
+    var hq = addDays(deadline, 1);
+    var requested = addDays(TODAY, 10);
+    var claimEnd = addMonths(addDays(q, 1), 12);
+    var claimLeft = diff(TODAY, claimEnd);
+
+    var left = diff(TODAY, deadline);      // 남은 일수 (음수면 경과)
+    var elapsed = -left;
+    var past = left < 0;
+    var dday = left > 0 ? 'D-' + left : (left === 0 ? 'D-0' : '+' + elapsed + '일');
+
+    sumBox.className = 'sum';
+    bar.className = 'bar';
+    [row2, row4, row5].forEach(function (el) { el.className = 'r'; });
+
+    if (st === 'a') {
+      sumK.textContent = '법정 10일 기한';
+      sumV.textContent = '미시작';
+      sumB.textContent = '발급요청서를 내기 전이라 10일 기한이 아직 시작되지 않았습니다. 오늘 제출하면 ' + fmt(deadline) + '까지입니다.';
+      bar.className = 'bar none';
+      $('r1').innerHTML = '미제출';
+      r2.innerHTML = '오늘 제출 시 ' + fmt(deadline);
+      r3.innerHTML = '오늘 제출 시 ' + fmt(hq);
+      row4.className = 'r hide';
+    } else if (st === 'd') {
+      sumK.textContent = '고용센터 직접 처리';
+      sumV.textContent = '지금 요청 가능';
+      sumB.textContent = '회사가 폐업·연락두절이면 발급요청서가 없어도 고용센터가 사업주에게 직접 제출을 요구하거나 증빙으로 직권 처리할 수 있습니다.';
+      bar.className = 'bar none';
+      $('r1').innerHTML = '미제출<small style="font-size:10px;color:#94a3b8">(불필요)</small>';
+      r2.innerHTML = '기산 없음';
+      row2.className = 'r';
+      r3.innerHTML = '지금';
+      row4.className = 'r';
+      $('r4').innerHTML = '오늘 요청 시 ' + fmt(requested);
+    } else {
+      sumK.textContent = '법정 10일 기한';
+      if (past) {
+        sumV.innerHTML = '기한 ' + elapsed + '일 경과';
+        sumBox.className = 'sum past';
+        bar.className = 'bar past';
+      } else {
+        sumV.innerHTML = left === 0 ? 'D-0 <small>오늘이 마지막 날</small>' : dday + ' <small>' + fmt(deadline) + '까지</small>';
+      }
+      sumB.textContent = past
+        ? '기한이 지났습니다. 지금은 관할 고용센터에 직권 제출을 요청할 단계입니다.'
+        : '제출일 ' + fmt(s) + ' 기준으로 ' + fmt(deadline) + '까지 발급받아야 합니다. 다음 날부터 고용센터 직권 요청이 가능합니다.';
+      barFill.style.width = Math.max(0, Math.min(100, (elapsed / 10) * 100)) + '%';
+
+      $('r1').innerHTML = fmt(s);
+      r2.innerHTML = fmt(deadline) + '<span>' + (past ? elapsed + '일 경과' : (left === 0 ? '오늘 마지막' : 'D-' + left)) + '</span>';
+      if (past) row2.className = 'r hot';
+      r3.innerHTML = fmt(hq) + '<span>' + (hq.getTime() <= TODAY.getTime() ? '지금 가능' : 'D-' + diff(TODAY, hq)) + '</span>';
+      row4.className = 'r';
+      $('r4').innerHTML = '오늘 요청 시 ' + fmt(requested);
+    }
+
+    r5.innerHTML = fmt(claimEnd) + '<span>' + (claimLeft >= 0 ? '남은 ' + claimLeft + '일' : '기한 지남') + '</span>';
+    if (claimLeft < 0) row5.className = 'r hot';
+
+    cond.innerHTML = COND[st];
+    if (st === 'c' || st === 'd') { fine.style.display = ''; fine.innerHTML = FINE; }
+    else { fine.style.display = 'none'; }
+
+    // checklist
+    var items = CHK[st], html = '';
+    for (var i = 0; i < items.length; i++) {
+      html += '<li><label><input type="checkbox" data-i="' + i + '">'
+        + '<span class="t">' + items[i][0] + (items[i][1] ? '<em>' + items[i][1] + '</em>' : '') + '</span></label></li>';
+    }
+    $('chk').innerHTML = html;
+    $('actLead').textContent = LEAD[st];
+    updateProg();
+  }
+
+  function updateProg() {
+    var boxes = $('chk').querySelectorAll('input[type=checkbox]');
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    $('prog').innerHTML = '<b>' + n + '</b> / ' + boxes.length + ' 완료';
+  }
+
+  // defaults
+  quitI.value = iso(addDays(TODAY, -14));
+  submitI.value = iso(addDays(TODAY, -7));
+
+  quitI.addEventListener('change', render);
+  submitI.addEventListener('change', render);
+  statusS.addEventListener('change', render);
+  $('chk').addEventListener('change', function (e) {
+    if (e.target && e.target.type === 'checkbox') updateProg();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
