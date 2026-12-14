@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심평원 진료비 확인요청 대상·서류 자가진단기</title>
+<meta name="description" content="영수증 종류, 비급여·전액본인부담 금액, 진료 유형, 확인 요청 사유, 진료일 경과, 신청자 구분 6개를 고르면 심평원 진료비 확인요청 가능 여부와 맞춤 준비서류, 처리기간을 바로 판정합니다.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:13px 14px 12px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #dde5ee}
+  .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px;line-height:1.35}
+  .head span{font-size:10.5px;color:#7d8ea6}
+  .lead{margin-top:7px;font-size:11px;color:#5b6b80;line-height:1.55}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;margin-top:9px}
+  .grid2 > *{min-width:0}
+  label.f{display:block;font-size:11px;color:#475569;font-weight:600;line-height:1.35}
+  select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:6px 22px 6px 8px;
+    font-size:12.5px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;
+    text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  }
+  select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  label.ck{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:11px;color:#475569;cursor:pointer;line-height:1.4}
+  label.ck input{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;width:14px;height:14px;margin-top:1px;
+    border:1.5px solid #b8c6d6;border-radius:4px;background:#fff;cursor:pointer;position:relative;
+  }
+  label.ck input:checked{background:#1e3a5f;border-color:#1e3a5f}
+  label.ck input:checked::after{
+    content:"";position:absolute;left:3.5px;top:0;width:4px;height:7.5px;
+    border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(43deg);
+  }
+
+  .result{margin-top:10px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .sum{padding:9px 11px 9px;border-bottom:1px solid #e3eaf3;background:#f4f7fb}
+  .sum.ok{background:#f1f8f3;border-bottom-color:#d8e8dc}
+  .sum.hold{background:#fdf8ec;border-bottom-color:#ecdfc2}
+  .sum.no{background:#fdf3f1;border-bottom-color:#eed6cf}
+  .brow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{display:inline-block;padding:3px 8px 3px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:-0.1px;white-space:nowrap}
+  .ok .badge{background:#1f6b3f;color:#fff}
+  .hold .badge{background:#9a6c12;color:#fff}
+  .no .badge{background:#a8412a;color:#fff}
+  .bnote{font-size:10px;color:#7d8ea6}
+  .headline{margin-top:5px;font-size:13.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.3px;line-height:1.4;overflow-wrap:anywhere}
+  .hold .headline{color:#7a5710}
+  .no .headline{color:#93341f}
+  .sub{margin-top:3px;font-size:11px;color:#54657c;line-height:1.55;overflow-wrap:anywhere}
+
+  .docsH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 11px;background:#fcfdfe;border-bottom:1px solid #eef2f7}
+  .docsH b{font-size:11.5px;color:#1e3a5f;font-weight:700}
+  .docsH span{font-size:10px;color:#7d8ea6}
+  ul.chk{list-style:none;padding:1px 0}
+  ul.chk li{border-bottom:1px solid #f1f4f8}
+  ul.chk li:last-child{border-bottom:0}
+  ul.chk label{display:flex;align-items:flex-start;gap:7px;padding:6px 11px;cursor:pointer}
+  ul.chk input[type=checkbox]{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;width:14px;height:14px;margin-top:1px;
+    border:1.5px solid #b8c6d6;border-radius:4px;background:#fff;cursor:pointer;position:relative;
+  }
+  ul.chk input[type=checkbox]:checked{background:#1e3a5f;border-color:#1e3a5f}
+  ul.chk input[type=checkbox]:checked::after{
+    content:"";position:absolute;left:3.5px;top:0;width:4px;height:7.5px;
+    border:solid #fff;border-width:0 1.7px 1.7px 0;transform:rotate(43deg);
+  }
+  ul.chk .t{font-size:11px;color:#334155;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+  ul.chk .t em{display:block;font-style:normal;font-size:10px;color:#8b98a9;margin-top:1px}
+  ul.chk .t u{text-decoration:none;font-size:9.5px;color:#9a6c12;background:#fdf4e0;border-radius:3px;padding:0 3px;margin-left:4px}
+  ul.chk input:checked ~ .t{color:#9aa8b8;text-decoration:line-through}
+  ul.chk input:checked ~ .t em{color:#b6c0cc}
+  .notes{padding:7px 11px 8px;border-top:1px solid #eef2f7;background:#fefaf3}
+  .notes div{position:relative;padding-left:9px;font-size:10px;color:#836a35;line-height:1.55}
+  .notes div + div{margin-top:3px}
+  .notes div::before{content:"·";position:absolute;left:1px;top:0;color:#c2a766}
+  .notes div b{color:#6f5620;font-weight:700}
+
+  .act{margin-top:9px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .actH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 11px;background:#f4f7fb;border-bottom:1px solid #e3eaf3}
+  .actH b{font-size:11.5px;color:#1e3a5f;font-weight:700}
+  .actH span{font-size:10px;color:#64748b}
+  .actH + .actH{border-top:1px solid #e3eaf3}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 11px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{flex:0 0 auto;font-size:11px;color:#475569;font-weight:600}
+  .r .v{flex:1 1 auto;font-size:11px;color:#334155;text-align:right;line-height:1.45;overflow-wrap:anywhere}
+  .r .v em{font-style:normal;color:#8b98a9;font-size:10px}
+
+  .disc{margin-top:8px;font-size:9.5px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  @media (max-width:430px){
+    body{font-size:12.5px}
+    .wrap{padding:11px 10px 10px;border-radius:12px}
+    .head h1{font-size:13.5px}
+    .lead{font-size:10.5px}
+    label.f{font-size:10.5px}
+    select{font-size:11.5px;padding:6px 20px 6px 7px;background-position:right 6px center}
+    .headline{font-size:12.5px}
+    .sub{font-size:10.5px}
+    ul.chk .t{font-size:10.5px}
+    ul.chk .t em,.r .v{font-size:10px}
+    .r{gap:7px;padding:5px 9px}
+    .r .k{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>심평원 진료비 확인요청 대상·서류 자가진단기</h1>
+    <span>6개 선택 → 판정·서류·기간</span>
+  </div>
+  <p class="lead">확인 범위는 <b>진료 종료 후 최종 계산서·영수증의 비급여와 전액본인부담금</b>입니다. 급여 본인부담금만으로는 신청할 수 없습니다.</p>
+
+  <div class="grid2">
+    <label class="f">① 영수증 구분
+      <select id="q1">
+        <option value="final">진료 종료 후 최종 계산서·영수증</option>
+        <option value="interim">입원 중 중간 영수증·가퇴원</option>
+      </select>
+    </label>
+    <label class="f">② 비급여·전액본인부담
+      <select id="q2">
+        <option value="yes">있음</option>
+        <option value="no">없음(급여 본인부담만)</option>
+      </select>
+    </label>
+    <label class="f">③ 진료 유형
+      <select id="q3">
+        <option value="covered">일반 건강보험·의료급여</option>
+        <option value="excluded">자보·산재·건강검진·장애진단·임상연구</option>
+      </select>
+    </label>
+    <label class="f">④ 확인 요청 사유
+      <select id="q4">
+        <option value="suspicion">급여 대상 의심·날짜별 혼재</option>
+        <option value="price">다른 병원보다 비급여가 비쌈</option>
+        <option value="statutory">단순 피로·영양제 등 법정 비급여</option>
+      </select>
+    </label>
+    <label class="f">⑤ 진료일 경과
+      <select id="q5">
+        <option value="within">5년 이내</option>
+        <option value="over">5년 경과</option>
+      </select>
+    </label>
+    <label class="f">⑥ 신청자 구분
+      <select id="q6">
+        <option value="self">본인</option>
+        <option value="family">가족·동일 건강보험증 등재자</option>
+        <option value="minor">미성년자 법정대리인</option>
+        <option value="delegate">제3자 위임 대리인</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="ck"><input type="checkbox" id="q7"><span>원외처방 약제비(약국 약값)도 함께 확인 요청</span></label>
+
+  <div class="result">
+    <div class="sum" id="sum">
+      <div class="brow"><span class="badge" id="badge">신청 가능</span><span class="bnote" id="bnote">진료비 확인 · 요양급여 대상 여부</span></div>
+      <div class="headline" id="headline"></div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="docsH"><b>맞춤 준비서류</b><span id="docCount">0 / 0 완료</span></div>
+    <ul class="chk" id="docList"></ul>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div class="act">
+    <div class="actH"><b>신청 창구</b><span>PC · 모바일 · FAX · 우편 · 방문</span></div>
+    <div class="r"><span class="k">누리집</span><span class="v">조회·신청 → 진료비 확인 → 요청서 작성 <em>(로그인·본인인증)</em></span></div>
+    <div class="r"><span class="k">모바일</span><span class="v">건강e음 앱 → 진료비 확인</span></div>
+    <div class="r"><span class="k">FAX</span><span class="v">033-811-7322</span></div>
+    <div class="r"><span class="k">우편</span><span class="v">(26465) 강원특별자치도 원주시 혁신로 60 건강보험심사평가원 진료비확인부</span></div>
+    <div class="r"><span class="k">방문</span><span class="v">가까운 심평원 지원에 서류 지참</span></div>
+    <div class="r"><span class="k">문의</span><span class="v">1644-2000 <em>(유료 · 평일 09~18시)</em></span></div>
+
+    <div class="actH"><b>처리기간</b><span>법정 15일 · 실제 평균 30일 내외</span></div>
+    <div class="r"><span class="k">법정</span><span class="v">요청을 받은 날부터 <b>15일 이내</b> 결과 통보 <em>(시행규칙 제22조의3②)</em></span></div>
+    <div class="r"><span class="k">15일 제외</span><span class="v">서류 보완·자료 제출, 병원 자료 요청(1차 10일·재요청 7일), 진료심사평가위원회 심의, 토요일·공휴일</span></div>
+    <div class="r"><span class="k">환급</span><span class="v">급여로 확인되면 병원이 과다본인부담금 지급, 미지급 시 공단이 요양급여비용에서 공제해 지급</span></div>
+  </div>
+
+  <div class="disc"><b>근거</b> 국민건강보험법 제48조 · 같은 법 시행규칙 제22조의3 · 「요양급여 대상 여부의 확인 방법 및 절차 등에 관한 기준」(보건복지부 고시) · 의료법 시행규칙 제15조. 건강보험 가입자·피부양자(의료급여 수급권자 포함) 자격을 유지하고 있어야 합니다. 입력값은 브라우저 안에서만 계산되며 전송·저장되지 않습니다.</div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var q1=$('q1'), q2=$('q2'), q3=$('q3'), q4=$('q4'), q5=$('q5'), q6=$('q6'), q7=$('q7');
+
+  function baseDocs(){
+    return [
+      {t:'요양급여 대상 여부 확인 요청서', e:'별지 제17호의2서식 · 온라인은 화면에서 작성, 우편·FAX·방문은 서식 내려받아 작성'},
+      {t:'진료비 계산서·영수증 (또는 진료비·약제비 납입확인서)', e:'진료 종료 후 최종 발급분 · 비급여·전액본인부담 금액이 보이는 것'},
+      {t:'진료비 세부내역서', e:'비급여 항목별 금액 확인용 · 병원에서 발급', opt:true}
+    ];
+  }
+
+  function docsFor(){
+    var list = baseDocs(), f = q6.value;
+    if(f==='self'){
+      list.push({t:'본인 확인 수단', e:'온라인은 간편인증·공동인증서·모바일 인증, 방문은 신분증'});
+    } else if(f==='family'){
+      list.push({t:'진료받은 사람 자필서명(날인) 동의서', e:'환자가 미성년자면 면제'});
+      list.push({t:'가족관계 확인서류', e:'동일 건강보험증 등재 시 미제출 · 가족은 배우자·직계존비속 및 그 배우자·형제자매'});
+    } else if(f==='minor'){
+      list.push({t:'법정대리인 자필서명(날인) 동의서', e:'부모 등 법정대리인 서명·날인'});
+      list.push({t:'가족관계(법정대리인) 확인서류', e:'동일 건강보험증 등재 시 미제출'});
+      list.push({t:'법정대리인 신분증 사본', e:'우편·FAX·방문 접수 시'});
+    } else {
+      list.push({t:'위임자·수임자 자필서명(날인) 위임장', e:'본인·가족이 불가피하게 요청하기 어려운 경우 · 민영보험사 포함'});
+      list.push({t:'위임자·수임자 신분증 사본', e:'주민등록증 등'});
+      list.push({t:'환불금 수령 위임장 + 인감증명서(또는 본인서명사실확인서) 원본', e:'환불금까지 대신 받을 때 · 신청 위임과 별개'});
+    }
+    if(q7.checked){
+      list.push({t:'처방전 + 약제비 계산서·영수증', e:'원외처방 약제비 포함 시 · 처방한 의료기관 발급분'});
+    }
+    return list;
+  }
+
+  function renderDocs(){
+    var list = docsFor(), ul = $('docList'), html = '';
+    for(var i=0;i<list.length;i++){
+      html += '<li><label><input type="checkbox" class="dchk"><span class="t">' + list[i].t
+            + (list[i].opt ? '<u>권장</u>' : '')
+            + '<em>' + list[i].e + '</em></span></label></li>';
+    }
+    ul.innerHTML = html;
+    count();
+    var boxes = ul.querySelectorAll('input.dchk');
+    for(var k=0;k<boxes.length;k++){ boxes[k].addEventListener('change', count); }
+  }
+
+  function count(){
+    var boxes = document.querySelectorAll('#docList input.dchk'), done = 0;
+    for(var i=0;i<boxes.length;i++){ if(boxes[i].checked) done++; }
+    $('docCount').textContent = done + ' / ' + boxes.length + ' 완료';
+  }
+
+  function set(tone, badge, head, sub, notes){
+    var sum = $('sum');
+    sum.className = 'sum ' + tone;
+    $('badge').textContent = badge;
+    $('headline').textContent = head;
+    $('sub').textContent = sub;
+    var html = '';
+    for(var i=0;i<notes.length;i++){ html += '<div>' + notes[i] + '</div>'; }
+    $('notes').innerHTML = html;
+  }
+
+  function render(){
+    var a=q1.value, b=q2.value, c=q3.value, d=q4.value, e=q5.value, notes=[];
+
+    if(c === 'excluded'){
+      notes.push('<b>다른 법률 요양급여</b>를 받은 진료는 진료비 확인 대상에서 빠집니다. 영수증 환자구분란의 산업재해·자동차보험·일반(건강검진·장애진단용) 표기를 확인하세요.');
+      notes.push('자동차보험은 보험사, 산재는 근로복지공단 절차를 이용하고, 건강검진·장애진단용 진료는 요양급여 대상이 아니라 환불 대상이 아닙니다.');
+      set('no','제외 · 확인 대상 아님','다른 법률 요양급여·임상연구로 받은 진료는 진료비 확인 대상이 아닙니다','자동차손해배상보장법·산업재해보상보험법 등 다른 법률에 따른 요양급여(의료비 지원)를 받았거나 임상연구대상으로 진료받은 경우는 확인하지 않습니다.', notes);
+      return;
+    }
+    if(b === 'no'){
+      notes.push('확인 범위는 계산서의 <b>비급여와 전액본인부담금</b>입니다. 급여 본인부담금만 있는 영수증은 접수해도 종결 처리됩니다.');
+      notes.push('병원에 항목별 세부내역서를 요청해 비급여로 표시된 항목이 있는지 먼저 확인해 보세요.');
+      set('no','제외 · 확인할 금액 없음','비급여·전액본인부담금이 없는 영수증은 확인이 불가능합니다','요청서를 내도 확인할 금액이 없어 종결 처리될 수 있습니다. 영수증의 비급여·전액본인부담 항목과 금액을 먼저 확인하세요.', notes);
+      return;
+    }
+    if(d === 'price'){
+      notes.push('가격 비교는 심평원 <b>비급여진료비정보</b>(누리집 조회·신청 → 비급여진료비정보, 건강e음 앱)에서 병원별·항목별로 확인할 수 있습니다.');
+      notes.push('같은 항목이 급여 대상은 아닌지 의심된다면 사유를 <b>급여 대상 의심</b>으로 바꿔 다시 판정해 보세요.');
+      set('no','제외 · 환불 대상 아님','병원별 비급여 가격 차이는 진료비 확인으로 돌려받을 수 없습니다','진료비 확인은 낸 돈이 급여 대상이었는지만 판단합니다. 실제 비급여라면 가격이 비싸도 환불되지 않습니다.', notes);
+      return;
+    }
+    if(d === 'statutory'){
+      notes.push('단순 피로·노화, 미용 목적 진료, 본인 희망 건강검진·예방접종, 상급병실료·치과 보철 등은 <b>법정 비급여</b>로 급여 대상이 아닙니다.');
+      notes.push('같은 영수증에 급여 대상이 의심되는 다른 항목이 섞여 있으면 그 항목만 확인 요청할 수 있습니다.');
+      set('no','제외 · 법정 비급여','단순 피로·영양제 등 법정 비급여는 환불되지 않습니다','요양급여의 기준에 관한 규칙 별표2의 비급여대상은 건강보험이 부담하지 않아 확인 요청 대상이 아닙니다.', notes);
+      return;
+    }
+    if(a === 'interim'){
+      notes.push('입원 중 <b>중간 계산서·가퇴원 영수증</b>은 확인 불가 사유입니다. 퇴원 정산 후 최종 계산서·영수증으로 신청하세요.');
+      if(e === 'over'){ notes.push('진료일이 5년을 넘었다면 퇴원 후 접수 전에 1644-2000으로 진료기록 보존 여부를 함께 문의하세요.'); }
+      set('hold','보류 · 퇴원 후 신청','퇴원 정산 후 최종 계산서·영수증으로 신청하세요','지금 접수하면 중간 계산서라는 이유로 확인이 불가능해 종결될 수 있습니다. 최종 영수증을 받은 뒤 접수하면 됩니다.', notes);
+      return;
+    }
+    if(e === 'over'){
+      notes.push('심평원은 법령상 자료보존기간(5년)이 지난 진료비는 확인이 어려울 수 있다고 안내합니다.');
+      notes.push('기록별 보존기간이 달라 <b>진료기록부·수술기록 10년, 검사·방사선 5년, 처방전 2년</b>입니다. 1644-2000으로 해당 진료 자료가 남아 있는지 먼저 문의하세요.');
+      set('hold','보류 · 사전 문의','자료가 남아 있지 않으면 확인이 어려울 수 있습니다 — 1644-2000 사전 문의','5년 경과 자체가 접수를 막는 요건은 아니지만, 병원이 진료기록을 내지 못하면 종결됩니다.', notes);
+      return;
+    }
+
+    notes.push('최종 영수증의 <b>비급여·전액본인부담 금액</b>과 급여 대상으로 의심되는 항목·날짜를 메모해 두면 확인이 빠릅니다.');
+    notes.push('급여로 확인되면 병원이 과다본인부담금을 환급하고, 병원이 지급하지 않으면 공단이 요양급여비용에서 공제해 지급합니다.');
+    notes.push('병원 자료가 남아 있는 <b>5년 이내</b>에 접수하는 편이 안전합니다. 접수 뒤에는 접수번호와 처리 단계를 보관하세요.');
+    if(q7.checked){ notes.push('원외처방 약제비는 처방전과 약제비 계산서·영수증을 함께 내야 확인됩니다.'); }
+    set('ok','신청 가능','최종 영수증의 비급여·전액본인부담금을 심평원에 확인 요청할 수 있습니다','아래 서류를 갖춰 접수하면 심평원이 요양급여 대상 여부와 과다본인부담금을 확인해 결과를 알려줍니다.', notes);
+  }
+
+  function all(){ render(); renderDocs(); }
+
+  [q1,q2,q3,q4,q5,q6].forEach(function(s){ s.addEventListener('change', all); });
+  q7.addEventListener('change', all);
+
+  all();
+})();
+</script>
+</body>
+</html>
