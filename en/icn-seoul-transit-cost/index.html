@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incheon Airport to Seoul Transit &amp; Luggage Cost Calculator</title>
+<meta name="description" content="Compare AREX Express, All-Stop Train, Airport Limousine Bus, and Taxi fares from Incheon Airport (T1/T2) to Seoul by travelers, bags, and arrival time.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  select{
+    width:100%;margin-top:3px;padding:7px 8px;font-size:13px;color:#111827;background:#fff;
+    border:1px solid #cbd5e1;border-radius:7px;font-family:inherit;
+  }
+  select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  .rec{margin-top:12px;padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px}
+  .rec .k{font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.3px}
+  .rec .v{font-size:13.5px;font-weight:600;color:#1e293b;margin-top:2px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .card{border:1px solid #e2e8f0;border-radius:9px;padding:10px 11px;background:#fff}
+  .card.best{border-color:#1e3a5f;background:#f8fafc}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .card .name{font-size:13px;font-weight:700;color:#0f172a}
+  .card .badge{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;background:#e2e8f0;color:#334155}
+  .card.best .badge{background:#1e3a5f;color:#fff}
+  .card .price{font-size:16px;font-weight:700;color:#1e3a5f;margin-top:4px}
+  .card .usd{font-size:11.5px;color:#64748b;font-weight:500}
+  .card .meta{font-size:11.5px;color:#475569;margin-top:5px;line-height:1.4}
+  .note{margin-top:10px;font-size:11px;color:#64748b;line-height:1.45}
+  @media(max-width:560px){
+    .grid,.grid.three,.cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Incheon Airport (ICN) to Seoul Cost Calculator</h1>
+    <span>Official 2026 Adult Fares · 1 USD ≈ ₩1,380</span>
+  </div>
+
+  <div class="grid">
+    <label class="f">Arrival Terminal
+      <select id="term">
+        <option value="T1">Incheon Terminal 1 (ICN T1)</option>
+        <option value="T2">Incheon Terminal 2 (ICN T2)</option>
+      </select>
+    </label>
+    <label class="f">Seoul Destination
+      <select id="dest">
+        <option value="hongdae">Hongdae (Hongik Univ. Station)</option>
+        <option value="seoul">Seoul Station</option>
+        <option value="myeongdong">Myeongdong</option>
+        <option value="dongdaemun">Dongdaemun (DDP)</option>
+        <option value="gangnam">Gangnam Station</option>
+        <option value="coex">COEX / Samseong</option>
+        <option value="jamsil">Jamsil (Lotte World)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="grid three">
+    <label class="f">Travelers (Adults)
+      <select id="pax">
+        <option value="1">1 person</option>
+        <option value="2" selected>2 people</option>
+        <option value="3">3 people</option>
+        <option value="4">4 people</option>
+        <option value="5">5 people</option>
+        <option value="6">6 people</option>
+      </select>
+    </label>
+    <label class="f">Large Suitcases (28"+)
+      <select id="bags">
+        <option value="0">0–1 light bags</option>
+        <option value="2" selected>2 large suitcases</option>
+        <option value="3">3 large suitcases</option>
+        <option value="4">4+ large suitcases</option>
+      </select>
+    </label>
+    <label class="f">Arrival Time (KST)
+      <select id="time">
+        <option value="day" selected>Daytime (05:30–22:00)</option>
+        <option value="late20">Late Night (22:00–23:00 / 02:00–04:00)</option>
+        <option value="late40">Midnight Peak (23:00–02:00)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="rec" id="recBox"></div>
+  <div class="cards" id="cards"></div>
+
+  <div class="note">
+    Notes: AREX All-Stop uses T-money/transit card fares (single-use ticket adds ₩100 + ₩500 refundable deposit). Climate Card does not cover Airport Limousine Buses or AREX Express. Taxi estimates include the ₩7,900 Incheon Expressway toll once per car.
+  </div>
+</div>
+
+<script>
+const USD_RATE = 1380;
+const DEST = {
+  hongdae: {
+    name: "Hongdae",
+    allStop: { T1: [4650, "51 min · Direct"], T2: [5250, "58 min · Direct"] },
+    express: null,
+    bus: { fare: 17000, route: "6002", time: "60–75 min", note: "Cash, T-money, or ticket at T1; ticket required at T2" },
+    taxiDay: 52000, taxiMin: "55–75 min"
+  },
+  seoul: {
+    name: "Seoul Station",
+    allStop: { T1: [4750, "59 min · Direct"], T2: [5350, "66 min · Direct"] },
+    express: { T1: [13000, "43 min · Non-stop"], T2: [13000, "51 min · Non-stop"] },
+    bus: { fare: 17000, route: "6001 / 6702", time: "65–80 min", note: "6702 (₩18,000) requires paper ticket" },
+    taxiDay: 58000, taxiMin: "65–85 min"
+  },
+  myeongdong: {
+    name: "Myeongdong",
+    allStop: { T1: [4850, "65 min · 1 subway transfer"], T2: [5450, "72 min · 1 subway transfer"] },
+    express: { T1: [14550, "55 min · +Line 4 (₩1,550)"], T2: [14550, "63 min · +Line 4 (₩1,550)"] },
+    bus: { fare: 17000, route: "6015 / 6001 / 6701", time: "70–85 min", note: "Direct hotel-area dropoff · 6701 requires paper ticket" },
+    taxiDay: 59000, taxiMin: "70–90 min"
+  },
+  dongdaemun: {
+    name: "Dongdaemun (DDP)",
+    allStop: { T1: [4850, "70 min · 1 subway transfer"], T2: [5450, "77 min · 1 subway transfer"] },
+    express: { T1: [14550, "60 min · +Line 4 (₩1,550)"], T2: [14550, "68 min · +Line 4 (₩1,550)"] },
+    bus: { fare: 17000, route: "6001 / 6702", time: "75–95 min", note: "Direct to DDP hotels · 6702 (₩18,000) paper ticket" },
+    taxiDay: 61000, taxiMin: "75–95 min"
+  },
+  gangnam: {
+    name: "Gangnam Station",
+    allStop: { T1: [5350, "80 min · 1–2 transfers"], T2: [5950, "87 min · 1–2 transfers"] },
+    express: { T1: [14750, "72 min · +Subway transfer"], T2: [14750, "80 min · +Subway transfer"] },
+    bus: { fare: 17000, route: "6020 / 6009", time: "70–90 min", note: "Best direct route with luggage" },
+    taxiDay: 66000, taxiMin: "65–85 min"
+  },
+  coex: {
+    name: "COEX / Samseong",
+    allStop: { T1: [5350, "82 min · 1–2 transfers"], T2: [5950, "89 min · 1–2 transfers"] },
+    express: { T1: [14750, "75 min · +Subway transfer"], T2: [14750, "83 min · +Subway transfer"] },
+    bus: { fare: 18000, route: "6103 / 6703 / 6006", time: "70–90 min", note: "6103 non-stop to City Airport Terminal · paper ticket" },
+    taxiDay: 68000, taxiMin: "70–90 min"
+  },
+  jamsil: {
+    name: "Jamsil",
+    allStop: { T1: [5550, "88 min · 1–2 transfers"], T2: [6150, "95 min · 1–2 transfers"] },
+    express: { T1: [14950, "80 min · +Subway transfer"], T2: [14950, "88 min · +Subway transfer"] },
+    bus: { fare: 18000, route: "6705A / 6200", time: "80–100 min", note: "6705A requires paper ticket at kiosk/counter" },
+    taxiDay: 74000, taxiMin: "75–95 min"
+  }
+};
+
+function fmt(won) {
+  const usd = (won / USD_RATE).toFixed(0);
+  return `₩${won.toLocaleString()} <span class="usd">(~$${usd})</span>`;
+}
+
+function update() {
+  const t = document.getElementById("term").value;
+  const dKey = document.getElementById("dest").value;
+  const pax = parseInt(document.getElementById("pax").value, 10);
+  const bags = parseInt(document.getElementById("bags").value, 10);
+  const tm = document.getElementById("time").value;
+  const d = DEST[dKey];
+
+  const isLate = tm !== "day";
+  const mult = tm === "late40" ? 1.4 : tm === "late20" ? 1.2 : 1.0;
+
+  // Taxi calc: 1 regular taxi fits up to 3 pax with large bags or 4 light; 4+ pax or 3+ large bags -> Jumbo (1.45x) or 2 cars
+  let taxiTotal = 0, taxiLabel = "Standard Taxi (1 car)", taxiNote = d.taxiMin;
+  const meterBase = d.taxiDay - 7900;
+  if (pax <= 3 && bags <= 2) {
+    taxiTotal = Math.round(meterBase * mult) + 7900;
+  } else if (pax <= 4 && bags <= 3) {
+    taxiTotal = Math.round(meterBase * 1.45 * mult) + 7900;
+    taxiLabel = "Jumbo / Deluxe Taxi (1 van)";
+    taxiNote += " · Fits 3–4 large suitcases";
+  } else if (pax <= 6) {
+    taxiTotal = Math.round(meterBase * 1.45 * mult) + 7900;
+    taxiLabel = "Jumbo Van Taxi (1 van, up to 8 seats)";
+    taxiNote += " · 1 van avoids splitting group";
+  }
+  if (tm !== "day") taxiNote += tm === "late40" ? " · +40% night rate" : " · +20% night rate";
+
+  const allTotal = d.allStop[t][0] * pax;
+  const expTotal = d.express ? d.express[t][0] * pax : null;
+  const busTotal = d.bus.fare * pax;
+
+  // Recommendation logic
+  let recText = "";
+  let bestKey = "all";
+  if (tm === "late40") {
+    bestKey = "taxi";
+    recText = `Taxi (${taxiLabel}) — AREX and most Limousine Buses stop running after ~23:30. Check N-Night Bus if on a budget.`;
+  } else if (pax >= 3 && taxiTotal <= busTotal + 12000) {
+    bestKey = "taxi";
+    recText = `${taxiLabel} — Splitting ${fmt(taxiTotal).replace(/<[^>]+>/g,"")} across ${pax} people costs nearly the same as the Airport Bus, door-to-door.`;
+  } else if (bags >= 2 && ["myeongdong","dongdaemun","gangnam","coex","jamsil"].includes(dKey)) {
+    bestKey = "bus";
+    recText = `Airport Limousine Bus (${d.bus.route}) — Avoids subway stairs and transfers with ${bags}+ large suitcases.`;
+  } else if (dKey === "seoul" && pax === 1 && bags <= 1) {
+    bestKey = "express";
+    recText = "AREX Express (43–51 min) if you want speed, or All-Stop (₩4,750–₩5,350) to save ~₩8,000.";
+  } else {
+    bestKey = "all";
+    recText = `AREX All-Stop Train — Best value for ${pax} ${pax===1?"traveler":"travelers"} to ${d.name} (${d.allStop[t][1]}).`;
+  }
+
+  document.getElementById("recBox").innerHTML = `<div class="k">Best Fit For Your Trip</div><div class="v">${recText}</div>`;
+
+  const items = [];
+  items.push({
+    key: "all",
+    name: "AREX All-Stop Train",
+    badge: bestKey === "all" ? "Recommended" : "Cheapest",
+    price: isLate && tm === "late40" ? "Closed (23:30–05:20)" : fmt(allTotal),
+    meta: `${d.allStop[t][1]} · T-money/card${pax>1?` · ₩${d.allStop[t][0].toLocaleString()}/person`:""}`
+  });
+
+  if (d.express) {
+    items.push({
+      key: "express",
+      name: "AREX Express (Reserved)",
+      badge: bestKey === "express" ? "Recommended" : "Fastest to Seoul Stn",
+      price: isLate && tm === "late40" ? "Closed (22:48–05:15)" : fmt(expTotal),
+      meta: `${d.express[t][1]} · Assigned seat & luggage rack`
+    });
+  } else {
+    items.push({
+      key: "express",
+      name: "AREX Express (Reserved)",
+      badge: "N/A",
+      price: "Does not stop",
+      meta: "Express skips Hongik Univ. Station — take All-Stop instead."
+    });
+  }
+
+  items.push({
+    key: "bus",
+    name: `Limousine Bus (${d.bus.route})`,
+    badge: bestKey === "bus" ? "Recommended" : "No Stairs",
+    price: isLate && tm === "late40" ? "Night N-Bus (~₩17,000)" : fmt(busTotal),
+    meta: `${d.bus.time} · ${d.bus.note}`
+  });
+
+  items.push({
+    key: "taxi",
+    name: taxiLabel,
+    badge: bestKey === "taxi" ? "Recommended" : "Door-to-Door",
+    price: fmt(taxiTotal),
+    meta: `${taxiNote}${pax>1?` · ~₩${Math.round(taxiTotal/pax).toLocaleString()}/person`:""}`
+  });
+
+  document.getElementById("cards").innerHTML = items.map(it => `
+    <div class="card ${it.key === bestKey ? "best" : ""}">
+      <div class="top"><span class="name">${it.name}</span><span class="badge">${it.badge}</span></div>
+      <div class="price">${it.price}</div>
+      <div class="meta">${it.meta}</div>
+    </div>
+  `).join("");
+}
+
+["term","dest","pax","bags","time"].forEach(id => document.getElementById(id).addEventListener("change", update));
+update();
+</script>
+</body>
+</html>
