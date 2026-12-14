@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청년도약계좌 중도해지 손익 계산기</title>
+<meta name="description" content="월 납입액·유지 개월·해지 유형·개인소득 구간으로 청년도약계좌 중도해지 시 정부기여금 지급·미지급액, 이자소득 비과세 여부, 3년 유지 대비 손익 차이를 계산하는 모의계산기">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .wrap{max-width:760px;margin:12px auto;padding:14px 14px 15px;background:#fff;
+        border:1px solid #e2e8f0;border-radius:12px}
+  .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .row2.mixrow{grid-template-columns:1.15fr 1fr;align-items:start}
+  .row2 > *{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  select,input[type=text]{
+    width:100%;margin-top:3px;padding:7px 8px;font-size:13px;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #cbd5e1;border-radius:7px;font-family:inherit;font-variant-numeric:tabular-nums;
+  }
+  select:focus,input[type=text]:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+         background-repeat:no-repeat;background-position:right 8px center;padding-right:22px;text-overflow:ellipsis}
+  input[type=range]{width:100%;margin-top:8px;accent-color:#1e3a5f;height:16px}
+  .hint{font-size:10.5px;color:#94a3b8;font-weight:400}
+  .daybox{display:grid;grid-template-columns:1fr 60px;gap:7px;align-items:center;margin-top:3px}
+  .daybox input[type=text]{margin-top:0;text-align:right}
+  .presets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .presets .pl{font-size:10.5px;color:#64748b;font-weight:600;margin-right:1px}
+  .pre{font-family:inherit;font-size:11px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;
+       border-radius:999px;padding:3px 9px;cursor:pointer}
+  .pre:hover{border-color:#1e3a5f;color:#1e3a5f}
+  .pre.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .result{margin-top:11px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+       padding:10px 12px 9px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+  .sum .k{font-size:12px;color:#475569;font-weight:600}
+  .sum .v{font-size:19px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px}
+  .sum .b{width:100%;font-size:11px;color:#64748b;line-height:1.5}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r .k{font-size:12px;color:#475569}
+  .r .k i{font-style:normal;font-size:10.5px;color:#94a3b8;margin-left:3px}
+  .r .v{font-size:13.5px;font-weight:700;color:#1f2937;white-space:nowrap}
+  .r.save{background:#f4f9f6}
+  .r.save .v{color:#1c6b3c;font-size:15px}
+  .r.save .k{font-weight:600;color:#334155}
+  .r.minus{background:#fdf6f5}
+  .r.minus .v{color:#a83226}
+  .sum2{padding:7px 12px 8px;border-bottom:1px solid #eef2f7;background:#fff;font-size:11px;color:#475569;line-height:1.55}
+  .sum2 b{color:#1e3a5f;font-weight:700}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#64748b;line-height:1.6}
+  .cond p{margin:0 0 3px}
+  .cond p:last-child{margin-bottom:0}
+  .cond b{color:#1e3a5f;font-weight:700}
+  .cond .warn{color:#a83226}
+  .note{padding:8px 12px 9px;font-size:10.5px;color:#7b8797;line-height:1.55;border-top:1px solid #eef2f7}
+  .note b{color:#64748b;font-weight:600}
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{margin:8px auto;padding:11px 11px 12px}
+    .head h1{font-size:13.5px}
+    .head span{font-size:10.5px}
+    label.f{font-size:10.5px}
+    .hint{font-size:9.5px;display:inline}
+    select,input[type=text]{font-size:12px;padding:6px 7px}
+    select{padding-right:20px}
+    .row2,.row2.mixrow{gap:6px;margin-top:7px}
+    .row2.mixrow{grid-template-columns:1fr 1fr}
+    .daybox{grid-template-columns:1fr 50px;gap:5px}
+    .presets{gap:4px;margin-top:6px}
+    .pre{font-size:10px;padding:2px 7px}
+    .sum{padding:8px 10px}
+    .sum .v{font-size:16.5px}
+    .sum .b{font-size:10.5px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px}
+    .r .v{font-size:12.5px}
+    .r.save .v{font-size:14px}
+    .sum2,.cond,.note{padding-left:10px;padding-right:10px;font-size:10.5px}
+  }
+  @media (max-width:380px){
+    .row2.mixrow{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>청년도약계좌 중도해지 손익 계산기</h1>
+    <span>2025.1.1 이후 납입분·기여금 확대 기준</span>
+  </div>
+
+  <div class="row2">
+    <label class="f">월 납입금액 <span class="hint" id="payHint">50만 원</span>
+      <div class="daybox">
+        <input type="range" id="payR" min="10" max="70" step="1" value="50" aria-label="월 납입금액(만 원)">
+        <input type="text" id="payT" value="50" inputmode="numeric" aria-label="월 납입금액 직접 입력(만 원)">
+      </div>
+    </label>
+    <label class="f">유지 개월 수 <span class="hint" id="monHint">30개월</span>
+      <div class="daybox">
+        <input type="range" id="monR" min="1" max="60" step="1" value="30" aria-label="유지 개월 수">
+        <input type="text" id="monT" value="30" inputmode="numeric" aria-label="유지 개월 수 직접 입력">
+      </div>
+    </label>
+  </div>
+
+  <div class="row2 mixrow">
+    <label class="f">해지 유형
+      <select id="kind">
+        <option value="u3">일반 중도해지 · 3년 미만</option>
+        <option value="o3" selected>일반 중도해지 · 3년 이상</option>
+        <option value="sp">특별중도해지 (주택·혼인·출산·퇴직 등)</option>
+      </select>
+    </label>
+    <label class="f">개인소득 구간 <span class="hint">총급여</span>
+      <select id="tier">
+        <option value="1">2,400만 원 이하</option>
+        <option value="2" selected>3,600만 원 이하</option>
+        <option value="3">4,800만 원 이하</option>
+        <option value="4">6,000만 원 이하</option>
+        <option value="5">6,000만 원 초과</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="presets" id="ratePresets">
+    <span class="pl">가정 금리(연)</span>
+  </div>
+
+  <div class="result">
+    <div class="sum">
+      <div class="k">지금 해지하면 받는 금액(추정)</div>
+      <div class="v" id="sumV">-</div>
+      <div class="b" id="sumB"></div>
+    </div>
+    <div class="rows">
+      <div class="r"><div class="k">누적 납입원금 <i id="prinK"></i></div><div class="v" id="prinV">-</div></div>
+      <div class="r"><div class="k">예상 이자 <i id="intK"></i></div><div class="v" id="intV">-</div></div>
+      <div class="r"><div class="k">정부기여금 유지율 <i id="ratioK"></i></div><div class="v" id="ratioV">-</div></div>
+      <div class="r"><div class="k">정부기여금 지급 예상 <i id="keepK"></i></div><div class="v" id="keepV">-</div></div>
+      <div class="r minus" id="forfRow"><div class="k">정부기여금 미지급 <i id="forfK"></i></div><div class="v" id="forfV">-</div></div>
+      <div class="r minus" id="taxRow"><div class="k">이자소득 세금(15.4%) <i id="taxK"></i></div><div class="v" id="taxV">-</div></div>
+      <div class="r save" id="cmpRow"><div class="k" id="cmpK">3년(36개월) 채운 뒤 일반 해지 대비</div><div class="v" id="cmpV">-</div></div>
+    </div>
+    <div class="sum2" id="cmp2"></div>
+    <div class="cond" id="cond"></div>
+    <div class="note">
+      <b>기준</b> 정부기여금은 2025.1.1. 이후 납입분부터 개인소득 구간별 매칭한도(월 40·50·60만 원)를 넘는 금액에도 3.0%가 붙습니다(금융위원회 2024.12.26. 보도자료). 월 70만 원 납입 시 월 최대 기여금은 3.3만·2.9만·2만5,200·2.1만 원, 총급여 6,000만 원 초과는 기여금 없이 비과세만 적용됩니다.
+      <b>가정</b> 매월 같은 금액을 거르지 않고 납입, 소득구간 변동 없음, 단리 계산입니다. 3년 미만 해지는 은행 중도해지금리가, 3년 이상·특별해지는 기본금리 수준의 중도해지이율이 적용되므로 위 가정 금리로 계산했습니다. 실제 금액은 가입 은행의 약관·우대금리·세부 계산식에 따라 달라지니 해지 전 은행과 청년금융콜센터(1397)에서 확인하세요.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var el = function (id) { return document.getElementById(id); };
+  var payR = el('payR'), payT = el('payT'), monR = el('monR'), monT = el('monT');
+  var kindS = el('kind'), tierS = el('tier'), preBox = el('ratePresets');
+  var payHint = el('payHint'), monHint = el('monHint');
+  var sumV = el('sumV'), sumB = el('sumB');
+  var prinK = el('prinK'), prinV = el('prinV'), intK = el('intK'), intV = el('intV');
+  var ratioK = el('ratioK'), ratioV = el('ratioV'), keepK = el('keepK'), keepV = el('keepV');
+  var forfRow = el('forfRow'), forfK = el('forfK'), forfV = el('forfV');
+  var taxRow = el('taxRow'), taxK = el('taxK'), taxV = el('taxV');
+  var cmpRow = el('cmpRow'), cmpK = el('cmpK'), cmpV = el('cmpV'), cmp2 = el('cmp2'), cond = el('cond');
+
+  var TAX = 0.154;              // 이자소득세+지방소득세 15.4%
+  var BASE_RATES = [4.0, 4.5, 5.0, 5.5, 6.0];
+  var EARLY_RATES = [1.0, 1.5, 2.0, 2.4];
+  var baseRate = 4.5;           // 3년 이상 유지·특별해지 시 중도해지이율(기본금리 수준)
+  var earlyRate = 2.0;          // 3년 미만 일반해지 시 중도해지금리
+
+  // 소득구간별 기여금: [매칭한도, 매칭비율], 한도 초과분은 3.0%
+  var MATCH = { 1: [400000, 0.060], 2: [500000, 0.046], 3: [600000, 0.037], 4: [700000, 0.030], 5: [0, 0] };
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function man(n) { return (n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '만 원'; }
+  function num(s) { var n = parseInt(String(s).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+  function monthlyContribution(pay, tier) {
+    var m = MATCH[tier];
+    if (m[0] === 0) return 0;
+    var base = Math.min(pay, m[0]) * m[1];
+    var over = Math.max(0, pay - m[0]) * 0.030;
+    return Math.floor(base + over);
+  }
+
+  // 매월 말 납입 가정, 단리. 개월 i의 예치기간 = (N - i)개월
+  function interest(monthly, n, ratePct) {
+    if (n <= 1) return 0;
+    var monthsSum = n * (n - 1) / 2;
+    return monthly * (ratePct / 100 / 12) * monthsSum;
+  }
+
+  // 특정 개월 수에서의 예상 수령액
+  function at(pay, n, tier, ratio, ratePct, taxable) {
+    var contrib = monthlyContribution(pay, tier) * n;
+    var prin = pay * n;
+    var int = interest(pay + monthlyContribution(pay, tier), n, ratePct);
+    var tax = taxable ? int * TAX : 0;
+    var kept = contrib * ratio;
+    return { prin: prin, int: int, tax: tax, contrib: contrib, kept: kept, total: prin + int + kept - tax };
+  }
+
+  function chipRow(box, rates, current, onPick, suffix) {
+    rates.forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pre' + (r === current ? ' on' : '');
+      b.textContent = r.toFixed(1) + '%' + (suffix || '');
+      b.setAttribute('data-v', String(r));
+      b.addEventListener('click', function () {
+        onPick(r);
+        Array.prototype.forEach.call(box.querySelectorAll('.pre'), function (o) { o.classList.remove('on'); });
+        b.classList.add('on');
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  chipRow(preBox, BASE_RATES, baseRate, function (r) { baseRate = r; });
+  chipRow(preBox, EARLY_RATES, earlyRate, function (r) { earlyRate = r; }, '(3년 미만)');
+
+  function render() {
+    var payMan = Math.max(10, Math.min(70, num(payT.value) || 50));
+    payT.value = payMan; payR.value = payMan;
+    var n = Math.max(1, Math.min(60, num(monT.value) || 1));
+    monT.value = n; monR.value = n;
+    var tier = parseInt(tierS.value, 10) || 2;
+    var kind = kindS.value;   // u3 | o3 | sp
+    var pay = payMan * 10000;
+    var mc = monthlyContribution(pay, tier);
+
+    // 실제 적용 기준: 특별해지 100%, 3년(36개월) 이상 60%, 그 전 0%
+    var ratio = kind === 'sp' ? 1 : (n >= 36 ? 0.6 : 0);
+    var taxable = !(kind === 'sp' || n >= 36);
+    var rateNow = taxable ? earlyRate : baseRate;
+    var cur = at(pay, n, tier, ratio, rateNow, taxable);
+    var keepRate = Math.round(ratio * 100);
+
+    // 유지 개월 수 규칙에 맞는 해지 유형인지
+    var mismatch = (kind === 'o3' && n < 36) || (kind === 'u3' && n >= 36);
+
+    payHint.textContent = payMan + '만 원';
+    monHint.textContent = n + '개월' + (n < 36 ? ' · 3년까지 ' + (36 - n) + '개월' : ' · 3년 경과');
+
+    sumV.textContent = won(cur.total);
+    sumB.textContent = '원금 ' + won(cur.prin) + ' + 이자 ' + won(cur.int) +
+      (cur.kept > 0 ? ' + 기여금 ' + won(cur.kept) : '') +
+      (cur.tax > 0 ? ' − 세금 ' + won(cur.tax) : '') + ' (이자 ' + rateNow.toFixed(1) + '% 단리 가정)';
+
+    prinK.textContent = n + '개월';
+    prinV.textContent = won(cur.prin);
+    intK.textContent = '연 ' + rateNow.toFixed(1) + '%';
+    intV.textContent = won(cur.int);
+
+    ratioV.textContent = keepRate + '%';
+    ratioK.textContent = kind === 'sp' ? '특별중도해지' : (n >= 36 ? '3년 이상 유지' : '3년 미만');
+
+    keepK.textContent = '누적 기여금 ' + won(cur.contrib) + ' 기준';
+    keepV.textContent = won(cur.kept);
+    forfK.textContent = cur.contrib > 0 ? '누적 ' + won(cur.contrib) + ' 중' : '';
+    forfV.textContent = won(cur.contrib - cur.kept);
+    forfRow.className = cur.contrib - cur.kept > 0 ? 'r minus' : 'r';
+
+    taxV.textContent = cur.tax > 0 ? '−' + won(cur.tax).replace('원', '') + '원' : '0원 (비과세)';
+    taxK.textContent = cur.tax > 0 ? '비과세 감면세액 추징' : '';
+    taxRow.className = cur.tax > 0 ? 'r minus' : 'r';
+
+    // 비교: 36개월 미만이면 36개월, 36개월 이상이면 만기(60개월)
+    var target = n < 36 ? 36 : 60;
+    var tgt = at(pay, target, tier, n < 36 ? 0.6 : 1, baseRate, false);
+    var diff = tgt.total - cur.total;
+    var label = n < 36 ? '3년(36개월) 채운 뒤 일반 해지 대비' : (n >= 60 ? '만기(60개월) 도달' : '만기(60개월)까지 유지 대비');
+    cmpK.textContent = n < 36 ? '3년(36개월)까지 ' + (36 - n) + '개월 더 유지하면' :
+      (n >= 60 ? '이미 만기' : '만기(60개월)까지 ' + (60 - n) + '개월 더 유지하면');
+    cmpV.textContent = (diff > 0 ? '+' : diff < 0 ? '−' : '') + won(Math.abs(diff));
+    cmpRow.className = diff >= 0 ? 'r save' : 'r minus';
+    cmp2.innerHTML = n >= 60 ? '만기를 채웠습니다. 정부기여금 100%와 비과세가 그대로 적용됩니다.' :
+      '같은 금액을 계속 넣고 <b>' + target + '개월</b>까지 유지하면 <b>' + won(tgt.total) + '</b>' +
+      '(원금 ' + won(tgt.prin) + ' + 이자 ' + won(tgt.int) + ' + 기여금 ' + won(tgt.kept) + ', 비과세)이 됩니다.';
+
+    // 조건별 안내
+    var out = [];
+    if (mismatch) {
+      out.push('<p class="warn">선택한 해지 유형은 유지 개월 수와 맞지 않습니다. 실제 기준은 최초 계약일부터 3년 경과 여부라, ' +
+        (n < 36 ? '3년 미만이므로 기여금 0%·비과세 추징이 적용됩니다.' : '3년을 넘겼으므로 일반 해지는 기여금 60%·비과세 유지가 적용됩니다.') + '</p>');
+    }
+    if (kind === 'sp') {
+      out.push('<p><b>특별중도해지</b>는 사망·해외이주를 빼고 <span class="warn">해지일 전 6개월 이내</span>에 생긴 사유(퇴직·사업장 폐업·천재지변·3개월 이상 입원·요양이 필요한 상해·질병·생애최초 주택취득·혼인·출산)만 인정됩니다. 앱의 일반 해지 버튼을 누르지 말고, 은행에 특별해지사유신고서와 증빙서류를 먼저 문의하세요.</p>');
+    } else if (n < 36) {
+      out.push('<p><b>3년 미만 일반 해지</b>는 정부기여금이 한 푼도 지급되지 않고, 비과세로 감면받은 세액이 추징됩니다. 위 표의 <b>' + (36 - n) + '개월</b>만 더 유지하면 기여금 60%와 비과세가 살아납니다.</p>');
+    } else {
+      out.push('<p><b>3년 이상 유지</b> 뒤 일반 해지라면 기여금 60%와 이자소득 비과세가 유지됩니다. 다만 기여금 100%는 만기해지이거나 법정 특별중도해지 사유에 해당할 때만 가능합니다.</p>');
+    }
+    if (tier === 5) {
+      out.push('<p class="warn">총급여 6,000만 원 초과 구간은 정부기여금이 지급되지 않고 이자소득 비과세만 적용됩니다.</p>');
+    }
+    if (n >= 24) {
+      out.push('<p><b>부분인출</b>: 가입 2년이 지났으므로 가입기간 중 1회, 누적 납입원금의 40% 이내(<b>' + man(cur.prin * 0.4) + '</b>)를 뺄 수 있습니다. 다만 3년 전에 인출하면 그 금액은 해지와 같이 기여금·비과세에서 불리해지니 시점을 확인하세요.</p>');
+    } else {
+      out.push('<p><b>부분인출</b>은 가입 2년이 지나야 쓸 수 있습니다(현재 ' + n + '개월). 그 전에는 은행의 청년도약계좌 <b>적금담보대출</b>(일시대출·마이너스통장)로 계좌를 유지한 채 자금을 마련할 수 있는지 먼저 확인하세요.</p>');
+    }
+    out.push('<p>2025년 12월 31일로 신규 가입이 끝난 상품이라, 일반 해지하면 같은 조건으로 다시 만들 수 없습니다.</p>');
+    cond.innerHTML = out.join('');
+  }
+
+  payR.addEventListener('input', function () { payT.value = payR.value; render(); });
+  payT.addEventListener('input', render);
+  payT.addEventListener('blur', render);
+  monR.addEventListener('input', function () { monT.value = monR.value; render(); });
+  monT.addEventListener('input', render);
+  monT.addEventListener('blur', render);
+  kindS.addEventListener('change', render);
+  tierS.addEventListener('change', render);
+
+  render();
+})();
+</script>
+</body>
+</html>
