@@ -99,7 +99,7 @@
   .actH span{font-size:9.5px;color:#64748b}
   .r{display:flex;align-items:baseline;gap:8px;padding:5px 9px;border-bottom:1px solid #eef2f7}
   .r:last-child{border-bottom:0}
-  .r .k{flex:0 0 36px;font-size:10px;color:#64748b;font-weight:600;line-height:1.4}
+  .r .k{flex:0 0 auto;white-space:nowrap;font-size:10px;color:#64748b;font-weight:600;line-height:1.4}
   .r .v{flex:1 1 auto;min-width:0;font-size:10.5px;color:#334155;line-height:1.42;overflow-wrap:anywhere}
   .r .v em{font-style:normal;color:#94a3b8;font-size:9.5px}
   .r .v b{color:#1e3a5f}
@@ -123,7 +123,7 @@
     ul.chk .t{font-size:10px}
     ul.chk .t em,.r .v{font-size:9.5px}
     .actGrid{grid-template-columns:1fr;gap:7px}
-    .r .k{flex:0 0 40px;font-size:9.5px}
+    .r .k{flex:0 0 auto;font-size:9.5px}
     .notes div{font-size:9px}
   }
 </style>
@@ -195,18 +195,15 @@
     <div class="box">
       <div class="actH"><b>신청 창구</b><span>PC·앱·FAX·우편·방문</span></div>
       <div class="r"><span class="k">누리집</span><span class="v">조회·신청 → 진료비 확인 → 요청서 작성 <em>(본인인증)</em></span></div>
-      <div class="r"><span class="k">모바일</span><span class="v">건강e음 앱 → 진료비 확인</span></div>
-      <div class="r"><span class="k">FAX</span><span class="v">033-811-7322</span></div>
-      <div class="r"><span class="k">우편</span><span class="v">(26465) 강원특별자치도 원주시 혁신로 60 심평원 진료비확인부</span></div>
-      <div class="r"><span class="k">방문</span><span class="v">가까운 심평원 지사에 서류 지참</span></div>
-      <div class="r"><span class="k">문의</span><span class="v">1644-2000 <em>(유료 · 평일 09~18시)</em></span></div>
+      <div class="r"><span class="k">앱</span><span class="v">건강e음 → 진료비 확인</span></div>
+      <div class="r"><span class="k">FAX·우편</span><span class="v">033-811-7322 / (26465) 원주시 혁신로 60 심평원 진료비확인부</span></div>
+      <div class="r"><span class="k">방문·문의</span><span class="v">가까운 지사 방문 / 1644-2000 <em>(평일 09~18시)</em></span></div>
     </div>
     <div class="box">
       <div class="actH"><b>처리기간</b><span>법정 15일 · 평균 30일</span></div>
       <div class="r"><span class="k">법정</span><span class="v">요청을 받은 날부터 <b>15일 이내</b> 결과 통보 <em>(시행규칙 제22조의3②)</em></span></div>
-      <div class="r"><span class="k">제외</span><span class="v">서류 보완·자료 제출, 병원 자료 요청(1차 10일·재요청 7일), 의학적 검토, 토요일·공휴일</span></div>
-      <div class="r"><span class="k">실제</span><span class="v">평균 30일 내외 <em>(심평원 안내)</em></span></div>
-      <div class="r"><span class="k">환급</span><span class="v">급여로 확인되면 병원이 과다본인부담금 지급, 미지급 시 공단이 요양급여비용에서 공제해 지급</span></div>
+      <div class="r"><span class="k">제외</span><span class="v">서류 보완, 병원 자료 요청(1차 10일·재요청 7일), 의학적 검토, 토·공휴일</span></div>
+      <div class="r"><span class="k">환급</span><span class="v">병원이 과다본인부담금 지급, 미지급 시 공단이 요양급여비용에서 공제해 지급</span></div>
     </div>
   </div>
 
@@ -221,8 +218,7 @@
   function baseDocs(){
     return [
       {t:'요양급여 대상 여부 확인 요청서', e:'별지 제17호의2서식 · 온라인은 화면 작성, 우편·FAX·방문은 서식 내려받아 작성'},
-      {t:'진료비 계산서·영수증 (또는 진료비·약제비 납입확인서)', e:'진료 종료 후 최종 발급분 · 비급여·전액본인부담 금액이 보이는 것'},
-      {t:'진료비 세부내역서', e:'비급여 항목별 금액 확인용 · 병원 발급', opt:true}
+      {t:'진료비 계산서·영수증 (또는 진료비·약제비 납입확인서)', e:'진료 종료 후 최종 발급분 · 비급여·전액본인부담 금액이 보이는 것 · 세부내역서가 있으면 항목 확인이 빠름'}
     ];
   }
 
