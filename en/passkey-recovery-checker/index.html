@@ -1,1 +1,188 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passkey Recovery &amp; Lockout Risk Checker</title>
+<meta name="description" content="Check whether losing your phone will lock you out of your accounts based on your passkey storage model and backup recovery factors.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+  .field select{width:100%;padding:7px 9px;font-size:12.5px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .sub{font-size:12px;color:#475569;margin-top:10px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{
+    padding:6px 10px;font-size:12px;font-weight:600;border-radius:99px;cursor:pointer;
+    border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:inherit;transition:.12s;
+  }
+  .chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .box{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .banner{padding:10px 12px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .banner.ok{background:#ecfdf5;color:#065f46;border-bottom:1px solid #a7f3d0}
+  .banner.warn{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a}
+  .banner.bad{background:#fef2f2;color:#991b1b;border-bottom:1px solid #fecaca}
+  .body{padding:10px 12px;font-size:12.5px;color:#334155}
+  .steps{margin-top:8px;padding:8px 10px;background:#f8fafc;border-radius:7px;font-size:12px;color:#1e293b}
+  .steps li{margin-left:16px;margin-top:4px}
+  .note{margin-top:9px;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Passkey Recovery &amp; Lost-Phone Lockout Checker</h1>
+    <span>FIDO2 / WebAuthn Resilience Audit</span>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="storage">1. Where Is Your Passkey Stored?</label>
+      <select id="storage">
+        <option value="icloud">iCloud Keychain / Google Password Manager (Synced)</option>
+        <option value="pm">Cross-Device Password Manager (1Password / Bitwarden)</option>
+        <option value="device">Device-Bound (Local Phone Only / Windows Hello)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="second">2. Do You Have a Second Trusted Device?</label>
+      <select id="second">
+        <option value="yes">Yes (Laptop, Tablet, or Spare Phone Signed In)</option>
+        <option value="no">No (Lost Phone Was My Only Device)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sub">3. Which Backup Factors Are Already Set Up? (tap all that apply)</div>
+  <div class="chips" id="backups">
+    <button type="button" class="chip" data-val="hwkey">Hardware Security Key (YubiKey / Titan)</button>
+    <button type="button" class="chip" data-val="codes">Printed Backup / Emergency Codes</button>
+    <button type="button" class="chip" data-val="recemail">Separate Recovery Email</button>
+  </div>
+
+  <div class="box">
+    <div class="banner warn" id="banner">
+      <span id="headline">Moderate Risk — Friction Possible</span>
+      <span id="riskTag">Synced Model</span>
+    </div>
+    <div class="body">
+      <div id="summary"></div>
+      <div class="steps">
+        <strong>Immediate Action &amp; Hardening Checklist:</strong>
+        <ul id="stepsList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Reminder: Removing a lost device's passkey blocks future logins, but does not always revoke active sessions—always sign out all sessions separately.</div>
+</div>
+
+<script>
+(function(){
+  const storageEl = document.getElementById('storage');
+  const secondEl = document.getElementById('second');
+  const chips = Array.from(document.querySelectorAll('#backups .chip'));
+  const banner = document.getElementById('banner');
+  const headline = document.getElementById('headline');
+  const riskTag = document.getElementById('riskTag');
+  const summary = document.getElementById('summary');
+  const stepsList = document.getElementById('stepsList');
+
+  function render(){
+    const st = storageEl.value;
+    const sec = secondEl.value === 'yes';
+    const b = new Set(chips.filter(c=>c.classList.contains('on')).map(c=>c.dataset.val));
+    const hasBackup = b.size > 0;
+
+    let cls = 'warn', head = '', tag = '', desc = '', steps = [];
+
+    if(st === 'device' && !sec && !hasBackup){
+      cls = 'bad';
+      head = 'CRITICAL LOCKOUT RISK — No Recovery Path';
+      tag = 'Device-Bound Single Point of Failure';
+      desc = 'Device-bound passkeys never leave the physical phone. Without a second trusted device, hardware key, or saved backup codes, losing the phone can permanently lock you out of strict passkey-only accounts.';
+      steps = [
+        'Immediately add a hardware security key (like a YubiKey) or a synced credential manager as a second factor.',
+        'Print and store 8-to-10-digit emergency backup codes offline before relying on passkeys.',
+        'Keep a separate recovery email that does NOT depend on your phone for sign-in.'
+      ];
+    } else if(st === 'device'){
+      cls = hasBackup ? 'ok' : 'warn';
+      head = hasBackup ? 'Recoverable via Backup Factor' : 'Fragile Setup — Add Hardware Backup';
+      tag = 'Device-Bound Model';
+      desc = 'Your lost phone’s passkey cannot sync to a replacement phone, so recovery depends entirely on your backup authenticator or account recovery flow.';
+      steps = [
+        b.has('hwkey') ? 'Use your registered hardware security key to sign in on a new device and delete the lost passkey.' : 'Register a backup hardware security key as soon as possible.',
+        sec ? 'Sign in from your second trusted device, revoke active sessions, and remove the missing device.' : 'Use your saved backup codes or recovery email to regain access, then revoke old sessions.',
+        'Do not rely solely on SMS recovery if your SIM card was in the lost phone.'
+      ];
+    } else {
+      // Synced (iCloud/Google or Password Manager)
+      if(sec && hasBackup){
+        cls = 'ok';
+        head = 'LOW RISK — Fast Recovery Available';
+        tag = st === 'pm' ? 'Cross-Device Vault' : 'Cloud-Synced Passkeys';
+        desc = 'Your passkeys are synced across devices AND backed up with independent recovery factors, avoiding circular lockout loops.';
+        steps = [
+          'Use Find My / Find My Device to lock or erase the missing phone and protect your SIM.',
+          'Sign in on your second trusted device, revoke active sessions, and rotate passwords if the phone was unlocked.',
+          'Verify your emergency kit or printed backup codes are still accessible offline.'
+        ];
+      } else if(sec && !hasBackup){
+        cls = 'warn';
+        head = 'MODERATE RISK — Add Independent Backup';
+        tag = 'Synced (No Offline Backup)';
+        desc = 'You can recover today using your second trusted device, but if both devices share the same cloud account and you ever lose access to it, you risk a circular lockout.';
+        steps = [
+          'Print backup codes for your primary Apple, Google, or password manager account and store them safely.',
+          'Add a secondary recovery email or hardware security key that does not depend on your phone.',
+          'Remember to revoke active sessions on the lost phone separately.'
+        ];
+      } else if(!sec && hasBackup){
+        cls = 'warn';
+        head = 'RECOVERABLE — Use Backup to Unlock Cloud Sync';
+        tag = 'Single Device + Backup';
+        desc = 'Because you only had one device, you must first unlock your cloud provider (Apple/Google/Password Manager) using your backup codes or hardware key before passkeys sync to a new phone.';
+        steps = [
+          'Locate your printed backup codes or hardware security key to sign into your credential provider on a new device.',
+          'Wait for synced passkeys to populate, then immediately revoke active sessions from the lost phone.',
+          'Consider keeping an older laptop or tablet signed in as a secondary trusted device.'
+        ];
+      } else {
+        cls = 'bad';
+        head = 'HIGH CIRCULAR-LOCKOUT RISK';
+        tag = 'Single Device, Zero Backups';
+        desc = 'Even though your passkeys are "synced," having only one phone and no offline backup creates a circular trap: you need your phone to approve signing into the cloud account that holds your passkeys.';
+        steps = [
+          'Avoid circular lockouts: print emergency recovery codes for Apple/Google/Password Manager today.',
+          'Register a low-cost hardware security key or a second trusted device at home.',
+          'If your phone is already lost, lock your SIM with your carrier immediately and use official account recovery.'
+        ];
+      }
+    }
+
+    banner.className = 'banner ' + cls;
+    headline.textContent = head;
+    riskTag.textContent = tag;
+    summary.textContent = desc;
+    stepsList.innerHTML = steps.map(s=>`<li>${s}</li>`).join('');
+  }
+
+  storageEl.addEventListener('change', render);
+  secondEl.addEventListener('change', render);
+  chips.forEach(c=>c.addEventListener('click', ()=>{ c.classList.toggle('on'); render(); }));
+  render();
+})();
+</script>
+</body>
+</html>
