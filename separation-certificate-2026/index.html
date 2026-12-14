@@ -206,8 +206,10 @@
     var p = String(v).split('-');
     if (p.length !== 3) return null;
     var y = +p[0], m = +p[1], d = +p[2];
-    if (!y || !m || !d) return null;
-    return mk(y, m, d);
+    if (!y || !m || !d || y < 1990 || y > 2100 || m > 12 || d > 31) return null;
+    var out = mk(y, m, d);
+    if (out.getUTCMonth() !== m - 1 || out.getUTCDate() !== d) return null;
+    return out;
   }
   function iso(d) {
     var m = d.getUTCMonth() + 1, dd = d.getUTCDate();
@@ -304,13 +306,14 @@
     [row2, row4, row5].forEach(function (el) { el.className = 'r'; });
 
     if (st === 'a') {
+      var aDl = addDays(TODAY, 10), aHq = addDays(aDl, 1);
       sumK.textContent = '법정 10일 기한';
       sumV.textContent = '미시작';
-      sumB.textContent = '발급요청서를 내기 전이라 10일 기한이 아직 시작되지 않았습니다. 오늘 제출하면 ' + fmt(deadline) + '까지입니다.';
+      sumB.textContent = '발급요청서를 내기 전이라 10일 기한이 아직 시작되지 않았습니다. 오늘 제출하면 ' + fmt(aDl) + '까지입니다.';
       bar.className = 'bar none';
       $('r1').innerHTML = '미제출';
-      r2.innerHTML = '오늘 제출 시 ' + fmt(deadline);
-      r3.innerHTML = '오늘 제출 시 ' + fmt(hq);
+      r2.innerHTML = '오늘 제출 시 ' + fmt(aDl);
+      r3.innerHTML = '오늘 제출 시 ' + fmt(aHq);
       row4.className = 'r hide';
     } else if (st === 'd') {
       sumK.textContent = '고용센터 직접 처리';
@@ -332,10 +335,16 @@
       } else {
         sumV.innerHTML = left === 0 ? 'D-0 <small>오늘이 마지막 날</small>' : dday + ' <small>' + fmt(deadline) + '까지</small>';
       }
-      sumB.textContent = past
-        ? '기한이 지났습니다. 지금은 관할 고용센터에 직권 제출을 요청할 단계입니다.'
-        : '제출일 ' + fmt(s) + ' 기준으로 ' + fmt(deadline) + '까지 발급받아야 합니다. 다음 날부터 고용센터 직권 요청이 가능합니다.';
-      barFill.style.width = Math.max(0, Math.min(100, (elapsed / 10) * 100)) + '%';
+      if (st === 'c') {
+        sumB.textContent = past
+          ? '기한이 지났습니다. 지금은 관할 고용센터에 직권 제출을 요청할 단계입니다.'
+          : '제출일 기준으로는 아직 ' + fmt(deadline) + '까지 ' + (left === 0 ? '오늘이' : 'D-' + left + '일이') + ' 남아 있습니다. 제출일이 맞는지 확인하세요.';
+      } else {
+        sumB.textContent = past
+          ? '제출일 기준으로 기한이 이미 지났습니다. 아래 상태를 ③으로 바꾸면 다음 단계 지침이 나옵니다.'
+          : '제출일 ' + fmt(s) + ' 기준으로 ' + fmt(deadline) + '까지 발급받아야 합니다. 다음 날부터 고용센터 직권 요청이 가능합니다.';
+      }
+      barFill.style.width = Math.max(0, Math.min(100, ((10 - Math.max(0, left)) / 10) * 100)) + '%';
 
       $('r1').innerHTML = fmt(s);
       r2.innerHTML = fmt(deadline) + '<span>' + (past ? elapsed + '일 경과' : (left === 0 ? '오늘 마지막' : 'D-' + left)) + '</span>';
@@ -359,7 +368,7 @@
         + '<span class="t">' + items[i][0] + (items[i][1] ? '<em>' + items[i][1] + '</em>' : '') + '</span></label></li>';
     }
     $('chk').innerHTML = html;
-    $('actLead').textContent = LEAD[st];
+    $('actLead').textContent = (st === 'b' && past) ? '기한이 지났습니다. 상태 ③ 지침을 보세요.' : LEAD[st];
     updateProg();
   }
 
