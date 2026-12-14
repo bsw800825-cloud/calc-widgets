@@ -1,1 +1,155 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Meeting Bot Recording Consent Checker (U.S. States)</title>
+<meta name="description" content="Check whether your AI meeting note-taker requires one-party or all-party consent based on where call participants are located.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .sub{font-size:12px;color:#475569;margin-top:10px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{
+    padding:5px 10px;font-size:12px;font-weight:600;border-radius:99px;cursor:pointer;
+    border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:inherit;transition:.12s;
+  }
+  .chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+  .field select{width:100%;padding:7px 9px;font-size:12.5px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .box{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .banner{padding:10px 12px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .banner.ok{background:#ecfdf5;color:#065f46;border-bottom:1px solid #a7f3d0}
+  .banner.warn{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a}
+  .banner.bad{background:#fef2f2;color:#991b1b;border-bottom:1px solid #fecaca}
+  .body{padding:10px 12px;font-size:12.5px;color:#334155}
+  .script{margin-top:8px;padding:9px 10px;background:#f8fafc;border-left:3px solid #1e3a5f;border-radius:4px;font-size:12px;color:#0f172a}
+  .note{margin-top:9px;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>AI Meeting Bot Recording Consent Checker</h1>
+    <span>U.S. Interstate Call Compliance</span>
+  </div>
+
+  <div class="sub">1. Where Are Call Participants Located? (tap all that apply)</div>
+  <div class="chips" id="states">
+    <button type="button" class="chip on" data-val="CA">California (CA)</button>
+    <button type="button" class="chip" data-val="FL">Florida (FL)</button>
+    <button type="button" class="chip" data-val="IL">Illinois (IL)</button>
+    <button type="button" class="chip" data-val="MA">Massachusetts (MA)</button>
+    <button type="button" class="chip" data-val="PA">Pennsylvania (PA)</button>
+    <button type="button" class="chip" data-val="WA">Washington (WA)</button>
+    <button type="button" class="chip" data-val="OTHER_ALL">Other All-Party State (CT, MD, MI, MT, NH, OR)</button>
+    <button type="button" class="chip" data-val="ONE_PARTY">One-Party States Only (e.g., NY, TX, GA, VA)</button>
+    <button type="button" class="chip" data-val="UNKNOWN">Unknown / Mixed Remote Locations</button>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="botMode">2. How Does Your AI Note-Taker Join?</label>
+      <select id="botMode">
+        <option value="auto">Auto-joins from calendar invite (starts capturing immediately)</option>
+        <option value="manual">Manual admit + host announces before capture starts</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="late">3. Can Late Joiners Enter Mid-Call?</label>
+      <select id="late">
+        <option value="yes">Yes, external guests may join late</option>
+        <option value="no">No, waiting room / host locks call</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="banner bad" id="banner">
+      <span id="headline">ALL-PARTY CONSENT REQUIRED</span>
+      <span id="ruleTag">Strictest State Governs</span>
+    </div>
+    <div class="body">
+      <div id="summary"></div>
+      <div class="script">
+        <strong>Safe Pre-Capture Verbal Script:</strong><br>
+        <span id="scriptText"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Informational compliance aid only, not formal legal advice. Federal law (18 U.S.C. § 2511) sets a one-party floor, but state laws can impose stricter civil or criminal liability.</div>
+</div>
+
+<script>
+(function(){
+  const chips = Array.from(document.querySelectorAll('#states .chip'));
+  const botEl = document.getElementById('botMode');
+  const lateEl = document.getElementById('late');
+  const banner = document.getElementById('banner');
+  const headline = document.getElementById('headline');
+  const ruleTag = document.getElementById('ruleTag');
+  const summary = document.getElementById('summary');
+  const scriptText = document.getElementById('scriptText');
+
+  const ALL_PARTY_SET = new Set(['CA','FL','IL','MA','PA','WA','OTHER_ALL','UNKNOWN']);
+
+  function render(){
+    const selected = chips.filter(c=>c.classList.contains('on')).map(c=>c.dataset.val);
+    const hasAllParty = selected.some(v=>ALL_PARTY_SET.has(v));
+    const autoJoin = botEl.value === 'auto';
+    const lateRisk = lateEl.value === 'yes';
+
+    if(selected.length === 0){
+      banner.className = 'banner warn';
+      headline.textContent = 'SELECT AT LEAST ONE PARTICIPANT LOCATION';
+      ruleTag.textContent = 'Default: All-Party Recommended';
+      summary.textContent = 'Select the states where participants are dialing in from, or choose Unknown / Mixed Remote Locations.';
+      scriptText.textContent = '"Before we begin, I’d like to use an AI note-taking assistant to transcribe this call. Please confirm if everyone is comfortable with that, or let me know and I will turn it off."';
+      return;
+    }
+
+    if(hasAllParty){
+      const isHigh = autoJoin || lateRisk;
+      banner.className = isHigh ? 'banner bad' : 'banner warn';
+      headline.textContent = isHigh
+        ? 'ALL-PARTY CONSENT REQUIRED — HIGH BOT RISK'
+        : 'ALL-PARTY CONSENT REQUIRED — CONTROLLED';
+      ruleTag.textContent = selected.includes('CA') ? 'Includes CA (CIPA § 632)' : (selected.includes('WA') ? 'Includes WA (RCW 9.73.030)' : 'All-Party Jurisdiction');
+
+      let extra = [];
+      if(autoJoin) extra.push('Disable calendar auto-join so audio never streams before everyone consents.');
+      if(lateRisk) extra.push('Pause capture or use a waiting room so late joiners are asked before recording continues.');
+      if(!autoJoin && !lateRisk) extra.push('Your manual-admit and locked-room workflow reduces accidental capture risk—just log affirmative consent.');
+
+      summary.textContent = 'Because at least one participant is in (or may be in) an all-party consent state, every person on the call must consent before capture begins. ' + extra.join(' ');
+      scriptText.textContent = '"Before I admit the AI note-taker, everyone on this call needs to agree to transcription and recording. If anyone prefers an unrecorded call, say so now and I will keep the bot off. Do we have everyone’s yes?"';
+    } else {
+      banner.className = autoJoin ? 'banner warn' : 'banner ok';
+      headline.textContent = autoJoin
+        ? 'ONE-PARTY BASELINE — DISABLE AUTO-JOIN FOR SAFETY'
+        : 'ONE-PARTY CONSENT BASELINE APPLIES';
+      ruleTag.textContent = '18 U.S.C. § 2511 / One-Party States';
+      summary.textContent = 'If every participant is verifiably in a one-party consent state, federal and state baselines generally permit recording with one party’s consent. However, remote guests often travel or forward calls—confirming consent upfront avoids surprise disputes.';
+      scriptText.textContent = '"Quick heads-up: I’m using an AI note-taker today to capture action items. Let me know if you’d prefer to keep this conversation unrecorded."';
+    }
+  }
+
+  chips.forEach(c=>c.addEventListener('click', ()=>{ c.classList.toggle('on'); render(); }));
+  botEl.addEventListener('change', render);
+  lateEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
