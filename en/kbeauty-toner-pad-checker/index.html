@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Toner Pad Frequency &amp; Weekly Routine Checker</title>
+<meta name="description" content="Calculate how often to use Korean exfoliating (AHA/BHA/PHA) vs. soothing toner pads based on your skin type and nightly actives.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .row{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+  .field select{width:100%;padding:7px 9px;font-size:12.5px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .sub{font-size:12px;color:#475569;margin-top:10px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{
+    padding:6px 10px;font-size:12px;font-weight:600;border-radius:99px;cursor:pointer;
+    border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-family:inherit;transition:.12s;
+  }
+  .chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .box{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+  .banner{padding:10px 12px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .banner.ok{background:#ecfdf5;color:#065f46;border-bottom:1px solid #a7f3d0}
+  .banner.warn{background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a}
+  .banner.bad{background:#fef2f2;color:#991b1b;border-bottom:1px solid #fecaca}
+  .body{padding:10px 12px;font-size:12.5px;color:#334155}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+  @media(max-width:520px){.week{grid-template-columns:repeat(4,1fr)}}
+  .day{border:1px solid #e2e8f0;border-radius:6px;padding:6px 4px;text-align:center;background:#f8fafc}
+  .day .dname{font-size:11px;font-weight:700;color:#475569;margin-bottom:3px}
+  .day .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 5px;border-radius:4px}
+  .badge.use{background:#dbeafe;color:#1e40af}
+  .badge.acid{background:#fef3c7;color:#92400e}
+  .badge.rest{background:#f1f5f9;color:#64748b}
+  .badge.stop{background:#fee2e2;color:#991b1b}
+  .tips{margin-top:9px;padding:8px 10px;background:#f8fafc;border-radius:7px;font-size:12px;color:#1e293b}
+  .tips li{margin-left:16px;margin-top:3px}
+  .note{margin-top:9px;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Korean Toner Pad Frequency &amp; Routine Checker</h1>
+    <span>Barrier-Safe Weekly Planner</span>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="padType">1. Your Toner Pad Formula</label>
+      <select id="padType">
+        <option value="acid">Exfoliating Acid (BHA / AHA)</option>
+        <option value="pha">Gentle Acid (PHA / LHA)</option>
+        <option value="soothing">Soothing (Centella / Heartleaf / Mugwort)</option>
+        <option value="hydrating">Hydrating (HA / Panthenol / Ceramides)</option>
+        <option value="brightening">Brightening (Niacinamide / Vit-C Deriv.)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="skinType">2. Current Skin Condition</label>
+      <select id="skinType">
+        <option value="normal">Balanced / Combination</option>
+        <option value="oily">Oily / Congested Pores</option>
+        <option value="dry">Dry / Tightness-Prone</option>
+        <option value="sensitive">Sensitive / Redness-Prone</option>
+        <option value="damaged">Stinging / Over-Exfoliated Barrier</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sub">3. Other Actives Currently in Your Routine (tap all that apply)</div>
+  <div class="chips" id="actives">
+    <button type="button" class="chip" data-val="retinol">Retinol / Retinoid (PM)</button>
+    <button type="button" class="chip" data-val="vitc">Pure Vitamin C (AM)</button>
+    <button type="button" class="chip" data-val="exfol">Other AHA/BHA Serum</button>
+  </div>
+
+  <div class="box">
+    <div class="banner warn" id="banner">
+      <span id="headline">2–3 Evenings Per Week Max</span>
+      <span id="freqTag">Exfoliating Treatment</span>
+    </div>
+    <div class="body">
+      <div id="summary"></div>
+      <div class="week" id="weekGrid"></div>
+      <div class="tips">
+        <strong>Application &amp; Safety Rules:</strong>
+        <ul id="rulesList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">General skincare guidance only. Stop all acid pads immediately if plain moisturizer stings or skin looks tight and shiny.</div>
+</div>
+
+<script>
+(function(){
+  const padEl = document.getElementById('padType');
+  const skinEl = document.getElementById('skinType');
+  const chips = Array.from(document.querySelectorAll('#actives .chip'));
+  const banner = document.getElementById('banner');
+  const headline = document.getElementById('headline');
+  const freqTag = document.getElementById('freqTag');
+  const summary = document.getElementById('summary');
+  const weekGrid = document.getElementById('weekGrid');
+  const rulesList = document.getElementById('rulesList');
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  function render(){
+    const pad = padEl.value;
+    const skin = skinEl.value;
+    const acts = new Set(chips.filter(c=>c.classList.contains('on')).map(c=>c.dataset.val));
+
+    let status = 'ok';
+    let head = '';
+    let tag = '';
+    let desc = '';
+    let schedule = [];
+    let rules = [];
+
+    if(skin === 'damaged' && (pad === 'acid' || pad === 'pha')){
+      status = 'bad';
+      head = 'PAUSE IMMEDIATELY (0x / week for 14 days)';
+      tag = 'Barrier Recovery Mode';
+      desc = 'If your skin stings when applying plain moisturizer or looks tight and shiny, your stratum corneum is compromised. Stop all acid pads for at least 2 weeks.';
+      schedule = days.map(()=>({txt:'Pause', cls:'stop'}));
+      rules = [
+        'Switch to a plain ceramide or panthenol moisturizer and gentle low-pH cleanser only.',
+        'Do not wipe skin with textured cotton pads until stinging completely resolves.',
+        'Wear broad-spectrum SPF 30+ every morning while the barrier rebuilds.'
+      ];
+    } else if(pad === 'acid'){
+      status = 'warn';
+      if(skin === 'sensitive' || acts.has('exfol')){
+        head = '1–2 Evenings Per Week Max';
+        tag = 'Caution: High Irritation Risk';
+        schedule = ['Pad PM','Rest','Rest','Pad PM','Rest','Rest','Rest'].map((t,i)=>({txt:t, cls:t==='Rest'?'rest':'acid'}));
+      } else {
+        head = '2–3 Evenings Per Week (Non-Consecutive)';
+        tag = 'Active Exfoliant';
+        schedule = ['Pad PM','Rest','Pad PM','Rest','Pad PM','Rest','Rest'].map((t)=>({txt:t, cls:t==='Rest'?'rest':'acid'}));
+      }
+      desc = 'BHA/AHA pads act as a chemical peel, not a hydrating toner. Using them daily strips surface lipids and triggers rebound oiliness or micro-breakouts.';
+      rules = [
+        'Swipe gently once—never scrub with the embossed side if skin feels warm.',
+        acts.has('retinol') ? 'CRITICAL: Skip your Retinol/Retinoid on Pad PM nights to prevent barrier burns.' : 'Use only at night and apply a barrier cream afterward.',
+        acts.has('vitc') ? 'Keep Pure Vitamin C in the morning routine only; never layer directly under an AHA/BHA pad.' : 'Always wear SPF 30+ the next morning (AHA increases UV sensitivity).'
+      ];
+    } else if(pad === 'pha'){
+      status = (skin === 'sensitive' || acts.has('exfol')) ? 'warn' : 'ok';
+      head = (skin === 'sensitive' || acts.has('exfol')) ? '2–3 Evenings Per Week' : 'Every Other Evening (3–4x / week)';
+      tag = 'Mild Acid (Larger Molecule)';
+      desc = 'PHA and LHA exfoliate more slowly than glycolic acid, making them gentler—but daily double-wiping still wears down sensitive skin over 2–3 weeks.';
+      schedule = (skin === 'sensitive' || acts.has('exfol'))
+        ? ['Pad PM','Rest','Pad PM','Rest','Pad PM','Rest','Rest'].map(t=>({txt:t, cls:t==='Rest'?'rest':'acid'}))
+        : ['Pad PM','Rest','Pad PM','Rest','Pad PM','Rest','Pad PM'].map(t=>({txt:t, cls:t==='Rest'?'rest':'acid'}));
+      rules = [
+        'Leave on for 1–2 minutes or pat in gently instead of aggressive wiping.',
+        acts.has('retinol') ? 'Alternate nights with Retinol rather than stacking in the same PM routine.' : 'Follow with a hydrating serum or light gel cream.',
+        'Monitor for dryness around the nostrils and mouth corners.'
+      ];
+    } else if(pad === 'soothing' || pad === 'hydrating'){
+      status = 'ok';
+      head = skin === 'damaged' ? '1x Daily as a 5-Min Pack (No Wiping)' : 'Daily Safe (1–2x / day)';
+      tag = pad === 'soothing' ? 'Calming Care' : 'Moisture Prep';
+      desc = pad === 'soothing'
+        ? 'Centella, heartleaf, and mugwort pads contain no exfoliating acids and can be used daily to cool redness.'
+        : 'Hyaluronic acid and panthenol pads replenish surface hydration safely morning and night.';
+      schedule = days.map(()=>({txt: skin==='damaged' ? '5m Pack' : 'AM / PM', cls:'use'}));
+      rules = [
+        'For sensitive or flushed cheeks, lay the pad flat for 3–5 minutes as a mini sheet mask instead of rubbing.',
+        'Avoid leaving pads on until they dry out completely (they can pull moisture back out).',
+        'Safe to pair with Retinol and Vitamin C routines.'
+      ];
+    } else {
+      status = acts.has('exfol') ? 'warn' : 'ok';
+      head = 'Daily AM (or Alternate PM)';
+      tag = 'Tone & Barrier Support';
+      desc = 'Niacinamide and gentle Vitamin C derivative pads brighten dull tone without stripping the stratum corneum—unless combined with strong acids.';
+      schedule = days.map(()=>({txt:'AM Daily', cls:'use'}));
+      rules = [
+        'Check the label: if the pad also lists PHA, AHA, or Salicylic Acid, treat it as an exfoliant (2–3x/week).',
+        acts.has('vitc') ? 'If pairing with pure L-Ascorbic Acid serum, use the brightening pad at night instead of stacking.' : 'Great morning prep step right before moisturizer and sunscreen.',
+        'Pat remaining essence into skin rather than wiping repeatedly.'
+      ];
+    }
+
+    banner.className = 'banner ' + status;
+    headline.textContent = head;
+    freqTag.textContent = tag;
+    summary.textContent = desc;
+    weekGrid.innerHTML = schedule.map((s,i)=>`<div class="day"><div class="dname">${days[i]}</div><span class="badge ${s.cls}">${s.txt}</span></div>`).join('');
+    rulesList.innerHTML = rules.map(r=>`<li>${r}</li>`).join('');
+  }
+
+  padEl.addEventListener('change', render);
+  skinEl.addEventListener('change', render);
+  chips.forEach(c=>c.addEventListener('click', ()=>{ c.classList.toggle('on'); render(); }));
+  render();
+})();
+</script>
+</body>
+</html>
