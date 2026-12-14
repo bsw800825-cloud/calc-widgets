@@ -118,8 +118,8 @@
   <div class="row2 mixrow">
     <label class="f">해지 유형
       <select id="kind">
-        <option value="u3">일반 중도해지 · 3년 미만</option>
-        <option value="o3" selected>일반 중도해지 · 3년 이상</option>
+        <option value="u3" selected>일반 중도해지 · 3년 미만</option>
+        <option value="o3">일반 중도해지 · 3년 이상</option>
         <option value="sp">특별중도해지 (주택·혼인·출산·퇴직 등)</option>
       </select>
     </label>
@@ -135,7 +135,10 @@
   </div>
 
   <div class="presets" id="ratePresets">
-    <span class="pl">가정 금리(연)</span>
+    <span class="pl">기본금리 가정 <span class="hint">3년 이상·특별해지</span></span>
+  </div>
+  <div class="presets" id="earlyPresets">
+    <span class="pl">중도해지금리 가정 <span class="hint">3년 미만 일반해지</span></span>
   </div>
 
   <div class="result">
@@ -166,7 +169,7 @@
 (function () {
   var el = function (id) { return document.getElementById(id); };
   var payR = el('payR'), payT = el('payT'), monR = el('monR'), monT = el('monT');
-  var kindS = el('kind'), tierS = el('tier'), preBox = el('ratePresets');
+  var kindS = el('kind'), tierS = el('tier'), preBox = el('ratePresets'), earlyBox = el('earlyPresets');
   var payHint = el('payHint'), monHint = el('monHint');
   var sumV = el('sumV'), sumB = el('sumB');
   var prinK = el('prinK'), prinV = el('prinV'), intK = el('intK'), intV = el('intV');
@@ -213,11 +216,11 @@
     return { prin: prin, int: int, tax: tax, contrib: contrib, kept: kept, total: prin + int + kept - tax };
   }
 
-  function chipRow(box, rates, current, onPick, suffix) {
+  function chipRow(box, rates, current, onPick) {
     rates.forEach(function (r) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pre' + (r === current ? ' on' : '');
-      b.textContent = r.toFixed(1) + '%' + (suffix || '');
+      b.textContent = r.toFixed(1) + '%';
       b.setAttribute('data-v', String(r));
       b.addEventListener('click', function () {
         onPick(r);
@@ -230,7 +233,7 @@
   }
 
   chipRow(preBox, BASE_RATES, baseRate, function (r) { baseRate = r; });
-  chipRow(preBox, EARLY_RATES, earlyRate, function (r) { earlyRate = r; }, '(3년 미만)');
+  chipRow(earlyBox, EARLY_RATES, earlyRate, function (r) { earlyRate = r; });
 
   function render() {
     var payMan = Math.max(10, Math.min(70, num(payT.value) || 50));
