@@ -13,12 +13,12 @@
     color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
     font-variant-numeric:tabular-nums;
   }
-  .wrap{max-width:760px;margin:12px auto;padding:14px 14px 15px;background:#fff;
+  .wrap{max-width:760px;margin:8px auto;padding:12px 12px 13px;background:#fff;
         border:1px solid #e2e8f0;border-radius:12px}
   .head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
   .head h1{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
   .head span{font-size:11.5px;color:#64748b}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .row2 > *{min-width:0}
   label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
   select,input[type=text]{
@@ -34,6 +34,11 @@
   .unit input{padding-right:34px}
   .unit .u{position:absolute;right:9px;top:50%;transform:translateY(-50%);margin-top:2px;font-size:11px;color:#94a3b8;pointer-events:none}
   .hide{display:none !important}
+  .segrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px;font-size:11.5px;color:#475569;font-weight:600}
+  .segopt{position:relative;display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#475569;
+          background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 10px;cursor:pointer}
+  .segopt input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+  .segopt.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
   .result{margin-top:11px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
   .sum{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
        padding:10px 12px 9px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
@@ -70,6 +75,8 @@
     select{padding-right:20px}
     .row2{gap:6px;margin-top:7px}
     .cb{font-size:10.5px;margin-top:5px}
+    .segrow{font-size:10.5px;margin-top:7px;gap:4px}
+    .segopt{font-size:10px;padding:3px 8px}
     .sum{padding:8px 10px}
     .sum .v{font-size:16.5px}
     .sum .b{font-size:10.5px}
@@ -155,14 +162,11 @@
     </div>
   </div>
 
-  <div class="row2">
-    <label class="f">급여 종류
-      <select id="benefit">
-        <option value="livelihood" selected>생계·의료급여</option>
-        <option value="housing">주거·교육급여</option>
-      </select>
-    </label>
-    <div></div>
+  <div class="segrow">
+    <span>급여 종류</span>
+    <label class="segopt on"><input type="radio" name="benefit" value="livelihood" checked>생계·의료급여</label>
+    <label class="segopt"><input type="radio" name="benefit" value="housing">주거·교육급여</label>
+    <span class="hint">자동차 환산 기준은 네 급여가 같습니다</span>
   </div>
 
   <div class="result">
@@ -186,7 +190,12 @@
   var el = function (id) { return document.getElementById(id); };
   var kindS = el('kind'), sizeS = el('size'), bizS = el('biz'), disS = el('dis'),
       ccI = el('cc'), valI = el('val'), ageS = el('age'), houseS = el('house'),
-      seatsC = el('seats7'), illnessC = el('illness'), benefitS = el('benefit');
+      seatsC = el('seats7'), illnessC = el('illness');
+  var benefitR = document.querySelectorAll('input[name=benefit]');
+  function benefitVal() {
+    for (var i = 0; i < benefitR.length; i++) { if (benefitR[i].checked) return benefitR[i].value; }
+    return 'livelihood';
+  }
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function num(s) { var n = parseInt(String(s).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
@@ -305,24 +314,32 @@
 
     var n;
     if (r.rate === 0) {
-      n = '<b>주의</b> 재산가액 산정에서 빠지므로 이 차로 인한 소득환산액이 0원입니다. 별표 1의 요건(본인 직접 사용, 생계유지의 직접적인 수단, 1대에 한함)은 조사 과정에서 확인되므로 실제 적용 여부는 행정복지센터 확인이 필요합니다.';
+      n = '<b>주의</b> 재산가액 산정에서 빠져 이 차의 소득환산액이 0원입니다. 별표 1의 요건(본인 사용·생업용 여부·1대 한도)은 조사로 확인되므로 실제 적용은 행정복지센터에 확인하세요.';
     } else if (r.rate === 1) {
-      n = '<b>주의</b> 차량가액 전액이 월 소득으로 잡힙니다. 같은 차라도 완화 요건을 갖추면 월 4.17%로 낮아지므로, 배기량·차령·차량가액·승차정원을 등록증으로 다시 확인해 보세요.';
+      n = '<b>주의</b> 차량가액 전액이 월 소득으로 잡힙니다(차량가액 100만 원 → 월 100만 원). 배기량·차령·차량가액·승차정원을 등록증으로 확인해 보세요.';
     } else {
-      n = '<b>주의</b> 4.17%는 차량가액을 깎아 주는 비율이 아니라, 차량가액을 월 소득으로 바꾸는 비율입니다. 실제 적용 가액은 중고차 시세가 아닌 공적 차량가액입니다.';
+      n = '<b>주의</b> 4.17%는 차량가액을 깎는 비율이 아니라 소득으로 바꾸는 비율입니다. 적용 가액은 중고차 시세가 아닌 공적 차량가액입니다.';
     }
-    n += ' 자동차의 제외·환산 기준(별표 1·2)은 생계·의료·주거·교육급여가 같습니다.';
-    if (benefitS.value === 'livelihood') {
+    n += ' 자동차 환산 기준은 생계·의료·주거·교육급여가 같습니다.';
+    if (benefitVal() === 'livelihood') {
       n += r.rate === 1
-        ? ' 생계급여 선정기준(2026년 1인 820,556원·4인 2,078,316원)을 이 환산액만으로 넘을 수 있습니다.'
-        : ' 다만 실제 수급 여부는 다른 소득·재산을 합친 가구 전체 소득인정액으로 정해집니다.';
+        ? ' 생계급여 선정기준(1인 820,556원·4인 2,078,316원)을 이 환산액만으로 넘을 수 있습니다.'
+        : ' 실제 수급 여부는 가구 전체 소득인정액으로 정해집니다.';
     } else {
-      n += ' 주거·교육급여는 선정기준만 다르므로, 실제 수급 여부는 가구 전체 소득인정액으로 판단합니다.';
+      n += ' 선정기준만 다르므로 실제 수급 여부는 가구 전체 소득인정액으로 판단합니다.';
     }
     el('note').innerHTML = n;
   }
 
-  [kindS, sizeS, bizS, disS, ageS, houseS, benefitS].forEach(function (s) { s.addEventListener('change', render); });
+  function syncBenefit() {
+    Array.prototype.forEach.call(benefitR, function (r) {
+      var lab = r.parentNode;
+      if (lab && lab.classList) lab.classList.toggle('on', r.checked);
+    });
+  }
+
+  [kindS, sizeS, bizS, disS, ageS, houseS].forEach(function (s) { s.addEventListener('change', render); });
+  Array.prototype.forEach.call(benefitR, function (r) { r.addEventListener('change', function () { syncBenefit(); render(); }); });
   [seatsC, illnessC].forEach(function (c) { c.addEventListener('change', render); });
   [ccI, valI].forEach(function (i) {
     i.addEventListener('input', render);
@@ -330,6 +347,7 @@
   });
 
   window.__judge = judge;   // 검증용
+  syncBenefit();
   render();
 })();
 </script>
