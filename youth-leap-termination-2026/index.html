@@ -88,9 +88,6 @@
     .r.save .v{font-size:14px}
     .sum2,.cond,.note{padding-left:10px;padding-right:10px;font-size:10.5px}
   }
-  @media (max-width:380px){
-    .row2.mixrow{grid-template-columns:1fr}
-  }
 </style>
 </head>
 <body>
@@ -118,27 +115,27 @@
   <div class="row2 mixrow">
     <label class="f">해지 유형
       <select id="kind">
-        <option value="u3" selected>일반 중도해지 · 3년 미만</option>
-        <option value="o3">일반 중도해지 · 3년 이상</option>
-        <option value="sp">특별중도해지 (주택·혼인·출산·퇴직 등)</option>
+        <option value="u3" selected>일반 · 3년 미만</option>
+        <option value="o3">일반 · 3년 이상</option>
+        <option value="sp">특별해지 (주택·혼인·출산 등)</option>
       </select>
     </label>
     <label class="f">개인소득 구간 <span class="hint">총급여</span>
       <select id="tier">
-        <option value="1">2,400만 원 이하</option>
-        <option value="2" selected>3,600만 원 이하</option>
-        <option value="3">4,800만 원 이하</option>
-        <option value="4">6,000만 원 이하</option>
-        <option value="5">6,000만 원 초과</option>
+        <option value="1">2,400만 이하</option>
+        <option value="2" selected>3,600만 이하</option>
+        <option value="3">4,800만 이하</option>
+        <option value="4">6,000만 이하</option>
+        <option value="5">6,000만 초과</option>
       </select>
     </label>
   </div>
 
   <div class="presets" id="ratePresets">
-    <span class="pl">기본금리 가정 <span class="hint">3년 이상·특별해지</span></span>
+    <span class="pl">기본금리</span>
   </div>
   <div class="presets" id="earlyPresets">
-    <span class="pl">중도해지금리 가정 <span class="hint">3년 미만 일반해지</span></span>
+    <span class="pl">중도해지금리</span>
   </div>
 
   <div class="result">
@@ -148,7 +145,6 @@
       <div class="b" id="sumB"></div>
     </div>
     <div class="rows">
-      <div class="r"><div class="k">예상 이자 <i id="intK"></i></div><div class="v" id="intV">-</div></div>
       <div class="r"><div class="k">정부기여금 지급 예상 <i id="keepK"></i></div><div class="v" id="keepV">-</div></div>
       <div class="r minus" id="forfRow"><div class="k">정부기여금 미지급 <i id="forfK"></i></div><div class="v" id="forfV">-</div></div>
       <div class="r minus" id="taxRow"><div class="k">이자소득 세금(15.4%) <i id="taxK"></i></div><div class="v" id="taxV">-</div></div>
@@ -157,8 +153,8 @@
     <div class="sum2" id="cmp2"></div>
     <div class="cond" id="cond"></div>
     <div class="note">
-      <b>기준</b> 정부기여금은 2025.1.1. 이후 납입분부터 소득구간별 매칭한도(월 40·50·60만 원)를 넘는 금액에도 3.0%가 붙습니다(금융위원회 2024.12.26. 보도자료). 월 70만 원 납입 시 월 최대 기여금은 3.3만·2.9만·2만5,200·2.1만 원, 총급여 6,000만 원 초과는 비과세만 적용됩니다.
-      <b>가정</b> 매월 같은 금액을 거르지 않고 납입, 소득구간 변동 없음, 단리 계산. 실제 금액은 가입 은행 약관·우대금리에 따라 달라지니 청년금융콜센터(1397)나 가입 은행에서 확인하세요.
+      <b>기준</b> 정부기여금은 2025.1.1. 이후 납입분부터 소득구간별 매칭한도(월 40·50·60만 원)를 넘는 금액에도 3.0%가 붙습니다(금융위원회 2024.12.26. 보도자료).
+      <b>가정</b> 매월 같은 금액을 거르지 않고 납입, 소득구간 변동 없음, 단리 계산. 실제 수령액은 은행 약관·우대금리·세부 계산식에 따라 달라지니 청년금융콜센터(1397)와 가입 은행에서 확인하세요.
     </div>
   </div>
 </div>
@@ -170,7 +166,6 @@
   var kindS = el('kind'), tierS = el('tier'), preBox = el('ratePresets'), earlyBox = el('earlyPresets');
   var payHint = el('payHint'), monHint = el('monHint');
   var sumV = el('sumV'), sumB = el('sumB');
-  var intK = el('intK'), intV = el('intV');
   var keepK = el('keepK'), keepV = el('keepV');
   var forfRow = el('forfRow'), forfK = el('forfK'), forfV = el('forfV');
   var taxRow = el('taxRow'), taxK = el('taxK'), taxV = el('taxV');
@@ -260,9 +255,6 @@
     sumB.textContent = '원금 ' + won(cur.prin) + ' + 이자 ' + won(cur.int) +
       (cur.kept > 0 ? ' + 기여금 ' + won(cur.kept) : '') +
       (cur.tax > 0 ? ' − 세금 ' + won(cur.tax) : '') + ' (이자 ' + rateNow.toFixed(1) + '% 단리 가정)';
-
-    intK.textContent = '연 ' + rateNow.toFixed(1) + '% 단리';
-    intV.textContent = won(cur.int);
 
     keepK.textContent = '유지율 ' + keepRate + '% · 누적 ' + won(cur.contrib);
     keepV.textContent = won(cur.kept);
