@@ -214,6 +214,14 @@
 </script>
 
 
+
+<div id="cw-fx-bar" style="margin-top:10px;padding:8px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;color:#1e3a8a;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+  <span id="cw-fx-text">Live FX: Loading today's USD &amp; JPY rates...</span>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button type="button" id="cw-dl-csv" style="background:#fff;border:1px solid #93c5fd;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;color:#1e40af;cursor:pointer;">Download Sheet (.csv)</button>
+    <button type="button" id="cw-copy-tsv" style="background:#1e40af;border:0;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;">Copy for Notion/Sheets</button>
+  </div>
+</div>
 <div id="cw-next-tool" style="margin-top:14px;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div style="min-width:200px;flex:1;">
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;">Next Recommended Tool</div>
@@ -371,14 +379,9 @@
             ctx.font = '700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
             ctx.fillText(data.cards[c].v.slice(0, 22), cx+20, y+84);
             ctx.fillStyle = '#475569';
-            var subTxt = String(data.cards[c].s || '');
-            var subFont = '400 18px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
-            ctx.font = subFont;
-            if (ctx.measureText(subTxt).width > cw - 40) {
-              ctx.font = '400 15px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
-              while (subTxt.length > 4 && ctx.measureText(subTxt + '…').width > cw - 40) { subTxt = subTxt.slice(0, -1); }
-              if (subTxt.length < String(data.cards[c].s || '').length) subTxt += '…';
-            }
+            var subTxt = data.cards[c].s || '';
+            var fs = 18;
+            while (fs > 13) { ctx.font = '400 ' + fs + 'px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif'; if (ctx.measureText(subTxt).width <= cw - 36) break; fs--; }
             ctx.fillText(subTxt, cx+20, y+116);
           }
           y += 168;
@@ -494,6 +497,68 @@
     } else {
       setTimeout(restoreFromUrl, 30);
     }
+  })();
+
+  (function initFxAndTpl(){
+    var fxUsd = 1/1400, fxJpy = 1/9.2, fxLoaded = false;
+    var fxEl = document.getElementById('cw-fx-text');
+    function renderFx(){
+      var usd1 = Math.round(1/fxUsd);
+      var jpy100 = Math.round(100/fxJpy);
+      var tag = fxLoaded ? 'Live Today' : 'Est.';
+      if (fxEl) fxEl.textContent = tag + ' FX: 1 USD ≈ ₩' + usd1.toLocaleString() + ' · 100 JPY ≈ ₩' + jpy100.toLocaleString();
+      
+  var ccT = (document.getElementById('ccTotal')||{}).textContent || '';
+  var tmT = (document.getElementById('tmTotal')||{}).textContent || '';
+  var ccNum = parseInt(ccT.replace(/[^0-9]/g,''),10)||0;
+  var tmNum = parseInt(tmT.replace(/[^0-9]/g,''),10)||0;
+  if (fxEl && ccNum && tmNum) {
+    fxEl.textContent += '  |  Climate ≈ $' + (ccNum*fxUsd).toFixed(2) + ' vs T-money ≈ $' + (tmNum*fxUsd).toFixed(2);
+  }
+
+    }
+    fetch('https://open.er-api.com/v6/latest/KRW').then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.rates && d.rates.USD && d.rates.JPY) {
+        fxUsd = d.rates.USD; fxJpy = d.rates.JPY; fxLoaded = true;
+      }
+      renderFx();
+    }).catch(function(){ renderFx(); });
+    var dlBtn = document.getElementById('cw-dl-csv');
+    var cpBtn = document.getElementById('cw-copy-tsv');
+    function getRows(){ 
+  var ccT = (document.getElementById('ccTotal')||{}).textContent || '';
+  var tmT = (document.getElementById('tmTotal')||{}).textContent || '';
+  var dEl = document.getElementById('days');
+  var dTxt = dEl ? dEl.options[dEl.selectedIndex].text : '';
+  var rVal = (document.getElementById('rides')||{}).value || '4';
+  var ccNum = parseInt(ccT.replace(/[^0-9]/g,''),10)||0;
+  var tmNum = parseInt(tmT.replace(/[^0-9]/g,''),10)||0;
+  return [
+    ['Item', 'Pass / Rides', 'KRW Cost', 'USD (Live FX)', 'JPY (Live FX)', 'Notes'],
+    ['Seoul Climate Card', dTxt, ccNum, '$' + (ccNum*fxUsd).toFixed(2), '¥' + Math.round(ccNum*fxJpy), 'Unlimited Seoul Metro/Bus'],
+    ['Pay-as-you-go T-money', rVal + ' rides/day', tmNum, '$' + (tmNum*fxUsd).toFixed(2), '¥' + Math.round(tmNum*fxJpy), 'Base ₩1,550/ride'],
+    ['Day 1 Transit Budget', '', '', '', '', 'Fill actual spend'],
+    ['Day 2 Transit Budget', '', '', '', '', 'Fill actual spend']
+  ];
+ }
+    if (dlBtn) dlBtn.addEventListener('click', function(){
+      var rows = getRows();
+      var csv = rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(','); }).join('\n');
+      var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'seoul-climate-card-calculator-budget-sheet.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+    if (cpBtn) cpBtn.addEventListener('click', function(){
+      var rows = getRows();
+      var tsv = rows.map(function(r){ return r.join('\t'); }).join('\n');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv);
+        cpBtn.textContent = 'Table Copied!';
+        setTimeout(function(){ cpBtn.textContent = 'Copy for Notion/Sheets'; }, 1800);
+      } catch(e){}
+    });
   })();
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(sendHeight).observe(document.body);
