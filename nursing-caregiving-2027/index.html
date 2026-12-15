@@ -260,23 +260,24 @@
 <script>
 /* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page */
 (function(){
+  var last = -1;
   function sendHeight(){
-    var dh = document.documentElement ? document.documentElement.scrollHeight : 0;
-    var bh = document.body ? Math.ceil(document.body.getBoundingClientRect().height) : 0;
-    var h = Math.ceil(Math.max(dh, bh));
-    if (h > 100 && window.parent !== window) {
+    var b = document.body;
+    if (!b) return;
+    var cs = window.getComputedStyle(b);
+    var h = Math.ceil(b.getBoundingClientRect().height + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0));
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
       window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
     }
   }
-  if (typeof ResizeObserver !== 'undefined') {
-    var ro = new ResizeObserver(sendHeight);
-    if (document.body) ro.observe(document.body);
-    if (document.documentElement) ro.observe(document.documentElement);
+  if (typeof ResizeObserver !== 'undefined' && document.body) {
+    new ResizeObserver(sendHeight).observe(document.body);
   }
   window.addEventListener('load', sendHeight);
   window.addEventListener('resize', sendHeight);
-  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 200); });
-  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); });
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
   setTimeout(sendHeight, 100);
   setTimeout(sendHeight, 400);
   setTimeout(sendHeight, 1200);
