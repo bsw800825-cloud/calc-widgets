@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card DCC vs. Foreign Transaction Fee Loss Calculator</title>
+<meta name="description" content="Calculate how much Dynamic Currency Conversion (DCC) adds to overseas card purchases compared with paying in local currency, even with a no-FTF card.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 16px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+  .head h1{font-size:15.5px;font-weight:700;color:#1e3a5f;letter-spacing:-0.2px}
+  .head span{font-size:11.5px;color:#64748b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .field label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:4px}
+  .field input,.field select{width:100%;padding:7px 9px;font-size:13px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#111827}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{border:1px solid #e2e8f0;border-radius:9px;padding:10px 11px;background:#f8fafc}
+  .card.hi{background:#fef2f2;border-color:#fecaca}
+  .card.good{background:#ecfdf5;border-color:#a7f3d0}
+  .card .lbl{font-size:11px;font-weight:600;color:#475569}
+  .card .val{font-size:18px;font-weight:800;color:#0f172a;margin-top:2px}
+  .card.hi .val{color:#b91c1c}
+  .card.good .val{color:#065f46}
+  .card .sub{font-size:11px;color:#64748b;margin-top:2px}
+  .alert{margin-top:10px;padding:9px 11px;border-radius:8px;font-size:12px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;display:none}
+  .alert.show{display:block}
+  .note{margin-top:9px;font-size:11px;color:#64748b}
+  .cw-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dashed #e2e8f0}
+  .cw-brand{font-size:11px;color:#64748b}
+  .cw-brand a{color:#1e3a5f;text-decoration:none;font-weight:600}
+  .cw-btn{font-size:11.5px;font-weight:600;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+  .cw-btn:hover{background:#e2e8f0}
+  .cw-panel{display:none;margin-top:8px;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
+  .cw-panel.open{display:block}
+  .cw-panel p{font-size:11.5px;color:#475569;margin-bottom:6px}
+  .cw-code{width:100%;height:74px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;resize:none}
+  .cw-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .cw-next{margin-top:9px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:11.5px;color:#475569;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .cw-next a{color:#1d4ed8;font-weight:600;text-decoration:none}
+  .cw-next a:hover{text-decoration:underline}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Credit Card DCC vs. Foreign Transaction Fee Loss Calculator",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/dcc-fee-calculator/",
+  "description": "Interactive calculator comparing Dynamic Currency Conversion (DCC) markups against paying in local currency with 0% or 3% foreign transaction fee cards.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "mainEntityOfPage": "https://smartwealthsidehustle.blogspot.com/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Smart Wealth & Side Hustle Lab",
+    "url": "https://smartwealthsidehustle.blogspot.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a no-foreign-transaction-fee card protect me from DCC markups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A no-FTF card waives your card issuer's foreign transaction fee, not the exchange-rate markup charged by a merchant or ATM operator when you accept Dynamic Currency Conversion in USD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I choose USD or local currency at a foreign payment terminal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In most cases, choosing the local currency avoids merchant DCC markups (often 3% to 7%) and lets your card network and issuer apply their standard conversion rate."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>DCC vs. Local Currency Loss Calculator</h1>
+    <span>2026 Travel Card Check</span>
+  </div>
+  <div class="grid">
+    <div class="field">
+      <label for="amount">Overseas Spend (USD equivalent)</label>
+      <input id="amount" type="number" min="10" max="100000" step="50" value="3000">
+    </div>
+    <div class="field">
+      <label for="dccRate">Merchant / ATM DCC Markup</label>
+      <select id="dccRate">
+        <option value="0.03">3.0% (Low DCC quote)</option>
+        <option value="0.05" selected>5.0% (Typical retail / hotel)</option>
+        <option value="0.06">6.0% (Hotel / airport terminal)</option>
+        <option value="0.07">7.0% (High ATM / tourist DCC)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ftfRate">Your Card's Foreign Transaction Fee</label>
+      <select id="ftfRate">
+        <option value="0" selected>0% (No-FTF travel card)</option>
+        <option value="0.01">1.0% (Network / low-FTF card)</option>
+        <option value="0.03">3.0% (Standard non-travel card)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="applyFtfOnDcc">If FTF &gt; 0%, issuer also charges FTF on USD abroad?</label>
+      <select id="applyFtfOnDcc">
+        <option value="1" selected>Yes (common on U.S. issuer agreements)</option>
+        <option value="0">No (issuer waives FTF on USD billing)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card good">
+      <div class="lbl">Pay in Local Currency</div>
+      <div class="val" id="outLocal">$3,000.00</div>
+      <div class="sub" id="subLocal">Network rate + 0% FTF</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Accept DCC (Pay in USD)</div>
+      <div class="val" id="outDcc">$3,150.00</div>
+      <div class="sub" id="subDcc">Includes 5.0% DCC markup</div>
+    </div>
+    <div class="card hi">
+      <div class="lbl">Extra Cost from DCC</div>
+      <div class="val" id="outLoss">+$150.00</div>
+      <div class="sub" id="subLoss">Avoidable conversion loss</div>
+    </div>
+  </div>
+
+  <div class="alert show" id="dccAlert">
+    Even with a 0% FTF travel card, accepting USD at the terminal locks in the merchant's 5.0% DCC markup. Choose the local currency to skip it.
+  </div>
+
+  <div class="note">
+    * Illustrative comparison assuming identical base network rates. Actual DCC markups and issuer FTF rules vary by merchant and cardholder agreement.
+  </div>
+
+  <div class="cw-bar">
+    <span class="cw-brand">By <a href="https://smartwealthsidehustle.blogspot.com/" target="_blank" rel="noopener">Smart Wealth &amp; Side Hustle Lab</a></span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="cw-btn" id="cw-copy-link">Copy Link</button>
+      <button type="button" class="cw-btn" id="cw-save-card">Save Card (PNG)</button>
+      <button type="button" class="cw-btn" id="cw-embed-btn">&lt;/&gt; Embed this tool</button>
+    </div>
+  </div>
+
+  <div class="cw-panel" id="cw-embed-panel">
+    <p>Copy and paste this responsive iframe into your blog or webpage:</p>
+    <textarea class="cw-code" id="cw-embed-code" readonly>&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/dcc-fee-calculator/" style="width:100%;height:460px;border:0;display:block;" loading="lazy" title="DCC vs. Foreign Transaction Fee Loss Calculator"&gt;&lt;/iframe&gt;</textarea>
+    <div class="cw-actions">
+      <span style="font-size:11px;color:#64748b">Free to embed with attribution</span>
+      <button type="button" class="cw-btn" id="cw-copy-btn">Copy Code</button>
+    </div>
+  </div>
+
+  <div class="cw-next">
+    <span>Next tool:</span>
+    <a href="https://bsw800825-cloud.github.io/calc-widgets/en/icn-seoul-transit-cost/" target="_blank" rel="noopener">ICN Airport Transit Cost →</a>
+    <a href="https://bsw800825-cloud.github.io/calc-widgets/en/hsa-shoebox-calculator/" target="_blank" rel="noopener">HSA Shoebox Calculator →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  function fmt(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function calc(){
+    var amt = Math.max(0, parseFloat(document.getElementById('amount').value) || 0);
+    var dcc = parseFloat(document.getElementById('dccRate').value) || 0;
+    var ftf = parseFloat(document.getElementById('ftfRate').value) || 0;
+    var ftfOnDcc = document.getElementById('applyFtfOnDcc').value === '1';
+
+    var localTotal = amt * (1 + ftf);
+    var dccTotal = amt * (1 + dcc) * (ftfOnDcc ? (1 + ftf) : 1);
+    var extra = dccTotal - localTotal;
+
+    document.getElementById('outLocal').textContent = fmt(localTotal);
+    document.getElementById('subLocal').textContent = 'Network rate + ' + (ftf*100).toFixed(1) + '% FTF';
+    document.getElementById('outDcc').textContent = fmt(dccTotal);
+    document.getElementById('subDcc').textContent = 'Includes ' + (dcc*100).toFixed(1) + '% DCC' + (ftf > 0 && ftfOnDcc ? ' + FTF' : '');
+    document.getElementById('outLoss').textContent = (extra >= 0 ? '+' : '-') + fmt(Math.abs(extra));
+    document.getElementById('subLoss').textContent = (amt > 0 ? ((extra/amt)*100).toFixed(2) : '0.00') + '% of base spend';
+
+    var al = document.getElementById('dccAlert');
+    if (ftf === 0) {
+      al.textContent = 'Even with a 0% FTF travel card, accepting USD at the terminal locks in the merchant\'s ' + (dcc*100).toFixed(1) + '% DCC markup (' + fmt(extra) + ' extra). Choose local currency.';
+    } else if (ftfOnDcc) {
+      al.textContent = 'Double-charge risk: a ' + (dcc*100).toFixed(1) + '% DCC markup plus your ' + (ftf*100).toFixed(1) + '% issuer FTF compounds to +' + fmt(extra) + ' over local currency.';
+    } else {
+      al.textContent = 'Paying in local currency saves ' + fmt(extra) + ' compared with this ' + (dcc*100).toFixed(1) + '% DCC quote.';
+    }
+  }
+
+  ['amount','dccRate','ftfRate','applyFtfOnDcc'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+
+  function contentHeight(){
+    var maxB = 0;
+    var els = document.body.children;
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var st = window.getComputedStyle(el);
+      if (st.display === 'none') continue;
+      var r = el.getBoundingClientRect();
+      var mb = parseFloat(st.marginBottom) || 0;
+      if (r.bottom + mb > maxB) maxB = r.bottom + mb;
+    }
+    return Math.ceil(Math.max(maxB, document.body.scrollHeight));
+  }
+  function sendHeight(){
+    try {
+      var h = contentHeight();
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+      }
+    } catch(e) {}
+  }
+
+  var embedBtn = document.getElementById('cw-embed-btn');
+  var embedPanel = document.getElementById('cw-embed-panel');
+  if (embedBtn && embedPanel) {
+    embedBtn.addEventListener('click', function(){
+      embedPanel.classList.toggle('open');
+      setTimeout(sendHeight, 30);
+    });
+  }
+  var copyBtn = document.getElementById('cw-copy-btn');
+  var codeEl = document.getElementById('cw-embed-code');
+  if (copyBtn && codeEl) {
+    copyBtn.addEventListener('click', function(){
+      try {
+        codeEl.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(codeEl.value);
+        else document.execCommand('copy');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(function(){ copyBtn.textContent = 'Copy Code'; }, 1800);
+      } catch(e) {}
+    });
+  }
+
+  var saveBtn = document.getElementById('cw-save-card');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function(){
+      try {
+        var loc = document.getElementById('outLocal').textContent;
+        var dcc = document.getElementById('outDcc').textContent;
+        var loss = document.getElementById('outLoss').textContent;
+        var amt = document.getElementById('amount').value;
+        var dr = document.getElementById('dccRate');
+        var fr = document.getElementById('ftfRate');
+        var tag = '$' + amt + ' Spend · ' + dr.options[dr.selectedIndex].text.split(' ')[0] + ' DCC · ' + fr.options[fr.selectedIndex].text.split(' ')[0] + ' FTF';
+        var W = 1200, H = 680;
+        var cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, W, 118);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(0, 112, W, 6);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('SMART WEALTH & SIDE HUSTLE LAB', 48, 44);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('DCC vs. Local Currency Cost Check', 48, 90);
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText(tag, 48, 160);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 32px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('Avoidable DCC Loss: ' + loss, 48, 212);
+
+        var cards = [
+          { k: 'Local Currency', v: loc, s: 'Recommended choice', c: '#059669' },
+          { k: 'Accept DCC (USD)', v: dcc, s: 'Merchant conversion', c: '#0f172a' },
+          { k: 'Extra Cost', v: loss, s: 'Avoidable markup', c: '#dc2626' }
+        ];
+        var gap = 20, cw = (W - 96 - gap*2) / 3, y = 250;
+        for (var i=0; i<3; i++){
+          var cx = 48 + i*(cw+gap);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.fillRect(cx, y, cw, 136);
+          ctx.strokeRect(cx, y, cw, 136);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+          ctx.fillText(cards[i].k, cx+20, y+38);
+          ctx.fillStyle = cards[i].c;
+          ctx.font = '700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+          ctx.fillText(cards[i].v, cx+20, y+84);
+          ctx.fillStyle = '#475569';
+          ctx.font = '400 18px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+          ctx.fillText(cards[i].s, cx+20, y+116);
+        }
+        ctx.fillStyle = '#334155';
+        ctx.font = '400 23px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText(document.getElementById('dccAlert').textContent.slice(0, 95), 48, 440);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, H - 56, W, 56);
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('Saved from Smart Wealth & Side Hustle Lab · smartwealthsidehustle.blogspot.com', 48, H - 21);
+
+        var a = document.createElement('a');
+        a.download = 'dcc-fee-calculator-summary.png';
+        a.href = cv.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        saveBtn.textContent = 'Saved!';
+        setTimeout(function(){ saveBtn.textContent = 'Save Card (PNG)'; }, 1800);
+      } catch(err) {
+        saveBtn.textContent = 'Retry';
+      }
+    });
+  }
+
+  (function initUrlState(){
+    var baseUrl = 'https://bsw800825-cloud.github.io/calc-widgets/en/dcc-fee-calculator/';
+    var copyLinkBtn = document.getElementById('cw-copy-link');
+    function restore(){
+      if (!window.location.search) return;
+      var sp = new URLSearchParams(window.location.search);
+      ['amount','dccRate','ftfRate','applyFtfOnDcc'].forEach(function(id){
+        if (sp.has(id)) {
+          var el = document.getElementById(id);
+          if (el) el.value = sp.get(id);
+        }
+      });
+      calc();
+      setTimeout(sendHeight, 60);
+    }
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', function(){
+        var sp = new URLSearchParams();
+        ['amount','dccRate','ftfRate','applyFtfOnDcc'].forEach(function(id){
+          var el = document.getElementById(id);
+          if (el) sp.set(id, el.value);
+        });
+        var fullUrl = baseUrl + '?' + sp.toString();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(fullUrl);
+          else {
+            var ta = document.createElement('textarea');
+            ta.value = fullUrl; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          }
+          copyLinkBtn.textContent = 'Link Copied!';
+          setTimeout(function(){ copyLinkBtn.textContent = 'Copy Link'; }, 1800);
+        } catch(e) {}
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
+    else setTimeout(restore, 30);
+  })();
+
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendHeight).observe(document.body);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); });
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+})();
+</script>
+</body>
+</html>
