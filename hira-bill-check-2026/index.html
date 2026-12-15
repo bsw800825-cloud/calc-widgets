@@ -802,9 +802,13 @@
   function tx(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():'';}
   function kText(el){
     if(!el) return '';
-    var c=el.cloneNode(true);
-    all('.chip,i,em',c).forEach(function(x){ if(x.parentNode) x.parentNode.removeChild(x); });
-    return tx(c);
+    var out='', i, n;
+    for(i=0;i<el.childNodes.length;i++){
+      n=el.childNodes[i];
+      if(n.nodeType===1&&n.matches&&n.matches('.chip,i,em')){ out+=' '; continue; }
+      out+=(n.textContent||'');
+    }
+    return out.replace(/\s+/g,' ').trim();
   }
   function rows(){
     var R=[['구분','항목','값']], m=window.__cw||{}, S=[];
@@ -832,7 +836,7 @@
       });
       var pay=q('.pay',res);
       if(pay){ var pk=q('.k',pay), pv=q('.v',pay); if(pk&&pv) R.push(['결과',kText(pk),tx(pv)]); }
-      all('.chk li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['준비서류','',t]); });
+      all('.chk li',res).forEach(function(li){ var t=kText(li)||tx(li); if(t) R.push(['준비서류','',t]); });
       var vt=q('.verdict .t',res); if(vt&&tx(vt)) R.push(['판정','',tx(vt)]);
       all('.action li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['할 일','',t]); });
       all('.cond p',res).forEach(function(p){ var t=tx(p); if(t) R.push(['안내','',t]); });
