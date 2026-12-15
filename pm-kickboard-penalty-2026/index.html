@@ -302,7 +302,7 @@
   function cut(s,n){return (s&&s.length>n)?s.slice(0,n-1)+'…':s;}
   function summary(){
     var ar=document.querySelector('input[name="alcohol"]:checked');
-    var al=ar&&ar.parentNode?ar.parentNode.textContent.replace(/\s+/g,' ').trim():'-';
+    var al=ar&&ar.parentNode?ar.parentNode.textContent.replace(/\s+/g,' ').replace(/이상(?=\d)/g,'이상 ').trim():'-';
     var fl=[];
     ['noLicense','passenger','helmet'].forEach(function(id){
       var e=el(id); if(e&&e.checked){ var lb=e.closest?e.closest('label'):null; fl.push(lb?lb.textContent.replace(/\s+/g,' ').trim():id); }
