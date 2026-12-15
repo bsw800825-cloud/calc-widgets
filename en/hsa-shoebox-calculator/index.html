@@ -188,6 +188,14 @@
 </script>
 
 
+
+<div id="cw-tpl-bar" style="margin-top:10px;padding:8px 12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;color:#065f46;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+  <span><strong>HSA Shoebox Receipt Tracker Template</strong> (Google Sheets / Excel / Notion)</span>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button type="button" id="cw-dl-csv" style="background:#fff;border:1px solid #6ee7b7;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;color:#047857;cursor:pointer;">Download Sheet (.csv)</button>
+    <button type="button" id="cw-copy-tsv" style="background:#047857;border:0;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;">Copy for Notion/Sheets</button>
+  </div>
+</div>
 <div id="cw-next-tool" style="margin-top:14px;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div style="min-width:200px;flex:1;">
     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;">Next Recommended Tool</div>
@@ -460,6 +468,32 @@
     } else {
       setTimeout(restoreFromUrl, 30);
     }
+  })();
+
+  (function initHsaTpl(){
+    var rows = [
+      ['Service Date', 'Provider / Clinic', 'Patient', 'Expense Category', 'Amount (USD)', 'Paid From', 'EOB Saved?', 'Receipt PDF Link', 'Reimbursed Date', 'Status'],
+      ['2026-01-15', 'Dental Care Clinic', 'Self', 'Dental', '280.00', 'Personal Card (Shoebox)', 'Yes', 'Drive/HSA/2026-01-dental.pdf', '', 'Unreimbursed (Tax-Free Growth)'],
+      ['2026-03-04', 'Vision Optical', 'Self', 'Prescription Glasses', '340.00', 'Personal Card (Shoebox)', 'Yes', 'Drive/HSA/2026-03-vision.pdf', '', 'Unreimbursed (Tax-Free Growth)'],
+      ['', '', '', '', '', '', '', '', '', '']
+    ];
+    var dl = document.getElementById('cw-dl-csv');
+    var cp = document.getElementById('cw-copy-tsv');
+    if (dl) dl.addEventListener('click', function(){
+      var csv = rows.map(function(r){ return r.map(function(c){ return '"' + c.replace(/"/g,'""') + '"'; }).join(','); }).join('\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+      a.download = 'hsa-shoebox-receipt-tracker.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+    if (cp) cp.addEventListener('click', function(){
+      var tsv = rows.map(function(r){ return r.join('\t'); }).join('\n');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv);
+        cp.textContent = 'Table Copied!';
+        setTimeout(function(){ cp.textContent = 'Copy for Notion/Sheets'; }, 1800);
+      } catch(e){}
+    });
   })();
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(sendHeight).observe(document.body);
