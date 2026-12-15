@@ -716,16 +716,27 @@
     }
     return out.slice(0,3);
   }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
   function wrapLines(ctx,text,maxW,font,maxLines){
     ctx.font=font;
-    var s=String(text||'').replace(/\s+/g,' ').trim(), lines=[], cur='', i, truncated=false;
-    for(i=0;i<s.length;i++){
-      var c=s.charAt(i);
-      if(cur&&ctx.measureText(cur+c).width>maxW){
-        lines.push(cur);
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
         if(lines.length>=maxLines){ truncated=true; break; }
-        cur=(c===' '?'':c);
-      }else{ cur+=c; }
+      }
+      if(truncated) break;
+      cur=w;
     }
     if(!truncated&&cur) lines.push(cur);
     if(truncated&&lines.length){
@@ -742,26 +753,39 @@
     var POST=m.POST||'';
     var L=cardText();
     var W=1000, PAD=52, S=2;
-    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF,
-        F_C='16.5px '+FF, F_M='700 28px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
     var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
     var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
     var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
     var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
-    var mL=L[1]?wrapLines(mc,L[1],W-2*PAD,F_M,3):[];
-    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,3):[];
-    var fL=wrapLines(mc,POST?('참고 '+POST):'참고 '+SITE,W-2*PAD,F_F,2);
-    var gL=wrapLines(mc,SITE+'  ·  '+(function(){var t=new Date();
-      return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);})(),W-2*PAD,F_F,2);
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,'참고용 계산 결과입니다. 실제 조건은 원문 글 기준과 담당 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
     var headerH=30+tL.length*38+6+sL.length*21+26;
-    var y=headerH+26, i;
-    var cTop=0,mTop=0,eTop=0;
-    if(cL.length){ cTop=y+17; y+=(cL.length*23)+14; }
-    if(mL.length){ mTop=y; y+=(mL.length*39)+12; }
-    if(eL.length){ eTop=y; y+=(eL.length*26)+18; }
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
     var divY=y;
-    var fTop=y+18;
-    var totalH=divY+18+fL.length*18+4+gL.length*18+34;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
 
     var cv=d.createElement('canvas');
     cv.width=W*S; cv.height=Math.round(totalH*S);
@@ -773,37 +797,40 @@
     x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
     var ty=30;
     x.fillStyle='#ffffff'; x.font=F_T;
-    tL.forEach(function(l){ x.fillText(l,PAD,ty); ty+=38; });
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
     ty+=6;
     x.fillStyle='#b9cbe0'; x.font=F_S;
-    sL.forEach(function(l){ x.fillText(l,PAD,ty); ty+=21; });
-    /* 본문 */
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
     if(cL.length){
-      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+26);
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
       x.fillStyle='#475569'; x.font=F_C;
-      var cy=cTop;
-      cL.forEach(function(l){ x.fillText(l,PAD,cy); cy+=23; });
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
     }
+    /* 핵심 결과 */
     if(mL.length){
       x.fillStyle='#14304f'; x.font=F_M;
-      var my=mTop;
-      mL.forEach(function(l){ x.fillText(l,PAD,my); my+=39; });
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
     }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
     if(eL.length){
       x.fillStyle='#334155'; x.font=F_E;
-      var ey=eTop;
-      eL.forEach(function(l){ x.fillText(l,PAD,ey); ey+=26; });
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
     }
     /* 구분선 */
     x.strokeStyle='#e2e8f0'; x.lineWidth=1;
     x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
     /* 꼬리말 */
-    x.fillStyle='#64748b'; x.font=F_F;
-    var fy=fTop;
-    fL.forEach(function(l){ x.fillText(l,PAD,fy); fy+=18; });
-    fy+=4;
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
     x.fillStyle='#94a3b8';
-    gL.forEach(function(l){ x.fillText(l,PAD,fy); fy+=18; });
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
     x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
     return cv;
   }
