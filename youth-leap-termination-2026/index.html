@@ -310,7 +310,7 @@
   function cut(s,n){return (s&&s.length>n)?s.slice(0,n-1)+'…':s;}
   function summary(){
     var l1='월 '+v('payT')+'만 원 · '+v('monT')+'개월 · '+opt('kind')+' · 소득 '+opt('tier');
-    var l2='지금 해지 시 수령 추정 '+ts('sumV')+(ts('sumB')?' ('+cut(ts('sumB'),50)+')':'');
+    var l2='지금 해지 시 수령 추정 '+ts('sumV')+(ts('sumB')?' ('+ts('sumB')+')':'');
     var l3='정부기여금 지급 '+ts('keepV')+' / 미지급 '+ts('forfV')+' / 세금 '+ts('taxV')+' / 3년 채우면 '+ts('cmpV');
     return [l1,l2,l3];
   }
