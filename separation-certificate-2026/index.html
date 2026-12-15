@@ -1013,7 +1013,8 @@
   }
   function ymd(dt){ return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate()); }
   function dot(dt){ return dt.getUTCFullYear()+'.'+pad(dt.getUTCMonth()+1)+'.'+pad(dt.getUTCDate()); }
-  function nextDay(s){ var dt=ds(s); return dt?ymd(new Date(dt.getTime()+86400000)):''; }
+  /* 'YYYYMMDD' → 다음 날 'YYYYMMDD' (DTEND 는 종일 일정의 배타적 종료일) */
+  function nextYmd(s){ return ymd(new Date(Date.UTC(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8)+1))); }
   function esc(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r\n|\r|\n/g,'\\n'); }
   function blen(ch){ var c=ch.charCodeAt(0); return c<0x80?1:(c<0x800?2:(c<0x10000?3:4)); }
   /* RFC 5545 3.1: 75옥텟 줄바꿈(UTF-8 문자를 쪼개지 않음), 이어지는 줄은 공백으로 시작 */
@@ -1037,7 +1038,7 @@
     L.push('UID:separation-certificate-2026-'+idx+'-'+o.date+'@bsw800825-cloud.github.io');
     L.push('DTSTAMP:'+st);
     L.push('DTSTART;VALUE=DATE:'+o.date);
-    L.push('DTEND;VALUE=DATE:'+nextDay(o.date));
+    L.push('DTEND;VALUE=DATE:'+nextYmd(o.date));
     L.push('SUMMARY:'+esc(o.summary));
     L.push('DESCRIPTION:'+esc(o.desc));
     L.push('CATEGORIES:'+esc('생활 계산기'));
