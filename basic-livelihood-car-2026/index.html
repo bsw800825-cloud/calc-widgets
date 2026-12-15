@@ -3,8 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기초생활수급자 자동차 소득환산 계산기 (2026년)</title>
-<meta name="description" content="보건복지부 고시 제2025-204호(2026.1.1 시행) 기준으로 내 자동차가 재산 산정에서 제외되는지, 일반재산 월 4.17%로 환산되는지, 차량가액 전액(월 100%)이 반영되는지 판정하고 월 소득환산액을 계산합니다.">
+<title>기초생활수급자 자동차 재산 계산기 2026 | 월 4.17%·100% 환산 비교</title>
+<meta name="description" content="보건복지부 고시 제2025-204호(2026.1.1 시행) 기준으로 내 차가 재산 산정에서 빠지는지, 일반재산 4.17%인지, 차량가액 100%인지 판정하고 월 소득환산액을 계산합니다.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="기초생활수급자 자동차 재산 계산기 2026 | 월 4.17%·100% 환산 비교">
+<meta property="og:description" content="보건복지부 고시 제2025-204호(2026.1.1 시행) 기준으로 내 차가 재산 산정에서 빠지는지, 일반재산 4.17%인지, 차량가액 100%인지 판정하고 월 소득환산액을 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="기초생활수급자 자동차 재산 계산기 2026 | 월 4.17%·100% 환산 비교">
+<meta name="twitter:description" content="보건복지부 고시 제2025-204호(2026.1.1 시행) 기준으로 내 차가 재산 산정에서 빠지는지, 일반재산 4.17%인지, 차량가액 100%인지 판정하고 월 소득환산액을 계산합니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "기초생활수급자 자동차 소득환산 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "보건복지부 고시 제2025-204호(2026.1.1 시행) 기준으로 내 차가 재산 산정에서 빠지는지, 일반재산 4.17%인지, 차량가액 100%인지 판정하고 월 소득환산액을 계산합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "차량가액 500만 원짜리 차는 월 얼마로 잡히나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "완화 조건(배기량 2,000cc 미만이면서 차령 10년 이상 또는 차량가액 500만 원 미만 등)을 충족하면 500만 원 × 4.17% = 월 208,500원으로 반영됩니다. 재산 산정 제외 대상이면 0원, 일반 자동차로 반영되면 월 500만 원(100%)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자녀가 2명이고 7인승 차량이면 무조건 4.17%인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 자녀 2명 이상(또는 6인 이상) 가구 조건과 함께 배기량 2,500cc 미만, 7인승 이상 승용차, 차령 10년 이상 또는 차량가액 500만 원 미만 조건을 모두 충족해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차 할부금이 남아 있으면 차량가액에서 빼주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 할부금 잔액을 차량가액에서 임의로 차감할 수 없습니다. 자동차 관련 채무와 일반 재산의 부채 공제는 별도 기준으로 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:#fff}
@@ -87,9 +155,30 @@
     .cond{padding:7px 10px;font-size:10.5px}
     .note{padding:7px 10px;font-size:10px}
   }
+
+  /* --- 2026-12-15: 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:12.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;cursor:pointer;line-height:1.2}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
 </style>
 </head>
 <body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
 <div class="wrap">
   <div class="head">
     <h1>기초생활수급자 자동차 소득환산 계산기</h1>
@@ -182,7 +271,94 @@
     <div class="cond" id="cond"></div>
     <div class="note" id="note"></div>
   </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 계산 결과 요약 복사</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+  </div>
+
 </div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lifetipslab.tistory.com/entry/basic-livelihood-car-asset-exemption-2026" target="_blank" rel="noopener">
+    <b>자세한 신청 순서와 예외 기준 전체 보기 →</b>
+    <span>기초생활수급자 자동차 기준, 차값 100%와 월 4.17% 적용 차이 (2026년)</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>차량가액 500만 원짜리 차는 월 얼마로 잡히나요?</dt>
+      <dd>완화 조건(배기량 2,000cc 미만이면서 차령 10년 이상 또는 차량가액 500만 원 미만 등)을 충족하면 500만 원 × 4.17% = 월 208,500원으로 반영됩니다. 재산 산정 제외 대상이면 0원, 일반 자동차로 반영되면 월 500만 원(100%)입니다.</dd>
+      <dt>자녀가 2명이고 7인승 차량이면 무조건 4.17%인가요?</dt>
+      <dd>아닙니다. 자녀 2명 이상(또는 6인 이상) 가구 조건과 함께 배기량 2,500cc 미만, 7인승 이상 승용차, 차령 10년 이상 또는 차량가액 500만 원 미만 조건을 모두 충족해야 합니다.</dd>
+      <dt>자동차 할부금이 남아 있으면 차량가액에서 빼주나요?</dt>
+      <dd>아닙니다. 할부금 잔액을 차량가액에서 임의로 차감할 수 없습니다. 자동차 관련 채무와 일반 재산의 부채 공제는 별도 기준으로 확인해야 합니다.</dd>
+    </dl>
+    <p class="src">근거: 보건복지부 고시 제2025-204호(2026.1.1 시행) 자동차 재산가액 산정기준과 기본재산액·부채, 2026년 생계급여 선정기준 · 자세한 내용은 <a href="https://lifetipslab.tistory.com/entry/basic-livelihood-car-asset-exemption-2026" target="_blank" rel="noopener">원문 글</a>에서 확인하세요.</p>
+  </section>
+</div>
+
+<script>
+/* 2026-12-15: 계산 결과 요약 복사 (카톡·카페 공유용) */
+(function(){
+  var POST='https://lifetipslab.tistory.com/entry/basic-livelihood-car-asset-exemption-2026', SITE='https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/', NAME='기초생활수급자 자동차 소득환산 계산기';
+  function el(id){return document.getElementById(id);}
+  function t(id){var e=el(id);return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function ts(id){
+    var e=el(id); if(!e) return '';
+    var s='',i,n,x;
+    for(i=0;i<e.childNodes.length;i++){
+      n=e.childNodes[i]; x=(n.textContent||'').replace(/\s+/g,' ').trim();
+      if(x) s+=(s?' ':'')+x;
+    }
+    return s;
+  }
+  function v(id){var e=el(id);return e?String(e.value||'').replace(/\s+/g,' ').trim():'';}
+  function opt(id){
+    var e=el(id);
+    return (e&&e.options&&e.options[e.selectedIndex])?e.options[e.selectedIndex].text.replace(/\s+/g,' ').trim():'';
+  }
+  function cut(s,n){return (s&&s.length>n)?s.slice(0,n-1)+'…':s;}
+  function summary(){
+    var l1=opt('kind')+' · 배기량 '+v('cc')+'cc · 차량가액 '+v('val')+'만 원';
+    l1+=' · '+opt('age')+' · '+opt('house');
+    var l2='판정 ' + t('chip') + ' · 월 소득환산액 ' + ts('sumV') + (ts('sumB')?' ('+cut(ts('sumB'),50)+')':'');
+    var l3='일반 자동차로 반영하면 '+ts('fullV')+' / 이 기준으로 줄어드는 금액 '+ts('cutV');
+    return [l1,l2,l3];
+  }
+  function build(){
+    var lines=['['+NAME+']'], S=summary(), i;
+    for(i=0;i<S.length;i++){ if(S[i]) lines.push(S[i]); }
+    lines.push('※ 참고 기준: '+POST);
+    lines.push('계산기: '+SITE);
+    return lines.join('\n');
+  }
+  function flash(){
+    var b=el('copyBtn'); if(!b) return;
+    b.classList.add('done'); b.textContent='복사됨!';
+    setTimeout(function(){ b.classList.remove('done'); b.textContent='📋 계산 결과 요약 복사'; },2000);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) flash();
+    return ok;
+  }
+  function doCopy(){
+    var txt=build();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(flash,function(){ fallback(txt); });
+    }else{ fallback(txt); }
+  }
+  var btn=el('copyBtn');
+  if(btn) btn.addEventListener('click',doCopy);
+})();
+</script>
 
 <script>
 (function () {
