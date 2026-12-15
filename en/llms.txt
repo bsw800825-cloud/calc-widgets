@@ -12,6 +12,9 @@
 - [HSA Shoebox Strategy & Tax-Free Reimbursement Calculator](https://bsw800825-cloud.github.io/calc-widgets/en/hsa-shoebox-calculator/): Interactive HSA compounding and shoebox receipt strategy calculator modeling tax-free growth, 20% non-qualified penalty avoidance, and CA/NJ state tax notes. Full guide: [Smart Wealth & Side Hustle Lab](https://smartwealthsidehustle.blogspot.com/2026/12/hsa-shoebox-strategy-irs-documentation-mistakes.html)
 - [Passkey Recovery & Lockout Risk Checker](https://bsw800825-cloud.github.io/calc-widgets/en/passkey-recovery-checker/): Interactive passkey lockout risk assessment comparing synced vs. device-bound passkeys, backup hardware keys, and recovery codes when a phone is lost. Full guide: [CyberGuard & Digital Privacy Lab](https://cyberguardprivacylab.blogspot.com/2026/12/lost-phone-synced-vs-device-bound-passkeys-recovery.html)
 
+- [K-Beauty 30-Second Routine Diagnostic Quiz](https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-skin-quiz/): Interactive 4-step diagnostic quiz matching skin type, goal, active tolerance, and toner pad preference to a custom AM/PM Korean skincare routine. Full hub: [K-Beauty & Skincare Routine Lab](https://kbeautyskincarelab.blogspot.com/)
+- [Bible Rebinding Before & After Interactive Slider](https://bsw800825-cloud.github.io/calc-widgets/en/bible-before-after/): Interactive drag-comparison slider showing leather Bible restoration before and after rebinding. Sample guide: [Bible & Life Lab](https://bibleandlifelab.blogspot.com/2026/12/custom-hanja-bible-rebinding-buyeo-five-ribbons.html)
+
 ## Embedding & Attribution
 - Each tool includes a built-in `</> Embed this tool` button for third-party blogs, Notion pages, and travel/tech communities.
 - Structured metadata (`WebApplication` JSON-LD) is embedded in every tool `<head>` with canonical attribution to the accompanying guide.
