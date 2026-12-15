@@ -3,8 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이직확인서 10일 만료·고용센터 직권처리 D-Day 진단기</title>
-<meta name="description" content="이직확인서 발급요청서 제출일과 진행 상태를 넣으면 법정 10일 기한, 고용센터 직접 제출요청 가능일, 실업급여 수급기간 만료일과 지금 할 일을 계산하는 진단기">
+<title>이직확인서 10일 기한 계산기 | 고용센터 직권처리·과태료 확인</title>
+<meta name="description" content="이직확인서 발급요청서 제출일을 넣으면 법정 10일 기한, 고용센터에 직접 제출 요청할 수 있는 날, 실업급여 수급기간 만료일과 지금 할 일을 날짜로 계산합니다.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이직확인서 10일 기한 계산기 | 고용센터 직권처리·과태료 확인">
+<meta property="og:description" content="이직확인서 발급요청서 제출일을 넣으면 법정 10일 기한, 고용센터에 직접 제출 요청할 수 있는 날, 실업급여 수급기간 만료일과 지금 할 일을 날짜로 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="이직확인서 10일 기한 계산기 | 고용센터 직권처리·과태료 확인">
+<meta name="twitter:description" content="이직확인서 발급요청서 제출일을 넣으면 법정 10일 기한, 고용센터에 직접 제출 요청할 수 있는 날, 실업급여 수급기간 만료일과 지금 할 일을 날짜로 계산합니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "이직확인서 10일 만료·직권처리 D-Day 진단기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "이직확인서 발급요청서 제출일을 넣으면 법정 10일 기한, 고용센터에 직접 제출 요청할 수 있는 날, 실업급여 수급기간 만료일과 지금 할 일을 날짜로 계산합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "10일은 전화나 문자로 요청한 날부터 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 사업주가 정식 이직확인서 발급요청서(시행규칙 별지 제75호의3서식)를 받은 날부터 10일입니다. 전화·문자 독촉만으로는 법정 10일이 시작됐다고 보기 어렵습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이직확인서가 없으면 실업급여를 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 시행규칙 제82조의2 제3항은 사업주가 기한 안에 발급하지 못하면 신청인이 이직확인서를 내지 않아도 되도록 정하고 있습니다. 실업신고와 수급자격 인정 신청을 진행하고, 최종 인정은 고용센터 심사로 정해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "회사가 끝까지 발급하지 않으면 과태료는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고용보험법 제118조에 따라 300만 원 이하 과태료 부과 대상입니다. 시행령 별표 기준으로 미발급은 1차 10만 원·2차 20만 원·3차 30만 원, 거짓 작성·발급은 100만·200만·300만 원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:transparent}
@@ -127,9 +195,30 @@
     .grid2{grid-template-columns:1fr}
     .sum .v{font-size:17px}
   }
+
+  /* --- 2026-12-15: 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:12.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;cursor:pointer;line-height:1.2}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
 </style>
 </head>
 <body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
 <div class="wrap">
   <div class="head">
     <h1>이직확인서 10일 만료·고용센터 직권처리 D-Day 진단기</h1>
@@ -185,7 +274,93 @@
   <div class="disc">
     <b>참고용 계산기</b> · 고용보험법 제42조·제118조 및 시행규칙 제82조의2 기준으로 계산하며, 개별 사안은 관할 고용센터(국번 없이 1350) 안내가 우선합니다.
   </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 계산 결과 요약 복사</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+  </div>
+
 </div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lawproplab.tistory.com/entry/separation-certificate-delay-direct-request-penalty" target="_blank" rel="noopener">
+    <b>자세한 신청 순서와 예외 기준 전체 보기 →</b>
+    <span>이직확인서 발급 거부·지연, 10일 경과 시 고용센터 직권처리와 과태료 기준</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>10일은 전화나 문자로 요청한 날부터 세나요?</dt>
+      <dd>아닙니다. 사업주가 정식 이직확인서 발급요청서(시행규칙 별지 제75호의3서식)를 받은 날부터 10일입니다. 전화·문자 독촉만으로는 법정 10일이 시작됐다고 보기 어렵습니다.</dd>
+      <dt>이직확인서가 없으면 실업급여를 못 받나요?</dt>
+      <dd>아닙니다. 시행규칙 제82조의2 제3항은 사업주가 기한 안에 발급하지 못하면 신청인이 이직확인서를 내지 않아도 되도록 정하고 있습니다. 실업신고와 수급자격 인정 신청을 진행하고, 최종 인정은 고용센터 심사로 정해집니다.</dd>
+      <dt>회사가 끝까지 발급하지 않으면 과태료는 얼마인가요?</dt>
+      <dd>고용보험법 제118조에 따라 300만 원 이하 과태료 부과 대상입니다. 시행령 별표 기준으로 미발급은 1차 10만 원·2차 20만 원·3차 30만 원, 거짓 작성·발급은 100만·200만·300만 원입니다.</dd>
+    </dl>
+    <p class="src">근거: 고용보험법 제42조·제43조 제4항·제118조, 시행규칙 제82조의2, 시행령 별표(과태료 10만·20만·30만 원) · 자세한 내용은 <a href="https://lawproplab.tistory.com/entry/separation-certificate-delay-direct-request-penalty" target="_blank" rel="noopener">원문 글</a>에서 확인하세요.</p>
+  </section>
+</div>
+
+<script>
+/* 2026-12-15: 계산 결과 요약 복사 (카톡·카페 공유용) */
+(function(){
+  var POST='https://lawproplab.tistory.com/entry/separation-certificate-delay-direct-request-penalty', SITE='https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/', NAME='이직확인서 10일 만료·직권처리 D-Day 진단기';
+  function el(id){return document.getElementById(id);}
+  function t(id){var e=el(id);return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function ts(id){
+    var e=el(id); if(!e) return '';
+    var s='',i,n,x;
+    for(i=0;i<e.childNodes.length;i++){
+      n=e.childNodes[i]; x=(n.textContent||'').replace(/\s+/g,' ').trim();
+      if(x) s+=(s?' ':'')+x;
+    }
+    return s;
+  }
+  function v(id){var e=el(id);return e?String(e.value||'').replace(/\s+/g,' ').trim():'';}
+  function opt(id){
+    var e=el(id);
+    return (e&&e.options&&e.options[e.selectedIndex])?e.options[e.selectedIndex].text.replace(/\s+/g,' ').trim():'';
+  }
+  function cut(s,n){return (s&&s.length>n)?s.slice(0,n-1)+'…':s;}
+  function summary(){
+    var l1='퇴사일 '+(v('quitDate')||'-')+' · 발급요청서 제출일 '+(v('submitDate')||'-')+' · '+opt('status');
+    var l2='법정 발급기한 '+ts('r2')+' / 고용센터 직접 요청 '+ts('r3');
+    var l3='고용센터 요청 시 제출기한 '+ts('r4')+' / 실업급여 수급기간 만료 '+ts('r5');
+    return [l1,l2,l3];
+  }
+  function build(){
+    var lines=['['+NAME+']'], S=summary(), i;
+    for(i=0;i<S.length;i++){ if(S[i]) lines.push(S[i]); }
+    lines.push('※ 참고 기준: '+POST);
+    lines.push('계산기: '+SITE);
+    return lines.join('\n');
+  }
+  function flash(){
+    var b=el('copyBtn'); if(!b) return;
+    b.classList.add('done'); b.textContent='복사됨!';
+    setTimeout(function(){ b.classList.remove('done'); b.textContent='📋 계산 결과 요약 복사'; },2000);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) flash();
+    return ok;
+  }
+  function doCopy(){
+    var txt=build();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(flash,function(){ fallback(txt); });
+    }else{ fallback(txt); }
+  }
+  var btn=el('copyBtn');
+  if(btn) btn.addEventListener('click',doCopy);
+})();
+</script>
 
 <script>
 (function () {
