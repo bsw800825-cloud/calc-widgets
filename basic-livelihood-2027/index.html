@@ -154,6 +154,21 @@
   .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
   .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
   .faq .src a{color:#1e3a5f}
+  /*P1CSS*/
+  .copybtn.ghost{background:#fff}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+    .copybtn{padding:7px 10px;font-size:12px}
+  }
+  /*P1CSS-END*/
 </style>
 </head>
 <body>
@@ -232,10 +247,19 @@
       주거용재산 인정 한도 초과분은 일반재산(4.17%)으로 환산했습니다.
     </p>
   </div>
+  <!--P1BAR-->
   <div class="copybar">
     <button class="copybtn" id="copyBtn" type="button">📋 계산 결과 요약 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ 결과 카드 저장 (PNG)</button>
     <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
   </div>
+  <a class="nextbar" href="../basic-livelihood-car-2026/" data-post="https://lifetipslab.tistory.com/entry/basic-livelihood-car-asset-exemption-2026" target="_blank" rel="noopener">
+    <span class="nl">다음으로 많이 쓰는 계산기</span>
+    <span class="nt">🚗 자동차 있어도 기초수급자 될까?</span>
+    <span class="na">→</span>
+  </a>
+  <!--/P1BAR-->
 
 </div>
 
@@ -322,6 +346,7 @@
   }
   var btn=el('copyBtn');
   if(btn) btn.addEventListener('click',doCopy);
+  window.__cw={summary:summary,POST:POST,SITE:SITE,NAME:NAME};
 })();
 </script>
 
@@ -453,6 +478,235 @@
 
   calc();
 })();
+</script>
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"basic-livelihood-2027",site:"https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/",extraParams:function(p,d){if(d.getElementById('tabB')&&d.getElementById('tabB').classList.contains('on')) p.set('tab','B');},extraApply:function(p,d){if(p.get('tab')==='B'){ var t=d.getElementById('tabB'); if(t) t.click(); }}};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 이웃 위젯 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var s=String(text||'').replace(/\s+/g,' ').trim(), lines=[], cur='', i, truncated=false;
+    for(i=0;i<s.length;i++){
+      var c=s.charAt(i);
+      if(cur&&ctx.measureText(cur+c).width>maxW){
+        lines.push(cur);
+        if(lines.length>=maxLines){ truncated=true; break; }
+        cur=(c===' '?'':c);
+      }else{ cur+=c; }
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.head h1')?q('.head h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF,
+        F_C='16.5px '+FF, F_M='700 28px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=L[1]?wrapLines(mc,L[1],W-2*PAD,F_M,3):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,3):[];
+    var fL=wrapLines(mc,POST?('참고 '+POST):'참고 '+SITE,W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+(function(){var t=new Date();
+      return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);})(),W-2*PAD,F_F,2);
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+26, i;
+    var cTop=0,mTop=0,eTop=0;
+    if(cL.length){ cTop=y+17; y+=(cL.length*23)+14; }
+    if(mL.length){ mTop=y; y+=(mL.length*39)+12; }
+    if(eL.length){ eTop=y; y+=(eL.length*26)+18; }
+    var divY=y;
+    var fTop=y+18;
+    var totalH=divY+18+fL.length*18+4+gL.length*18+34;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    tL.forEach(function(l){ x.fillText(l,PAD,ty); ty+=38; });
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    sL.forEach(function(l){ x.fillText(l,PAD,ty); ty+=21; });
+    /* 본문 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+26);
+      x.fillStyle='#475569'; x.font=F_C;
+      var cy=cTop;
+      cL.forEach(function(l){ x.fillText(l,PAD,cy); cy+=23; });
+    }
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      var my=mTop;
+      mL.forEach(function(l){ x.fillText(l,PAD,my); my+=39; });
+    }
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      var ey=eTop;
+      eL.forEach(function(l){ x.fillText(l,PAD,ey); ey+=26; });
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#64748b'; x.font=F_F;
+    var fy=fTop;
+    fL.forEach(function(l){ x.fillText(l,PAD,fy); fy+=18; });
+    fy+=4;
+    x.fillStyle='#94a3b8';
+    gL.forEach(function(l){ x.fillText(l,PAD,fy); fy+=18; });
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ 결과 카드 저장 (PNG)');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ 결과 카드 저장 (PNG)');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
 </script>
 <script>
 /* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
