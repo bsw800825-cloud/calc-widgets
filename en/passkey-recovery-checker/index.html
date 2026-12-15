@@ -61,6 +61,38 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens to my passkeys if I lose my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Synced passkeys stored in iCloud Keychain or Google Password Manager can be restored on a new device via your cloud account, whereas device-bound passkeys on a lost phone are permanently gone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do security experts recommend a backup hardware key for passkeys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your primary cloud account itself is locked or requires MFA from the lost phone, a registered FIDO2 hardware security key or saved recovery codes prevent permanent lockout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are recovery codes still necessary if I use passkeys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Offline printed or encrypted recovery codes remain your last-resort fallback if both your phone and primary cloud session are unavailable."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -209,9 +241,18 @@
 })();
 </script>
 
+
+<div id="cw-next-tool" style="margin-top:14px;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="min-width:200px;flex:1;">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;">Next Recommended Tool</div>
+    <div style="font-size:13px;font-weight:700;color:#0f172a;margin-top:2px;">AI Meeting Bot Recording Consent Checker</div>
+    <div style="font-size:11.5px;color:#475569;margin-top:2px;">Working across remote teams? Check U.S. state recording consent rules before enabling AI note-takers.</div>
+  </div>
+  <a href="https://productivityaitoolslab.blogspot.com/2026/12/ai-meeting-note-takers-all-party-recording-consent-laws.html" target="_blank" rel="noopener" style="background:#0f172a;color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:7px 12px;border-radius:7px;white-space:nowrap;">Open Guide &amp; Tool &rarr;</a>
+</div>
 <div id="cw-embed-bar" style="margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;color:#64748b;">
   <span>Powered by <a href="https://cyberguardprivacylab.blogspot.com/2026/12/lost-phone-synced-vs-device-bound-passkeys-recovery.html" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8;">CyberGuard & Digital Privacy Lab</a></span>
-  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" id="cw-save-card" style="background:#0f766e;border:0;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#fff;cursor:pointer;">Save Card (PNG)</button><button type="button" id="cw-embed-toggle" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">&lt;/&gt; Embed this tool</button></div>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" id="cw-copy-link" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#0f172a;cursor:pointer;">Copy Link</button><button type="button" id="cw-save-card" style="background:#0f766e;border:0;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#fff;cursor:pointer;">Save Card (PNG)</button><button type="button" id="cw-embed-toggle" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">&lt;/&gt; Embed this tool</button></div>
 </div>
 <div id="cw-embed-box" style="display:none;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;">
@@ -288,6 +329,9 @@
         body: (sm.trim() + (steps.length ? '\n\n' + steps.slice(0,3).join('\n') : '')).trim()
       };
      })();
+        function _cleanKrw(s){ return (s||'').replace(/₩\s*/g, 'KRW '); }
+        data.tag = _cleanKrw(data.tag); data.headline = _cleanKrw(data.headline); data.body = _cleanKrw(data.body);
+        if (data.cards) data.cards.forEach(function(c){ c.k=_cleanKrw(c.k); c.v=_cleanKrw(c.v); c.s=_cleanKrw(c.s); });
         var W = 1200, H = 680;
         var cv = document.createElement('canvas');
         cv.width = W; cv.height = H;
@@ -393,6 +437,79 @@
       }
     });
   }
+
+  (function initUrlState(){
+    var groups = ["backups"];
+    var baseUrl = 'https://bsw800825-cloud.github.io/calc-widgets/en/passkey-recovery-checker/';
+    var copyLinkBtn = document.getElementById('cw-copy-link');
+    function restoreFromUrl(){
+      if (!window.location.search) return;
+      var sp = new URLSearchParams(window.location.search);
+      var changed = false;
+      document.querySelectorAll('select, input').forEach(function(el){
+        if (!el.id || !sp.has(el.id)) return;
+        var val = sp.get(el.id);
+        if (el.type === 'checkbox') {
+          var want = (val === '1' || val === 'true');
+          if (el.checked !== want) { el.checked = want; el.dispatchEvent(new Event('change', {bubbles:true})); changed = true; }
+        } else {
+          if (el.value !== val) { el.value = val; el.dispatchEvent(new Event('change', {bubbles:true})); el.dispatchEvent(new Event('input', {bubbles:true})); changed = true; }
+        }
+      });
+      groups.forEach(function(gid){
+        if (!sp.has(gid)) return;
+        var wantIdx = sp.get(gid).split(',').filter(Boolean);
+        var wrap = document.getElementById(gid);
+        if (!wrap) return;
+        var btns = wrap.querySelectorAll('button, .chip');
+        btns.forEach(function(b, idx){
+          var isAct = b.classList.contains('active');
+          var shouldAct = wantIdx.indexOf(String(idx)) !== -1;
+          if (isAct !== shouldAct) { b.click(); changed = true; }
+        });
+      });
+      if (changed) setTimeout(sendHeight, 60);
+    }
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', function(){
+        var sp = new URLSearchParams();
+        document.querySelectorAll('select, input').forEach(function(el){
+          if (!el.id) return;
+          if (el.type === 'checkbox') sp.set(el.id, el.checked ? '1' : '0');
+          else sp.set(el.id, el.value);
+        });
+        groups.forEach(function(gid){
+          var wrap = document.getElementById(gid);
+          if (!wrap) return;
+          var act = [];
+          wrap.querySelectorAll('button, .chip').forEach(function(b, idx){
+            if (b.classList.contains('active')) act.push(String(idx));
+          });
+          sp.set(gid, act.join(','));
+        });
+        var fullUrl = baseUrl + '?' + sp.toString();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = fullUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyLinkBtn.textContent = 'Link Copied!';
+          setTimeout(function(){ copyLinkBtn.textContent = 'Copy Link'; }, 1800);
+        } catch(e) {}
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', restoreFromUrl);
+    } else {
+      setTimeout(restoreFromUrl, 30);
+    }
+  })();
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(sendHeight).observe(document.body);
   }
