@@ -68,7 +68,7 @@
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/
 - 기능: 월 주행거리·내 차 전비·비교차 연비·유가를 넣으면 완속·급속 충전 비중대로 월 충전비와 내연차 월 기름값, 월·1년·5년 차액, 100km당 비용, 겨울철(전비 -16%) 추가 비용이 나옵니다. 조건은 `?km=1500&eff=5.0&mpg=12&fuel=1855&slowP=295&fastTier=325.6&slowShare=100&winter=0` 주소로 공유됩니다.
 - 공식 근거: 기후에너지환경부 공공 충전요금 2026.8.1. 개편(출력별 5단계 — 30kW 미만 295.0, 30~50kW 미만 307.2, 50~100kW 미만 325.6, 100~200kW 미만 348.4, 200kW 이상 393.1원/kWh), 한국전력 전기요금제(아파트·가정용), 오피넷 유가정보
-- 상세 해설 글: [모빌리티카랩 — 전기차 충전비·유지비 글](https://mobilitycarlab.tistory.com/)
+- 상세 해설 글: [완속 295원 vs 초급속 393.1원, 월 1,500km 전기차 연 172만 원 절약 (2026 충전요금·유류비 비교)](https://mobilitycarlab.tistory.com/entry/ev-charging-cost-vs-gasoline-2026)
 - 자주 확인하는 질문: 완속 295원은 언제부터 적용된 요금인가요?
 
 ## English Interactive Tools (`/en/`)
