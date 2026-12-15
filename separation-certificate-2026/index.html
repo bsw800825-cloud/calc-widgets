@@ -870,11 +870,25 @@
   function q(s,r){return (r||d).querySelector(s);}
   function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
   function tx(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function cText(el){
+    if(!el) return '';
+    var out='', i, n;
+    for(i=0;i<el.childNodes.length;i++){
+      n=el.childNodes[i];
+      if(n.nodeType===1){ out+=' '+(n.textContent||'')+' '; }
+      else{ out+=(n.textContent||''); }
+    }
+    return out.replace(/\s+/g,' ').trim();
+  }
   function kText(el){
     if(!el) return '';
-    var c=el.cloneNode(true);
-    all('.chip,i,em',c).forEach(function(x){ if(x.parentNode) x.parentNode.removeChild(x); });
-    return tx(c);
+    var out='', i, n;
+    for(i=0;i<el.childNodes.length;i++){
+      n=el.childNodes[i];
+      if(n.nodeType===1&&n.matches&&n.matches('.chip,i,em')){ out+=' '; continue; }
+      out+=(n.textContent||'');
+    }
+    return out.replace(/\s+/g,' ').trim();
   }
   function rows(){
     var R=[['구분','항목','값']], m=window.__cw||{}, S=[];
@@ -885,31 +899,31 @@
       var sum=q('.sum',res);
       if(sum){
         var k=q('.k',sum), v=q('.v',sum);
-        if(k&&v&&tx(k)&&tx(v)){ R.push(['요약',kText(k),tx(v)]); }
+        if(k&&v&&tx(k)&&tx(v)){ R.push(['요약',kText(k),cText(v)]); }
         else{
           var bd=q('.badge',sum), hl=q('.headline',sum), sb=q('.sub',sum);
-          if(bd&&tx(bd)) R.push(['판정','판정',tx(bd)]);
-          if(hl&&tx(hl)) R.push(['요약','핵심 결과',tx(hl)]);
-          if(sb&&tx(sb)) R.push(['요약','보조',tx(sb)]);
+          if(bd&&tx(bd)) R.push(['판정','판정',cText(bd)]);
+          if(hl&&tx(hl)) R.push(['요약','핵심 결과',cText(hl)]);
+          if(sb&&tx(sb)) R.push(['요약','보조',cText(sb)]);
         }
         var b2=q('.b',sum);
-        if(b2&&tx(b2)) R.push(['요약','계산 근거',tx(b2)]);
+        if(b2&&tx(b2)) R.push(['요약','계산 근거',cText(b2)]);
       }
-      all('.badges .badge',res).forEach(function(x){ var t=tx(x); if(t) R.push(['판정','',t]); });
+      all('.badges .badge',res).forEach(function(x){ var t=cText(x); if(t) R.push(['판정','',t]); });
       all('.r',res).forEach(function(r){
-        var kk=kText(q('.k',r))||tx(q('.k',r)), vv=tx(q('.v',r));
+        var kk=kText(q('.k',r))||tx(q('.k',r)), vv=cText(q('.v',r));
         if(kk||vv) R.push(['결과',kk,vv]);
       });
       var pay=q('.pay',res);
-      if(pay){ var pk=q('.k',pay), pv=q('.v',pay); if(pk&&pv) R.push(['결과',kText(pk),tx(pv)]); }
-      all('.chk li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['준비서류','',t]); });
-      var vt=q('.verdict .t',res); if(vt&&tx(vt)) R.push(['판정','',tx(vt)]);
-      all('.action li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['할 일','',t]); });
-      all('.cond p',res).forEach(function(p){ var t=tx(p); if(t) R.push(['안내','',t]); });
+      if(pay){ var pk=q('.k',pay), pv=q('.v',pay); if(pk&&pv) R.push(['결과',kText(pk),cText(pv)]); }
+      all('.chk li',res).forEach(function(li){ var t=kText(li)||tx(li); if(t) R.push(['준비서류','',t]); });
+      var vt=q('.verdict .t',res); if(vt&&tx(vt)) R.push(['판정','',cText(vt)]);
+      all('.action li',res).forEach(function(li){ var t=cText(li); if(t) R.push(['할 일','',t]); });
+      all('.cond p',res).forEach(function(p){ var t=cText(p); if(t) R.push(['안내','',t]); });
       var fn=q('.fine',res);
-      if(fn&&fn.getClientRects().length){ var t=tx(fn); if(t) R.push(['안내','',t]); }
+      if(fn&&fn.getClientRects().length){ var t=cText(fn); if(t) R.push(['안내','',t]); }
       all('table tr',res).forEach(function(tr){
-        var c=all('th,td',tr).map(tx);
+        var c=all('th,td',tr).map(cText);
         if(c.length>=2) R.push(['표',c[0],c.slice(1).join(' / ')]);
       });
     }
