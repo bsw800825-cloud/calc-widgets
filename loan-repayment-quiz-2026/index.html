@@ -632,7 +632,10 @@
   var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
   function cardText(){
     var out=summary().map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
-    return out.slice(0,3);
+    out=out.slice(0,3);
+    if(out[0]) out[0]=out[0].replace(/^내 답변:\s*/,'');
+    if(out[1]) out[1]=out[1].replace(/^추천:\s*/,'추천 ');
+    return out;
   }
   function today(){
     var t=new Date();
@@ -684,7 +687,7 @@
     var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
     var qL=wrapLines(mc,'참고용 진단 결과입니다. 실제 조건과 금액은 금융기관 약정과 안내를 확인하세요.',W-2*PAD,F_F,2);
     var fL=wrapLines(mc,'원문 '+POST,W-2*PAD,F_F,2);
-    var gL=wrapLines(mc,SITE+'?q1='+(ANS.q1||'roomy')+'  ·  '+today(),W-2*PAD,F_F,1);
+    var gL=wrapLines(mc,linkUrl()+'  ·  '+today(),W-2*PAD,F_F,1);
 
     var headerH=30+tL.length*38+6+sL.length*21+26;
     var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
