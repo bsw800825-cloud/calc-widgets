@@ -184,5 +184,22 @@
   render();
 })();
 </script>
+<script>
+(function(){
+  function sendHeight(){
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h > 100 && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+})();
+</script>
 </body>
 </html>
