@@ -1,12 +1,12 @@
 # 생활 계산기 · Interactive Calculators Library (calc-widgets)
 
-> 한국 제도·생활 계산기 8종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청을 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
-> Free, zero-signup interactive web tools: 8 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
+> 한국 제도·생활 계산기 9종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
+> Free, zero-signup interactive web tools: 9 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
 
 주소 기준: https://bsw800825-cloud.github.io/calc-widgets/  
 사이트맵: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
 
-## 한국어 생활 계산기 (8종)
+## 한국어 생활 계산기 (9종)
 
 ### 대출 상환방식 1:1 진단 퀴즈
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/
@@ -63,6 +63,13 @@
 - 공식 근거: 국민건강보험법 제48조·시행규칙 제22조의3(15일 통보), 의료법 시행규칙 제15조(기록 보존기간), 심평원 진료비 확인 서비스 안내
 - 상세 해설 글: [비급여 자료보존 5년·처리 15일, 심평원 진료비 확인요청 방법](https://caremedicallab.tistory.com/entry/hira-medical-bill-check-noncovered-refund-guide)
 - 자주 확인하는 질문: 비급여 금액이 비싸면 심평원에서 환불받을 수 있나요?
+
+### 전기차 충전비 vs 기름값 계산기
+- 계산기: https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/
+- 기능: 월 주행거리·내 차 전비·비교차 연비·유가를 넣으면 완속·급속 충전 비중대로 월 충전비와 내연차 월 기름값, 월·1년·5년 차액, 100km당 비용, 겨울철(전비 -16%) 추가 비용이 나옵니다. 조건은 `?km=1500&eff=5.0&mpg=12&fuel=1855&slowP=295&fastTier=325.6&slowShare=100&winter=0` 주소로 공유됩니다.
+- 공식 근거: 기후에너지환경부 공공 충전요금 2026.8.1. 개편(출력별 5단계 — 30kW 미만 295.0, 30~50kW 미만 307.2, 50~100kW 미만 325.6, 100~200kW 미만 348.4, 200kW 이상 393.1원/kWh), 한국전력 전기요금제(아파트·가정용), 오피넷 유가정보
+- 상세 해설 글: [모빌리티카랩 — 전기차 충전비·유지비 글](https://mobilitycarlab.tistory.com/)
+- 자주 확인하는 질문: 완속 295원은 언제부터 적용된 요금인가요?
 
 ## English Interactive Tools (`/en/`)
 
