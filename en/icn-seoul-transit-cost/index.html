@@ -626,7 +626,7 @@ update();
       if (fxEl) fxEl.textContent = tag + ' FX: 1 USD ≈ ₩' + usd1.toLocaleString() + ' · 100 JPY ≈ ₩' + jpy100.toLocaleString();
       
   var firstP = (document.querySelector('#cards .card.best .price')||{}).textContent || '';
-  var n = parseInt(firstP.replace(/[^0-9]/g,''),10)||0;
+  var n = parseInt((firstP.split('(~')[0]||'').replace(/[^0-9]/g,''),10)||0;
   if (fxEl && n) {
     fxEl.textContent += '  |  Best Option ≈ $' + (n*fxUsd).toFixed(2) + ' (¥' + Math.round(n*fxJpy).toLocaleString() + ')';
   }
@@ -646,7 +646,7 @@ update();
     var nm = (c.querySelector('.name')||{}).textContent || '';
     var pr = (c.querySelector('.price')||{}).textContent || '';
     var bd = (c.querySelector('.badge')||{}).textContent || '';
-    var num = parseInt(pr.replace(/[^0-9]/g,''),10)||0;
+    var num = parseInt((pr.split('(~')[0]||'').replace(/[^0-9]/g,''),10)||0;
     rows.push([nm.trim(), pr.trim(), num ? '$'+(num*fxUsd).toFixed(2) : '', num ? '¥'+Math.round(num*fxJpy) : '', bd.trim()]);
   });
   return rows;
