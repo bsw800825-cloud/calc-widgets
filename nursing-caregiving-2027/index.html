@@ -258,22 +258,35 @@
 })();
 </script>
 <script>
-/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page */
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
 (function(){
   var last = -1;
-  function sendHeight(){
+  function contentHeight(){
     var b = document.body;
-    if (!b) return;
-    var cs = window.getComputedStyle(b);
-    var h = Math.ceil(b.getBoundingClientRect().height + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0));
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
     if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
       last = h;
       window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
     }
   }
-  if (typeof ResizeObserver !== 'undefined' && document.body) {
-    new ResizeObserver(sendHeight).observe(document.body);
-  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
   window.addEventListener('load', sendHeight);
   window.addEventListener('resize', sendHeight);
   document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
