@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
