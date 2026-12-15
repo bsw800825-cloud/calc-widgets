@@ -211,7 +211,7 @@
 
 <div id="cw-embed-bar" style="margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;color:#64748b;">
   <span>Powered by <a href="https://cyberguardprivacylab.blogspot.com/2026/12/lost-phone-synced-vs-device-bound-passkeys-recovery.html" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8;">CyberGuard & Digital Privacy Lab</a></span>
-  <button type="button" id="cw-embed-toggle" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">&lt;/&gt; Embed this tool</button>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button type="button" id="cw-save-card" style="background:#0f766e;border:0;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#fff;cursor:pointer;">Save Card (PNG)</button><button type="button" id="cw-embed-toggle" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">&lt;/&gt; Embed this tool</button></div>
 </div>
 <div id="cw-embed-box" style="display:none;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;">
@@ -268,6 +268,129 @@
         copyBtn.textContent = 'Copied!';
         setTimeout(function(){ copyBtn.textContent = 'Copy Code'; }, 1800);
       } catch(e) {}
+    });
+  }
+
+  var saveBtn = document.getElementById('cw-save-card');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function(){
+      try {
+        var data = (function(){ 
+      var hl = (document.getElementById('headline')||{}).textContent || '';
+      var rt = (document.getElementById('riskTag')||{}).textContent || '';
+      var sm = (document.getElementById('summary')||{}).textContent || '';
+      var steps = [];
+      document.querySelectorAll('#stepsList li').forEach(function(li){ steps.push('• ' + li.textContent.trim()); });
+      return {
+        tag: 'Passkey Resilience Assessment',
+        headline: (hl + (rt ? ' [' + rt + ']' : '')).trim(),
+        cards: [],
+        body: (sm.trim() + (steps.length ? '\n\n' + steps.slice(0,3).join('\n') : '')).trim()
+      };
+     })();
+        var W = 1200, H = 680;
+        var cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext('2d');
+        // Background
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, W, H);
+        // Header bar
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, W, 118);
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(0, 112, W, 6);
+        // Header text
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('CYBERGUARD & DIGITAL PRIVACY LAB', 48, 44);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('Passkey Recovery & Lockout Risk Report', 48, 90);
+        var y = 160;
+        if (data.tag) {
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 22px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+          ctx.fillText(data.tag.slice(0, 90), 48, y);
+          y += 46;
+        }
+        // Headline
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 32px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        var hlWords = (data.headline || '').split(' ');
+        var hlLine = '', hlLines = [];
+        for (var i=0; i<hlWords.length; i++){
+          var test = hlLine ? hlLine + ' ' + hlWords[i] : hlWords[i];
+          if (ctx.measureText(test).width > W - 96) { hlLines.push(hlLine); hlLine = hlWords[i]; }
+          else hlLine = test;
+        }
+        if (hlLine) hlLines.push(hlLine);
+        for (var j=0; j<Math.min(hlLines.length, 2); j++){
+          ctx.fillText(hlLines[j], 48, y);
+          y += 42;
+        }
+        y += 10;
+        // Cards row if present
+        if (data.cards && data.cards.length) {
+          var n = data.cards.length;
+          var gap = 20;
+          var cw = (W - 96 - gap*(n-1)) / n;
+          for (var c=0; c<n; c++){
+            var cx = 48 + c*(cw+gap);
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.fillRect(cx, y, cw, 136);
+            ctx.strokeRect(cx, y, cw, 136);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+            ctx.fillText(data.cards[c].k.slice(0, 26), cx+20, y+38);
+            ctx.fillStyle = '#0f766e';
+            ctx.font = '700 34px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+            ctx.fillText(data.cards[c].v.slice(0, 22), cx+20, y+84);
+            ctx.fillStyle = '#475569';
+            ctx.font = '400 18px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+            ctx.fillText((data.cards[c].s||'').slice(0, 30), cx+20, y+116);
+          }
+          y += 168;
+        }
+        // Body summary wrapped
+        ctx.fillStyle = '#334155';
+        ctx.font = '400 23px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        var paras = (data.body || '').split('\n');
+        for (var p=0; p<paras.length; p++){
+          if (!paras[p].trim()) { y += 12; continue; }
+          var words = paras[p].split(' '), line = '';
+          for (var w=0; w<words.length; w++){
+            var t = line ? line + ' ' + words[w] : words[w];
+            if (ctx.measureText(t).width > W - 96) {
+              if (y > H - 90) break;
+              ctx.fillText(line, 48, y);
+              y += 32;
+              line = words[w];
+            } else line = t;
+          }
+          if (line && y <= H - 90) { ctx.fillText(line, 48, y); y += 34; }
+          if (y > H - 90) break;
+        }
+        // Footer
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, H - 56, W, 56);
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 20px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+        ctx.fillText('Saved from CyberGuard & Digital Privacy Lab · cyberguardprivacylab.blogspot.com', 48, H - 21);
+
+        var a = document.createElement('a');
+        a.download = 'passkey-recovery-checker-summary.png';
+        a.href = cv.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        saveBtn.textContent = 'Saved!';
+        setTimeout(function(){ saveBtn.textContent = 'Save Card (PNG)'; }, 1800);
+      } catch(err) {
+        saveBtn.textContent = 'Retry';
+      }
     });
   }
   if (typeof ResizeObserver !== 'undefined') {
