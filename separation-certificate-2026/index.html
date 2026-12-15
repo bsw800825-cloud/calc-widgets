@@ -299,6 +299,7 @@
   <div class="copybar">
     <button class="copybtn" id="copyBtn" type="button">📋 계산 결과 요약 복사</button>
     <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="icsBtn" type="button">📅 내 폰 캘린더에 마감일 넣기 (.ics)</button>
     <button class="copybtn ghost" id="pngBtn" type="button">🖼️ 결과 카드 저장 (PNG)</button>
     <button class="copybtn ghost" id="sheetBtn" type="button">📊 시트·노션 표 복사</button>
     <button class="copybtn ghost" id="csvBtn" type="button">📥 CSV 저장</button>
@@ -570,6 +571,21 @@
     cond.innerHTML = COND[st];
     if (st === 'c' || st === 'd') { fine.style.display = ''; fine.innerHTML = FINE; }
     else { fine.style.display = 'none'; }
+
+    /* 2026-12-16: 캘린더(.ics)가 쓸 날짜 모델 */
+    var evDeadline = null, evHq = null, evTag = '';
+    if (st === 'a') { evDeadline = addDays(TODAY, 10); evHq = addDays(TODAY, 11); evTag = ' (오늘 제출 시)'; }
+    else if (st !== 'd') { evDeadline = deadline; evHq = hq; }
+    window.__cwIcs = {
+      st: st,
+      deadline: evDeadline ? iso(evDeadline) : '',
+      hq: evHq ? iso(evHq) : '',
+      requested: iso(requested),
+      submit: iso(s),
+      quit: iso(q),
+      claimEnd: iso(claimEnd),
+      tag: evTag
+    };
 
     // checklist
     var items = CHK[st], html = '';
@@ -979,6 +995,129 @@
   window.cwTableRows=rows;
 })();
 /*CSVBAR-END*/
+</script>
+<script>
+/*ICSBAR*/
+/* 2026-12-16: 법정 10일 마감일·고용센터 직권 요청 가능일을 폰 캘린더(.ics, RFC 5545)로 저장 */
+(function(){
+  var d=document;
+  var SITE='https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/';
+  var POST='https://lawproplab.tistory.com/entry/separation-certificate-delay-direct-request-penalty';
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ds(s){
+    var p=String(s||'').split('-');
+    if(p.length!==3) return null;
+    var y=+p[0], m=+p[1], dd=+p[2];
+    if(!y||!m||!dd) return null;
+    return new Date(Date.UTC(y,m-1,dd));
+  }
+  function ymd(dt){ return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate()); }
+  function dot(dt){ return dt.getUTCFullYear()+'.'+pad(dt.getUTCMonth()+1)+'.'+pad(dt.getUTCDate()); }
+  function nextDay(s){ var dt=ds(s); return dt?ymd(new Date(dt.getTime()+86400000)):''; }
+  function esc(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r\n|\r|\n/g,'\\n'); }
+  function blen(ch){ var c=ch.charCodeAt(0); return c<0x80?1:(c<0x800?2:(c<0x10000?3:4)); }
+  /* RFC 5545 3.1: 75옥텟 줄바꿈(UTF-8 문자를 쪼개지 않음), 이어지는 줄은 공백으로 시작 */
+  function fold(line){
+    var out=[], cur='', n=0, i, ch, l;
+    for(i=0;i<line.length;i++){
+      ch=line.charAt(i); l=blen(ch);
+      if(n+l>74){ out.push(cur); cur=' '; n=1; }
+      cur+=ch; n+=l;
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function stamp(){
+    var t=new Date();
+    return t.getUTCFullYear()+pad(t.getUTCMonth()+1)+pad(t.getUTCDate())+'T'
+      +pad(t.getUTCHours())+pad(t.getUTCMinutes())+pad(t.getUTCSeconds())+'Z';
+  }
+  function vevent(o, st, idx){
+    var L=['BEGIN:VEVENT'];
+    L.push('UID:separation-certificate-2026-'+idx+'-'+o.date+'@bsw800825-cloud.github.io');
+    L.push('DTSTAMP:'+st);
+    L.push('DTSTART;VALUE=DATE:'+o.date);
+    L.push('DTEND;VALUE=DATE:'+nextDay(o.date));
+    L.push('SUMMARY:'+esc(o.summary));
+    L.push('DESCRIPTION:'+esc(o.desc));
+    L.push('CATEGORIES:'+esc('생활 계산기'));
+    L.push('TRANSP:TRANSPARENT');
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('TRIGGER:-P1D');
+    L.push('DESCRIPTION:'+esc(o.alarm));
+    L.push('END:VALARM');
+    L.push('END:VEVENT');
+    return L;
+  }
+  function events(){
+    var m=window.__cwIcs||{}, out=[], dl=ds(m.deadline), hq=ds(m.hq), tag=m.tag||'';
+    if(m.st==='d'){
+      var rq=ds(m.requested);
+      if(rq) out.push({
+        date: ymd(rq),
+        summary: '고용센터 요청 시 사업주 제출기한',
+        desc: '오늘 관할 고용센터에 이직확인서 직권 제출을 요청했다고 보고 계산한 기한입니다. 사업주는 이날까지 이직확인서를 내야 하며, 정당한 사유 없이 내지 않으면 과태료 부과 대상입니다(고용보험법 제118조). 문의: 국번 없이 1350. 계산기: '+SITE,
+        alarm: '내일이 고용센터 요청 후 사업주 제출기한입니다. 발급 여부를 확인하세요.'
+      });
+      return out;
+    }
+    if(dl) out.push({
+      date: ymd(dl),
+      summary: '이직확인서 법정 발급기한'+tag,
+      desc: (m.st==='a'
+        ? '발급요청서를 오늘 제출했다고 보고 계산한 10일째 날입니다. 실제 제출일이 다르면 계산기에서 다시 받으세요. '
+        : '발급요청서 제출일('+m.submit.replace(/-/g,'.')+')부터 10일이 되는 날입니다. ')+
+        '이날까지 사업주가 이직확인서를 발급해야 합니다(고용보험법 제42조). 계산기: '+SITE,
+      alarm: '내일이 이직확인서 법정 발급기한입니다. 아직 받지 못했다면 고용센터(1350)에 문의하세요.'
+    });
+    if(hq) out.push({
+      date: ymd(hq),
+      summary: '고용센터 이직확인서 직권 요청 가능일'+tag,
+      desc: (m.st==='a'
+        ? '발급요청서를 오늘 제출했다고 보고 계산한 날입니다. '
+        : '')+'이날부터 관할 고용센터에 이직확인서 미발급 신고·직권 제출 요청을 할 수 있습니다. 국번 없이 1350. 계산기: '+SITE,
+      alarm: '오늘이 고용센터에 이직확인서 직권 제출을 요청할 수 있는 첫날입니다.'
+    });
+    return out;
+  }
+  function build(){
+    var ev=events(), st=stamp(), L, i;
+    L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//생활 계산기//calc-widgets//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+       'X-WR-CALNAME:'+esc('이직확인서 10일 기한'),'X-WR-TIMEZONE:Asia/Seoul'];
+    for(i=0;i<ev.length;i++) L=L.concat(vevent(ev[i],st,i));
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n')+'\r\n';
+  }
+  function fname(){
+    var ev=events();
+    return 'separation-certificate-2026'+(ev.length?'-'+ev[0].date:'')+'.ics';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2200);
+  }
+  var btn=d.getElementById('icsBtn');
+  if(btn) btn.addEventListener('click',function(){
+    var txt, name;
+    try{ txt=build(); name=fname(); }catch(e){ flash(btn,'만들기 실패','📅 내 폰 캘린더에 마감일 넣기 (.ics)'); return; }
+    try{
+      var blob=new Blob([txt],{type:'text/calendar;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=name;
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); },800);
+      flash(btn,'캘린더 파일 저장됨','📅 내 폰 캘린더에 마감일 넣기 (.ics)');
+    }catch(e){
+      flash(btn,'저장 실패','📅 내 폰 캘린더에 마감일 넣기 (.ics)');
+    }
+  });
+  window.cwIcs=build;
+  window.cwIcsEvents=events;
+})();
+/*ICSBAR-END*/
 </script>
 <script>
 /* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
