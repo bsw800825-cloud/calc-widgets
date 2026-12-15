@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Rebinding Before &amp; After Interactive Slider</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 680px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #f8fafc; box-shadow: 0 2px 10px rgba(15,23,42,0.05); }
+  .head { padding: 12px 16px; background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .head h2 { font-size: 14.5px; font-weight: 700; }
+  .head span { font-size: 11.5px; color: #cbd5e1; }
+  .stage { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 540px; overflow: hidden; user-select: none; touch-action: pan-y; background: #e2e8f0; cursor: ew-resize; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+  .after-wrap { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+  .divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.45); transform: translateX(-50%); pointer-events: none; }
+  .handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #0f172a; border: 2px solid #0f172a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.28); pointer-events: none; }
+  .badge { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(15,23,42,0.78); color: #fff; pointer-events: none; }
+  .badge.b { left: 12px; }
+  .badge.a { right: 12px; background: rgba(180,83,9,0.88); }
+  .controls { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #fff; border-top: 1px solid #e2e8f0; }
+  .btns { display: flex; gap: 6px; }
+  .btns button { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .btns button:hover { background: #e2e8f0; }
+  .credit { font-size: 11.5px; color: #64748b; }
+  .credit a { color: #0f172a; font-weight: 600; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h2 id="titleText">Before &amp; After Rebinding Comparison</h2>
+    <span id="hintText">Drag slider left or right</span>
+  </div>
+  <div class="stage" id="stage" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+    <img id="imgBefore" alt="Before rebinding">
+    <div class="after-wrap" id="afterWrap">
+      <img id="imgAfter" alt="After rebinding">
+    </div>
+    <span class="badge b" id="lblBefore">BEFORE</span>
+    <span class="badge a" id="lblAfter">AFTER</span>
+    <div class="divider" id="divider"></div>
+    <div class="handle" id="handle">&harr;</div>
+  </div>
+  <div class="controls">
+    <div class="btns">
+      <button type="button" data-pct="100" id="btnB">Before</button>
+      <button type="button" data-pct="50" id="btnM">50 : 50</button>
+      <button type="button" data-pct="0" id="btnA">After</button>
+    </div>
+    <div class="credit" id="creditBox">Crafted by <a id="creditLink" href="https://bibleandlifelab.blogspot.com/" target="_blank" rel="noopener">Bible &amp; Life</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  var DEF_B = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh90S01OeUxVPl6uekDluy0N5FTIqmDJHgHFRuQKMenLD1omwKCK0fSiXgRYSXNfsZnjrQrGS_X_hV9IsHOvDK2JBM-lkpsPA0ME3-y2ZT3URykM1-6AFEZJw0F3auontMauXuMeJzjmQfSX6rGlfVrey5yHPYvh4KihWg-Q5WfeLpzkwHPjdBIu_ZG4L4/s1600/orig_01.jpg";
+  var DEF_A = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjYkRM7pIe1aLYvInuJ_jG7zLucdm40T5or92aeOT0rkKrg0Ef5_PbiBMG6E35OrpWQs-33ZNs7nk6tn7xYcKsNCOlJuSKI-2kTuwIAfH-j_r_ISPwveuag7FW09yoeovxHME_gThSBzvr6yGKt1Jd17jG-fOtbKHLRN2nh-QMFbDpPEdF0ik6sNE09li0/s1600/orig_10.jpg";
+  var sp = new URLSearchParams(window.location.search);
+  var lang = (sp.get('lang') || 'en').toLowerCase();
+  document.getElementById('imgBefore').src = sp.get('before') || DEF_B;
+  document.getElementById('imgAfter').src = sp.get('after') || DEF_A;
+
+  if (lang === 'ja' || lang === 'jp') {
+    document.getElementById('titleText').textContent = '聖書リフォーム Before / After 比較';
+    document.getElementById('hintText').textContent = '左右にドラッグして比較';
+    document.getElementById('lblBefore').textContent = 'リフォーム前';
+    document.getElementById('lblAfter').textContent = '完成後';
+    document.getElementById('btnB').textContent = '前';
+    document.getElementById('btnA').textContent = '後';
+    var cl = document.getElementById('creditLink');
+    cl.href = 'https://bibleandlifejp.blogspot.com/';
+    cl.textContent = 'Bible & Life JP';
+  }
+
+  var stage = document.getElementById('stage');
+  var afterWrap = document.getElementById('afterWrap');
+  var divider = document.getElementById('divider');
+  var handle = document.getElementById('handle');
+  var pct = 50;
+
+  function setPct(p) {
+    pct = Math.max(0, Math.min(100, p));
+    afterWrap.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+    divider.style.left = pct + '%';
+    handle.style.left = pct + '%';
+    stage.setAttribute('aria-valuenow', Math.round(pct));
+  }
+
+  function updateFromClientX(cx) {
+    var rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    setPct(((cx - rect.left) / rect.width) * 100);
+  }
+
+  var dragging = false;
+  stage.addEventListener('pointerdown', function(e){
+    dragging = true;
+    if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+  window.addEventListener('pointermove', function(e){
+    if (dragging) updateFromClientX(e.clientX);
+  });
+  window.addEventListener('pointerup', function(){ dragging = false; });
+  stage.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') setPct(pct - 5);
+    if (e.key === 'ArrowRight') setPct(pct + 5);
+  });
+  document.querySelectorAll('.btns button').forEach(function(b){
+    b.addEventListener('click', function(){ setPct(parseFloat(b.getAttribute('data-pct'))); });
+  });
+
+  function contentHeight(){
+    var maxB = 0;
+    var els = document.body ? document.body.children : [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none') continue;
+      var r = el.getBoundingClientRect();
+      var b = r.bottom + (parseFloat(cs.marginBottom) || 0);
+      if (b > maxB) maxB = b;
+    }
+    var pb = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    return Math.ceil(maxB + pb + 2);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 80 && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  setTimeout(sendHeight, 150);
+})();
+</script>
+</body>
+</html>
