@@ -230,6 +230,12 @@
     .copybtn{padding:7px 10px;font-size:12px}
   }
   /*P1CSS-END*/
+
+  /*CSVBAR-CSS*/
+  .copybar{gap:6px}
+  .copybtn{font-size:11.5px;padding:6px 9px}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  /*CSVBAR-CSS-END*/
 </style>
 </head>
 <body>
@@ -294,6 +300,8 @@
     <button class="copybtn" id="copyBtn" type="button">📋 계산 결과 요약 복사</button>
     <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
     <button class="copybtn ghost" id="pngBtn" type="button">🖼️ 결과 카드 저장 (PNG)</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📊 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📥 CSV 저장</button>
     <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
   </div>
   <a class="nextbar" href="../youth-leap-termination-2026/" data-post="https://financemoneylab.tistory.com/entry/youth-leap-account-early-termination-3year-guide" target="_blank" rel="noopener">
@@ -853,6 +861,110 @@
   else{ applyParams(); }
 })();
 /*P1JS-END*/
+</script>
+<script>
+/*CSVBAR*/
+/* 2026-12-15: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function tx(e){return e?String(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+  function kText(el){
+    if(!el) return '';
+    var c=el.cloneNode(true);
+    all('.chip,i,em',c).forEach(function(x){ if(x.parentNode) x.parentNode.removeChild(x); });
+    return tx(c);
+  }
+  function rows(){
+    var R=[['구분','항목','값']], m=window.__cw||{}, S=[];
+    try{ if(m.summary) S=m.summary()||[]; }catch(e){}
+    if(S[0]) R.push(['내 조건','입력값',S[0]]);
+    var res=q('.result');
+    if(res){
+      var sum=q('.sum',res);
+      if(sum){
+        var k=q('.k',sum), v=q('.v',sum);
+        if(k&&v&&tx(k)&&tx(v)){ R.push(['요약',kText(k),tx(v)]); }
+        else{
+          var bd=q('.badge',sum), hl=q('.headline',sum), sb=q('.sub',sum);
+          if(bd&&tx(bd)) R.push(['판정','판정',tx(bd)]);
+          if(hl&&tx(hl)) R.push(['요약','핵심 결과',tx(hl)]);
+          if(sb&&tx(sb)) R.push(['요약','보조',tx(sb)]);
+        }
+        var b2=q('.b',sum);
+        if(b2&&tx(b2)) R.push(['요약','계산 근거',tx(b2)]);
+      }
+      all('.badges .badge',res).forEach(function(x){ var t=tx(x); if(t) R.push(['판정','',t]); });
+      all('.r',res).forEach(function(r){
+        var kk=kText(q('.k',r))||tx(q('.k',r)), vv=tx(q('.v',r));
+        if(kk||vv) R.push(['결과',kk,vv]);
+      });
+      var pay=q('.pay',res);
+      if(pay){ var pk=q('.k',pay), pv=q('.v',pay); if(pk&&pv) R.push(['결과',kText(pk),tx(pv)]); }
+      all('.chk li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['준비서류','',t]); });
+      var vt=q('.verdict .t',res); if(vt&&tx(vt)) R.push(['판정','',tx(vt)]);
+      all('.action li',res).forEach(function(li){ var t=tx(li); if(t) R.push(['할 일','',t]); });
+      all('.cond p',res).forEach(function(p){ var t=tx(p); if(t) R.push(['안내','',t]); });
+      var fn=q('.fine',res);
+      if(fn&&fn.getClientRects().length){ var t=tx(fn); if(t) R.push(['안내','',t]); }
+      all('table tr',res).forEach(function(tr){
+        var c=all('th,td',tr).map(tx);
+        if(c.length>=2) R.push(['표',c[0],c.slice(1).join(' / ')]);
+      });
+    }
+    if(m.POST) R.push(['참고','원문 글',m.POST]);
+    if(m.SITE) R.push(['참고','계산기',m.SITE]);
+    return R;
+  }
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📊 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📥 CSV 저장');
+    }catch(e){ flash(cb2,'저장 실패','📥 CSV 저장'); }
+  });
+  window.cwTableRows=rows;
+})();
+/*CSVBAR-END*/
 </script>
 <script>
 /* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
