@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Beauty 30-Second Routine Diagnostic Quiz</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K-Beauty 30-Second Routine Diagnostic Quiz",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-skin-quiz/",
+  "description": "Interactive 4-step diagnostic quiz matching your skin type, top concern, active tolerance, and preferred texture to a custom AM/PM Korean skincare routine.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "K-Beauty & Skincare Routine Lab", "url": "https://kbeautyskincarelab.blogspot.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How does a Korean skincare routine differ by skin type?", "acceptedAnswer": { "@type": "Answer", "text": "Oily or acne-prone skin benefits from lightweight PHA/BHA toner pads and gel moisturizers, while dry or sensitized skin needs ceramide-rich barrier creams and alcohol-free hydrating layers." } },
+    { "@type": "Question", "name": "Should I use Vitamin C and Retinol in the same routine?", "acceptedAnswer": { "@type": "Answer", "text": "Use Vitamin C in the morning under broad-spectrum sunscreen, and keep retinoids or exfoliating acids in your evening routine to minimize irritation." } }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #0f172a; padding: 12px; }
+  .box { max-width: 720px; margin: 0 auto; border: 1px solid #fbcfe8; border-radius: 14px; padding: 16px; background: #fff; box-shadow: 0 2px 12px rgba(219,39,119,0.06); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .top h2 { font-size: 16px; font-weight: 800; color: #831843; }
+  .pill { font-size: 11px; font-weight: 700; background: #fce7f3; color: #9d174d; padding: 3px 9px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .q { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 10px; padding: 10px; }
+  .q label { display: block; font-size: 11.5px; font-weight: 700; color: #9d174d; margin-bottom: 6px; }
+  .q select { width: 100%; padding: 7px 9px; border-radius: 7px; border: 1px solid #f9a8d4; background: #fff; font-size: 12.5px; color: #0f172a; }
+  .rx { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #db2777; border-radius: 10px; padding: 12px 14px; }
+  .rx h3 { font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+  .rx p { font-size: 12.5px; line-height: 1.55; color: #334155; margin-bottom: 8px; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .slot { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; }
+  .slot b { display: block; font-size: 11.5px; color: #db2777; margin-bottom: 3px; }
+  .slot span { font-size: 12px; color: #1e293b; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <h2>K-Beauty 30-Second Routine Diagnostic Quiz</h2>
+    <span class="pill" id="rxBadge">Personalized AM/PM Plan</span>
+  </div>
+  <div class="grid">
+    <div class="q">
+      <label for="qSkin">1. Skin Type</label>
+      <select id="qSkin">
+        <option value="dry">Dry / Flaky</option>
+        <option value="oily">Oily / Congested</option>
+        <option value="combo" selected>Combination</option>
+        <option value="sens">Sensitive / Redness-Prone</option>
+      </select>
+    </div>
+    <div class="q">
+      <label for="qGoal">2. Primary Skin Goal</label>
+      <select id="qGoal">
+        <option value="barrier">Barrier Repair &amp; Hydration</option>
+        <option value="bright" selected>Dark Spots &amp; Dullness</option>
+        <option value="pores">Pores &amp; Sebum Control</option>
+        <option value="aging">Fine Lines &amp; Elasticity</option>
+      </select>
+    </div>
+    <div class="q">
+      <label for="qTol">3. Active Tolerance</label>
+      <select id="qTol">
+        <option value="gentle">Beginner / Gentle Only</option>
+        <option value="mod" selected>Moderate (2-3x/week actives)</option>
+        <option value="high">Experienced (Daily actives)</option>
+      </select>
+    </div>
+    <div class="q">
+      <label for="qPads">4. Toner Pad Preference</label>
+      <select id="qPads">
+        <option value="soothe" selected>Centella / Hydrating Pads</option>
+        <option value="exfol">AHA/BHA Exfoliating Pads</option>
+        <option value="none">No Pads (Liquid Toner Only)</option>
+      </select>
+    </div>
+  </div>
+  <div class="rx">
+    <h3 id="rxTitle">Brightening &amp; Barrier-Safe Routine</h3>
+    <p id="rxSummary"></p>
+    <div class="split">
+      <div class="slot"><b>AM ROUTINE</b><span id="rxAm"></span></div>
+      <div class="slot"><b>PM ROUTINE</b><span id="rxPm"></span></div>
+    </div>
+  </div>
+
+  <div id="cw-next-tool" style="margin-top:14px;padding:10px 12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+    <div style="min-width:200px;flex:1;">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;">Next Recommended Tool</div>
+      <div style="font-size:13px;font-weight:700;color:#0f172a;margin-top:2px;">K-Beauty Ingredient Conflict &amp; Layering Checker</div>
+      <div style="font-size:11.5px;color:#475569;margin-top:2px;">Verify your exact serums do not clash before buying new actives.</div>
+    </div>
+    <a href="https://kbeautyskincarelab.blogspot.com/2026/12/niacinamide-and-vitamin-c-layering-guide.html" target="_blank" rel="noopener" style="background:#0f172a;color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:7px 12px;border-radius:7px;white-space:nowrap;">Open Guide &amp; Tool &rarr;</a>
+  </div>
+
+  <div id="cw-embed-bar" style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#64748b;">
+    <span>Powered by <a href="https://kbeautyskincarelab.blogspot.com/" target="_blank" rel="noopener" style="color:#0f172a;font-weight:600;text-decoration:none;border-bottom:1px dotted #94a3b8;">K-Beauty &amp; Skincare Routine Lab</a></span>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <button type="button" id="cw-copy-link" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#0f172a;cursor:pointer;">Copy Link</button>
+      <button type="button" id="cw-save-card" style="background:#db2777;border:0;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#fff;cursor:pointer;">Save Card (PNG)</button>
+      <button type="button" id="cw-embed-toggle" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:11.5px;font-weight:600;color:#334155;cursor:pointer;">&lt;/&gt; Embed this tool</button>
+    </div>
+  </div>
+  <div id="cw-embed-box" style="display:none;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;">
+      <span style="font-size:11.5px;font-weight:600;color:#334155;">Copy HTML to embed this quiz on your site:</span>
+      <button type="button" id="cw-embed-copy" style="background:#0f172a;color:#fff;border:0;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;">Copy Code</button>
+    </div>
+    <textarea id="cw-embed-code" readonly rows="3" style="width:100%;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#0f172a;">&lt;div style="margin:18px 0;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff;"&gt;&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-skin-quiz/" title="K-Beauty 30-Second Routine Diagnostic Quiz" style="width:100%;height:560px;border:0;display:block;" loading="lazy"&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;p style="font-size:12px;color:#64748b;margin-top:6px;"&gt;Interactive tool by &lt;a href="https://kbeautyskincarelab.blogspot.com/" target="_blank" rel="noopener"&gt;K-Beauty &amp;amp; Skincare Routine Lab&lt;/a&gt;&lt;/p&gt;</textarea>
+  </div>
+</div>
+<script>
+(function(){
+  function update(){
+    var s = document.getElementById('qSkin').value;
+    var g = document.getElementById('qGoal').value;
+    var t = document.getElementById('qTol').value;
+    var p = document.getElementById('qPads').value;
+    var am = [], pm = [], title = '', sum = '';
+    if (g === 'bright') { title = 'Tone-Evening & Glow Routine'; am.push('Niacinamide 5% or Vitamin C Serum'); sum = 'Focuses on morning antioxidants + SPF while keeping evening exfoliation controlled.'; }
+    else if (g === 'pores') { title = 'Pore & Sebum Balance Routine'; am.push('Niacinamide + Zinc Lightweight Serum'); sum = 'Targets T-zone congestion without stripping your moisture barrier.'; }
+    else if (g === 'aging') { title = 'Peptide & Retinoid Renewal Routine'; am.push('Peptide + Hyaluronic Serum'); sum = 'Separates peptides/antioxidants in AM from evening retinoids.'; }
+    else { title = 'Deep Barrier Recovery Routine'; am.push('Centella + Panthenol Soothing Serum'); sum = 'Prioritizes ceramides, panthenol, and zero harsh acids until skin calms.'; }
+
+    if (p === 'soothe') am.unshift('3-min Centella/Hydrating Toner Pad on dry zones');
+    else if (p === 'exfol' && s !== 'sens' && t !== 'gentle') pm.push('AHA/BHA Toner Pad (2-3 nights/week only)');
+    else if (p === 'exfol') pm.push('Switch to PHA or Soothing Pad (AHA/BHA too strong for current sensitivity)');
+    else am.unshift('Alcohol-free Hydrating Liquid Toner');
+
+    if (s === 'dry') { am.push('Ceramide Cream + SPF 50+'); pm.push('Rich Barrier Cream (Squalane/Ceramide)'); }
+    else if (s === 'oily') { am.push('Oil-free Gel Lotion + Matte SPF 50+'); pm.push('Lightweight Soothing Gel Cream'); }
+    else if (s === 'sens') { am.push('Fragrance-free Mineral SPF 50+'); pm.push('Madecassoside + Ceramide Balm'); }
+    else { am.push('Balanced Emulsion + SPF 50+'); pm.push('Lightweight Ceramide Lotion'); }
+
+    if (g === 'aging' && s !== 'sens' && t !== 'gentle') pm.splice(0, 0, 'Low-dose Retinal/Retinol (non-acid nights)');
+    else if (g === 'pores' && t !== 'gentle' && p !== 'exfol') pm.splice(0, 0, 'BHA Salicylic Serum (2x/week)');
+    else pm.splice(0, 0, 'Hydrating Snail/Beta-Glucan Essence');
+
+    document.getElementById('rxTitle').textContent = title;
+    document.getElementById('rxSummary').textContent = sum;
+    document.getElementById('rxAm').textContent = am.join(' → ');
+    document.getElementById('rxPm').textContent = pm.join(' → ');
+  }
+  ['qSkin','qGoal','qTol','qPads'].forEach(function(id){ document.getElementById(id).addEventListener('change', update); });
+  update();
+
+  // URL restore + Copy Link
+  var baseUrl = 'https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-skin-quiz/';
+  if (window.location.search) {
+    var sp = new URLSearchParams(window.location.search);
+    ['qSkin','qGoal','qTol','qPads'].forEach(function(id){ if (sp.has(id)) document.getElementById(id).value = sp.get(id); });
+    update();
+  }
+  document.getElementById('cw-copy-link').addEventListener('click', function(){
+    var sp = new URLSearchParams();
+    ['qSkin','qGoal','qTol','qPads'].forEach(function(id){ sp.set(id, document.getElementById(id).value); });
+    var url = baseUrl + '?' + sp.toString();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url);
+    this.textContent = 'Link Copied!';
+    var b = this; setTimeout(function(){ b.textContent = 'Copy Link'; }, 1800);
+  });
+
+  // Save Card PNG
+  document.getElementById('cw-save-card').addEventListener('click', function(){
+    var W=1200, H=680, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    var ctx=cv.getContext('2d');
+    ctx.fillStyle='#fdf2f8'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,118);
+    ctx.fillStyle='#db2777'; ctx.fillRect(0,112,W,6);
+    ctx.fillStyle='#f9a8d4'; ctx.font='600 20px sans-serif'; ctx.fillText('K-BEAUTY & SKINCARE ROUTINE LAB', 48, 44);
+    ctx.fillStyle='#ffffff'; ctx.font='700 34px sans-serif'; ctx.fillText(document.getElementById('rxTitle').textContent, 48, 90);
+    ctx.fillStyle='#334155'; ctx.font='400 24px sans-serif'; ctx.fillText(document.getElementById('rxSummary').textContent.slice(0,88), 48, 175);
+    ctx.fillStyle='#ffffff'; ctx.strokeStyle='#f9a8d4'; ctx.lineWidth=2;
+    ctx.fillRect(48,220,W-96,150); ctx.strokeRect(48,220,W-96,150);
+    ctx.fillRect(48,395,W-96,150); ctx.strokeRect(48,395,W-96,150);
+    ctx.fillStyle='#db2777'; ctx.font='700 22px sans-serif';
+    ctx.fillText('AM ROUTINE', 72, 260); ctx.fillText('PM ROUTINE', 72, 435);
+    ctx.fillStyle='#0f172a'; ctx.font='400 22px sans-serif';
+    ctx.fillText(document.getElementById('rxAm').textContent.slice(0,86), 72, 305);
+    ctx.fillText(document.getElementById('rxPm').textContent.slice(0,86), 72, 480);
+    ctx.fillStyle='#fce7f3'; ctx.fillRect(0,H-56,W,56);
+    ctx.fillStyle='#831843'; ctx.font='600 20px sans-serif'; ctx.fillText('Saved from K-Beauty & Skincare Routine Lab · kbeautyskincarelab.blogspot.com', 48, H-21);
+    var a=document.createElement('a'); a.download='kbeauty-routine-quiz-summary.png'; a.href=cv.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    this.textContent='Saved!'; var b=this; setTimeout(function(){ b.textContent='Save Card (PNG)'; }, 1800);
+  });
+
+  // Embed toggle + copy
+  var tog=document.getElementById('cw-embed-toggle'), box=document.getElementById('cw-embed-box'), cpy=document.getElementById('cw-embed-copy');
+  tog.addEventListener('click', function(){
+    var open = box.style.display === 'none';
+    box.style.display = open ? 'block' : 'none';
+    tog.textContent = open ? 'Hide Embed Code' : '</> Embed this tool';
+    setTimeout(sendHeight, 30);
+  });
+  cpy.addEventListener('click', function(){
+    var el=document.getElementById('cw-embed-code'); el.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value);
+    cpy.textContent='Copied!'; setTimeout(function(){ cpy.textContent='Copy Code'; }, 1800);
+  });
+
+  function contentHeight(){
+    var maxB=0, els=document.body?document.body.children:[];
+    for(var i=0;i<els.length;i++){
+      var el=els[i]; if(el.tagName==='SCRIPT'||el.tagName==='STYLE') continue;
+      var cs=getComputedStyle(el); if(cs.display==='none') continue;
+      var r=el.getBoundingClientRect(); var b=r.bottom+(parseFloat(cs.marginBottom)||0);
+      if(b>maxB) maxB=b;
+    }
+    return Math.ceil(maxB+(parseFloat(getComputedStyle(document.body).paddingBottom)||0)+2);
+  }
+  function sendHeight(){
+    var h=contentHeight();
+    if(h>80 && window.parent!==window) window.parent.postMessage({type:'calc-widget-resize',height:h,path:location.pathname},'*');
+  }
+  if(typeof ResizeObserver!=='undefined') new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight); window.addEventListener('resize', sendHeight); setTimeout(sendHeight, 100);
+})();
+</script>
+</body>
+</html>
