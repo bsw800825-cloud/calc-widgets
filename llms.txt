@@ -82,7 +82,7 @@
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/
 - 기능: 미지급 퇴직금 원금·마지막 근무일·지급(예정)일·지급기일 연장 합의·제외 사유를 넣으면 법정 지급기한(14일), 기산일(퇴직 후 15일째), 지연일수, 연 20% 지연이자, 하루당 이자, 총 청구액이 나옵니다. 조건은 `?amt=10000000&last=2026-11-01&end=2026-12-16&agree=none&excl=none` 주소로 공유됩니다.
 - 공식 근거: 근로기준법 제37조·시행령 제17조(연 20%), 근로자퇴직급여 보장법 제9조·시행령 제18조(적용 제외 사유)·제44조, 고용노동부 1350 행정해석
-- 상세 해설 글: [로앤프롭 랩 — 법률·노무 가이드](https://lawproplab.tistory.com/)
+- 상세 해설 글: [퇴직금 지급일 연장 합의해도 연 20% 이자? 14일 기산일과 제외 사유](https://lawproplab.tistory.com/entry/severance-pay-extension-20-percent-delay-interest-2026)
 - 자주 확인하는 질문: 지급일을 연장하기로 합의하면 지연이자도 안 내도 되나요?
 
 ## English Interactive Tools (`/en/`)
