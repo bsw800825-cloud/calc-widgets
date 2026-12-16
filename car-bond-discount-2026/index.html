@@ -693,13 +693,13 @@ window.__cwCFG={
 
     /* 상세 행 */
     setTxt('rateTag',R.n+' · '+CLS[cls]+' '+typeLbl);
-    setHTML('rRate',(S.rate>0?S.rate+'%':'0% (면제)')+(S.cut>0?' <span>+ 감면</span>':''));
+      setHTML('rRate',(S.rate>0?S.rate+'%':'0% (면제)')+(S.cut>0?'<span>· 감면 반영</span>':''));
     setTxt('rBase',fmt(baseWon)+'원');
     setTxt('rRaw',fmt(raw)+'원');
 
     if(S.cut>0){
       $('rowCut').hidden=false;
-      setHTML('rCut','−'+fmt(Math.min(S.cut,raw))+'원<span>'+wan(S.cut)+' 한도</span>');
+      setHTML('rCut','−'+fmt(Math.min(S.cut,raw))+'원<span>· '+wan(S.cut)+' 한도</span>');
     }else{
       $('rowCut').hidden=true;
     }
@@ -707,14 +707,14 @@ window.__cwCFG={
     setTxt('roundTag',R.round==='floor'?'5,000원 미만 버림':'2,500원 미만 버림·이상 올림');
     setTxt('rRound',R.round==='floor'?'5,000원 단위':'5,000원 단위(최저 5,000원)');
 
-    setHTML('rAmt',fmt(amt)+'원'+(amt>0?'<span>'+wan(amt)+'</span>':''));
+    setHTML('rAmt',fmt(amt)+'원');
     setTxt('rRateIn',f1(disc)+'%');
-    setHTML('rFee',fmt(fee)+'원'+(fee>0?'<span>당일 현금</span>':''));
+    setHTML('rFee',fmt(fee)+'원'+(fee>0?'<span>· 당일 현금</span>':''));
     setTxt('matTag','원금+이자 · '+R.term+'년');
-    setHTML('rMat',amt>0?(fmt(mat)+'원<span>이자 '+fmt(interest)+'원</span>'):'—');
+    setHTML('rMat',amt>0?(fmt(mat)+'원<span>· 이자 '+fmt(interest)+'원</span>'):'—');
     setHTML('rCash',amt>0?('즉시매도 '+fmt(fee)+'원 · 만기보유 '+fmt(amt)+'원'):'0원');
     setTxt('bondTag',R.bond);
-    setHTML('rBond',R.bond+'<span>'+R.term+'년 만기</span>');
+    setHTML('rBond',R.bond+'<span>· '+R.term+'년 만기</span>');
 
     /* 계산식·근거 */
     var note=NOTE[rg+':'+cls]||'';
