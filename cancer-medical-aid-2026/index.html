@@ -996,6 +996,7 @@
         if(b2&&tx(b2)) R.push(['요약','계산 근거',cText(b2)]);
       }
       all('.r',res).forEach(function(r){
+        if(r.hidden) return;
         var kk=kText(q('.k',r))||tx(q('.k',r)), vv=cText(q('.v',r));
         if(kk||vv) R.push(['결과',kk,vv]);
       });
