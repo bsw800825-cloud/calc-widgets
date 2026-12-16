@@ -1,12 +1,12 @@
 # 생활 계산기 · Interactive Calculators Library (calc-widgets)
 
-> 한국 제도·생활 계산기 12종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교, 겨울 난방비 절감(외출모드 vs 1~2℃ 낮춤), 퇴직금 지연이자(14일 기한·연 20%), 암환자 의료비 지원 대상·한도(성인 300만·소아 3,000만 원)를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
-> Free, zero-signup interactive web tools: 12 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
+> 한국 제도·생활 계산기 13종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 월세 세액공제 vs 현금영수증 소득공제 유불리, 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교, 겨울 난방비 절감(외출모드 vs 1~2℃ 낮춤), 퇴직금 지연이자(14일 기한·연 20%), 암환자 의료비 지원 대상·한도(성인 300만·소아 3,000만 원)를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
+> Free, zero-signup interactive web tools: 13 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
 
 주소 기준: https://bsw800825-cloud.github.io/calc-widgets/  
 사이트맵: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
 
-## 한국어 생활 계산기 (12종)
+## 한국어 생활 계산기 (13종)
 
 ### 대출 상환방식 1:1 진단 퀴즈
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/
@@ -91,6 +91,13 @@
 - 공식 근거: 암관리법 제13조·시행령 제10조, 보건복지부고시 제2025-212호(2026.1.1. 시행) 제3조(한도 300만·3,000만·2,000만 원)·제4조(3년·18세까지)·제5조(지급보증제)·별표 1(2026년 기준 중위소득 120%·일반재산 300%), 2026년 국가암검진 건강보험료 기준(직장 127,500원·지역 60,000원 이하)
 - 상세 해설 글: [성인 암환자 연 300만 원·소아암 최대 3,000만 원 지원? 보건소 의료비 대상과 신청 기한](https://caremedicallab.tistory.com/entry/cancer-patient-medical-expense-support-3m-2026)
 - 자주 확인하는 질문: 비급여 진료비도 지원되나요?
+
+### 월세 세액공제 vs 현금영수증 소득공제 계산기 (2026 귀속)
+- 계산기: https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/
+- 기능: 총급여·월세·연간 신용카드 사용액·부양자녀 수·세액공제 요건을 넣으면 월세 세액공제(공제대상 월세 min(연간 월세, 1,000만)×17%·15%)와 월세 현금영수증 소득공제(총급여 25% 문턱 차감 후 30%, 자녀 수별 기본 한도 적용×추정 한계세율)의 절세액, 유리한 선택과 차이 금액, 단계별 공제 내역이 나옵니다. 조건은 `?gross=5000&rent=60&card=1500&kids=0&req=yes` 주소로 공유됩니다.
+- 공식 근거: 조세특례제한법 제95조의2(월세액 세액공제)·제126조의2(신용카드 등 사용금액 소득공제), 소득세법 제55조(세율), 2026년 귀속 기준(총급여 8,000만 원 이하·연간 월세 1,000만 원 한도·17%/15%, 기본 한도 300/350/400만·250/275/300만 원)
+- 상세 해설 글: [월세 60만 원이면 연 122만 4,000원 공제? 2026 월세 세액공제와 현금영수증 절세액 비교](https://financemoneylab.tistory.com/entry/rent-tax-credit-vs-cash-receipt-2026)
+- 자주 확인하는 질문: 월세 세액공제와 현금영수증 소득공제를 함께 받을 수 있나요?
 
 ## English Interactive Tools (`/en/`)
 
