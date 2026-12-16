@@ -365,7 +365,10 @@ function downloadCard(){
 }
 
 function postHeight(){
-  const h = document.documentElement.scrollHeight;
+  // Use the body's own box, not documentElement.scrollHeight: inside a short iframe the
+  // document element is at least the viewport height and would never let the frame shrink.
+  const body = document.body;
+  const h = Math.ceil(Math.max(body.scrollHeight, body.getBoundingClientRect().height) + 2);
   parent.postMessage({type:'calc-widget-resize', slug:'incheon-departure-baggage-checker', height:h}, '*');
 }
 
