@@ -1,12 +1,12 @@
 # 생활 계산기 · Interactive Calculators Library (calc-widgets)
 
-> 한국 제도·생활 계산기 11종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교, 겨울 난방비 절감(외출모드 vs 1~2℃ 낮춤), 퇴직금 지연이자(14일 기한·연 20%)를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
-> Free, zero-signup interactive web tools: 11 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
+> 한국 제도·생활 계산기 12종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교, 겨울 난방비 절감(외출모드 vs 1~2℃ 낮춤), 퇴직금 지연이자(14일 기한·연 20%), 암환자 의료비 지원 대상·한도(성인 300만·소아 3,000만 원)를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
+> Free, zero-signup interactive web tools: 12 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
 
 주소 기준: https://bsw800825-cloud.github.io/calc-widgets/  
 사이트맵: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
 
-## 한국어 생활 계산기 (11종)
+## 한국어 생활 계산기 (12종)
 
 ### 대출 상환방식 1:1 진단 퀴즈
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/
@@ -85,6 +85,13 @@
 - 상세 해설 글: [퇴직금 지급일 연장 합의해도 연 20% 이자? 14일 기산일과 제외 사유](https://lawproplab.tistory.com/entry/severance-pay-extension-20-percent-delay-interest-2026)
 - 자주 확인하는 질문: 지급일을 연장하기로 합의하면 지연이자도 안 내도 되나요?
 
+### 암환자 의료비 지원 대상·한도 자가진단기 (2026)
+- 계산기: https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/
+- 기능: 환자 구분(성인 의료급여·차상위, 성인 일반 건강보험, 소아)·소아 가구원수·올해 본인부담 진료비·신청기한(3개월 이내)·보건소 등록 여부를 넣으면 연간 지원 상한, 예상 지원금(min(발생액, 상한)), 지원 후 본인부담 잔액, 비급여 포함 여부, 지원 기간, 신청처가 나옵니다. 소아는 2026년 기준 중위소득 120%·재산 300% 기준을 가구원수별로 함께 표시합니다. 조건은 `?group=child&fam=4&bill=4500000&kind=leuk&deadline=in&reg=done` 주소로 공유됩니다.
+- 공식 근거: 암관리법 제13조·시행령 제10조, 보건복지부고시 제2025-212호(2026.1.1. 시행) 제3조(한도 300만·3,000만·2,000만 원)·제4조(3년·18세까지)·제5조(지급보증제)·별표 1(2026년 기준 중위소득 120%·일반재산 300%), 2026년 국가암검진 건강보험료 기준(직장 127,500원·지역 60,000원 이하)
+- 상세 해설 글: [케어메디컬 랩 — 건강보험·의료비 지원 가이드](https://caremedicallab.tistory.com/)
+- 자주 확인하는 질문: 비급여 진료비도 지원되나요?
+
 ## English Interactive Tools (`/en/`)
 
 - [Incheon Airport to Seoul Transit & Luggage Cost Calculator](https://bsw800825-cloud.github.io/calc-widgets/en/icn-seoul-transit-cost/): Interactive calculator comparing Incheon Airport Terminal 1/2 AREX Express, All-Stop Train, Limousine Bus, and Taxi fares in Seoul by group size and luggage. Full guide: [Korea Travel & Living Guide](https://koreatraveliving.blogspot.com/2026/11/incheon-airport-to-seoul-station-arex.html)
@@ -98,7 +105,7 @@
 ## 공통 안내 (Notes)
 
 - 모든 계산기는 정적 HTML 한 장으로 동작하며, 입력값은 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다.
-- 계산 결과는 공개된 기준으로 계산한 모의 결과이며 법적 효력이 없습니다. 실제 급여 수급, 과태료, 면허 처분, 진료비 환불은 담당 기관(주민센터·고용센터·경찰·심평원)의 확인과 처분으로 정해집니다.
+- 계산 결과는 공개된 기준으로 계산한 모의 결과이며 법적 효력이 없습니다. 실제 급여 수급, 과태료, 면허 처분, 진료비 환불은 담당 기관(주민센터·보건소·고용센터·경찰·심평원)의 확인과 처분으로 정해집니다.
 - 각 페이지는 티스토리 블로그에 iframe으로도 삽입되어 있으며, 삽입된 화면에서는 상세 해설 링크와 FAQ가 숨겨지고 계산기와 결과 복사 버튼만 표시됩니다.
 - 결과 화면의 '📋 계산 결과 요약 복사' 버튼은 입력값·핵심 수치·참고 기준 링크를 평문으로 클립보드에 복사합니다.
 - '📊 시트·노션 표 복사'는 같은 결과를 탭 구분(TSV) 표로 복사해 구글 시트·노션에 바로 붙여넣을 수 있고, '📥 CSV 저장'은 UTF-8 BOM CSV 파일로 내려받습니다.
