@@ -1,0 +1,204 @@
+<div style="text-align:center;margin:0 0 22px 0;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgzIvLVccwRItQ4XHpvPSFUVZeHOpr0ueXZlgcxAH31E3bdwhtDra6R8gvg4HP-6AzgxujqoTpawbqiuuZZ5GOr1bTHaRNqjwX1e_sA5Vtkz4MMK1at3DO44sVzacrVmp_vpJ5jwXzwHopLwFva47upn2DHdfHquy_SIzOS36bP63eZFosCpKvUqW4F39_t/s1280/thumb-b3-57-1.jpg" alt="Amber glass skincare dropper bottles arranged on a dark wooden shelf" style="max-width:100%;height:auto;border-radius:10px;" /></div>
+
+<h2>One Misread Korean Date Can Turn a Good Skincare Routine Into a Risk</h2>
+
+<p>A Korean skincare package marked <strong>20260815 까지</strong> and another marked <strong>20250815 제조</strong> do not show the same kind of date. The first means the stated use-by date is August 15, 2026. The second means the product was manufactured on August 15, 2025. As of December 17, 2026, the first date has already passed, while the manufacturing date alone does not confirm whether the bottle is still usable.</p>
+
+<p>This distinction matters when a bathroom shelf holds a sunscreen, a cushion foundation, a vitamin C serum, and a retinol cream opened months ago. Unopened shelf life is not permission to keep using an opened formula indefinitely. Heat, humidity, air, light, and repeated contact with fingers or applicators degrade preservatives and active ingredients. An expired sunscreen may no longer provide its labeled UV protection, and an oxidized active serum can become less effective or trigger irritation.</p>
+
+<div style="background:#f8fafc;border-left:4px solid #0f766e;padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0;">
+  <strong>Three Rules to Remember</strong>
+  <ul style="margin:8px 0 0 18px;padding:0;">
+    <li>Read the Korean wording beside the numbers: <strong>제조</strong> means manufactured, while <strong>까지</strong> and <strong>사용기한</strong> mark a use-by deadline.</li>
+    <li>Count <strong>PAO (Period After Opening)</strong> from the first opening date, never from the purchase date or manufacturing date.</li>
+    <li>Follow whichever deadline comes first and respect manufacturer storage instructions. A three-year rule of thumb never overrides a printed expiration date or a shorter PAO.</li>
+  </ul>
+</div>
+
+<div style="margin:24px 0;">
+  <iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-pao-expiration-tracker/" style="width:100%;height:760px;border:0;border-radius:12px;overflow:hidden;" loading="lazy" title="K-Beauty PAO and Expiration Date Calculator"></iframe>
+</div>
+
+<h2>Why a Three-Year Shelf Life Does Not Give Every Opened Product Three Years</h2>
+
+<p>Many shoppers spot a manufacturing date on a Korean bottle and assume the product stays good for three full years regardless of when it was opened. That confuses two separate timelines: unopened shelf life and the period after opening (PAO).</p>
+
+<p>Unopened shelf life measures how long a sealed product remains stable under manufacturer-specified storage conditions. PAO—shown by an open-jar icon such as <code>6M</code> or <code>12M</code>—is the recommended usage window after the container is opened for the first time. The two timelines are not interchangeable.</p>
+
+<p>Consider a serum manufactured on August 15, 2025, with a printed use-by date of August 15, 2028, and a <code>12M</code> PAO symbol. If you open it for the first time on December 17, 2026, the 12-month PAO sets a deadline of December 17, 2027. Even though the printed use-by date is eight months later, December 17, 2027 is the earlier applicable deadline. Conversely, if you bought a product close to its printed expiration date, PAO never extends it past that printed date.</p>
+
+<p>As the U.S. Food and Drug Administration (FDA) notes, cosmetics degrade through exposure to air, sunlight, moisture, and temperature swings. Dipping fingers into jars introduces bacteria and fungi, and preservatives lose strength over time—especially in humid bathrooms.</p>
+
+<h2>How to Decode Korean Skincare Date Labels Correctly</h2>
+
+<p>Korean cosmetic labels rely on specific terms beside the digits to distinguish production dates, expiration dates, and after-opening windows. Always read the Korean label rather than guessing from the numbers alone.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <thead>
+    <tr style="background:#0f172a;color:#ffffff;">
+      <th style="padding:10px;text-align:left;">Korean Label</th>
+      <th style="padding:10px;text-align:left;">English Meaning</th>
+      <th style="padding:10px;text-align:left;">How to Interpret It</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>제조</strong></td><td style="padding:9px;">Manufactured</td><td style="padding:9px;">Identifies the manufacturing date when printed next to digits</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>제조일자 / 제조연월일</strong></td><td style="padding:9px;">Date of manufacture</td><td style="padding:9px;">Tells you when the product was produced</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>까지</strong></td><td style="padding:9px;">Until / through</td><td style="padding:9px;">Indicates the final date by which the product should be used</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>사용기한</strong></td><td style="padding:9px;">Use-by date</td><td style="padding:9px;">Identifies the labeled expiration / use-by deadline</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>개봉 후 사용기간</strong></td><td style="padding:9px;">Period after opening</td><td style="padding:9px;">States how many months the formula is intended to last once opened</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>제조번호</strong></td><td style="padding:9px;">Batch / lot number</td><td style="padding:9px;">Identifies the production lot; it is not an expiration date</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Korean dates almost always follow <strong>YYYYMMDD</strong> order. For example, <code>20260815 까지</code> means use through August 15, 2026, whereas <code>20250815 제조</code> means manufactured on August 15, 2025. If a bottle shows only a manufacturing date or a batch code (<code>제조번호</code>) with no clear expiration date on the outer box, contact the brand or distributor rather than relying on unofficial batch-code lookup websites—especially for active serums or eye-area products.</p>
+
+<h2>What PAO Symbols Mean and How to Calculate Your Deadline</h2>
+
+<p>The PAO symbol depicts an open cosmetic jar marked with a number and the letter <strong>M</strong> (months). The basic formula is straightforward: <strong>First Opening Date + Printed PAO Period = PAO Deadline</strong>.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <thead>
+    <tr style="background:#0f172a;color:#ffffff;">
+      <th style="padding:10px;text-align:left;">PAO Marking</th>
+      <th style="padding:10px;text-align:left;">Meaning</th>
+      <th style="padding:10px;text-align:left;">Opened Dec 17, 2026</th>
+      <th style="padding:10px;text-align:left;">PAO Deadline</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>6M</strong></td><td style="padding:9px;">Use within 6 months</td><td style="padding:9px;">Dec 17, 2026</td><td style="padding:9px;">Jun 17, 2027</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>9M</strong></td><td style="padding:9px;">Use within 9 months</td><td style="padding:9px;">Dec 17, 2026</td><td style="padding:9px;">Sep 17, 2027</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>12M</strong></td><td style="padding:9px;">Use within 12 months</td><td style="padding:9px;">Dec 17, 2026</td><td style="padding:9px;">Dec 17, 2027</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>18M</strong></td><td style="padding:9px;">Use within 18 months</td><td style="padding:9px;">Dec 17, 2026</td><td style="padding:9px;">Jun 17, 2028</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>24M</strong></td><td style="padding:9px;">Use within 24 months</td><td style="padding:9px;">Dec 17, 2026</td><td style="padding:9px;">Dec 17, 2028</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Write the opening date on a small piece of tape on the bottle or export an <code>.ics</code> calendar reminder using the calculator above. Always follow the earliest applicable date: if the printed <code>까지</code> date arrives before your PAO calculation ends, stop using the product on the printed date.</p>
+
+<div style="text-align:center;margin:22px 0;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgti9pvmmg__8jVnOdUwYd6pBng6K_pwNJzwWIf4i652XPaz969hBpaz40RfOI5Ag0KpRwVUwSVdWvmFGHC5OUeu32vNMssfmbrN42xs8mySH33YXLmIbYCUZhyphenhyphen2X7yeOhgXtglQh5_MNZdD2kWRf1J_NPnWmyGbnAi4iB1NES6fz0LOP0GFU9aGGfNuRiv/s1280/thumb-b3-57-2.jpg" alt="Minimalist bathroom shelf displaying skincare jars and tubes" style="max-width:100%;height:auto;border-radius:10px;" /></div>
+
+<h2>Category-by-Category PAO: What Should You Check?</h2>
+
+<p>No single legal PAO applies universally across all cleansers, toners, serums, sunscreens, or eye products. Packaging—such as an airless pump versus a dropper bottle or an open jar—and preservative systems determine how fast a formula degrades.</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <thead>
+    <tr style="background:#0f172a;color:#ffffff;">
+      <th style="padding:10px;text-align:left;">Category</th>
+      <th style="padding:10px;text-align:left;">What to Check</th>
+      <th style="padding:10px;text-align:left;">Main After-Opening Risk</th>
+      <th style="padding:10px;text-align:left;">Practical Handling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>Cleansers</strong></td><td style="padding:9px;">Printed PAO or use-by date</td><td style="padding:9px;">Shower water entering bottle; wet fingers</td><td style="padding:9px;">Keep cap sealed away from direct shower spray</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>Toners &amp; Pads</strong></td><td style="padding:9px;">Printed PAO (often 6M–12M)</td><td style="padding:9px;">Evaporation, repeated lid opening, pad handling</td><td style="padding:9px;">Snap lid tight; use clean tweezers instead of fingers</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>Serums &amp; Ampoules</strong></td><td style="padding:9px;">Printed PAO and storage notes</td><td style="padding:9px;">Oxygen, UV light, pH drift, active degradation</td><td style="padding:9px;">Store away from heat/sun; watch for color or odor shifts</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>Sunscreens</strong></td><td style="padding:9px;">Printed EXP date and PAO</td><td style="padding:9px;">Filter instability, heat exposure, lower UV defense</td><td style="padding:9px;">Never use past printed expiration date</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>Cushions &amp; Foundations</strong></td><td style="padding:9px;">Printed PAO or use-by date</td><td style="padding:9px;">Repeated sponge contact, air exposure, moisture</td><td style="padding:9px;">Close compact tightly; wash or replace puffs regularly</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>Eye Creams &amp; Mascara</strong></td><td style="padding:9px;">Product label &amp; eye guidance</td><td style="padding:9px;">Microbial transfer near mucous membranes</td><td style="padding:9px;">Never share; discard mascara every 2–4 months</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Cleansers, Toner Pads, and Active Serums</h3>
+
+<p>Even rinse-off cleansers can harbor bacteria if shower water splashes inside an open jar. Toner pads face an extra challenge: every time you lift the lid, air enters and moisture evaporates. Never add tap water to revive dried-out toner pads, as tap water dilutes preservatives.</p>
+
+<p>With active serums, formulation matters as much as the ingredient name. A review in the <em>Journal of Cosmetic Dermatology</em> highlights how L-ascorbic acid and vitamin C derivatives vary significantly in oxidation stability depending on pH and packaging. Similarly, a stability study of 12 commercial retinoid cosmetics found that light degradation was even more pronounced than temperature degradation, underscoring why dark bottles and cool storage matter.</p>
+
+<h3>Sunscreens and Eye-Area Products Need Stricter Checks</h3>
+
+<p>In the United States, sunscreens are regulated as over-the-counter (OTC) drugs. FDA rules require OTC drugs to display an expiration date unless stability testing proves at least three years of stability. The FDA advises against using expired sunscreen and recommends discarding any U.S. sunscreen without a printed expiration date three years after purchase. However, imported Korean sunscreens labeled under Korean regulations follow a different classification, so always read the product's printed <code>까지</code> date rather than assuming a three-year U.S. default.</p>
+
+<p>For eye-area cosmetics, the FDA notes that manufacturers typically recommend discarding mascara two to four months after purchase because wands repeatedly contact the lash line. Never add water or saliva to dry mascara, and discard all eye makeup immediately if an eye infection occurs.</p>
+
+<h2>Why Bathroom Storage at 75–85°F Can Reduce Your Safety Margin</h2>
+
+<p>A bathroom vanity is convenient, but temperatures between 75°F and 85°F (24–29°C) paired with daily shower steam accelerate preservative breakdown and emulsion separation. A bedroom dresser or linen closet staying around 65–72°F (18–22°C) protects active formulas far better.</p>
+
+<ul style="margin:12px 0 16px 20px;">
+  <li>Keep bottles away from direct sunlight, radiators, and hot cars.</li>
+  <li>Tighten caps immediately after dispensing.</li>
+  <li>Only refrigerate products that explicitly instruct cold storage—moving ordinary emulsions in and out of a fridge can trigger condensation and texture separation.</li>
+</ul>
+
+<h2>When a Product Changes, Do Not Wait for the Printed Deadline</h2>
+
+<p>A valid date on the bottle cannot guarantee safe condition if the product was exposed to heat or contamination. Discard any item immediately if you observe a sharp or sour odor, unexpected yellowing or browning (beyond the brand's normal description), persistent oil-water separation, clumping, a broken seal, or new stinging and rash after application. If a severe or persistent skin or eye reaction occurs, discontinue use and seek medical evaluation.</p>
+
+<h2>How U.S., South Korean, and EU Labeling Rules Differ</h2>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <thead>
+    <tr style="background:#0f172a;color:#ffffff;">
+      <th style="padding:10px;text-align:left;">Market</th>
+      <th style="padding:10px;text-align:left;">General Approach</th>
+      <th style="padding:10px;text-align:left;">Expiration &amp; PAO Labeling</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>United States</strong></td><td style="padding:9px;">Federal law does not generally require expiration dates on ordinary cosmetics</td><td style="padding:9px;">Manufacturers must substantiate safety; OTC sunscreens must follow drug expiration rules</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;"><strong>South Korea</strong></td><td style="padding:9px;">Cosmetics Act Article 10 requires a use-by date or PAO</td><td style="padding:9px;">When PAO (<code>개봉 후 사용기간</code> or jar icon) is used, the manufacturing date (<code>제조</code>) must also be shown</td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>European Union</strong></td><td style="padding:9px;">Regulation (EC) No 1223/2009 Article 19 sets a 30-month threshold</td><td style="padding:9px;">Products lasting ≤30 months require a minimum durability date; &gt;30 months generally require a PAO symbol</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Build a Simple K-Beauty Expiration Tracker</h2>
+
+<p>Use the calculator at the top of this guide—or a quick three-column note—to log your core routine items. Here is how an example routine compares when opened on December 17, 2026:</p>
+
+<div style="overflow-x:auto;margin:18px 0;">
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+  <thead>
+    <tr style="background:#0f172a;color:#ffffff;">
+      <th style="padding:10px;text-align:left;">Product</th>
+      <th style="padding:10px;text-align:left;">Size</th>
+      <th style="padding:10px;text-align:left;">Printed EXP</th>
+      <th style="padding:10px;text-align:left;">PAO</th>
+      <th style="padding:10px;text-align:left;">Discard Deadline</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;">Vitamin C serum</td><td style="padding:9px;">30 mL / 1.0 fl oz</td><td style="padding:9px;">Aug 15, 2028</td><td style="padding:9px;">6M</td><td style="padding:9px;"><strong>Jun 17, 2027</strong></td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;background:#f8fafc;"><td style="padding:9px;">Barrier moisturizer</td><td style="padding:9px;">50 mL / 1.7 fl oz</td><td style="padding:9px;">Sep 10, 2028</td><td style="padding:9px;">12M</td><td style="padding:9px;"><strong>Dec 17, 2027</strong></td></tr>
+    <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;">Cushion foundation</td><td style="padding:9px;">15 g / 0.53 oz</td><td style="padding:9px;">Oct 1, 2028</td><td style="padding:9px;">12M</td><td style="padding:9px;"><strong>Dec 17, 2027</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Does PAO start when I buy a Korean skincare product?</h3>
+<p>No. PAO begins on the day you first open the seal or pump, not on the purchase date or manufacturing date. Record the opening date or save an <code>.ics</code> reminder so you can track it accurately.</p>
+
+<h3>If a Korean serum says 20250815 제조, does it expire in 2028?</h3>
+<p>Not automatically. <code>20250815 제조</code> only states that the serum was manufactured on August 15, 2025. Check the carton for a printed use-by date (<code>까지</code>) or confirm unopened shelf life with the brand, then apply the PAO window once opened.</p>
+
+<h3>Can I still use a vitamin C serum if it turns yellow?</h3>
+<p>Check the brand's guidance first. Some formulas have a pale natural tint, but progressive darkening toward orange or brown, paired with a metallic or sour smell or stinging, signals oxidation and means it is time to replace the bottle.</p>
+
+<h3>Does a Korean sunscreen follow the same expiration rules as a U.S. sunscreen?</h3>
+<p>No. U.S. sunscreens are regulated as OTC drugs with strict drug expiration rules, whereas imported Korean sunscreens follow Korean cosmetic/functional labeling rules. Always follow the earliest printed <code>까지</code> date and the brand's PAO.</p>
+
+<h2>References</h2>
+<ul>
+  <li>U.S. FDA — <a href="https://www.fda.gov/cosmetics/cosmetics-labeling/shelf-life-and-expiration-dating-cosmetics" target="_blank" rel="noopener noreferrer">Shelf Life and Expiration Dating of Cosmetics</a></li>
+  <li>U.S. FDA — <a href="https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun" target="_blank" rel="noopener noreferrer">Sunscreen: How to Help Protect Your Skin from the Sun</a></li>
+  <li>U.S. FDA — <a href="https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely" target="_blank" rel="noopener noreferrer">Using Cosmetics Safely</a></li>
+  <li>U.S. FDA — <a href="https://www.fda.gov/industry/fda-basics-industry/do-i-need-label-my-cosmetics-products-expiration-dates" target="_blank" rel="noopener noreferrer">Do I Need to Label My Cosmetics Products with Expiration Dates?</a></li>
+  <li>South Korea National Law Information Center — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032814647" target="_blank" rel="noopener noreferrer">Cosmetics Act, Article 10</a></li>
+  <li>South Korea National Law Information Center — <a href="https://www.law.go.kr/flDownload.do?bylClsCd=110201&amp;flSeq=157585847" target="_blank" rel="noopener noreferrer">Cosmetics Act Enforcement Rule, Attached Table 4</a></li>
+  <li>European Union — <a href="https://eur-lex.europa.eu/eli/reg/2009/1223/2021-05-26/eng" target="_blank" rel="noopener noreferrer">Regulation (EC) No 1223/2009 on Cosmetic Products — Article 19</a></li>
+  <li>Journal of Cosmetic Dermatology — <a href="https://pubmed.ncbi.nlm.nih.gov/34559950/" target="_blank" rel="noopener noreferrer">A Review of Topical Vitamin C Derivatives and Their Efficacy</a></li>
+  <li>Journal of Cosmetic Dermatology — <a href="https://pubmed.ncbi.nlm.nih.gov/33206444/" target="_blank" rel="noopener noreferrer">Retinoid Stability and Degradation Kinetics in Commercial Cosmetic Products</a></li>
+</ul>
