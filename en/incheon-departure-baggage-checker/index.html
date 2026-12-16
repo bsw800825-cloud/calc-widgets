@@ -377,6 +377,8 @@ function postHeight(){
   evalWh();
   if(window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
   window.addEventListener('load', postHeight);
+  // Repost on a short delay so a parent page whose listener attaches after this frame loads still receives the height.
+  [250, 900, 2000, 3500].forEach(function(t){ setTimeout(postHeight, t); });
 })();
 </script>
 </body>
