@@ -554,7 +554,8 @@ window.__cwCFG={
   };
 
   var CLS={compact:'경차',small:'소형',mid:'중형',large:'대형',mpv:'다목적형',ev:'전기·수소',hybrid:'하이브리드'};
-  var SUBL={small:'소형 규격',mid:'중형 규격',large:'대형 규격',le16:'1,600cc 이하'};
+  var EVMAP={small:'소형 규격',mid:'중형 규격',large:'대형 규격'};
+  var HBMAP={le16:'1,600cc 이하',mid:'1,600~2,000cc',large:'2,000cc 초과'};
 
   /* 지역별 특기 사항 문구 */
   var NOTE={
@@ -660,8 +661,8 @@ window.__cwCFG={
     var mat=amt+interest;
 
     var typeLbl=(type==='used')?'이전등록':'신규등록';
-    var clsLbl=CLS[cls]+(sub?(' '+SUBL[sub]):'');
-    var cond=fmt(baseWon)+'원';
+    var clsLbl=CLS[cls];
+    if(sub) clsLbl+=' '+(cls==='ev'?EVMAP[sub]:HBMAP[sub]);
 
     /* 요약 카드 */
     setTxt('scAmt',amt>0?fmt(amt)+'원':'0원');
@@ -681,14 +682,11 @@ window.__cwCFG={
     if(amt>0 && (cls==='ev'||cls==='hybrid') && S.cut>0){
       wtxt='<span class="wb">기한</span>친환경 감면은 <b>2026.12.31. 등록분까지</b>입니다. 2027년 등록이면 감면이 빠져 매입액이 커집니다.';
       wcls='warn';
-    }else if(amt>0 && (rg==='bs'||rg==='ic') && type==='new' && S.rate===0 && S.cut===0 && cls!=='compact' && cls!=='small'){
-      wtxt='<span class="wb">면제</span>'+R.n+'은 지금 신규등록 매입이 면제입니다. 면제 기한(2026.12.31. 등)이 지나면 요율이 다시 붙을 수 있습니다.';
-      wcls='warn alt';
-    }else if(amt===0 && cls==='small' && (rg==='seoul'||rg==='gy'||rg==='ic')){
-      wtxt='<span class="wb">면제</span>이 조건은 공채 매입 의무가 없습니다. 다만 승차정원 7명 이상이면 배기량과 무관하게 정액(신규 39만 원)이 적용됩니다.';
-      wcls='warn alt';
     }else if(rg==='etc'){
       wtxt='<span class="wb">확인</span>기타 시·도는 <b>시행령 상한</b>으로 계산했습니다. 실제 매입률은 그 시·도 조례로 정해지므로 등록 전 관청 안내를 확인하세요.';
+      wcls='warn alt';
+    }else if(amt===0){
+      wtxt='<span class="wb">면제</span>이 조건은 지금 채권 매입 의무가 없습니다(면제 또는 5,000원 미만 절사). 면제는 기한이 정해진 경우가 많고, 승차정원 7명 이상 승용차는 배기량과 무관하게 정액(신규 39만 원)이 적용됩니다.';
       wcls='warn alt';
     }
     if(wtxt){ warn.className=wcls; warn.innerHTML=wtxt; warn.hidden=false; } else { warn.hidden=true; warn.innerHTML=''; }
