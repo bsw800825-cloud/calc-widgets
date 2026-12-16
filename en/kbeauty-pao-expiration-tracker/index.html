@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>K-Beauty PAO &amp; Expiration Date Calculator</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "K-Beauty PAO & Expiration Date Calculator",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "description": "Decode Korean MFG (제조) and EXP (까지/사용기한) dates, calculate Period After Opening (PAO) deadlines, and export a 1-month reminder to your calendar."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    color: #fff;
+    padding: 18px 22px;
+  }
+  .hdr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+  }
+  .kpi.status-ok { background: var(--ok-soft); border-color: #a7f3d0; }
+  .kpi.status-warn { background: var(--warn-soft); border-color: #fde68a; }
+  .kpi.status-danger { background: var(--danger-soft); border-color: #fecaca; }
+  .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .alert-box {
+    display: none;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #fde68a;
+    background: var(--warn-soft);
+    color: #92400e;
+  }
+  .alert-box.show { display: block; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn:hover { opacity: 0.92; }
+  .shelf-list {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+  .shelf-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .shelf-hdr h3 { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .shelf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .shelf-table th, .shelf-table td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .shelf-table th { color: var(--muted); font-weight: 600; }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+  .del-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .footer-bar {
+    background: #f1f5f9;
+    padding: 12px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .footer-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .footer-links a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .embed-panel {
+    display: none;
+    padding: 12px 22px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+  }
+  .embed-panel.show { display: block; }
+  .embed-panel textarea {
+    width: 100%;
+    height: 62px;
+    margin-top: 6px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">K-Beauty Safety Tool</span>
+      <span style="font-size:12px;color:#cbd5e1;">제조 (MFG) · 까지 (EXP) · PAO</span>
+    </div>
+    <h1>K-Beauty PAO &amp; Expiration Date Calculator</h1>
+    <p>Find your true discard deadline (whichever comes first: printed EXP or Opened Date + PAO) and save a 1-month reminder.</p>
+  </div>
+
+  <div class="body">
+    <div class="presets" id="presets">
+      <button type="button" class="preset-btn active" data-name="Vitamin C Serum" data-pao="6" data-storage="cool">Vitamin C Serum (6M)</button>
+      <button type="button" class="preset-btn" data-name="Korean Sunscreen" data-pao="12" data-storage="cool">Sunscreen (12M)</button>
+      <button type="button" class="preset-btn" data-name="Toner Pads" data-pao="6" data-storage="cool">Toner Pads (6M)</button>
+      <button type="button" class="preset-btn" data-name="Cushion Foundation" data-pao="12" data-storage="cool">Cushion (12M)</button>
+      <button type="button" class="preset-btn" data-name="Retinol Cream" data-pao="6" data-storage="cool">Retinol (6M)</button>
+      <button type="button" class="preset-btn" data-name="Mascara / Eye Product" data-pao="3" data-storage="cool">Mascara (3M)</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="prodName">Product Name</label>
+        <input id="prodName" type="text" value="Vitamin C Serum" />
+      </div>
+      <div class="field">
+        <label for="labelType">Korean Date Label Type</label>
+        <select id="labelType">
+          <option value="exp">까지 / 사용기한 (Use-by / EXP)</option>
+          <option value="mfg">제조 / 제조일자 (Manufactured / MFG)</option>
+          <option value="none">No Printed EXP (PAO Only)</option>
+        </select>
+      </div>
+      <div class="field" id="printedDateWrap">
+        <label for="printedDate" id="printedDateLbl">Printed EXP Date (YYYY-MM-DD)</label>
+        <input id="printedDate" type="date" value="2028-08-15" />
+      </div>
+      <div class="field">
+        <label for="openDate">First Opened Date</label>
+        <input id="openDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="paoMonths">PAO Symbol (Open Jar)</label>
+        <select id="paoMonths">
+          <option value="3">3M (3 Months)</option>
+          <option value="6" selected>6M (6 Months)</option>
+          <option value="9">9M (9 Months)</option>
+          <option value="12">12M (12 Months)</option>
+          <option value="18">18M (18 Months)</option>
+          <option value="24">24M (24 Months)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="storageEnv">Storage Environment</label>
+        <select id="storageEnv">
+          <option value="cool">Cool &amp; Dry Spot (65–72°F / 18–22°C)</option>
+          <option value="bath">Humid Bathroom (75–85°F / 24–29°C)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" id="kpiFinal">
+        <div class="kpi-lbl">True Discard Deadline</div>
+        <div class="kpi-val" id="finalDateText">—</div>
+        <div class="kpi-sub" id="finalSubText">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">PAO vs. Printed EXP</div>
+        <div class="kpi-val" id="paoDateText">—</div>
+        <div class="kpi-sub" id="expCompareText">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">1-Month Check Reminder</div>
+        <div class="kpi-val" id="remDateText">—</div>
+        <div class="kpi-sub" id="remSubText">Recommended inspection date</div>
+      </div>
+    </div>
+
+    <div class="alert-box" id="alertBox"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="addShelfBtn">+ Add to My Shelf</button>
+      <button type="button" class="btn" id="icsBtn">📅 Save .ics Reminder</button>
+      <button type="button" class="btn" id="pngBtn">🖼️ Save Summary Card</button>
+      <button type="button" class="btn" id="copyLinkBtn">🔗 Copy Result Link</button>
+    </div>
+
+    <div class="shelf-list" id="shelfSection" style="display:none;">
+      <div class="shelf-hdr">
+        <h3>My K-Beauty Shelf Tracker</h3>
+        <button type="button" class="btn" id="clearShelfBtn" style="padding:4px 9px;font-size:11px;">Clear All</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="shelf-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>PAO</th>
+              <th>Discard By</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="shelfBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-links">
+      <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">🧰 All Free K-Beauty &amp; Living Tools</a>
+      <span>·</span>
+      <a href="https://kbeautyskincarelab.blogspot.com/2026/12/korean-toner-pads-daily-skin-barrier-guide.html" target="_blank" rel="noopener">Toner Pads Guide</a>
+    </div>
+    <div>
+      <button type="button" class="btn" id="embedToggleBtn" style="padding:5px 9px;font-size:11.5px;">&lt;/&gt; Embed this tool</button>
+    </div>
+  </div>
+
+  <div class="embed-panel" id="embedPanel">
+    <div>Copy this iframe snippet to embed the K-Beauty PAO Calculator on your site:</div>
+    <textarea readonly id="embedCode">&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/kbeauty-pao-expiration-tracker/" style="width:100%;height:760px;border:0;border-radius:12px;" loading="lazy" title="K-Beauty PAO &amp; Expiration Date Calculator"&gt;&lt;/iframe&gt;</textarea>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = id => document.getElementById(id);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  function fmtDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function parseDate(s) {
+    if (!s) return null;
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function addMonths(d, months) {
+    const res = new Date(d.getTime());
+    const targetMonth = res.getMonth() + months;
+    res.setMonth(targetMonth);
+    if (res.getMonth() !== ((targetMonth % 12) + 12) % 12) {
+      res.setDate(0);
+    }
+    return res;
+  }
+  function diffDays(target) {
+    return Math.round((target.getTime() - today.getTime()) / 86400000);
+  }
+
+  // Initialize from URL params or defaults
+  const params = new URLSearchParams(location.search);
+  $('prodName').value = params.get('name') || 'Vitamin C Serum';
+  $('labelType').value = params.get('lt') || 'exp';
+  $('printedDate').value = params.get('pd') || '2028-08-15';
+  $('openDate').value = params.get('od') || fmtDate(today);
+  $('paoMonths').value = params.get('pao') || '6';
+  $('storageEnv').value = params.get('env') || 'cool';
+
+  let shelf = [];
+  try {
+    shelf = JSON.parse(localStorage.getItem('kbeauty_pao_shelf_v1') || '[]');
+  } catch (e) { shelf = []; }
+
+  function compute() {
+    const lt = $('labelType').value;
+    const pd = parseDate($('printedDate').value);
+    const od = parseDate($('openDate').value) || today;
+    const paoM = parseInt($('paoMonths').value, 10);
+    const env = $('storageEnv').value;
+
+    $('printedDateWrap').style.display = lt === 'none' ? 'none' : 'block';
+    $('printedDateLbl').textContent = lt === 'mfg'
+      ? 'Printed MFG Date (제조)'
+      : 'Printed EXP Date (까지 / 사용기한)';
+
+    const paoDate = addMonths(od, paoM);
+    let expDate = null;
+    if (lt === 'exp' && pd) expDate = pd;
+    // Do NOT auto-add 3 years for MFG without confirmation, just show note
+    let finalDate = paoDate;
+    let reason = `PAO (${paoM}M after opening)`;
+
+    if (expDate && expDate < paoDate) {
+      finalDate = expDate;
+      reason = 'Printed EXP comes earlier';
+    }
+
+    const daysLeft = diffDays(finalDate);
+    const kpiFinal = $('kpiFinal');
+    kpiFinal.className = 'kpi ' + (daysLeft < 0 ? 'status-danger' : daysLeft <= 30 ? 'status-warn' : 'status-ok');
+
+    $('finalDateText').textContent = fmtDate(finalDate);
+    if (daysLeft < 0) {
+      $('finalSubText').textContent = `EXPIRED ${Math.abs(daysLeft)} days ago (${reason})`;
+    } else if (daysLeft === 0) {
+      $('finalSubText').textContent = `Expires today (${reason})`;
+    } else {
+      $('finalSubText').textContent = `${daysLeft} days left · ${reason}`;
+    }
+
+    $('paoDateText').textContent = fmtDate(paoDate);
+    if (lt === 'exp' && expDate) {
+      $('expCompareText').textContent = `Printed EXP: ${fmtDate(expDate)}`;
+    } else if (lt === 'mfg' && pd) {
+      $('expCompareText').textContent = `MFG ${fmtDate(pd)} — verify EXP with brand`;
+    } else {
+      $('expCompareText').textContent = 'No printed EXP selected';
+    }
+
+    const remDate = addMonths(finalDate, -1);
+    $('remDateText').textContent = fmtDate(remDate);
+    const remDays = diffDays(remDate);
+    $('remSubText').textContent = remDays <= 0 ? 'Check product condition now' : `In ${remDays} days (1 month prior)`;
+
+    const alerts = [];
+    if (lt === 'mfg') {
+      alerts.push('Note: A 제조 (MFG) date alone does not guarantee a 3-year shelf life. Check the carton for a printed EXP or confirm with the brand.');
+    }
+    if (env === 'bath') {
+      alerts.push('Bathroom storage (75–85°F / 24–29°C) with steam can speed up preservative breakdown and oxidation. Move actives and sunscreens to a cool, dry spot.');
+    }
+    if (daysLeft < 0) {
+      alerts.push('This product is past its calculated deadline. Discard it, especially if it is a sunscreen or eye-area formula.');
+    }
+    const ab = $('alertBox');
+    if (alerts.length) {
+      ab.innerHTML = alerts.join('<br/>');
+      ab.classList.add('show');
+    } else {
+      ab.classList.remove('show');
+    }
+    notifyHeight();
+    return { name: $('prodName').value.trim() || 'K-Beauty Product', paoM, finalStr: fmtDate(finalDate), remStr: fmtDate(remDate), daysLeft };
+  }
+
+  function renderShelf() {
+    const sec = $('shelfSection');
+    const tbody = $('shelfBody');
+    if (!shelf.length) {
+      sec.style.display = 'none';
+      notifyHeight();
+      return;
+    }
+    sec.style.display = 'block';
+    shelf.sort((a, b) => a.finalStr.localeCompare(b.finalStr));
+    tbody.innerHTML = '';
+    shelf.forEach((item, idx) => {
+      const d = diffDays(parseDate(item.finalStr));
+      let cls = 'pill-ok', txt = `${d}d left`;
+      if (d < 0) { cls = 'pill-danger'; txt = `Expired (${Math.abs(d)}d)`; }
+      else if (d <= 30) { cls = 'pill-warn'; txt = `${d}d left`; }
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${escapeHtml(item.name)}</strong></td><td>${item.paoM}M</td><td>${item.finalStr}</td><td><span class="pill ${cls}">${txt}</span></td><td><button type="button" class="del-btn" data-idx="${idx}" aria-label="Remove">✕</button></td>`;
+      tbody.appendChild(tr);
+    });
+    tbody.querySelectorAll('.del-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        shelf.splice(Number(b.dataset.idx), 1);
+        localStorage.setItem('kbeauty_pao_shelf_v1', JSON.stringify(shelf));
+        renderShelf();
+      });
+    });
+    notifyHeight();
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      $('prodName').value = btn.dataset.name;
+      $('paoMonths').value = btn.dataset.pao;
+      $('storageEnv').value = btn.dataset.storage;
+      compute();
+    });
+  });
+
+  ['prodName', 'labelType', 'printedDate', 'openDate', 'paoMonths', 'storageEnv'].forEach(id => {
+    $(id).addEventListener('input', compute);
+    $(id).addEventListener('change', compute);
+  });
+
+  $('addShelfBtn').addEventListener('click', () => {
+    const res = compute();
+    shelf.push({ name: res.name, paoM: res.paoM, finalStr: res.finalStr });
+    localStorage.setItem('kbeauty_pao_shelf_v1', JSON.stringify(shelf));
+    renderShelf();
+  });
+
+  $('clearShelfBtn').addEventListener('click', () => {
+    shelf = [];
+    localStorage.removeItem('kbeauty_pao_shelf_v1');
+    renderShelf();
+  });
+
+  $('icsBtn').addEventListener('click', () => {
+    const res = compute();
+    const dt = res.remStr.replace(/-/g, '');
+    const dtEnd = res.finalStr.replace(/-/g, '');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Useful Living Lab//K-Beauty PAO Tracker//EN',
+      'BEGIN:VEVENT',
+      `UID:pao-${dt}-${Date.now()}@usefullivinglab`,
+      `DTSTAMP:${fmtDate(today).replace(/-/g,'')}T090000Z`,
+      `DTSTART;VALUE=DATE:${dt}`,
+      `SUMMARY:Check ${res.name} (Expires ${res.finalStr})`,
+      `DESCRIPTION:1-month K-Beauty PAO reminder. Final discard deadline: ${res.finalStr} (PAO ${res.paoM}M).`,
+      'END:VEVENT',
+      'BEGIN:VEVENT',
+      `UID:pao-exp-${dtEnd}-${Date.now()}@usefullivinglab`,
+      `DTSTAMP:${fmtDate(today).replace(/-/g,'')}T090000Z`,
+      `DTSTART;VALUE=DATE:${dtEnd}`,
+      `SUMMARY:Discard/Replace ${res.name} (PAO Deadline)`,
+      `DESCRIPTION:Calculated K-Beauty discard deadline (${res.paoM}M PAO).`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `kbeauty-pao-${res.finalStr}.ics`;
+    a.click();
+  });
+
+  $('pngBtn').addEventListener('click', () => {
+    const res = compute();
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 460;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,900,120);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('K-Beauty PAO & Expiration Summary', 40, 56);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '18px sans-serif';
+    ctx.fillText(res.name + ' · PAO ' + res.paoM + 'M', 40, 92);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0,120,900,340);
+    ctx.fillStyle = '#0f766e'; ctx.font = 'bold 46px sans-serif';
+    ctx.fillText('Discard By: ' + res.finalStr, 40, 210);
+    ctx.fillStyle = '#334155'; ctx.font = '22px sans-serif';
+    ctx.fillText('1-Month Check Reminder: ' + res.remStr, 40, 268);
+    ctx.fillText('Status: ' + (res.daysLeft < 0 ? 'EXPIRED' : res.daysLeft + ' days remaining'), 40, 312);
+    ctx.fillStyle = '#64748b'; ctx.font = '16px sans-serif';
+    ctx.fillText('Generated at K-Beauty & Skincare Routine Lab · usefulliving.gumroad.com', 40, 410);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = `kbeauty-pao-summary-${res.finalStr}.png`;
+    a.click();
+  });
+
+  $('copyLinkBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      name: $('prodName').value.trim(),
+      lt: $('labelType').value,
+      pd: $('printedDate').value,
+      od: $('openDate').value,
+      pao: $('paoMonths').value,
+      env: $('storageEnv').value
+    });
+    const url = location.origin + location.pathname + '?' + q.toString();
+    navigator.clipboard?.writeText(url).then(() => {
+      $('copyLinkBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyLinkBtn').textContent = '🔗 Copy Result Link', 1800);
+    });
+  });
+
+  $('embedToggleBtn').addEventListener('click', () => {
+    $('embedPanel').classList.toggle('show');
+    notifyHeight();
+  });
+
+  function notifyHeight() {
+    const h = document.getElementById('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h }, '*');
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(notifyHeight).observe(document.getElementById('widgetRoot'));
+  }
+
+  compute();
+  renderShelf();
+})();
+</script>
+</body>
+</html>
