@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLM API vs. Per-Seat AI Subscription Break-Even Calculator</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM API vs. Per-Seat AI Subscription Break-Even Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "description": "Compare monthly per-seat AI subscriptions ($20-$30/user) against pay-per-token LLM API costs including hosting and maintenance overhead."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 18px 22px;
+  }
+  .hdr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+  }
+  .kpi.win { background: var(--ok-soft); border-color: #a7f3d0; }
+  .kpi.close { background: var(--warn-soft); border-color: #fde68a; }
+  .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 19px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hybrid-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .footer-bar {
+    background: #f1f5f9;
+    padding: 12px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .footer-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .footer-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .embed-panel {
+    display: none;
+    padding: 12px 22px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 12px;
+  }
+  .embed-panel.show { display: block; }
+  .embed-panel textarea {
+    width: 100%;
+    height: 62px;
+    margin-top: 6px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: monospace;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">AI Cost Break-Even Tool</span>
+      <span style="font-size:12px;color:#cbd5e1;">Per-Seat vs. Pay-Per-Token + Ops</span>
+    </div>
+    <h1>LLM API vs. $25 AI Seat Break-Even Calculator</h1>
+    <p>Compare flat team seats against token billing—including hidden development, hosting, and maintenance costs.</p>
+  </div>
+
+  <div class="body">
+    <div class="presets">
+      <button type="button" class="preset-btn active" data-req="20" data-in="4000" data-out="1000" data-ops="150">Moderate Team (20/day)</button>
+      <button type="button" class="preset-btn" data-req="50" data-in="20000" data-out="2000" data-ops="250">Heavy Docs (50/day)</button>
+      <button type="button" class="preset-btn" data-req="10" data-in="1000" data-out="300" data-ops="0">Pure API Only ($0 Ops)</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="teamSize">Team Size (Employees)</label>
+        <input id="teamSize" type="number" min="1" max="500" value="15" />
+      </div>
+      <div class="field">
+        <label for="seatPrice">Seat Price / User / Month ($)</label>
+        <input id="seatPrice" type="number" min="1" step="1" value="25" />
+      </div>
+      <div class="field">
+        <label for="reqPerDay">Avg Requests / User / Workday</label>
+        <input id="reqPerDay" type="number" min="1" max="500" value="20" />
+      </div>
+      <div class="field">
+        <label for="inTokens">Input Tokens / Request</label>
+        <input id="inTokens" type="number" min="100" step="100" value="4000" />
+      </div>
+      <div class="field">
+        <label for="outTokens">Output Tokens / Request</label>
+        <input id="outTokens" type="number" min="50" step="50" value="1000" />
+      </div>
+      <div class="field">
+        <label for="ratePreset">API Rate Tier ($ per 1M tokens)</label>
+        <select id="ratePreset">
+          <option value="1,5" selected>Standard ($1.00 In / $5.00 Out)</option>
+          <option value="0.25,1.25">Mini / Fast ($0.25 In / $1.25 Out)</option>
+          <option value="3,15">Flagship ($3.00 In / $15.00 Out)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="opsCost">Monthly API Ops &amp; Build Alloc. ($)</label>
+        <input id="opsCost" type="number" min="0" step="10" value="150" />
+      </div>
+      <div class="field">
+        <label for="powerPct">Power Users Keeping Seats (%)</label>
+        <input id="powerPct" type="number" min="0" max="100" step="5" value="20" />
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" id="kpiSeats">
+        <div class="kpi-lbl">Per-Seat Subscriptions</div>
+        <div class="kpi-val" id="seatTotal">$375.00/mo</div>
+        <div class="kpi-sub" id="seatSub">$4,500/yr · ready-to-use workspace</div>
+      </div>
+      <div class="kpi" id="kpiApi">
+        <div class="kpi-lbl">Full API Workflow Cost</div>
+        <div class="kpi-val" id="apiTotal">$209.40/mo</div>
+        <div class="kpi-sub" id="apiSub">Tokens $59.40 + Ops $150.00</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Break-Even Threshold</div>
+        <div class="kpi-val" id="beText">—</div>
+        <div class="kpi-sub" id="beSub">Requests/user/mo for model cost = seat</div>
+      </div>
+    </div>
+
+    <div class="hybrid-box" id="hybridBox"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="icsBtn">📅 Save 30-Day Audit Reminder (.ics)</button>
+      <button type="button" class="btn" id="pngBtn">🖼️ Save Summary Card</button>
+      <button type="button" class="btn" id="copyBtn">🔗 Copy Result Link</button>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-links">
+      <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">🧰 All Free AI &amp; Business Tools</a>
+      <span>·</span>
+      <a href="https://productivityaitoolslab.blogspot.com/2026/11/small-business-ai-saas-subscription-audit-cost-savings.html" target="_blank" rel="noopener">SaaS Seat Audit Guide</a>
+    </div>
+    <div>
+      <button type="button" class="btn" id="embedToggleBtn" style="padding:5px 9px;font-size:11.5px;">&lt;/&gt; Embed this tool</button>
+    </div>
+  </div>
+
+  <div class="embed-panel" id="embedPanel">
+    <div>Copy this iframe snippet to embed the LLM API vs. Seat Break-Even Calculator:</div>
+    <textarea readonly>&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/llm-api-vs-seat-calculator/" style="width:100%;height:700px;border:0;border-radius:12px;" loading="lazy" title="LLM API vs. Seat Break-Even Calculator"&gt;&lt;/iframe&gt;</textarea>
+  </div>
+</div>
+
+<script>
+(function() {
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  if (params.get('team')) $('teamSize').value = params.get('team');
+  if (params.get('seat')) $('seatPrice').value = params.get('seat');
+  if (params.get('req')) $('reqPerDay').value = params.get('req');
+  if (params.get('in')) $('inTokens').value = params.get('in');
+  if (params.get('out')) $('outTokens').value = params.get('out');
+  if (params.get('ops')) $('opsCost').value = params.get('ops');
+
+  function calc() {
+    const team = Math.max(1, Number($('teamSize').value) || 1);
+    const seat = Math.max(1, Number($('seatPrice').value) || 25);
+    const reqDay = Math.max(1, Number($('reqPerDay').value) || 1);
+    const inTok = Math.max(1, Number($('inTokens').value) || 1000);
+    const outTok = Math.max(1, Number($('outTokens').value) || 300);
+    const [rIn, rOut] = $('ratePreset').value.split(',').map(Number);
+    const ops = Math.max(0, Number($('opsCost').value) || 0);
+    const pPct = Math.min(100, Math.max(0, Number($('powerPct').value) || 0)) / 100;
+
+    const workdays = 22;
+    const costPerReq = (inTok * rIn + outTok * rOut) / 1000000;
+    const monthlyReqs = team * reqDay * workdays;
+    const tokenCost = monthlyReqs * costPerReq;
+    const fullApiCost = tokenCost + ops;
+    const seatCost = team * seat;
+
+    const beReqs = Math.floor(seat / costPerReq);
+    const bePerDay = Math.round(beReqs / workdays);
+
+    $('seatTotal').textContent = `$${seatCost.toFixed(2)}/mo`;
+    $('seatSub').textContent = `$${(seatCost * 12).toLocaleString()}/yr · ${team} seats × $${seat}`;
+
+    $('apiTotal').textContent = `$${fullApiCost.toFixed(2)}/mo`;
+    $('apiSub').textContent = `Tokens $${tokenCost.toFixed(2)} + Ops $${ops.toFixed(2)} (${monthlyReqs.toLocaleString()} reqs)`;
+
+    $('beText').textContent = `${beReqs.toLocaleString()} reqs/mo`;
+    $('beSub').textContent = `~${bePerDay}/day per user ($${costPerReq.toFixed(4)}/req)`;
+
+    $('kpiSeats').className = 'kpi' + (seatCost <= fullApiCost ? ' win' : '');
+    $('kpiApi').className = 'kpi' + (fullApiCost < seatCost ? ' win' : '');
+
+    const powerUsers = Math.round(team * pPct);
+    const apiUsers = team - powerUsers;
+    const hybridToken = apiUsers * reqDay * workdays * costPerReq;
+    const hybridTotal = powerUsers * seat + hybridToken + (apiUsers > 0 ? ops : 0);
+
+    let verdict = fullApiCost < seatCost
+      ? `API workflow saves $${(seatCost - fullApiCost).toFixed(2)}/mo vs. all seats.`
+      : `Per-seat subscriptions save $${(fullApiCost - seatCost).toFixed(2)}/mo vs. running an API workflow.`;
+
+    $('hybridBox').innerHTML = `<strong>Verdict:</strong> ${verdict}<br/><strong>Hybrid Option (${powerUsers} seats + ${apiUsers} API users):</strong> <strong>$${hybridTotal.toFixed(2)}/mo</strong> ($${(powerUsers*seat).toFixed(0)} seats + $${hybridToken.toFixed(2)} tokens + $${(apiUsers>0?ops:0).toFixed(0)} ops).`;
+    notifyHeight();
+    return { team, seat, seatCost, fullApiCost, tokenCost, ops, beReqs, hybridTotal };
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      $('reqPerDay').value = btn.dataset.req;
+      $('inTokens').value = btn.dataset.in;
+      $('outTokens').value = btn.dataset.out;
+      $('opsCost').value = btn.dataset.ops;
+      calc();
+    });
+  });
+
+  ['teamSize', 'seatPrice', 'reqPerDay', 'inTokens', 'outTokens', 'ratePreset', 'opsCost', 'powerPct'].forEach(id => {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+
+  $('icsBtn').addEventListener('click', () => {
+    const res = calc();
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    const dt = d.toISOString().slice(0,10).replace(/-/g,'');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Useful Living Lab//AI Cost Audit//EN',
+      'BEGIN:VEVENT',
+      `UID:ai-audit-${dt}@usefullivinglab`,
+      `DTSTART;VALUE=DATE:${dt}`,
+      'SUMMARY:30-Day AI Seat vs. API Cost Audit',
+      `DESCRIPTION:Review seat utilization vs. API costs. Current estimate: Seats $${res.seatCost.toFixed(2)}/mo vs API $${res.fullApiCost.toFixed(2)}/mo.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ai-seat-vs-api-audit-${dt}.ics`;
+    a.click();
+  });
+
+  $('pngBtn').addEventListener('click', () => {
+    const res = calc();
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 440;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,900,115);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('LLM API vs. Per-Seat Cost Summary', 40, 52);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '18px sans-serif';
+    ctx.fillText(`Team of ${res.team} · $${res.seat}/seat/mo`, 40, 86);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0,115,900,325);
+    ctx.fillStyle = '#1e293b'; ctx.font = 'bold 34px sans-serif';
+    ctx.fillText(`Seats: $${res.seatCost.toFixed(2)}/mo  |  API: $${res.fullApiCost.toFixed(2)}/mo`, 40, 195);
+    ctx.fillStyle = '#2563eb'; ctx.font = '24px sans-serif';
+    ctx.fillText(`Hybrid Estimate: $${res.hybridTotal.toFixed(2)}/mo · Break-Even: ${res.beReqs.toLocaleString()} reqs/user/mo`, 40, 255);
+    ctx.fillStyle = '#64748b'; ctx.font = '16px sans-serif';
+    ctx.fillText('Smart Productivity & AI Tools · bsw800825-cloud.github.io/calc-widgets/en/', 40, 390);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'ai-seat-vs-api-summary.png';
+    a.click();
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      team: $('teamSize').value,
+      seat: $('seatPrice').value,
+      req: $('reqPerDay').value,
+      in: $('inTokens').value,
+      out: $('outTokens').value,
+      ops: $('opsCost').value
+    });
+    navigator.clipboard?.writeText(location.origin + location.pathname + '?' + q.toString()).then(() => {
+      $('copyBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyBtn').textContent = '🔗 Copy Result Link', 1800);
+    });
+  });
+
+  $('embedToggleBtn').addEventListener('click', () => {
+    $('embedPanel').classList.toggle('show');
+    notifyHeight();
+  });
+
+  function notifyHeight() {
+    const h = document.getElementById('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h }, '*');
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(notifyHeight).observe(document.getElementById('widgetRoot'));
+  }
+
+  calc();
+})();
+</script>
+</body>
+</html>
