@@ -570,7 +570,7 @@
 
     /* 헤드라인 */
     setTxt('sumK','예상 지원금');
-    setHTML('sumV',fmt(aid)+'원 <small>'+(cap?('연간 상한 '+man(cap)+'원 · 발생액의 '+pct+'%'):'지원 대상 아님')+'</small>');
+    setHTML('sumV',fmt(aid)+'원 <small>'+(cap?('연간 상한 '+man(cap)+' 원 · 발생액의 '+pct+'%'):'지원 대상 아님')+'</small>');
     $('sumBox').className='sum'+(cap===0?' no':(bill>0&&left===0?' full':''));
     if(cap===0){
       setTxt('sumB','이 조건으로는 이 사업의 지원금이 0원입니다 · 본인부담 전액 '+fmt(bill)+'원 — 재난적의료비·산정특례를 확인하세요');
@@ -623,7 +623,7 @@
     /* 행 */
     setHTML('rElig',elig);
     setHTML('rCap',cap?fmt(cap)+'원<span>/년</span>':'0원');
-    setHTML('rAid',fmt(aid)+'원'+(bill>0?'<span>'+pct+'%</span>':''));
+    setHTML('rAid',fmt(aid)+'원'+((bill>0&&aid>0)?'<span>'+pct+'%</span>':''));
     setHTML('rLeft',fmt(left)+'원');
     setHTML('rNon',nonTxt);
     setHTML('rTerm',termTxt);
