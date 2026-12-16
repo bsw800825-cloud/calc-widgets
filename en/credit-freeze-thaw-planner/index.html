@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Credit Freeze vs. Lock & Temporary Thaw D-Day Planner (2026)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Credit Freeze vs. Lock & Temporary Thaw D-Day Planner",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "description": "Free interactive planner to audit Equifax, Experian, TransUnion, ChexSystems, and Innovis credit freeze gaps and schedule temporary thaw D-Day windows.",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/credit-freeze-thaw-planner/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --slate: #475569;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --ok: #059669;
+    --ok-soft: #d1fae5;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+  .shell {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  }
+  .head {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .head h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .head p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: #f1f5f9;
+  }
+  .tab {
+    flex: 1;
+    padding: 11px 12px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .body { padding: 18px 20px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  label.lbl {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  select, input[type="date"], input[type="number"] {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--navy);
+    background: #fff;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #f8fafc;
+    user-select: none;
+  }
+  .chk input { accent-color: var(--accent); margin: 0; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) {
+    .kpis { grid-template-columns: 1fr; }
+  }
+  .kpi {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #f8fafc;
+  }
+  .kpi .k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi .v { font-size: 18px; font-weight: 800; margin-top: 3px; color: var(--navy); }
+  .kpi .s { font-size: 11.5px; color: var(--slate); margin-top: 2px; }
+  .kpi.ok { background: var(--ok-soft); border-color: #6ee7b7; }
+  .kpi.ok .v { color: #065f46; }
+  .kpi.warn { background: var(--warn-soft); border-color: #fcd34d; }
+  .kpi.warn .v { color: #92400e; }
+  .kpi.danger { background: var(--danger-soft); border-color: #fca5a5; }
+  .kpi.danger .v { color: #991b1b; }
+  .plan-box {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .plan-head {
+    background: #f1f5f9;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+  .plan-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    align-items: start;
+  }
+  .plan-row:last-child { border-bottom: 0; }
+  .plan-day {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 12px;
+    background: var(--accent-soft);
+    padding: 3px 7px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+    align-items: center;
+  }
+  .btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn.primary:hover { background: #1e293b; }
+  .toast { font-size: 12px; color: var(--ok); font-weight: 600; margin-left: auto; }
+  .foot-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="shell" id="widgetRoot">
+    <div class="head">
+      <div>
+        <h1>Credit Freeze &amp; Temporary Thaw D-Day Planner</h1>
+        <p>15 U.S.C. §1681c-1 Federal Baseline · Equifax, Experian, TransUnion, ChexSystems &amp; Innovis</p>
+      </div>
+      <span class="badge">Free Statutory Right</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="thaw" onclick="switchTab('thaw')">1. Thaw D-Day Planner</button>
+      <button class="tab" data-tab="audit" onclick="switchTab('audit')">2. Freeze vs. Lock Audit</button>
+    </div>
+
+    <div class="body" id="panel-thaw">
+      <div class="grid">
+        <div>
+          <label class="lbl" for="appType">Application Type</label>
+          <select id="appType" onchange="recalc()">
+            <option value="mortgage">Mortgage Loan (Tri-Merge Pull)</option>
+            <option value="auto">Auto Loan (Multi-Lender Dealership)</option>
+            <option value="card">New Credit Card (Single/Dual Pull)</option>
+            <option value="rental">Apartment / Tenant Screening</option>
+            <option value="bank">New Checking Account (ChexSystems)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="dday">Target Application Date (D-Day)</label>
+          <input type="date" id="dday" onchange="recalc()" />
+        </div>
+      </div>
+
+      <div style="margin-top:13px;">
+        <label class="lbl">Currently Frozen Bureaus (Check all that are frozen)</label>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="bEq" checked onchange="recalc()"> Equifax</label>
+          <label class="chk"><input type="checkbox" id="bEx" checked onchange="recalc()"> Experian</label>
+          <label class="chk"><input type="checkbox" id="bTu" checked onchange="recalc()"> TransUnion</label>
+          <label class="chk"><input type="checkbox" id="bCx" onchange="recalc()"> ChexSystems</label>
+          <label class="chk"><input type="checkbox" id="bIn" onchange="recalc()"> Innovis</label>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi" id="kpiBureaus">
+          <div class="k">Bureaus to Thaw</div>
+          <div class="v" id="vBureaus">All 3 Major</div>
+          <div class="s" id="sBureaus">Equifax, Experian, TransUnion</div>
+        </div>
+        <div class="kpi ok" id="kpiWindow">
+          <div class="k">Recommended Thaw Window</div>
+          <div class="v" id="vWindow">7–10 Days</div>
+          <div class="s" id="sWindow">Covers initial pull + underwriting</div>
+        </div>
+        <div class="kpi" id="kpiGap">
+          <div class="k">Exposure Gap</div>
+          <div class="v" id="vGap">0/3 Unfrozen</div>
+          <div class="s" id="sGap">All 3 major files protected</div>
+        </div>
+      </div>
+
+      <div class="plan-box">
+        <div class="plan-head" id="planTitle">Action Timeline (Working Backward from D-Day)</div>
+        <div id="timelineRows"></div>
+      </div>
+    </div>
+
+    <div class="body hidden" id="panel-audit">
+      <div class="grid">
+        <div>
+          <label class="lbl" for="lockFee">Current Paid Credit Lock / Monitoring ($/mo)</label>
+          <input type="number" id="lockFee" value="24.99" min="0" step="1" oninput="recalc()" />
+        </div>
+        <div>
+          <label class="lbl" for="lockStatus">What Protection Do You Have Now?</label>
+          <select id="lockStatus" onchange="recalc()">
+            <option value="lock_only">Paid Credit Lock only (no statutory freeze)</option>
+            <option value="one_freeze">Statutory Freeze at 1 bureau only</option>
+            <option value="three_freeze">Free Statutory Freeze at all 3 bureaus</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi" id="kpiLegal">
+          <div class="k">Federal Statutory Status</div>
+          <div class="v" id="vLegal">Contract Only</div>
+          <div class="s" id="sLegal">Not covered by 15 U.S.C. §1681c-1(i)</div>
+        </div>
+        <div class="kpi ok">
+          <div class="k">Annual Subscription Saved</div>
+          <div class="v" id="vSave">$299.88/yr</div>
+          <div class="s">By switching to free 3-bureau freezes</div>
+        </div>
+        <div class="kpi" id="kpiTime">
+          <div class="k">Statutory Thaw Deadline</div>
+          <div class="v">1 Hour</div>
+          <div class="s">Online or toll-free phone (major 3)</div>
+        </div>
+      </div>
+
+      <div class="plan-box">
+        <div class="plan-head">Audit Verdict &amp; Immediate Next Step</div>
+        <div class="plan-row">
+          <div class="plan-day">VERDICT</div>
+          <div id="auditText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body" style="padding-top:0;">
+      <div class="actions">
+        <button class="btn primary" onclick="saveCardPng()">Save Card (PNG)</button>
+        <button class="btn" onclick="copyShareLink()">Copy Share Link</button>
+        <button class="btn" onclick="copyEmbedCode()">&lt;/&gt; Embed this tool</button>
+        <span class="toast" id="toast"></span>
+      </div>
+      <div class="foot-note">Educational planning tool based on 15 U.S.C. §1681c-1 and CFPB guidance. Always verify bureau requirements directly with your lender.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_RULES = {
+  mortgage: {
+    bureaus: "All 3 Major",
+    sub: "Equifax + Experian + TransUnion (Tri-Merge)",
+    window: "D-2 to D+10",
+    winSub: "Covers initial pull + pre-closing check",
+    leadDays: 2,
+    tailDays: 10,
+    note: "Ask your loan officer whether a second credit pull happens before closing."
+  },
+  auto: {
+    bureaus: "All 3 (Unless Confirmed)",
+    sub: "Dealerships route apps to multiple lenders",
+    window: "D-1 to D+3",
+    winSub: "4-day targeted dealer shopping window",
+    leadDays: 1,
+    tailDays: 3,
+    note: "Ask the finance desk which bureaus their partner lenders pull before lifting all 3."
+  },
+  card: {
+    bureaus: "1 Target Bureau",
+    sub: "Confirm issuer's primary bureau first",
+    window: "D-Day to D+1",
+    winSub: "Short 24–48 hour window",
+    leadDays: 0,
+    tailDays: 1,
+    note: "Federal electronic thaws must finish within 1 hour; most online portals lift faster."
+  },
+  rental: {
+    bureaus: "Ask Landlord First",
+    sub: "Tenant screening may bypass freeze rules",
+    window: "D-2 to D+3",
+    winSub: "Confirm screening agency before thawing",
+    leadDays: 2,
+    tailDays: 3,
+    note: "FCRA freeze rules have exceptions for tenant screening; verify which report is used."
+  },
+  bank: {
+    bureaus: "ChexSystems",
+    sub: "Deposit-account screening (not Equifax/TU)",
+    window: "D-3 to D+3",
+    winSub: "Specialty bureaus follow state timelines",
+    leadDays: 3,
+    tailDays: 3,
+    note: "ChexSystems is separate from the 3 major bureaus and may not follow the 1-hour rule."
+  }
+};
+
+function fmtDate(d) {
+  return d.toISOString().slice(0, 10);
+}
+function addDays(baseStr, delta) {
+  const d = new Date(baseStr + "T12:00:00");
+  d.setDate(d.getDate() + delta);
+  return fmtDate(d);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.getElementById('panel-thaw').classList.toggle('hidden', name !== 'thaw');
+  document.getElementById('panel-audit').classList.toggle('hidden', name !== 'audit');
+  notifyHeight();
+}
+
+function recalc() {
+  const app = document.getElementById('appType').value;
+  const ddayInput = document.getElementById('dday');
+  if (!ddayInput.value) {
+    const t = new Date();
+    t.setDate(t.getDate() + 10);
+    ddayInput.value = fmtDate(t);
+  }
+  const dday = ddayInput.value;
+  const rule = APP_RULES[app];
+
+  const eq = document.getElementById('bEq').checked;
+  const ex = document.getElementById('bEx').checked;
+  const tu = document.getElementById('bTu').checked;
+  const cx = document.getElementById('bCx').checked;
+  const in_ = document.getElementById('bIn').checked;
+
+  const majorFrozen = [eq, ex, tu].filter(Boolean).length;
+  const unfrozen = 3 - majorFrozen;
+
+  document.getElementById('vBureaus').textContent = rule.bureaus;
+  document.getElementById('sBureaus').textContent = rule.sub;
+  document.getElementById('vWindow').textContent = rule.window;
+  document.getElementById('sWindow').textContent = rule.winSub;
+
+  const gapEl = document.getElementById('kpiGap');
+  gapEl.className = 'kpi ' + (unfrozen === 0 ? 'ok' : unfrozen === 1 ? 'warn' : 'danger');
+  document.getElementById('vGap').textContent = `${unfrozen}/3 Exposed`;
+  document.getElementById('sGap').textContent = unfrozen === 0
+    ? 'All 3 major bureaus protected'
+    : 'Freezing 1–2 bureaus leaves gaps open';
+
+  const thawStart = addDays(dday, -rule.leadDays);
+  const thawEnd = addDays(dday, rule.tailDays);
+  const rows = [
+    { day: addDays(dday, -7), txt: `Ask lender/agency which exact bureau(s) they pull. ${rule.note}` },
+    { day: addDays(dday, -3), txt: `Test logins at frozen accounts (${[eq&&'Equifax',ex&&'Experian',tu&&'TransUnion',cx&&'ChexSystems',in_&&'Innovis'].filter(Boolean).join(', ') || 'None selected'}).` },
+    { day: thawStart, txt: `Schedule temporary thaw: ${thawStart} → ${thawEnd}. (TransUnion allows scheduling up to 15 days ahead.)` },
+    { day: dday, txt: `Submit application and ask processor to confirm report retrieval.` },
+    { day: thawEnd, txt: `Verify all thawed bureaus show Status: FROZEN again (never leave files open indefinitely).` }
+  ];
+  document.getElementById('timelineRows').innerHTML = rows.map(r =>
+    `<div class="plan-row"><div class="plan-day">${r.day}</div><div>${r.txt}</div></div>`
+  ).join('');
+
+  // Audit tab
+  const fee = Math.max(0, parseFloat(document.getElementById('lockFee').value) || 0);
+  const status = document.getElementById('lockStatus').value;
+  document.getElementById('vSave').textContent = `$${(fee * 12).toFixed(2)}/yr`;
+
+  const kpiLegal = document.getElementById('kpiLegal');
+  const auditText = document.getElementById('auditText');
+  if (status === 'three_freeze') {
+    kpiLegal.className = 'kpi ok';
+    document.getElementById('vLegal').textContent = 'Full Statutory';
+    document.getElementById('sLegal').textContent = 'Protected under 15 U.S.C. §1681c-1(i)';
+    auditText.textContent = 'You already have the strongest free baseline across all three major bureaus. Cancel any paid lock subscription unless you specifically want its alert features.';
+  } else if (status === 'one_freeze') {
+    kpiLegal.className = 'kpi warn';
+    document.getElementById('vLegal').textContent = 'Partial (1/3)';
+    document.getElementById('sLegal').textContent = '2 other major files remain open';
+    auditText.textContent = 'Freezing one bureau does not carry over to the other two. Place free statutory freezes at the remaining two nationwide bureaus today.';
+  } else {
+    kpiLegal.className = 'kpi danger';
+    document.getElementById('vLegal').textContent = 'Contract Only';
+    document.getElementById('sLegal').textContent = 'Paid locks are not statutory freezes';
+    auditText.textContent = 'Per the CFPB, paid credit locks are no more effective than free security freezes and may drop if you cancel. Set up free freezes at Equifax, Experian, and TransUnion first.';
+  }
+  notifyHeight();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 2600);
+}
+
+function copyShareLink() {
+  const p = new URLSearchParams({
+    app: document.getElementById('appType').value,
+    dday: document.getElementById('dday').value,
+    eq: document.getElementById('bEq').checked ? 1 : 0,
+    ex: document.getElementById('bEx').checked ? 1 : 0,
+    tu: document.getElementById('bTu').checked ? 1 : 0
+  });
+  const url = `${location.origin}${location.pathname}?${p.toString()}`;
+  navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => showToast('Ready to copy URL'));
+}
+
+function copyEmbedCode() {
+  const code = `<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/credit-freeze-thaw-planner/" style="width:100%;border:0;display:block;min-height:460px;" loading="lazy" title="Credit Freeze & Thaw D-Day Planner"></iframe>`;
+  navigator.clipboard.writeText(code).then(() => showToast('Embed code copied!')).catch(() => showToast('Embed code ready'));
+}
+
+function saveCardPng() {
+  const c = document.createElement('canvas');
+  c.width = 1200; c.height = 680;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 1200, 680);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(60, 60, 120, 6);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 42px sans-serif';
+  ctx.fillText('Credit Freeze & Thaw D-Day Summary', 60, 128);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '24px sans-serif';
+  ctx.fillText('15 U.S.C. §1681c-1 Free Statutory Baseline · CyberGuard & Digital Privacy Lab', 60, 172);
+
+  const cards = [
+    ['TARGET APPLICATION', document.getElementById('appType').selectedOptions[0].text],
+    ['THAW WINDOW', document.getElementById('vWindow').textContent + ' (' + document.getElementById('dday').value + ')'],
+    ['MAJOR BUREAU GAP', document.getElementById('vGap').textContent],
+    ['ANNUAL LOCK SAVINGS', document.getElementById('vSave').textContent]
+  ];
+  cards.forEach((item, i) => {
+    const x = 60 + (i % 2) * 555;
+    const y = 230 + Math.floor(i / 2) * 165;
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(x, y, 525, 135);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(item[0], x + 28, y + 44);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(item[1].slice(0, 32), x + 28, y + 95);
+  });
+  ctx.fillStyle = '#64748b';
+  ctx.font = '20px sans-serif';
+  ctx.fillText('cyberguardprivacylab.blogspot.com · Free Interactive Tool', 60, 625);
+
+  const a = document.createElement('a');
+  a.download = 'credit-freeze-thaw-plan.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+  showToast('PNG card saved!');
+}
+
+function contentHeight() {
+  const root = document.getElementById('widgetRoot');
+  const rect = root.getBoundingClientRect();
+  return Math.ceil(rect.bottom + 14);
+}
+function notifyHeight() {
+  try {
+    parent.postMessage({ type: 'calc-widget-resize', height: contentHeight(), path: location.pathname }, '*');
+  } catch (e) {}
+}
+
+// Init from query params
+(function init() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('app')) document.getElementById('appType').value = q.get('app');
+  if (q.get('dday')) document.getElementById('dday').value = q.get('dday');
+  if (q.has('eq')) document.getElementById('bEq').checked = q.get('eq') === '1';
+  if (q.has('ex')) document.getElementById('bEx').checked = q.get('ex') === '1';
+  if (q.has('tu')) document.getElementById('bTu').checked = q.get('tu') === '1';
+  recalc();
+  if (window.ResizeObserver) {
+    new ResizeObserver(notifyHeight).observe(document.getElementById('widgetRoot'));
+  }
+  window.addEventListener('load', notifyHeight);
+})();
+</script>
+</body>
+</html>
