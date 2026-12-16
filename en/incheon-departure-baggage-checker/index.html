@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incheon Airport Departure Baggage & Security Checker (2026)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Incheon Airport Departure Baggage & Security Checker",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "All",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/incheon-departure-baggage-checker/",
+  "description": "Check South Korea airport departure rules for cordless hair straighteners, power banks (Wh), hand warmers, kimchi, gochujang, and duty-free STEB liquids."
+}
+</script>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--navy:#0f2942;--teal:#0d9488;--teal-soft:#f0fdfa;--ok-bg:#ecfdf5;--ok-bd:#10b981;--ok-ink:#065f46;--warn-bg:#fffbeb;--warn-bd:#f59e0b;--warn-ink:#92400e;--bad-bg:#fef2f2;--bad-bd:#ef4444;--bad-ink:#991b1b;--r:12px}
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  .wrap{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  .hdr{background:linear-gradient(135deg,var(--navy),#1e3a5f);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .hdr h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .hdr .sub{font-size:12px;color:#cbd5e1;margin-top:2px}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+  .tabs{display:flex;border-bottom:1px solid var(--line);background:#f1f5f9}
+  .tab{flex:1;padding:10px 12px;border:0;background:transparent;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer;transition:.15s}
+  .tab.active{background:#fff;color:var(--navy);box-shadow:inset 0 -2px 0 var(--teal)}
+  .pane{padding:16px 18px}
+  .hidden{display:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:580px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-bottom:5px}
+  select,input{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  select:focus,input:focus{outline:2px solid rgba(13,148,136,.25);border-color:var(--teal)}
+  .res{margin-top:14px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);background:#f8fafc}
+  .res.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-ink)}
+  .res.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-ink)}
+  .res.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink)}
+  .verdict{font-size:16px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08)}
+  .note{font-size:13px;margin:6px 0 0;color:inherit}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .btn{padding:7px 12px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:var(--navy);font-size:12px;font-weight:600;cursor:pointer}
+  .btn:hover{background:#f1f5f9}
+  .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .embed-box{margin-top:10px;padding:10px;background:#0f172a;color:#e2e8f0;border-radius:8px;font-family:ui-monospace,monospace;font-size:11px;word-break:break-all;display:none}
+  .ftr{padding:10px 18px;background:#f8fafc;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .ftr a{color:var(--teal);font-weight:600;text-decoration:none}
+  .ftr a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hdr">
+    <div>
+      <h2>Incheon Airport Departure Baggage & Security Checker</h2>
+      <div class="sub">Cordless Hair Tools · Power Banks (Wh) · Kimchi &amp; STEB Liquids (2026 Rules)</div>
+    </div>
+    <span class="badge">ICN / GMP Ready</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('item',this)">1. Item &amp; Device Checker</button>
+    <button class="tab" onclick="switchTab('wh',this)">2. Power Bank Wh Calculator</button>
+  </div>
+
+  <div class="pane" id="pane-item">
+    <div class="grid">
+      <div>
+        <label for="cat">What are you packing?</label>
+        <select id="cat" onchange="updateSub()">
+          <option value="straightener">Cordless Hair Straightener / Curling Iron</option>
+          <option value="handwarmer">Rechargeable Hand Warmer</option>
+          <option value="powerbank">Portable Power Bank / Spare Lithium Battery</option>
+          <option value="kimchi">Kimchi, Gochujang, Doenjang, or Honey</option>
+          <option value="skincare">Skincare Liquids, Toner, or Sheet Masks</option>
+          <option value="dutyfree">Duty-Free Perfume or Liquor (STEB)</option>
+        </select>
+      </div>
+      <div id="sub-wrap">
+        <label for="sub" id="sub-label">Battery Design</label>
+        <select id="sub" onchange="evalItem()"></select>
+      </div>
+    </div>
+
+    <div class="res" id="item-res"></div>
+
+    <div class="actions">
+      <button class="btn pri" onclick="copyShare()">Copy Share Link</button>
+      <button class="btn" onclick="downloadCard()">Save Result Card (PNG)</button>
+      <button class="btn" onclick="toggleEmbed()">&lt;/&gt; Embed this tool</button>
+    </div>
+    <div class="embed-box" id="embed-box">&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/incheon-departure-baggage-checker/" style="width:100%;border:0;min-height:460px" loading="lazy"&gt;&lt;/iframe&gt;</div>
+  </div>
+
+  <div class="pane hidden" id="pane-wh">
+    <div class="grid">
+      <div>
+        <label for="mah">Battery Capacity (mAh)</label>
+        <input type="number" id="mah" value="20000" min="500" max="100000" step="500" oninput="evalWh()">
+      </div>
+      <div>
+        <label for="volt">Nominal Voltage (V) — usually 3.7V</label>
+        <input type="number" id="volt" value="3.7" min="1" max="24" step="0.1" oninput="evalWh()">
+      </div>
+      <div>
+        <label for="qty">Number of Power Banks Carried</label>
+        <input type="number" id="qty" value="1" min="1" max="10" step="1" oninput="evalWh()">
+      </div>
+      <div>
+        <label for="labelOk">Is Wh / mAh Label Readable?</label>
+        <select id="labelOk" onchange="evalWh()">
+          <option value="yes">Yes — clearly printed on body</option>
+          <option value="no">No — worn off / unmarked / swollen</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="res" id="wh-res"></div>
+  </div>
+
+  <div class="ftr">
+    <span>Reference aid only — confirm final approval with your operating airline.</span>
+    <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">More Korea Travel Tools &rarr;</a>
+  </div>
+</div>
+
+<script>
+const SUBS = {
+  straightener: {
+    label: "Battery Design & Cutoff",
+    opts: [
+      ["nonrem", "Built-in (non-removable) lithium battery"],
+      ["airplane", "Has flight/airplane-mode cutoff switch"],
+      ["removable", "Battery physically removable from device"]
+    ]
+  },
+  handwarmer: {
+    label: "Battery Design",
+    opts: [
+      ["nonrem", "Built-in rechargeable lithium battery"],
+      ["removable", "Removable battery pack"]
+    ]
+  },
+  powerbank: {
+    label: "Watt-Hour (Wh) Rating & Count",
+    opts: [
+      ["u100", "Up to 100 Wh (max 2 units total)"],
+      ["100_160", "100 Wh – 160 Wh (max 2 units total)"],
+      ["o160", "Over 160 Wh or unmarked/swollen"]
+    ]
+  },
+  kimchi: {
+    label: "Container Size",
+    opts: [
+      ["over100", "Over 100 mL / 3.4 fl oz jar or pouch"],
+      ["under100", "100 mL (3.4 fl oz) or smaller in 1L zip bag"]
+    ]
+  },
+  skincare: {
+    label: "Package Type & Size",
+    opts: [
+      ["over100", "Bottle/jar over 100 mL (3.4 fl oz)"],
+      ["masks", "Sheet-mask multipack (liquid essence)"],
+      ["under100", "100 mL (3.4 fl oz) or less in 1L bag"]
+    ]
+  },
+  dutyfree: {
+    label: "Flight Itinerary",
+    opts: [
+      ["direct", "Direct flight to destination (intact STEB + receipt)"],
+      ["connect", "Connecting flight with re-screening (US / EU / 3rd hub)"]
+    ]
+  }
+};
+
+function switchTab(id, btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane-item').classList.toggle('hidden', id!=='item');
+  document.getElementById('pane-wh').classList.toggle('hidden', id!=='wh');
+  postHeight();
+}
+
+function updateSub(){
+  const cat = document.getElementById('cat').value;
+  const cfg = SUBS[cat];
+  document.getElementById('sub-label').textContent = cfg.label;
+  const sel = document.getElementById('sub');
+  sel.innerHTML = cfg.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  evalItem();
+}
+
+let lastSummary = {title:"", cabin:"", checked:"", note:""};
+
+function evalItem(){
+  const cat = document.getElementById('cat').value;
+  const sub = document.getElementById('sub').value;
+  let cls="warn", title="", cabin="", checked="", note="";
+
+  if(cat==="straightener"){
+    if(sub==="nonrem"){
+      cls="bad"; title="PROHIBITED IN BOTH CABIN & CHECKED BAGS";
+      cabin="Carry-on: Prohibited"; checked="Checked: Prohibited";
+      note="Korean carriers and departure security ban cordless heating tools with non-removable lithium batteries. Leave it at home or use pre-security airport storage (cannot be air-shipped abroad).";
+    }else if(sub==="airplane"){
+      cls="warn"; title="AIRLINE PRE-APPROVAL REQUIRED (CABIN ONLY)";
+      cabin="Carry-on: Conditional"; checked="Checked: Prohibited";
+      note="Only accepted if your operating airline explicitly approves the model's physical battery-cutoff or flight-mode mechanism. Never pack in checked bags or overhead bins if restricted.";
+    }else{
+      cls="warn"; title="REMOVE BATTERY BEFORE PACKING";
+      cabin="Battery: Cabin Only"; checked="Body (no battery): Airline Rules";
+      note="Physically remove the lithium battery, insulate terminals against short circuits, and carry the battery in the cabin. Confirm body placement with your airline.";
+    }
+  }else if(cat==="handwarmer"){
+    if(sub==="nonrem"){
+      cls="bad"; title="HIGH RISK OF CONFISCATION (CABIN & CHECKED)";
+      cabin="Carry-on: Restricted/Banned"; checked="Checked: Prohibited";
+      note="Built-in lithium heating devices are flagged as fire hazards at ICN/GMP departure screening. Do not pack in checked luggage.";
+    }else{
+      cls="warn"; title="CABIN ONLY FOR REMOVED BATTERY";
+      cabin="Battery: Cabin (Insulated)"; checked="Body: Airline Rules";
+      note="Remove the battery, protect exposed terminals, and verify airline acceptance before security.";
+    }
+  }else if(cat==="powerbank"){
+    if(sub==="u100"){
+      cls="ok"; title="ALLOWED IN CABIN ONLY (MAX 2 UNITS)";
+      cabin="Carry-on: Allowed (≤2)"; checked="Checked: Strictly Prohibited";
+      note="Under MOLIT's 2026 rules, keep power banks in a protective pouch within reach (not in overhead bins) and do not charge or use them in-flight.";
+    }else if(sub==="100_160"){
+      cls="warn"; title="AIRLINE APPROVAL REQUIRED (CABIN ONLY)";
+      cabin="Carry-on: Approval Needed"; checked="Checked: Strictly Prohibited";
+      note="Requires airline check-in approval and counts toward the 2-unit per-person cap. Never place in checked baggage.";
+    }else{
+      cls="bad"; title="PROHIBITED ON PASSENGER AIRCRAFT";
+      cabin="Carry-on: Prohibited"; checked="Checked: Prohibited";
+      note="Batteries over 160 Wh, swollen packs, or units without readable Wh/mAh markings are refused at security.";
+    }
+  }else if(cat==="kimchi"){
+    if(sub==="over100"){
+      cls="warn"; title="CHECKED BAGGAGE ONLY";
+      cabin="Carry-on: Prohibited (>100 mL)"; checked="Checked: Allowed (Double-Sealed)";
+      note="Kimchi, gochujang, doenjang, and honey are treated as liquids/gels. Double-seal jars in leakproof bags inside checked luggage and check destination customs rules.";
+    }else{
+      cls="ok"; title="ALLOWED IN 1L CARRY-ON BAG";
+      cabin="Carry-on: Allowed (≤100 mL)"; checked="Checked: Allowed";
+      note="Container capacity must be 100 mL (3.4 fl oz) or less and fit inside your single 1-liter (1-quart) resealable bag.";
+    }
+  }else if(cat==="skincare"){
+    if(sub==="over100"){
+      cls="warn"; title="PACK IN CHECKED LUGGAGE";
+      cabin="Carry-on: Prohibited (>100 mL)"; checked="Checked: Allowed";
+      note="Full-size toners, serums, and cleansing gels over 100 mL (3.4 fl oz) must go in checked bags.";
+    }else if(sub==="masks"){
+      cls="warn"; title="CHECK PACK VOLUME — ESSENCE COUNTS AS LIQUID";
+      cabin="Carry-on: Subject to 100 mL/1L Rule"; checked="Checked: Recommended";
+      note="Sheet-mask multipacks contain liquid essence. Large bulk packs can exceed your 1-liter carry-on allowance; pack spares in checked luggage.";
+    }else{
+      cls="ok"; title="ALLOWED IN 1L CARRY-ON BAG";
+      cabin="Carry-on: Allowed (≤100 mL)"; checked="Checked: Allowed";
+      note="Keep containers ≤100 mL (3.4 fl oz) inside one transparent resealable 1L bag.";
+    }
+  }else if(cat==="dutyfree"){
+    if(sub==="direct"){
+      cls="ok"; title="ALLOWED IN SEALED STEB WITH RECEIPT";
+      cabin="Carry-on: Allowed (Unopened STEB)"; checked="Checked: N/A";
+      note="Keep the Tamper-Evident Bag completely sealed with the receipt visible inside until you reach your final destination.";
+    }else{
+      cls="warn"; title="TRANSFER CONFISCATION RISK — VERIFY ROUTE";
+      cabin="Carry-on: Transfer Screening Risk"; checked="Checked: Recheck if Possible";
+      note="Connecting airports (especially US, EU, or third-country hubs) may re-screen and confiscate >100 mL bottles if you cannot move them into checked luggage before security.";
+    }
+  }
+
+  lastSummary = {title, cabin, checked, note};
+  const box = document.getElementById('item-res');
+  box.className = "res " + cls;
+  box.innerHTML = `<div class="verdict">${title}</div>
+    <div class="pills"><span class="pill">${cabin}</span><span class="pill">${checked}</span></div>
+    <p class="note">${note}</p>`;
+  postHeight();
+}
+
+function evalWh(){
+  const mah = parseFloat(document.getElementById('mah').value)||0;
+  const volt = parseFloat(document.getElementById('volt').value)||3.7;
+  const qty = parseInt(document.getElementById('qty').value,10)||1;
+  const ok = document.getElementById('labelOk').value === "yes";
+  const wh = (mah * volt) / 1000;
+  const whStr = wh.toFixed(1);
+
+  let cls="ok", title="", note="";
+  if(!ok){
+    cls="bad";
+    title = `${whStr} Wh — REFUSED (Unreadable or Damaged)`;
+    note = "Security requires clearly legible capacity markings and a non-damaged casing. Do not pack in either bag.";
+  }else if(wh > 160){
+    cls="bad";
+    title = `${whStr} Wh — PROHIBITED (>160 Wh)`;
+    note = "Power banks above 160 Wh are banned from passenger aircraft (both carry-on and checked).";
+  }else if(qty > 2){
+    cls="bad";
+    title = `${whStr} Wh × ${qty} units — EXCEEDS 2-UNIT LIMIT`;
+    note = "South Korea's MOLIT rule (effective April 20, 2026) caps passengers at 2 power banks per person in the cabin.";
+  }else if(wh > 100){
+    cls="warn";
+    title = `${whStr} Wh — AIRLINE APPROVAL REQUIRED (Cabin Only)`;
+    note = `Within 100–160 Wh and the 2-unit limit (${qty} unit). Request airline check-in approval. Never place in checked baggage or overhead bins.`;
+  }else{
+    cls="ok";
+    title = `${whStr} Wh — ALLOWED IN CABIN ONLY (${qty}/2 units)`;
+    note = "Under 100 Wh and within the 2-unit Korean limit. Carry in a protective pouch within reach; in-flight charging/use and checked baggage are prohibited.";
+  }
+
+  const box = document.getElementById('wh-res');
+  box.className = "res " + cls;
+  box.innerHTML = `<div class="verdict">${title}</div>
+    <div class="pills"><span class="pill">Formula: (${mah} × ${volt}) / 1000 = ${whStr} Wh</span><span class="pill">Checked Bag: Prohibited</span></div>
+    <p class="note">${note}</p>`;
+  postHeight();
+}
+
+function copyShare(){
+  const cat = document.getElementById('cat').value;
+  const sub = document.getElementById('sub').value;
+  const url = `${location.origin}${location.pathname}?item=${cat}&sub=${sub}`;
+  navigator.clipboard?.writeText(url).then(()=>alert("Share link copied!")).catch(()=>prompt("Copy link:", url));
+}
+
+function toggleEmbed(){
+  const el = document.getElementById('embed-box');
+  el.style.display = el.style.display==="block" ? "none" : "block";
+  postHeight();
+}
+
+function downloadCard(){
+  const c = document.createElement('canvas');
+  c.width = 960; c.height = 500;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f2942'; ctx.fillRect(0,0,960,110);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('Incheon Airport Departure Baggage Verdict', 36, 54);
+  ctx.font = '18px sans-serif'; ctx.fillStyle = '#cbd5e1';
+  ctx.fillText('Korea Travel & Living Guide · 2026 Security & MOLIT Rules', 36, 86);
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0,110,960,390);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px sans-serif';
+  ctx.fillText(lastSummary.title, 36, 175);
+  ctx.fillStyle = '#0d9488'; ctx.font = 'bold 20px sans-serif';
+  ctx.fillText(lastSummary.cabin + '   |   ' + lastSummary.checked, 36, 225);
+  ctx.fillStyle = '#334155'; ctx.font = '18px sans-serif';
+  const words = lastSummary.note.split(' ');
+  let line = '', y = 285;
+  for(const w of words){
+    if((line+w).length > 78){ ctx.fillText(line, 36, y); y += 30; line = w + ' '; }
+    else line += w + ' ';
+  }
+  ctx.fillText(line, 36, y);
+  const a = document.createElement('a');
+  a.download = 'incheon-baggage-check.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+function postHeight(){
+  const h = document.documentElement.scrollHeight;
+  parent.postMessage({type:'calc-widget-resize', slug:'incheon-departure-baggage-checker', height:h}, '*');
+}
+
+(function init(){
+  const p = new URLSearchParams(location.search);
+  if(p.get('item') && SUBS[p.get('item')]) document.getElementById('cat').value = p.get('item');
+  updateSub();
+  if(p.get('sub')) { document.getElementById('sub').value = p.get('sub'); evalItem(); }
+  evalWh();
+  if(window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  window.addEventListener('load', postHeight);
+})();
+</script>
+</body>
+</html>
