@@ -1,12 +1,12 @@
 # 생활 계산기 · Interactive Calculators Library (calc-widgets)
 
-> 한국 제도·생활 계산기 9종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교를 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
-> Free, zero-signup interactive web tools: 9 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
+> 한국 제도·생활 계산기 10종과 영어권 생활 계산기 7종을 설치 없이 브라우저에서 쓰는 무료 웹도구 모음입니다. 한국어 계산기는 대출 상환방식 진단, 기초생활수급 선정기준, 자동차 재산 환산, 청년도약계좌 중도해지, 이직확인서 발급기한, 전동킥보드 범칙금·면허 처분, 요양병원 간병비 본인부담, 심평원 진료비 확인요청, 전기차 충전비·기름값 비교, 겨울 난방비 절감(외출모드 vs 1~2℃ 낮춤)을 다루고, 영어 계산기는 공항 교통·기후동행카드·AI 회의 녹음 동의·K뷰티·HSA·패스키 복구를 다룹니다. 모든 계산기는 공개된 법령·고시·공식 자료 수치로 계산하며, 각 도구는 상세 해설 글과 연결됩니다.
+> Free, zero-signup interactive web tools: 10 Korean public-benefit calculators and 7 English tools for travel, AI compliance, K-beauty, personal finance, and digital security.
 
 주소 기준: https://bsw800825-cloud.github.io/calc-widgets/  
 사이트맵: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
 
-## 한국어 생활 계산기 (9종)
+## 한국어 생활 계산기 (10종)
 
 ### 대출 상환방식 1:1 진단 퀴즈
 - 계산기: https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/
@@ -70,6 +70,13 @@
 - 공식 근거: 기후에너지환경부 공공 충전요금 2026.8.1. 개편(출력별 5단계 — 30kW 미만 295.0, 30~50kW 미만 307.2, 50~100kW 미만 325.6, 100~200kW 미만 348.4, 200kW 이상 393.1원/kWh), 한국전력 전기요금제(아파트·가정용), 오피넷 유가정보
 - 상세 해설 글: [완속 295원 vs 초급속 393.1원, 월 1,500km 전기차 연 172만 원 절약 (2026 충전요금·유류비 비교)](https://mobilitycarlab.tistory.com/entry/ev-charging-cost-vs-gasoline-2026)
 - 자주 확인하는 질문: 완속 295원은 언제부터 적용된 요금인가요?
+
+### 겨울 난방비 절감 계산기 (외출모드 vs 1~2℃ 낮춤)
+- 계산기: https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/
+- 기능: 현재 월 난방비·현재/목표 설정 온도·외출 패턴·단열 보강을 넣으면 1℃당 7% 절감 기준으로 예상 월 절감액, 변경 후 월 난방비, 겨울 4개월(12~3월) 누적 절감액, 추천 외출 설정(단기 2~3℃ 낮춤 유지 / 3일 이상 외출모드)이 나옵니다. 조건은 `?bill=180000&curT=22&tgtT=20&away=short&bubble=0&valve=0` 주소로 공유됩니다.
+- 공식 근거: 한국에너지공단 냉난방 효율개선 지원안내센터(1℃ 하향 시 약 7%, 적정 실내 20℃), 서울시 기후환경본부(1℃ 상승 시 15% 이상, 외출모드는 3일 이상·단기 외출은 2~3℃ 낮춤), 2026년 12월 서울 주택용 도시가스 22.5268원/MJ·기본요금 월 1,250원(부가세 10% 별도)
+- 상세 해설 글: [리프팁스랩 — 생활 계산기·절약 가이드](https://lifetipslab.tistory.com/)
+- 자주 확인하는 질문: 보일러 외출모드는 언제 눌러야 하나요?
 
 ## English Interactive Tools (`/en/`)
 
