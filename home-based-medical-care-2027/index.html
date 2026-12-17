@@ -386,8 +386,9 @@
   .yearbadge[hidden]{display:none !important}
   @media (max-width:560px){
     .seg4 span{font-size:11px;padding:6px 2px}
-    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:70px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:92px;font-size:9.5px;line-height:1.4}
     table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
   }
 </style>
 </head>
@@ -885,7 +886,7 @@
     /* 1회당 비용 내역 */
     var rows=[];
     rows.push(['재택의료기본료', won(BASE_FEE), '<span class="free">0%</span>', '<span class="free">0원</span>']);
-    rows.push(['의사 방문진료<br>('+vf.label+' · 월 '+nDoc+'회)', won(vf.p), pct(qq.doc), won(docMe)]);
+    rows.push(['의사 방문진료<br>('+vf.label+'·'+nDoc+'회)', won(vf.p), pct(qq.doc), won(docMe)]);
     rows.push(['추가 방문간호<br>(월 '+nNurse+'회)', won(nf), pct(qq.nurse), won(nurseMe)]);
     var tb='', i;
     for(i=0;i<rows.length;i++){
