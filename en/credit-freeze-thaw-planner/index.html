@@ -239,6 +239,32 @@
     font-size: 11px;
     color: var(--muted);
   }
+  .tail-banner {
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: #f1f5f9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .tail-banner strong { color: var(--navy); }
+  .tail-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tail-links a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #bae6fd;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .tail-links a:hover { background: var(--accent-soft); }
   .hidden { display: none; }
 </style>
 </head>
@@ -356,10 +382,18 @@
 
     <div class="body" style="padding-top:0;">
       <div class="actions">
-        <button class="btn primary" onclick="saveCardPng()">Save Card (PNG)</button>
+        <button class="btn primary" onclick="downloadIcs()">Add to Calendar (.ics)</button>
+        <button class="btn" onclick="saveCardPng()">Save Card (PNG)</button>
         <button class="btn" onclick="copyShareLink()">Copy Share Link</button>
         <button class="btn" onclick="copyEmbedCode()">&lt;/&gt; Embed this tool</button>
         <span class="toast" id="toast"></span>
+      </div>
+      <div class="tail-banner">
+        <div><strong>Next privacy check:</strong> Auditing work apps or exploring more free tools?</div>
+        <div class="tail-links">
+          <a href="https://cyberguardprivacylab.blogspot.com/2026/12/work-apps-on-your-personal-phone-in.html" target="_top" rel="noopener">BYOD / Work Phone Privacy Checker &rarr;</a>
+          <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_top" rel="noopener">All Free Tools &rarr;</a>
+        </div>
       </div>
       <div class="foot-note">Educational planning tool based on 15 U.S.C. §1681c-1 and CFPB guidance. Always verify bureau requirements directly with your lender.</div>
     </div>
@@ -508,6 +542,49 @@ function showToast(msg) {
   setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 2600);
 }
 
+function downloadIcs() {
+  const app = document.getElementById('appType').value;
+  const appLabel = document.getElementById('appType').selectedOptions[0].text;
+  const dday = document.getElementById('dday').value || fmtDate(new Date());
+  const rule = APP_RULES[app];
+  const thawStart = addDays(dday, -rule.leadDays);
+  const thawEnd = addDays(dday, rule.tailDays);
+  const sCompact = thawStart.replace(/-/g, '');
+  const eCompact = thawEnd.replace(/-/g, '');
+  const nextEnd = addDays(thawEnd, 1).replace(/-/g, '');
+  const nextStart = addDays(thawStart, 1).replace(/-/g, '');
+  const nowStamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//CyberGuard Privacy Lab//Credit Freeze Thaw Planner//EN',
+    'BEGIN:VEVENT',
+    `UID:thaw-start-${sCompact}-${app}@cyberguardprivacylab`,
+    `DTSTAMP:${nowStamp}`,
+    `DTSTART;VALUE=DATE:${sCompact}`,
+    `DTEND;VALUE=DATE:${nextStart}`,
+    `SUMMARY:Schedule Credit Freeze Temporary Thaw (${appLabel})`,
+    `DESCRIPTION:Lift freeze for ${rule.bureaus} (${rule.window}) ahead of ${dday} application. Set auto-refreeze for ${thawEnd}.`,
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    `UID:thaw-end-${eCompact}-${app}@cyberguardprivacylab`,
+    `DTSTAMP:${nowStamp}`,
+    `DTSTART;VALUE=DATE:${eCompact}`,
+    `DTEND;VALUE=DATE:${nextEnd}`,
+    `SUMMARY:Verify All Credit Bureaus Are FROZEN Again`,
+    `DESCRIPTION:Confirm Equifax, Experian, and TransUnion all show Status: FROZEN after ${appLabel}.`,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `credit-freeze-thaw-${dday}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast('.ics calendar saved!');
+}
+
 function copyShareLink() {
   const p = new URLSearchParams({
     app: document.getElementById('appType').value,
@@ -592,6 +669,7 @@ function notifyHeight() {
   if (window.ResizeObserver) {
     new ResizeObserver(notifyHeight).observe(document.getElementById('widgetRoot'));
   }
+  [50, 250, 800, 1500].forEach(ms => setTimeout(notifyHeight, ms));
   window.addEventListener('load', notifyHeight);
 })();
 </script>
