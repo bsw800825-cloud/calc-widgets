@@ -885,7 +885,7 @@
     /* 1회당 비용 내역 */
     var rows=[];
     rows.push(['재택의료기본료', won(BASE_FEE), '<span class="free">0%</span>', '<span class="free">0원</span>']);
-    rows.push(['의사 방문진료 Ⅰ<br>('+vf.label+' · 월 '+nDoc+'회)', won(vf.p), pct(qq.doc), won(docMe)]);
+    rows.push(['의사 방문진료<br>('+vf.label+' · 월 '+nDoc+'회)', won(vf.p), pct(qq.doc), won(docMe)]);
     rows.push(['추가 방문간호<br>(월 '+nNurse+'회)', won(nf), pct(qq.nurse), won(nurseMe)]);
     var tb='', i;
     for(i=0;i<rows.length;i++){
