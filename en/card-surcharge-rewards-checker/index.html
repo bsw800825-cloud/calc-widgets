@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Credit Card Surcharge vs. Rewards Break-Even &amp; State Rules Checker (2027)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Credit Card Surcharge vs. Rewards Break-Even & State Rules Checker",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --navy: #0f2744;
+    --accent: #2563eb;
+    --good-bg: #ecfdf5;
+    --good-ink: #065f46;
+    --bad-bg: #fef2f2;
+    --bad-ink: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-ink: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hdr {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 20px;
+  }
+  .hdr h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hdr p {
+    margin: 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: #f1f5f9;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 11px 12px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--navy);
+    border-bottom-color: var(--accent);
+  }
+  .panel { padding: 18px 20px; display: none; }
+  .panel.active { display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .verdict {
+    padding: 13px 15px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .verdict.bad { background: var(--bad-bg); color: var(--bad-ink); border: 1px solid #fecaca; }
+  .verdict.good { background: var(--good-bg); color: var(--good-ink); border: 1px solid #a7f3d0; }
+  .verdict.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fde68a; }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .kpi .k-val { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .mini-tbl th, .mini-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .mini-tbl th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  .mini-tbl td.num, .mini-tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pos { color: #047857; font-weight: 600; }
+  .neg { color: #b91c1c; font-weight: 600; }
+  .state-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+  }
+  .state-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    align-items: center;
+  }
+  .btn {
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: #1e3a5f; }
+  .status-msg { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .embed-drawer {
+    display: none;
+    padding: 12px 20px;
+    background: #f1f5f9;
+    border-top: 1px solid var(--line);
+  }
+  .embed-drawer.open { display: block; }
+  .embed-drawer textarea {
+    width: 100%;
+    height: 64px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    resize: none;
+  }
+  .tail-note {
+    padding: 10px 20px;
+    background: #eff6ff;
+    border-top: 1px solid #dbeafe;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tail-note a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+  .tail-note a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <h2>Credit Card Surcharge vs. Rewards Break-Even (2027)</h2>
+    <p>Check whether your card rewards beat a checkout surcharge — and verify debit &amp; state rules.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="calc">1. Break-Even Math</button>
+    <button class="tab-btn" data-tab="rules">2. Debit &amp; State Rules</button>
+  </div>
+
+  <div class="panel active" id="tab-calc">
+    <div class="grid">
+      <div class="field">
+        <label for="price">Original Purchase ($)</label>
+        <input type="number" id="price" value="1000" min="1" step="10">
+      </div>
+      <div class="field">
+        <label for="surcharge">Surcharge Rate (%)</label>
+        <input type="number" id="surcharge" value="3.0" min="0" max="10" step="0.1">
+      </div>
+      <div class="field">
+        <label for="reward">Card Rewards Rate (%)</label>
+        <input type="number" id="reward" value="2.0" min="0" max="15" step="0.1">
+      </div>
+    </div>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="earnOnFee" checked>
+      <span>Issuer pays rewards on the full final charge (including the surcharge)</span>
+    </label>
+
+    <div class="verdict bad" id="verdictBox"></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k-lbl">Surcharge Fee</div><div class="k-val" id="kpiFee">$30.00</div></div>
+      <div class="kpi"><div class="k-lbl">Rewards Earned</div><div class="k-val" id="kpiRew">$20.60</div></div>
+      <div class="kpi"><div class="k-lbl">Net Card vs. Cash</div><div class="k-val" id="kpiNet">-$9.40</div></div>
+      <div class="kpi"><div class="k-lbl">Break-Even Rate</div><div class="k-val" id="kpiBe">2.91%</div></div>
+    </div>
+
+    <table class="mini-tbl">
+      <thead>
+        <tr>
+          <th>Card Rate</th>
+          <th class="num">Rewards Earned</th>
+          <th class="num">Net vs. No-Fee</th>
+          <th class="num">Verdict</th>
+        </tr>
+      </thead>
+      <tbody id="compBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="tab-rules">
+    <div class="grid">
+      <div class="field">
+        <label for="cardType">Card Type at Checkout</label>
+        <select id="cardType">
+          <option value="credit">Credit Card</option>
+          <option value="debit">Debit or Prepaid Card (even if run as "Credit")</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stateSel">U.S. State</label>
+        <select id="stateSel">
+          <option value="OTHER">Other U.S. State (Network Rules Apply)</option>
+          <option value="CT">Connecticut</option>
+          <option value="MA">Massachusetts</option>
+          <option value="ME">Maine</option>
+          <option value="NY">New York</option>
+          <option value="NJ">New Jersey</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="MN">Minnesota</option>
+          <option value="OK">Oklahoma</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="verdict warn" id="ruleVerdict"></div>
+    <div class="state-box" id="ruleDetail"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="btnPng">Save Card (PNG)</button>
+    <button class="btn" id="btnShare">Copy Share Link</button>
+    <button class="btn" id="btnEmbed">&lt;/&gt; Embed</button>
+    <span class="status-msg" id="statusMsg"></span>
+  </div>
+
+  <div class="embed-drawer" id="embedDrawer">
+    <textarea readonly id="embedCode"></textarea>
+  </div>
+
+  <div class="tail-note">
+    <span>Traveling or paying abroad too?</span>
+    <a href="https://bsw800825-cloud.github.io/calc-widgets/en/dcc-fee-calculator/" target="_blank" rel="noopener">Check DCC vs. Foreign Transaction Fee Calculator &rarr;</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const priceEl = $('price'), surEl = $('surcharge'), rewEl = $('reward'), earnEl = $('earnOnFee');
+  const cardTypeEl = $('cardType'), stateEl = $('stateSel');
+  const statusEl = $('statusMsg');
+
+  const STATE_RULES = {
+    OTHER: {
+      badge: 'warn',
+      head: 'Allowed under network caps (unless restricted by local law)',
+      title: 'General U.S. Network Baseline (2027)',
+      body: 'Visa caps credit card surcharges at 3% or actual merchant acceptance cost (whichever is lower); Mastercard caps brand-level surcharges at 4% or actual cost. Merchants must disclose the fee before payment and show it on the receipt.'
+    },
+    CT: {
+      badge: 'bad',
+      head: 'Prohibited: Connecticut bans ordinary credit card surcharges',
+      title: 'Connecticut Surcharge Ban',
+      body: 'Connecticut law prohibits businesses from charging an extra fee for choosing one payment method over another. Properly disclosed cash discounts are permitted instead. Verify current status with the CT Dept. of Consumer Protection.'
+    },
+    MA: {
+      badge: 'bad',
+      head: 'Prohibited: Massachusetts M.G.L. ch. 140D § 28A bans surcharges',
+      title: 'Massachusetts Surcharge Ban',
+      body: 'Massachusetts prohibits sellers from imposing a surcharge for using a credit card instead of cash or check. Qualifying cash discounts must be clearly disclosed. Check current enacted statutes for any 2027 updates.'
+    },
+    ME: {
+      badge: 'bad',
+      head: 'Prohibited for ordinary retail (government fee exceptions apply)',
+      title: 'Maine Title 9-A § 8-509',
+      body: 'Maine prohibits sellers from surcharging credit or debit cards. Qualifying governmental entities may pass through disclosed processing costs for taxes, fines, or permits.'
+    },
+    NY: {
+      badge: 'warn',
+      head: 'Allowed only if total credit card price is clearly posted',
+      title: 'New York GBL § 518 Total-Price Display',
+      body: 'Merchants must clearly post the total credit card price (including the surcharge) or display cash and credit prices side by side. The surcharge cannot exceed the merchant’s actual card processing cost.'
+    },
+    NJ: {
+      badge: 'warn',
+      head: 'Capped at actual processing cost + advance disclosure',
+      title: 'New Jersey Cost-Cap & Disclosure Rule',
+      body: 'New Jersey prohibits credit card surcharges exceeding the seller’s actual processing cost and requires clear disclosure of the exact amount before the customer incurs the charge.'
+    },
+    CA: {
+      badge: 'warn',
+      head: 'SB 478 Price Transparency: unavoidable fees must be in listed price',
+      title: 'California SB 478 & SB 1524',
+      body: 'SB 478 is a hidden-fee transparency law. If a business accepts only credit cards, the fee is unavoidable and must be in the advertised price. Avoidable fees with a viable fee-free payment option are generally treated differently.'
+    },
+    CO: {
+      badge: 'warn',
+      head: 'Capped at 2% or actual merchant fee (C.R.S. § 5-2-212)',
+      title: 'Colorado 2% Statutory Cap',
+      body: 'Colorado limits surcharges to either 2% of the total transaction or the actual merchant discount fee, with matching disclosure language. Debit, cash, check, and gift card payments cannot be surcharged.'
+    },
+    MN: {
+      badge: 'warn',
+      head: 'Allowed up to 5% with strict oral + sign/checkout notice',
+      title: 'Minnesota Stat. § 325G.051',
+      body: 'Minnesota allows up to a 5% surcharge (subject to lower Visa/Mastercard caps) only if merchants give both oral notice and a conspicuous sign in person, or clear checkout notice online.'
+    },
+    OK: {
+      badge: 'warn',
+      head: 'Capped at 2% or actual cost (SB 677, eff. Nov 2025)',
+      title: 'Oklahoma Amended § 14A-2-211',
+      body: 'Oklahoma caps qualifying credit card surcharges at 2% or the seller’s actual processing cost (whichever is lower), with clear notice at store entry and point of sale.'
+    }
+  };
+
+  function fmt(n) {
+    const sign = n < 0 ? '-' : '';
+    return sign + '$' + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function calc() {
+    const P = Math.max(1, parseFloat(priceEl.value) || 0);
+    const S = Math.max(0, parseFloat(surEl.value) || 0) / 100;
+    const R = Math.max(0, parseFloat(rewEl.value) || 0) / 100;
+    const onFee = earnEl.checked;
+
+    const fee = P * S;
+    const finalCharge = P + fee;
+    const rewards = (onFee ? finalCharge : P) * R;
+    const net = rewards - fee;
+    const be = onFee ? (S / (1 + S)) * 100 : S * 100;
+
+    $('kpiFee').textContent = fmt(fee);
+    $('kpiRew').textContent = fmt(rewards);
+    $('kpiNet').textContent = (net > 0 ? '+' : '') + fmt(net);
+    $('kpiNet').style.color = net >= 0 ? '#047857' : '#b91c1c';
+    $('kpiBe').textContent = be.toFixed(2) + '%';
+
+    const vBox = $('verdictBox');
+    if (fee === 0) {
+      vBox.className = 'verdict good';
+      vBox.textContent = 'No surcharge: pay with your highest-earning rewards card.';
+    } else if (net > 0.005) {
+      vBox.className = 'verdict good';
+      vBox.textContent = `Card wins by ${fmt(net)} — your ${(R*100).toFixed(1)}% rewards beat the ${be.toFixed(2)}% break-even.`;
+    } else if (Math.abs(net) <= 0.005) {
+      vBox.className = 'verdict warn';
+      vBox.textContent = `Exact break-even (${be.toFixed(2)}%) — no-fee cash or debit is simpler unless you need card protections.`;
+    } else {
+      vBox.className = 'verdict bad';
+      vBox.textContent = `Card loses ${fmt(Math.abs(net))} — use no-fee cash, debit, or ACH unless unlocking a welcome bonus.`;
+    }
+
+    const rates = [1.5, 2.0, 3.0, 4.5];
+    $('compBody').innerHTML = rates.map(rt => {
+      const rr = (onFee ? finalCharge : P) * (rt / 100);
+      const nn = rr - fee;
+      const cls = nn >= 0 ? 'pos' : 'neg';
+      const lbl = nn > 0.005 ? 'Card Wins' : (Math.abs(nn) <= 0.005 ? 'Break-Even' : 'Use Cash/Debit');
+      return `<tr>
+        <td>${rt.toFixed(1)}% Rewards</td>
+        <td class="num">${fmt(rr)}</td>
+        <td class="num ${cls}">${nn > 0 ? '+' : ''}${fmt(nn)}</td>
+        <td class="num ${cls}">${lbl}</td>
+      </tr>`;
+    }).join('');
+    sendHeight();
+  }
+
+  function updateRules() {
+    const ct = cardTypeEl.value;
+    const st = stateEl.value;
+    const vEl = $('ruleVerdict');
+    const dEl = $('ruleDetail');
+
+    if (ct === 'debit') {
+      vEl.className = 'verdict bad';
+      vEl.textContent = 'PROHIBITED: Visa & Mastercard U.S. rules ban ordinary surcharges on debit & prepaid cards.';
+      dEl.innerHTML = '<h3>Running a Debit Card as "Credit" Does Not Allow a Surcharge</h3><p style="margin:0">Even if you select "Credit" and sign at the terminal, the underlying card is still a debit card. Keep your receipt and contact the merchant or card issuer if an ordinary credit card surcharge was added.</p>';
+    } else {
+      const info = STATE_RULES[st] || STATE_RULES.OTHER;
+      vEl.className = 'verdict ' + info.badge;
+      vEl.textContent = info.head;
+      dEl.innerHTML = `<h3>${info.title}</h3><p style="margin:0">${info.body}</p>`;
+    }
+    sendHeight();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('tab-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  [priceEl, surEl, rewEl, earnEl].forEach(el => el.addEventListener('input', calc));
+  [cardTypeEl, stateEl].forEach(el => el.addEventListener('change', updateRules));
+
+  $('btnShare').addEventListener('click', () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set('p', priceEl.value);
+    u.searchParams.set('s', surEl.value);
+    u.searchParams.set('r', rewEl.value);
+    u.searchParams.set('f', earnEl.checked ? '1' : '0');
+    navigator.clipboard.writeText(u.toString()).then(() => {
+      statusEl.textContent = 'Link copied!';
+      setTimeout(() => statusEl.textContent = '', 2000);
+    });
+  });
+
+  $('btnEmbed').addEventListener('click', () => {
+    const dr = $('embedDrawer');
+    dr.classList.toggle('open');
+    $('embedCode').value = `<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/card-surcharge-rewards-checker/" width="100%" height="560" style="border:0;display:block;" loading="lazy"></iframe>`;
+    sendHeight();
+  });
+
+  $('btnPng').addEventListener('click', () => {
+    const c = document.createElement('canvas');
+    c.width = 1200; c.height = 680;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0f2744'; ctx.fillRect(0, 0, 1200, 140);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('Card Surcharge vs. Rewards Break-Even (2027)', 50, 75);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '22px sans-serif';
+    ctx.fillText('Smart Wealth & Side Hustle Lab · smartwealthsidehustle.blogspot.com', 50, 114);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 140, 1200, 540);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(`Purchase: $${priceEl.value}   |   Surcharge: ${surEl.value}%   |   Rewards: ${rewEl.value}%`, 50, 220);
+    ctx.font = 'bold 40px sans-serif';
+    ctx.fillStyle = $('kpiNet').style.color || '#0f2744';
+    ctx.fillText(`Net Result: ${$('kpiNet').textContent}   (Break-Even: ${$('kpiBe').textContent})`, 50, 310);
+    ctx.fillStyle = '#334155'; ctx.font = '26px sans-serif';
+    ctx.fillText($('verdictBox').textContent, 50, 390);
+    ctx.fillStyle = '#64748b'; ctx.font = '20px sans-serif';
+    ctx.fillText('Educational estimate only. Debit & prepaid cards cannot be surcharged under Visa/Mastercard U.S. rules.', 50, 620);
+    const a = document.createElement('a');
+    a.download = 'card-surcharge-break-even-2027.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+  });
+
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.has('p')) priceEl.value = qp.get('p');
+  if (qp.has('s')) surEl.value = qp.get('s');
+  if (qp.has('r')) rewEl.value = qp.get('r');
+  if (qp.has('f')) earnEl.checked = qp.get('f') === '1';
+
+  function sendHeight() {
+    const h = document.getElementById('widgetRoot').getBoundingClientRect().height;
+    if (h > 100) {
+      window.parent.postMessage({
+        type: 'calc-widget-resize',
+        height: Math.ceil(h),
+        path: window.location.pathname
+      }, '*');
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.getElementById('widgetRoot'));
+  }
+  window.addEventListener('load', sendHeight);
+  [50, 250, 800, 1500].forEach(ms => setTimeout(sendHeight, ms));
+
+  calc();
+  updateRules();
+})();
+</script>
+</body>
+</html>
