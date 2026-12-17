@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BYOD &amp; MDM Privacy Checker: What Can Your Employer See? (2027)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BYOD & MDM Personal Phone Privacy Checker",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --navy: #0f2744;
+    --accent: #2563eb;
+    --good-bg: #ecfdf5;
+    --good-ink: #065f46;
+    --bad-bg: #fef2f2;
+    --bad-ink: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-ink: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hdr {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 20px;
+  }
+  .hdr h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .hdr p { margin: 0; font-size: 13px; color: #cbd5e1; }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    background: #f1f5f9;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 11px 12px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--navy);
+    border-bottom-color: var(--accent);
+  }
+  .panel { padding: 18px 20px; display: none; }
+  .panel.active { display: block; }
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .verdict {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .verdict.good { background: var(--good-bg); color: var(--good-ink); border: 1px solid #a7f3d0; }
+  .verdict.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fde68a; }
+  .verdict.bad { background: var(--bad-bg); color: var(--bad-ink); border: 1px solid #fecaca; }
+  .mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .mini-tbl th, .mini-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .mini-tbl th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  .priv-no { color: #047857; font-weight: 600; }
+  .priv-lim { color: #b45309; font-weight: 600; }
+  .priv-yes { color: #b91c1c; font-weight: 600; }
+  .guide-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+  .guide-card h3 { margin: 0 0 6px; font-size: 14.5px; color: var(--navy); }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    align-items: center;
+  }
+  .btn {
+    padding: 7px 12px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .status-msg { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .embed-drawer {
+    display: none;
+    padding: 12px 20px;
+    background: #f1f5f9;
+    border-top: 1px solid var(--line);
+  }
+  .embed-drawer.open { display: block; }
+  .embed-drawer textarea {
+    width: 100%;
+    height: 64px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    resize: none;
+  }
+  .tail-note {
+    padding: 10px 20px;
+    background: #eff6ff;
+    border-top: 1px solid #dbeafe;
+    font-size: 12.5px;
+    color: #1e3a8a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tail-note a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <h2>BYOD &amp; MDM Personal Phone Privacy Checker (2027)</h2>
+    <p>Check what your employer's IT team can see—and cannot see—based on how your phone is enrolled.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="audit">1. Visibility Audit</button>
+    <button class="tab-btn" data-tab="check">2. How to Check Your Phone</button>
+  </div>
+
+  <div class="panel active" id="tab-audit">
+    <div class="field">
+      <label for="modeSel">Select Your Enrollment Mode</label>
+      <select id="modeSel">
+        <option value="ios_user">iPhone / iPad — Account-Driven User Enrollment (Standard BYOD)</option>
+        <option value="android_wp">Android (12+) — Personal Work Profile (Briefcase Badge)</option>
+        <option value="mam_only">App Protection Only (MAM / No Device Enrollment)</option>
+        <option value="ios_device">iPhone / iPad — Profile-Based Device Enrollment</option>
+        <option value="fully_managed">Company-Owned / Fully Managed / Supervised Device</option>
+      </select>
+    </div>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="workNet">
+      <span>Phone is connected to office Wi-Fi or a full-device work VPN</span>
+    </label>
+
+    <div class="verdict good" id="verdictBox"></div>
+
+    <table class="mini-tbl">
+      <thead>
+        <tr>
+          <th>Data Category</th>
+          <th>IT Visibility / Control</th>
+        </tr>
+      </thead>
+      <tbody id="visBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="tab-check">
+    <div class="guide-card">
+      <h3>On iPhone or iPad (iOS / iPadOS)</h3>
+      <p style="margin:0">Open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong>. Under "Sign In to Work or School Account," you are in modern <strong>User Enrollment</strong>. If you see a downloaded "Management Profile" listing broad restrictions, ask IT if you are in legacy Device Enrollment.</p>
+    </div>
+    <div class="guide-card">
+      <h3>On Android (Android 12 or newer)</h3>
+      <p style="margin:0">Look for a <strong>Work</strong> tab in your app drawer and a small briefcase badge on Outlook or Teams. Check <strong>Settings &rarr; Passwords &amp; accounts</strong> (or Security &amp; privacy &rarr; More security settings &rarr; Device admin apps) to confirm only the Work Profile is managed.</p>
+    </div>
+    <div class="guide-card">
+      <h3>Leaving Your Job or Unenrolling</h3>
+      <p style="margin:0">Under standard BYOD (User Enrollment or Work Profile), removing the work account or work profile deletes <strong>only work apps and work data</strong>. Personal photos, messages, and personal apps remain untouched.</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="btnPng">Save Card (PNG)</button>
+    <button class="btn" id="btnShare">Copy Share Link</button>
+    <button class="btn" id="btnEmbed">&lt;/&gt; Embed</button>
+    <span class="status-msg" id="statusMsg"></span>
+  </div>
+
+  <div class="embed-drawer" id="embedDrawer">
+    <textarea readonly id="embedCode"></textarea>
+  </div>
+
+  <div class="tail-note">
+    <span>Securing personal logins too?</span>
+    <a href="https://bsw800825-cloud.github.io/calc-widgets/en/passkey-recovery-checker/" target="_blank" rel="noopener">Check Passkey Recovery Readiness &rarr;</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const modeEl = $('modeSel'), netEl = $('workNet'), statusEl = $('statusMsg');
+
+  const MODES = {
+    ios_user: {
+      badge: 'good',
+      verdict: 'Strong BYOD Boundary: IT sees only managed work apps & data, not personal content.',
+      rows: [
+        ['Personal photos, texts & call logs', 'Cannot view', 'priv-no'],
+        ['Personal apps & Safari history', 'Cannot view', 'priv-no'],
+        ['Serial number / UDID / IMEI', 'Cannot collect (uses enrollment ID)', 'priv-no'],
+        ['Device model & iOS version', 'Visible (compliance check)', 'priv-lim'],
+        ['Work apps & managed files', 'Visible & managed by IT', 'priv-lim'],
+        ['Remote wipe scope', 'Erases managed work data only', 'priv-no']
+      ]
+    },
+    android_wp: {
+      badge: 'good',
+      verdict: 'Strong BYOD Boundary: Work Profile isolates work apps; personal profile stays private.',
+      rows: [
+        ['Personal photos, texts & call logs', 'Cannot view', 'priv-no'],
+        ['Personal apps & personal browsing', 'Cannot view', 'priv-no'],
+        ['Serial number / IMEI (Android 12+)', 'Blocked on personal profile', 'priv-no'],
+        ['Device model & Android version', 'Visible (compliance check)', 'priv-lim'],
+        ['Work Profile apps & traffic', 'Visible & managed by IT', 'priv-lim'],
+        ['Remote wipe scope', 'Deletes Work Profile only', 'priv-no']
+      ]
+    },
+    mam_only: {
+      badge: 'good',
+      verdict: 'Minimal Access: App-level protection only (no device MDM profile installed).',
+      rows: [
+        ['Personal photos, texts & call logs', 'Cannot view', 'priv-no'],
+        ['Personal apps & browsing history', 'Cannot view', 'priv-no'],
+        ['Hardware identifiers (IMEI/Serial)', 'Not collected via MDM', 'priv-no'],
+        ['Work app copy/paste & PIN', 'Restricted inside managed apps', 'priv-lim'],
+        ['Work data wipe', 'Clears company data inside work apps only', 'priv-no']
+      ]
+    },
+    ios_device: {
+      badge: 'warn',
+      verdict: 'Caution: Profile-based Device Enrollment exposes full app list & serial number.',
+      rows: [
+        ['Personal photos, texts & call logs', 'Cannot read content directly', 'priv-no'],
+        ['Full list of installed personal apps', 'Visible to IT inventory', 'priv-yes'],
+        ['Serial number / hardware IDs', 'Visible to IT', 'priv-yes'],
+        ['Device-wide passcode & restrictions', 'Enforced across whole phone', 'priv-lim'],
+        ['Remote wipe scope', 'Can trigger full device wipe if misconfigured', 'priv-yes']
+      ]
+    },
+    fully_managed: {
+      badge: 'bad',
+      verdict: 'Company-Owned Mode: Treat this device as employer property, not a private phone.',
+      rows: [
+        ['Installed apps & device identifiers', 'Fully visible to IT', 'priv-yes'],
+        ['Device-wide VPN / proxy / logging', 'Can be enforced silently', 'priv-yes'],
+        ['Location & lost mode', 'IT can track or lock device', 'priv-yes'],
+        ['Personal data separation', 'Minimal or none unless explicitly configured', 'priv-yes'],
+        ['Remote wipe scope', 'Full factory wipe of entire device', 'priv-yes']
+      ]
+    }
+  };
+
+  function render() {
+    const m = MODES[modeEl.value] || MODES.ios_user;
+    const vBox = $('verdictBox');
+    vBox.className = 'verdict ' + m.badge;
+    vBox.textContent = m.verdict;
+
+    const netRow = netEl.checked
+      ? ['Network traffic metadata (domains/IPs)', 'Visible to office Wi-Fi / full VPN', 'priv-yes']
+      : ['Network traffic (cellular / home Wi-Fi)', 'Not visible to MDM (except per-app work VPN)', 'priv-no'];
+
+    const allRows = [...m.rows, netRow];
+    $('visBody').innerHTML = allRows.map(([cat, status, cls]) =>
+      `<tr><td>${cat}</td><td class="${cls}">${status}</td></tr>`
+    ).join('');
+    sendHeight();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('tab-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  modeEl.addEventListener('change', render);
+  netEl.addEventListener('change', render);
+
+  $('btnShare').addEventListener('click', () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set('m', modeEl.value);
+    u.searchParams.set('n', netEl.checked ? '1' : '0');
+    navigator.clipboard.writeText(u.toString()).then(() => {
+      statusEl.textContent = 'Link copied!';
+      setTimeout(() => statusEl.textContent = '', 2000);
+    });
+  });
+
+  $('btnEmbed').addEventListener('click', () => {
+    const dr = $('embedDrawer');
+    dr.classList.toggle('open');
+    $('embedCode').value = `<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/byod-mdm-privacy-checker/" width="100%" height="560" style="border:0;display:block;" loading="lazy"></iframe>`;
+    sendHeight();
+  });
+
+  $('btnPng').addEventListener('click', () => {
+    const c = document.createElement('canvas');
+    c.width = 1200; c.height = 680;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0f2744'; ctx.fillRect(0, 0, 1200, 140);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('BYOD & MDM Personal Phone Privacy Audit (2027)', 50, 75);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '22px sans-serif';
+    ctx.fillText('CyberGuard & Digital Privacy Lab · cyberguardprivacylab.blogspot.com', 50, 114);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 140, 1200, 540);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('Mode: ' + modeEl.options[modeEl.selectedIndex].text, 50, 215);
+    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 24px sans-serif';
+    ctx.fillText($('verdictBox').textContent, 50, 275);
+    ctx.fillStyle = '#64748b'; ctx.font = '20px sans-serif';
+    ctx.fillText('Educational summary based on Apple Platform Deployment & Android Enterprise documentation.', 50, 620);
+    const a = document.createElement('a');
+    a.download = 'byod-privacy-audit-2027.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+  });
+
+  const qp = new URLSearchParams(window.location.search);
+  if (qp.has('m') && MODES[qp.get('m')]) modeEl.value = qp.get('m');
+  if (qp.has('n')) netEl.checked = qp.get('n') === '1';
+
+  function sendHeight() {
+    const h = document.getElementById('widgetRoot').getBoundingClientRect().height;
+    if (h > 100) {
+      window.parent.postMessage({
+        type: 'calc-widget-resize',
+        height: Math.ceil(h),
+        path: window.location.pathname
+      }, '*');
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.getElementById('widgetRoot'));
+  }
+  window.addEventListener('load', sendHeight);
+  [50, 250, 800, 1500].forEach(ms => setTimeout(sendHeight, ms));
+
+  render();
+})();
+</script>
+</body>
+</html>
