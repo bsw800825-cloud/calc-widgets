@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incheon Airport 2 Large Suitcases Transit Planner</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Incheon Airport 2 Large Suitcases Transit Planner","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800;color:#0f172a}
+.badge{font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8;padding:4px 9px;border-radius:99px;border:1px solid #bfdbfe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700}
+.btn-p{background:#1d4ed8;color:#fff}
+.btn-s{background:#e2e8f0;color:#0f172a}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#1d4ed8;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>Incheon Airport (ICN) Heavy Luggage Transit Finder</h2>
+    <span class="badge">2+ Large Suitcases</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="bags">Total Large Suitcases (28-inch)</label>
+      <select id="bags" onchange="calc()">
+        <option value="2">2 Large Suitcases + Carry-on</option>
+        <option value="3">3–4 Large Suitcases (Group/Family)</option>
+      </select>
+    </div>
+    <div>
+      <label for="pax">Travelers</label>
+      <select id="pax" onchange="calc()">
+        <option value="1">1 Traveler (Solo)</option>
+        <option value="2">2 Travelers</option>
+        <option value="3">3–4 Travelers</option>
+      </select>
+    </div>
+    <div>
+      <label for="time">Arrival Time (KST)</label>
+      <select id="time" onchange="calc()">
+        <option value="day">Daytime (06:00 – 22:00)</option>
+        <option value="late">Late Night (22:30 – 05:00)</option>
+      </select>
+    </div>
+    <div>
+      <label for="dest">Seoul Destination</label>
+      <select id="dest" onchange="calc()">
+        <option value="myeong">Myeongdong / Hongdae / Seoul Stn</option>
+        <option value="gangnam">Gangnam / Jamsil / Seongsu</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <div class="acts">
+    <button class="btn-p" onclick="copyShare()">Copy Planner Link</button>
+  </div>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · AREX &amp; Airport Limousine Rules</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Korea Transit Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var bags=document.getElementById('bags').value;
+  var pax=parseInt(document.getElementById('pax').value,10);
+  var tm=document.getElementById('time').value;
+  var dest=document.getElementById('dest').value;
+  var box=document.getElementById('resBox');
+  var title='', msg='';
+  if(tm==='late'){
+    title='Best Option: Jumbo / Van Taxi (~₩75,000–₩95,000) or Night N-Bus';
+    msg='After 22:30, AREX Express and most regular Airport Limousines stop running. Standard Seoul sedans cannot fit '+bags+' large suitcases. Book a Kakao T Venti/Jumbo Van or take an N-Bus (₩17,000/person; max 2 checked bags per person).';
+  } else if(bags==='3' || (pax>=3 && bags==='2')){
+    title='Best Option: Private Van / Kakao T Venti (~₩80,000–₩100,000 total)';
+    msg='With '+bags+' large suitcases and '+pax+' travelers, Airport Limousine fares (₩17,000–₩18,000 x '+pax+') nearly equal a private van—and a van drops you right at your hotel lobby with zero stairs.';
+  } else if(dest==='gangnam'){
+    title='Best Option: Airport Limousine Bus (₩17,000–₩18,000 / person)';
+    msg='Subway transfers to Gangnam with 2 large 28-inch suitcases require long escalators and stairs. Take the direct Limousine Bus (6006, 6009, 6703): staff load both heavy suitcases into the under-bus bay.';
+  } else {
+    title='Best Option: AREX Express (₩11,000) or Airport Limousine (₩17,000)';
+    msg=(pax===1?'Solo with 2 large suitcases: Airport Limousine drops you at street level without subway stair transfers. AREX Express is cheaper (₩11,000) if your hotel is right at Seoul Station or Hongdae with elevator access.':'2 travelers with 2 large bags: AREX Express (₩22,000 total) is fastest to Hongdae/Seoul Stn; Airport Limousine (₩34,000 total) avoids all subway transfers.');
+  }
+  box.innerHTML='<div class="r-title">'+title+'</div><div class="r-desc">'+msg+'</div>';
+  postH();
+}
+function copyShare(){
+  navigator.clipboard&&navigator.clipboard.writeText(location.href);
+  alert('Planner link copied!');
+}
+function postH(){
+  var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);
+  parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/incheon-two-suitcases-transit-planner/'},'*');
+}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
