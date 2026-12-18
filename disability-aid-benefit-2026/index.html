@@ -542,9 +542,9 @@
 </div>
 
 <div class="standalone-only">
-  <a class="cta" href="../">
-    <b>생활 계산기 허브 — 다른 계산기 20종 보기 →</b>
-    <span>전동휠체어·보청기·수동휠체어·욕창예방방석 건강보험 급여 계산기. 기준액·고시금액·실구입가 3자 비교, 일반 90%·차상위·의료급여 100%, 사전승인·처방전·검수 절차까지 2026년 고시 제2026-56호 기준으로 정리했습니다.</span>
+  <a class="cta" href="https://caremedicallab.tistory.com/entry/disability-aid-health-insurance-benefit-guide-2026" target="_blank" rel="noopener">
+    <b>장애인 보조기기 건강보험 지원금, 90%라고 모두 돌려받는 것은 아니다: 보청기·전동휠체어 기준액과 신청 절차 →</b>
+    <span>기준액·고시금액·실구입가 3자 중 가장 낮은 지급기준금액과 일반 90%·차상위·의료급여 100% 부담 구조, 보청기 제품비·적합관리비 분리, 사전승인·처방전·검수 절차를 2026년 고시 제2026-56호 기준으로 정리한 해설 글</span>
   </a>
   <section class="faq">
     <h2>자주 묻는 질문</h2>
@@ -828,7 +828,7 @@
 (function(){
   var $=function(id){ return document.getElementById(id); };
   var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/';
-  var POST_URL='';
+  var POST_URL='https://caremedicallab.tistory.com/entry/disability-aid-health-insurance-benefit-guide-2026';
   var NAME='장애인 보조기기·보청기·전동휠체어 건강보험 급여 & 본인부담 계산기';
 
   /* 2026.3.25. 시행 보건복지부고시 제2026-56호 별표 5 기준액(만 원)·내구연한 */
@@ -1222,6 +1222,7 @@
     R.push(['참고','주의사항','보조기기 본인부담금은 건강보험 본인부담상한제 합산 제외 (처방·검수 진찰료는 요양급여 포함)']);
     R.push(['참고','근거','국민건강보험법 시행규칙 별표 7 · 보건복지부고시 제2026-56호(2026.3.25. 시행)']);
     if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
     return R;
   }
   function fmtWon(n){
@@ -1290,12 +1291,14 @@
   var toast=document.getElementById('embedToast');
   var m=(window.__cw||{});
   var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/';
+  var POST=m.POST||'https://caremedicallab.tistory.com/entry/disability-aid-health-insurance-benefit-guide-2026';
   var NAME=m.NAME||'장애인 보조기기·보청기·전동휠체어 건강보험 급여 & 본인부담 계산기';
+  var POSTTEXT='장애인 보조기기 건강보험 지원금, 90%라고 모두 돌려받는 것은 아니다: 보청기·전동휠체어 기준액과 신청 절차';
   var LABEL='<\/> Embed this tool', timer=null;
   function code(){
     var w=document.querySelector('.wrap');
     var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
-    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>';
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
   }
   function done(ok){
     btn.classList.add('done');
