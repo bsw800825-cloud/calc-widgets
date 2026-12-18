@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seoul Palace Closed-Day &amp; Changdeokgung Secret Garden D-6 Planner (2027)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Seoul Palace Closed-Day & Changdeokgung Secret Garden D-6 Planner",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/seoul-palace-closed-day-secret-garden-planner/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Check Gyeongbokgung (Tue) and Changdeokgung (Mon) closed days, compute exact D-6 10:00 AM KST Secret Garden ticket release dates with .ics calendar alerts, and verify Hanbok free-entry rules."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --line: #e2e8f0; --accent: #9f1239; --accent-soft: #ffe4e6;
+    --good: #15803d; --good-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+    --risk: #b91c1c; --risk-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: transparent; color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); }
+  .head { padding: 18px 20px 14px; background: linear-gradient(135deg, #1e293b 0%, #881337 100%); color: #fff; }
+  .head h1 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .head p { margin: 0; font-size: 12.5px; color: #f1f5f9; }
+  .tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+  .tab-btn { flex: 1; padding: 11px 10px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab-btn.active { color: var(--accent); background: #fff; border-bottom-color: var(--accent); }
+  .body { padding: 16px 20px 18px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; color: var(--ink); background: #fff; }
+  .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .p-card { padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); }
+  .p-card.open { background: var(--good-soft); border-color: #86efac; }
+  .p-card.closed { background: var(--risk-soft); border-color: #fca5a5; }
+  .p-card h3 { margin: 0 0 3px; font-size: 13.5px; }
+  .p-card p { margin: 0; font-size: 12px; }
+  .d6-box { padding: 12px 14px; border-radius: 10px; background: #fff1f2; border: 1px solid #fecdd3; margin-bottom: 12px; }
+  .d6-box h3 { margin: 0 0 4px; font-size: 14px; color: var(--accent); }
+  .d6-box p { margin: 0; font-size: 12.5px; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+  .note { font-size: 12px; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--accent); padding: 9px 12px; border-radius: 6px; margin-bottom: 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
+  .btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tail { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .tail a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .status-msg { font-size: 11.5px; color: var(--good); font-weight: 600; margin-left: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Seoul Palace Closed-Day &amp; Secret Garden D-6 Planner</h1>
+    <p>Check Mon/Tue closures, compute your exact 10:00 AM KST D-6 Huwon booking alert, and verify Hanbok free-entry limits</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="planner">1. Closed-Day &amp; D-6 Math</button>
+    <button class="tab-btn" data-tab="slots">2. English Slots &amp; Traps</button>
+  </div>
+  <div class="body">
+    <div id="panel-planner" class="panel active">
+      <div class="grid">
+        <div class="field">
+          <label for="visit-date">Planned Visit Date</label>
+          <input type="date" id="visit-date" value="2027-04-10">
+        </div>
+        <div class="field">
+          <label for="hanbok">Wearing Hanbok?</label>
+          <select id="hanbok">
+            <option value="no" selected>No (Standard Adult)</option>
+            <option value="yes">Yes (Free Palace Grounds Only)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="huwon">Visiting Secret Garden (Huwon)?</label>
+          <select id="huwon">
+            <option value="yes" selected>Yes (Requires Huwon Ticket)</option>
+            <option value="no">No (Palace Grounds Only)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-grid" id="palace-status"></div>
+      <div class="d6-box" id="d6-box"></div>
+
+      <table>
+        <thead>
+          <tr><th>Cost Item</th><th>Adult Rate</th><th>Your Status</th></tr>
+        </thead>
+        <tbody id="fee-table"></tbody>
+      </table>
+    </div>
+
+    <div id="panel-slots" class="panel">
+      <table>
+        <thead>
+          <tr><th>Season</th><th>English Guided Slots (Huwon)</th><th>On-Site Tickets</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mar – Nov</strong></td><td>10:30, 11:30, 14:30, 15:30</td><td>50 seats/slot from 09:00 KST</td></tr>
+          <tr><td><strong>Dec – Feb</strong></td><td>10:30, 11:30, 14:30 (no 15:30)</td><td>50 seats/slot from 09:00 KST</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>Hanbok &amp; Integrated Pass Trap:</strong> Wearing Hanbok, visiting on Culture Day (last Wednesday of the month), or holding the ₩6,000 Integrated Palace Pass covers <strong>palace grounds only</strong>—never the Secret Garden. You must still buy the ₩5,000 Huwon ticket.
+      </div>
+      <div class="note">
+        <strong>Holiday Shift Rule:</strong> If a palace's regular closed day (Mon for Changdeokgung, Tue for Gyeongbokgung) falls on a Korean public holiday, it opens on that holiday and closes on the next non-holiday weekday instead.
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-ics">Download D-6 .ics Alert</button>
+      <button class="btn" id="btn-share">Copy Share Link</button>
+      <button class="btn" id="btn-png">Save Summary PNG</button>
+      <button class="btn" id="btn-embed">Copy Embed Code</button>
+      <span class="status-msg" id="status-msg"></span>
+    </div>
+
+    <div class="tail">
+      <span>Related: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/seoul-climate-card-vs-tmoney-calculator/" target="_blank" rel="noopener">Seoul Climate Card vs. T-money</a></span>
+      <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Free Tools &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function sendHeight() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  [50, 250, 800, 1500].forEach(function(ms) { setTimeout(sendHeight, ms); });
+
+  var dateEl = document.getElementById('visit-date');
+  var hanbokEl = document.getElementById('hanbok');
+  var huwonEl = document.getElementById('huwon');
+  var msgEl = document.getElementById('status-msg');
+  var lastOpenDateStr = '';
+
+  function fmtDate(d) {
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' (' + days[d.getDay()] + ')';
+  }
+
+  function update() {
+    var parts = (dateEl.value || '2027-04-10').split('-');
+    var vDate = new Date(parseInt(parts[0],10), parseInt(parts[1],10) - 1, parseInt(parts[2],10));
+    var dow = vDate.getDay(); // 0 Sun, 1 Mon, 2 Tue
+    var cClosed = (dow === 1);
+    var gClosed = (dow === 2);
+
+    var pHtml = '';
+    pHtml += '<div class="p-card ' + (cClosed ? 'closed' : 'open') + '"><h3>' + (cClosed ? '🔴 Changdeokgung &amp; Huwon: CLOSED' : '🟢 Changdeokgung &amp; Huwon: OPEN') + '</h3><p>' + (cClosed ? 'Regular Monday closure (unless Mon is a Korean public holiday).' : 'Open for tours (Mon closed; verify holiday shift if Tue after a holiday Mon).') + '</p></div>';
+    pHtml += '<div class="p-card ' + (gClosed ? 'closed' : 'open') + '"><h3>' + (gClosed ? '🔴 Gyeongbokgung: CLOSED' : '🟢 Gyeongbokgung: OPEN') + '</h3><p>' + (gClosed ? 'Regular Tuesday closure (unless Tue is a Korean public holiday).' : 'Open (Wed–Sun allows pairing both palaces on the same day).') + '</p></div>';
+    document.getElementById('palace-status').innerHTML = pHtml;
+
+    var openDate = new Date(vDate.getTime());
+    openDate.setDate(openDate.getDate() - 6);
+    lastOpenDateStr = openDate.getFullYear() + String(openDate.getMonth() + 1).padStart(2, '0') + String(openDate.getDate()).padStart(2, '0');
+
+    var d6Html = '<h3>⏰ Secret Garden Online Release (50 Seats / Slot)</h3>';
+    if (cClosed) {
+      d6Html += '<p>Changdeokgung is normally <strong>closed on Mondays</strong>. Pick another day unless this Monday is a Korean public holiday.</p>';
+    } else {
+      d6Html += '<p>Opens at <strong>10:00 AM KST on ' + fmtDate(openDate) + '</strong> (exactly 6 days prior, not counting visit day). On-site 50 seats open 09:00 AM KST on visit day.</p>';
+    }
+    document.getElementById('d6-box').innerHTML = d6Html;
+
+    var hb = hanbokEl.value === 'yes';
+    var hw = huwonEl.value === 'yes';
+    var gCost = hb ? 0 : 3000;
+    var hCost = hw ? 5000 : 0;
+    var total = gCost + hCost;
+
+    document.getElementById('fee-table').innerHTML =
+      '<tr><td>Changdeokgung Palace Grounds</td><td>₩3,000</td><td>' + (hb ? '₩0 (Hanbok free)' : '₩3,000') + '</td></tr>' +
+      '<tr><td>Secret Garden (Huwon) Tour</td><td>₩5,000</td><td>' + (hw ? '₩5,000 (Never free w/ Hanbok)' : '₩0 (Skipped)') + '</td></tr>' +
+      '<tr><td><strong>Total Per Adult</strong></td><td><strong>₩8,000</strong></td><td><strong>₩' + total.toLocaleString('en-US') + '</strong></td></tr>';
+    sendHeight();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  [dateEl, hanbokEl, huwonEl].forEach(function(el) { el.addEventListener('change', update); });
+
+  function flash(m) { msgEl.textContent = m; setTimeout(function() { msgEl.textContent = ''; }, 2400); }
+
+  document.getElementById('btn-ics').addEventListener('click', function() {
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KoreaTravelLiving//Huwon//EN',
+      'BEGIN:VEVENT',
+      'DTSTART;TZID=Asia/Seoul:' + lastOpenDateStr + 'T095500',
+      'DTEND;TZID=Asia/Seoul:' + lastOpenDateStr + 'T101500',
+      'SUMMARY:Book Changdeokgung Secret Garden (10:00 AM KST Open)',
+      'DESCRIPTION:Online D-6 booking opens at 10:00 AM KST at ticket.uforus.co.kr for visit on ' + dateEl.value,
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    var blob = new Blob([ics], { type: 'text/calendar' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'secret-garden-d6-alert.ics';
+    a.click();
+    flash('.ics saved!');
+  });
+
+  document.getElementById('btn-share').addEventListener('click', function() {
+    var url = location.origin + location.pathname + '?d=' + dateEl.value;
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    flash('Link copied!');
+  });
+
+  document.getElementById('btn-embed').addEventListener('click', function() {
+    var code = '<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/seoul-palace-closed-day-secret-garden-planner/" style="width:100%;height:660px;border:0;" loading="lazy"></iframe>';
+    if (navigator.clipboard) navigator.clipboard.writeText(code);
+    flash('Embed code copied!');
+  });
+
+  document.getElementById('btn-png').addEventListener('click', function() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 760; canvas.height = 280;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 760, 280);
+    ctx.fillStyle = '#881337'; ctx.fillRect(0, 0, 760, 64);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('Seoul Palace & Secret Garden D-6 Plan', 24, 40);
+    ctx.fillStyle = '#0f172a'; ctx.font = '15px sans-serif';
+    ctx.fillText('Visit Date: ' + dateEl.value, 24, 102);
+    ctx.fillText(document.getElementById('d6-box').textContent.slice(0, 88), 24, 138);
+    var a = document.createElement('a');
+    a.download = 'seoul-palace-d6-plan.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    flash('PNG saved!');
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('d')) dateEl.value = params.get('d');
+  update();
+})();
+</script>
+</body>
+</html>
