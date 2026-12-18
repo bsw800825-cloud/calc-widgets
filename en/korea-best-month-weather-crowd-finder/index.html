@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Korea Best Month Weather &amp; Crowd Finder</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"South Korea Best Month Weather & Crowd Finder","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800}
+.badge{font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8;padding:4px 9px;border-radius:99px;border:1px solid #bfdbfe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#1d4ed8;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#1d4ed8;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>South Korea Best Month Weather &amp; Crowd Finder</h2>
+    <span class="badge">2026–2027 Seasons</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="goal">Top Travel Priority</label>
+      <select id="goal" onchange="calc()">
+        <option value="bloom">Cherry Blossoms &amp; Mild Walking</option>
+        <option value="foliage">Autumn Foliage &amp; Crisp Skies</option>
+        <option value="budget">Lowest Hotel Prices &amp; Fewer Crowds</option>
+        <option value="beach">Busan Beaches &amp; Summer Festivals</option>
+      </select>
+    </div>
+    <div>
+      <label for="temp">Weather Comfort</label>
+      <select id="temp" onchange="calc()">
+        <option value="mild">Mild (12°C–22°C / 54°F–72°F)</option>
+        <option value="cool">Cool/Cold OK (Below 10°C / 50°F)</option>
+        <option value="warm">Warm/Humid OK (25°C+ / 77°F+)</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyShare()">Copy Season Planner Link</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · KMA &amp; KTO Seasonal Data</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Korea Travel Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var g=document.getElementById('goal').value;
+  var t=document.getElementById('temp').value;
+  var title='', msg='';
+  if(g==='bloom'){
+    title='Best Window: Late March – Mid April (Peak Blossoms: Apr 1–10 in Seoul)';
+    msg='Busan/Jinhae bloom ~5–7 days earlier than Seoul. Expect 10°C–18°C, light jacket weather, and high hotel demand—book 3+ months early.';
+  } else if(g==='foliage'){
+    title='Best Window: Mid October – Early November (Peak Foliage: Oct 25–Nov 5)';
+    msg='Driest skies of the year (10°C–20°C). Avoid early-October Chuseok holiday travel spikes when KTX tickets sell out within minutes.';
+  } else if(g==='beach'){
+    title='Best Window: Late June or Early September (Avoid Mid-July Monsoon)';
+    msg='Mid-July to early August brings heavy monsoon rain and peak 33°C humidity. Early September keeps warm sea temps with half the crowds.';
+  } else {
+    title='Best Window: Late November or January–February (Save 25%–40% on Stays)';
+    msg='Winter (-6°C to 5°C) offers lowest hotel rates, zero palace crowds, and indoor café/shopping comfort—just avoid Lunar New Year (Seollal) travel days.';
+  }
+  if(t==='cool' && g!=='budget') msg+=' Tip: Late November gives crisp winter air without peak summer/spring surcharges.';
+  document.getElementById('resBox').innerHTML='<div class="r-title">'+title+'</div><div class="r-desc">'+msg+'</div>';
+  postH();
+}
+function copyShare(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/korea-best-month-weather-crowd-finder/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
