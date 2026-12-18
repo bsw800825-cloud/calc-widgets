@@ -523,7 +523,7 @@
 <div class="standalone-only">
   <a class="cta" href="https://caremedicallab.tistory.com/entry/%EB%8B%B9%EB%87%A8%EB%B3%91-%EC%86%8C%EB%AA%A8%EC%84%B1-%EC%9E%AC%EB%A3%8C%C2%B7%EC%97%B0%EC%86%8D%ED%98%88%EB%8B%B9%EC%B8%A1%EC%A0%95%EA%B8%B0-%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98-%EC%A7%80%EC%9B%90-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EC%8B%A0%EC%B2%AD-%EB%B0%A9%EB%B2%95" target="_blank" rel="noopener">
     <b>당뇨병 소모성 재료 90%·연속혈당센서 최대 90% 건강보험 지원 기준 (1형·2형·임신성) →</b>
-    <span>유형별 소모성 재료 기준금액(2,500·1,300·900·1,800원/일)과 센서 기준금액(10,000원/일), 2026-12-01 시행 고증도 기준 개편, 제품별 사용가능일수(7·10·14·15일), 환자 등록·처방·구입·청구 순서를 정리한 해설 글</span>
+    <span>유형별 소모성 재료 기준금액(2,500·1,300·900·1,800원/일)과 센서 기준금액(10,000원/일), 2026-12-01 시행 중증도 기준 개편, 제품별 사용가능일수(7·10·14·15일), 환자 등록·처방·구입·청구 순서를 정리한 해설 글</span>
   </a>
   <section class="faq">
     <h2>자주 묻는 질문</h2>
@@ -973,7 +973,7 @@
       matSupport:matSupport, matSupportTxt:fmt(matSupport), matSupportMonthly:matSupportMonthly, matSupportMonthlyTxt:fmt(matSupportMonthly),
       matPatientMonthly:matPatientMonthly, matPatientMonthlyTxt:fmt(matPatientMonthly),
       senEligible:senEligible, senRate:(senEligible?pct(senRate):'0%'),
-      senBasePerSensor:senBasePerSensor, senBasisPerSensor:senBasisPerSensor, senSupportPerSensor:senSupportPerSensor, senSupportPerSensorTxt:fmt(senSupportPerSensor),
+      senBasePerSensor:senBasePerSensor, senBasisPerSensor:senBasisPerSensor, senBasisPerSensorTxt:fmt(senBasisPerSensor), senSupportPerSensor:senSupportPerSensor, senSupportPerSensorTxt:fmt(senSupportPerSensor),
       senSupportMonthly:senSupportMonthly, senSupportMonthlyTxt:fmt(senSupportMonthly),
       senPatientMonthly:senPatientMonthly, senPatientMonthlyTxt:fmt(senPatientMonthly),
       monthlySupport:monthlySupport, monthlySupportTxt:fmt(monthlySupport),
@@ -1074,7 +1074,7 @@
     R.push(['결과','소모성 재료 월 30일 지원액', c.matSupportMonthlyTxt+'원']);
     R.push(['결과','센서 1일 기준금액', (c.senEligible?'10,000원/일':'미지원')]);
     R.push(['결과','센서 지원율', c.senRate]);
-    if(c.senEligible) R.push(['결과','센서 제품 1개 지급기준·지원액', fmt(c.senBasisPerSensor)+'원 / '+c.senSupportPerSensorTxt+'원']);
+    if(c.senEligible) R.push(['결과','센서 제품 1개 지급기준·지원액', c.senBasisPerSensorTxt+'원 / '+c.senSupportPerSensorTxt+'원']);
     R.push(['결과','센서 월 30일 지원액', c.senSupportMonthlyTxt+'원']);
     R.push(['결과','월 30일 지원액 합계', c.monthlySupportTxt+'원']);
     R.push(['결과','월 30일 본인부담 추정', c.monthlyPatientTxt+'원']);
