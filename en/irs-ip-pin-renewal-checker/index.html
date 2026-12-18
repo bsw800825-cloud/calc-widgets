@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRS IP PIN 2027 Renewal &amp; Risk Checker</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"IRS IP PIN 2027 Renewal & Risk Checker","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800;color:#0f172a}
+.badge{font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;padding:4px 9px;border-radius:99px;border:1px solid #a7f3d0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px}
+.res.high{background:#fef2f2;border-color:#fca5a5}
+.res.med{background:#fffbeb;border-color:#fcd34d}
+.res.ok{background:#ecfdf5;border-color:#6ee7b7}
+.r-title{font-size:15px;font-weight:800;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700}
+.btn-p{background:#0f172a;color:#fff}
+.btn-s{background:#e2e8f0;color:#0f172a}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#047857;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>IRS IP PIN 2027 Renewal &amp; Tax-ID Risk Checker</h2>
+    <span class="badge">IRS 2026–2027 Rules</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="status">How did you get your IP PIN?</label>
+      <select id="status" onchange="calc()">
+        <option value="vol">Voluntary Opt-In (IRS Online Account)</option>
+        <option value="victim">Confirmed Tax Identity Theft Victim (CP01A)</option>
+        <option value="none">I do NOT have an IP PIN yet</option>
+      </select>
+    </div>
+    <div>
+      <label for="file">How do you plan to file?</label>
+      <select id="file" onchange="calc()">
+        <option value="efile">E-file (TurboTax / FreeTaxUSA / CPA)</option>
+        <option value="paper">Paper return by mail</option>
+      </select>
+    </div>
+    <div>
+      <label for="joint">Filing status</label>
+      <select id="joint" onchange="calc()">
+        <option value="single">Single / Head of Household</option>
+        <option value="mfj">Married Filing Jointly (2 spouses)</option>
+      </select>
+    </div>
+    <div>
+      <label for="lost">Did you lose your CP01A letter?</label>
+      <select id="lost" onchange="calc()">
+        <option value="no">No — I have access to IRS.gov account</option>
+        <option value="yes">Yes — lost letter &amp; locked out of IRS.gov</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <div class="acts">
+    <button class="btn-p" onclick="dlIcs()">Download Jan 2027 IP PIN Reminder (.ics)</button>
+    <button class="btn-s" onclick="copyShare()">Copy Result Link</button>
+  </div>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · IRS.gov IP PIN Portal</span>
+    <span>Next: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Free Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var st=document.getElementById('status').value;
+  var fl=document.getElementById('file').value;
+  var jn=document.getElementById('joint').value;
+  var ls=document.getElementById('lost').value;
+  var box=document.getElementById('resBox');
+  var cls='ok', title='', msg='';
+  if(st==='none'){
+    cls='med';
+    title='Action Needed: Enroll Before Mid-November or Starting Mid-January';
+    msg='You do not have an IP PIN yet. You can enroll in minutes via your IRS Online Account (ID.me verified). ';
+    if(jn==='mfj') msg+='For Married Filing Jointly, BOTH spouses need their own separate 6-digit IP PIN if both want protection.';
+  } else if(ls==='yes'){
+    cls='high';
+    title='High Delay Risk: Retrieve Your 6-Digit IP PIN Before Filing';
+    msg='Every year your old IP PIN expires on Dec 31 and a new 6-digit PIN is issued in January. '+
+        (fl==='efile'?'E-filing without the exact new PIN causes an automatic IRS rejection. ':'Paper returns without the IP PIN trigger a 12–16 week manual review delay. ')+
+        'Call the IRS IP PIN line (800-908-4490) or book an IRS Taxpayer Assistance Center appointment.';
+  } else {
+    cls='ok';
+    title='Ready: Expect Your New 6-Digit PIN in Early January 2027';
+    msg=(st==='victim'?'As a confirmed victim, your IP PIN renews automatically every January (CP01A notice + IRS Online Account). ':'Voluntary IP PINs expire every Dec 31 and renew automatically in early January inside your IRS Online Account. ')+
+        (jn==='mfj'?'Remember to enter BOTH spouses\' separate IP PINs on your joint return.':'Keep your 6-digit PIN confidential and never share it outside your tax software or CPA.');
+  }
+  box.className='res '+cls;
+  box.innerHTML='<div class="r-title">'+title+'</div><div class="r-desc">'+msg+'</div>';
+  postH();
+}
+function dlIcs(){
+  var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270112\r\nDTEND;VALUE=DATE:20270113\r\nSUMMARY:Check New 2027 IRS IP PIN (IRS.gov)\r\nDESCRIPTION:Log into IRS Online Account or check mail for CP01A 6-digit IP PIN before filing 2026 taxes.\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='irs-ip-pin-2027-reminder.ics';
+  a.click();
+}
+function copyShare(){
+  navigator.clipboard&&navigator.clipboard.writeText(location.href);
+  alert('Widget link copied!');
+}
+function postH(){
+  var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);
+  parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/irs-ip-pin-renewal-checker/'},'*');
+}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
