@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Product MoR &amp; Platform Fee Net Payout Calculator (2027)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Digital Product MoR & Platform Fee Net Payout Calculator",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/digital-product-mor-fee-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Compare real net creator payouts across Gumroad, Payhip, Lemon Squeezy / Paddle (MoR), and Stripe Direct + Stripe Tax including international card and VAT/sales tax impact."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --line: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
+    --warn: #b45309; --warn-soft: #fef3c7; --good: #15803d; --good-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: transparent; color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); }
+  .head { padding: 18px 20px 14px; background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff; }
+  .head h1 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .head p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+  .tab-btn { flex: 1; padding: 11px 10px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab-btn.active { color: var(--accent); background: #fff; border-bottom-color: var(--accent); }
+  .body { padding: 16px 20px 18px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; color: var(--ink); background: #fff; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chip { padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .summary-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi { padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--line); }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kpi .k-val { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .kpi.best { background: var(--good-soft); border-color: #86efac; }
+  .kpi.best .k-val { color: var(--good); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 10px; }
+  th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
+  .b-mor { background: var(--accent-soft); color: var(--accent); }
+  .b-diy { background: var(--warn-soft); color: var(--warn); }
+  .note { font-size: 12px; color: var(--muted); background: #f8fafc; border-left: 3px solid var(--accent); padding: 9px 12px; border-radius: 6px; margin-bottom: 12px; }
+  .risk-card { padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: #f8fafc; margin-bottom: 10px; }
+  .risk-card h3 { margin: 0 0 4px; font-size: 13.5px; }
+  .risk-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
+  .btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tail { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .tail a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .status-msg { font-size: 11.5px; color: var(--good); font-weight: 600; margin-left: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="capture-root">
+  <div class="head">
+    <h1>Digital Product MoR &amp; Platform Fee Calculator</h1>
+    <p>Compare net creator payout, processing drag, and VAT/sales tax compliance across 4 checkout paths (2027 planning rates)</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="payout">1. Payout &amp; Break-Even</button>
+    <button class="tab-btn" data-tab="compliance">2. MoR vs. DIY Tax Risk</button>
+  </div>
+  <div class="body">
+    <div id="panel-payout" class="panel active">
+      <div class="presets">
+        <button class="chip" data-price="9">$9 Guide</button>
+        <button class="chip active" data-price="29">$29 Template</button>
+        <button class="chip" data-price="99">$99 Bundle</button>
+        <button class="chip" data-price="199">$199 Course</button>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="price">Product Price ($ USD)</label>
+          <input type="number" id="price" value="29" min="1" max="5000" step="1">
+        </div>
+        <div class="field">
+          <label for="sales">Monthly Sales (Units)</label>
+          <input type="number" id="sales" value="50" min="1" max="5000" step="1">
+        </div>
+        <div class="field">
+          <label for="intl">Non-US / Intl Card Share</label>
+          <select id="intl">
+            <option value="0">0% (US Cards Only)</option>
+            <option value="0.35" selected>35% Global Mix (Typical)</option>
+            <option value="0.7">70% Heavy EU/Global</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gumroad-src">Gumroad Traffic Source</label>
+          <select id="gumroad-src">
+            <option value="direct" selected>Direct Profile Link (10% + $0.50)</option>
+            <option value="discover">Gumroad Discover (30% Flat)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="kpi best">
+          <div class="k-lbl">Highest Net / Sale</div>
+          <div class="k-val" id="kpi-best-name">Stripe Direct</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Monthly Gross Revenue</div>
+          <div class="k-val" id="kpi-gross">$1,450</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Payhip Plus ($29/mo) Break-Even</div>
+          <div class="k-val" id="kpi-payhip-be">$967/mo</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Model</th>
+            <th class="num">Fee / Sale</th>
+            <th class="num">Net / Sale</th>
+            <th class="num">Monthly Net</th>
+          </tr>
+        </thead>
+        <tbody id="fee-rows"></tbody>
+      </table>
+
+      <div class="note" id="payout-note"></div>
+    </div>
+
+    <div id="panel-compliance" class="panel">
+      <div class="grid">
+        <div class="field">
+          <label for="eu-sales">Selling to EU / UK Buyers?</label>
+          <select id="eu-sales">
+            <option value="yes" selected>Yes (Global Digital Downloads)</option>
+            <option value="no">US Buyers Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="us-states">Annual US Revenue</label>
+          <select id="us-states">
+            <option value="under">Under $50,000/yr</option>
+            <option value="mid" selected>$50,000 – $150,000/yr</option>
+            <option value="high">$150,000+/yr</option>
+          </select>
+        </div>
+      </div>
+      <div id="risk-output"></div>
+      <div class="note">
+        <strong>Key 2027 Rule:</strong> Under a Merchant of Record (Gumroad, Lemon Squeezy, Paddle), the platform is the legal seller for VAT/sales tax—it collects, files, and remits tax on top of your price. Under DIY Stripe, <em>you</em> remain legally responsible for state economic nexus and foreign digital VAT registrations.
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-share">Copy Share Link</button>
+      <button class="btn" id="btn-png">Save Summary PNG</button>
+      <button class="btn" id="btn-embed">Copy Embed Code</button>
+      <span class="status-msg" id="status-msg"></span>
+    </div>
+
+    <div class="tail">
+      <span>Related: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/card-surcharge-rewards-checker/" target="_blank" rel="noopener">3% Card Surcharge Break-Even</a></span>
+      <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Free Tools &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function sendHeight() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  [50, 250, 800, 1500].forEach(function(ms) { setTimeout(sendHeight, ms); });
+
+  var priceEl = document.getElementById('price');
+  var salesEl = document.getElementById('sales');
+  var intlEl = document.getElementById('intl');
+  var gumroadEl = document.getElementById('gumroad-src');
+  var statusEl = document.getElementById('status-msg');
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+  function fmtInt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function calc() {
+    var P = Math.max(1, parseFloat(priceEl.value) || 29);
+    var U = Math.max(1, parseInt(salesEl.value, 10) || 50);
+    var intl = parseFloat(intlEl.value) || 0;
+    var gSrc = gumroadEl.value;
+    var gross = P * U;
+
+    var procPct = 0.029 + (intl * 0.015);
+    var procFix = 0.30;
+
+    var gFee = (gSrc === 'discover') ? (P * 0.30) : (P * 0.10 + 0.50 + P * procPct + procFix);
+    var phFreeFee = P * 0.05 + P * procPct + procFix;
+    var phPlusFee = P * 0.02 + P * procPct + procFix; // + $29/mo fixed
+    var lsFee = P * 0.05 + 0.50; // Paddle standard 5% + $0.50 MoR base
+    var stripeFee = P * (procPct + 0.005) + procFix; // +0.5% Stripe Tax
+
+    var rows = [
+      { name: 'Gumroad (' + (gSrc === 'discover' ? 'Discover' : 'Direct') + ')', tag: 'MoR', cls: 'b-mor', fee: gFee, fixedMo: 0 },
+      { name: 'Paddle Checkout', tag: 'MoR', cls: 'b-mor', fee: lsFee, fixedMo: 0 },
+      { name: 'Payhip Free (5%)', tag: 'Hybrid', cls: 'b-diy', fee: phFreeFee, fixedMo: 0 },
+      { name: 'Payhip Plus ($29/mo + 2%)', tag: 'Hybrid', cls: 'b-diy', fee: phPlusFee, fixedMo: 29 },
+      { name: 'Stripe Direct + Tax', tag: 'DIY', cls: 'b-diy', fee: stripeFee, fixedMo: 0 }
+    ];
+
+    var best = rows[0];
+    var bestMoNet = -1e9;
+    var html = '';
+    rows.forEach(function(r) {
+      var netSale = Math.max(0, P - r.fee);
+      var moNet = netSale * U - r.fixedMo;
+      if (moNet > bestMoNet) { bestMoNet = moNet; best = r; }
+      var effPct = ((P - netSale) / P) * 100;
+      html += '<tr>' +
+        '<td><strong>' + r.name + '</strong></td>' +
+        '<td><span class="badge ' + r.cls + '">' + r.tag + '</span></td>' +
+        '<td class="num">' + fmt(r.fee) + ' (' + effPct.toFixed(1) + '%)</td>' +
+        '<td class="num"><strong>' + fmt(netSale) + '</strong></td>' +
+        '<td class="num">' + fmtInt(moNet) + '</td>' +
+      '</tr>';
+    });
+
+    document.getElementById('fee-rows').innerHTML = html;
+    document.getElementById('kpi-best-name').textContent = best.name.split(' (')[0];
+    document.getElementById('kpi-gross').textContent = fmtInt(gross);
+    document.getElementById('kpi-payhip-be').textContent = '$967/mo';
+
+    var gNet = (P - gFee) * U;
+    var lsNet = (P - lsFee) * U;
+    var diffMoR = lsNet - gNet;
+    document.getElementById('payout-note').innerHTML =
+      '<strong>MoR Comparison:</strong> On ' + U + ' sales at ' + fmt(P) + ', Paddle Checkout (5% + $0.50) nets <strong>' +
+      fmtInt(diffMoR) + '/mo more</strong> than Gumroad Direct while acting as full Merchant of Record for global VAT &amp; US sales tax. <em>(Note: Lemon Squeezy winds down March 31, 2027.)</em>';
+    sendHeight();
+  }
+
+  function calcRisk() {
+    var eu = document.getElementById('eu-sales').value;
+    var us = document.getElementById('us-states').value;
+    var out = '';
+    if (eu === 'yes') {
+      out += '<div class="risk-card"><h3>🇪🇺 EU &amp; UK Digital VAT: Zero-Threshold Rule</h3><p>For non-EU sellers, EU/UK digital VAT applies from your <strong>very first €1 / £1 sale</strong> to consumers. Using Stripe Direct means registering for EU VAT OSS or UK VAT yourself, whereas an MoR (Gumroad, Lemon Squeezy, Paddle) absorbs this legally.</p></div>';
+    } else {
+      out += '<div class="risk-card"><h3>🇺🇸 US-Only Sales: State Economic Nexus</h3><p>Most US states trigger sales tax nexus at <strong>$100,000 in gross sales</strong> (and several still use a 200-transaction count). Digital products are taxable in 30+ US states.</p></div>';
+    }
+    if (us === 'under') {
+      out += '<div class="risk-card"><h3>💡 Recommended Path: Low-Volume Creator</h3><p>If you sell globally under $50K/yr, a 5%+$0.50 MoR (Lemon Squeezy / Paddle) or Payhip EU VAT handling avoids multi-jurisdiction tax registration headaches for pennies per sale.</p></div>';
+    } else {
+      out += '<div class="risk-card"><h3>📊 Scaling Creator ($50K+ / yr)</h3><p>At higher US volume, compare the 2%–5% MoR fee spread against your CPA/tax-filing cost. Many creators keep an MoR for EU/UK buyers or switch to Payhip Plus ($29/mo) + Stripe Tax once volume clears $1,000/mo.</p></div>';
+    }
+    document.getElementById('risk-output').innerHTML = out;
+    sendHeight();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  document.querySelectorAll('.chip').forEach(function(c) {
+    c.addEventListener('click', function() {
+      document.querySelectorAll('.chip').forEach(function(x) { x.classList.remove('active'); });
+      c.classList.add('active');
+      priceEl.value = c.dataset.price;
+      calc();
+    });
+  });
+
+  [priceEl, salesEl, intlEl, gumroadEl].forEach(function(el) { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  ['eu-sales', 'us-states'].forEach(function(id) { document.getElementById(id).addEventListener('change', calcRisk); });
+
+  function flash(msg) {
+    statusEl.textContent = msg;
+    setTimeout(function() { statusEl.textContent = ''; }, 2400);
+  }
+
+  document.getElementById('btn-share').addEventListener('click', function() {
+    var url = location.origin + location.pathname + '?p=' + priceEl.value + '&u=' + salesEl.value;
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    flash('Link copied!');
+  });
+
+  document.getElementById('btn-embed').addEventListener('click', function() {
+    var code = '<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/digital-product-mor-fee-calculator/" style="width:100%;height:680px;border:0;" loading="lazy"></iframe>';
+    if (navigator.clipboard) navigator.clipboard.writeText(code);
+    flash('Embed code copied!');
+  });
+
+  document.getElementById('btn-png').addEventListener('click', function() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 760; canvas.height = 360;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 760, 360);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 760, 68);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('Digital Product MoR Net Payout Summary', 24, 42);
+    ctx.fillStyle = '#334155'; ctx.font = '15px sans-serif';
+    ctx.fillText('Price: $' + priceEl.value + '  |  Monthly Units: ' + salesEl.value + '  |  Gross: ' + document.getElementById('kpi-gross').textContent, 24, 102);
+    var y = 142;
+    document.querySelectorAll('#fee-rows tr').forEach(function(tr) {
+      var tds = tr.querySelectorAll('td');
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(tds[0].textContent, 24, y);
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Net/Sale: ' + tds[3].textContent + '   |   Monthly: ' + tds[4].textContent, 320, y);
+      y += 34;
+    });
+    var a = document.createElement('a');
+    a.download = 'mor-fee-payout-summary.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    flash('PNG saved!');
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('p')) priceEl.value = params.get('p');
+  if (params.get('u')) salesEl.value = params.get('u');
+  calc();
+  calcRisk();
+})();
+</script>
+</body>
+</html>
