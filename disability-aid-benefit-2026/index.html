@@ -917,6 +917,13 @@
     var priceVal=num($('price').value,0);
     if(!isFinite(priceVal)||priceVal<0) priceVal=0;
 
+    /* 고시금액 안내 문구 */
+    var gn=$('gosiNote');
+    if(gn){
+      if(it.gosi) gn.innerHTML=it.hearing?'공단 등록제품의 결정가격(초기 적합 관리 포함). 모르면 111만 원 그대로 두세요.':'공단 등록제품의 결정가격. 모르면 기준액 그대로 두세요.';
+      else gn.innerHTML='고시금액 대상이 아닙니다 — 기준액·실구입가 중 최저 금액으로 계산합니다.';
+    }
+
     /* 입력 확인 배너 */
     var notes=[];
     if(it.custom&&base<=0) notes.push('직접 입력 품목은 기준액을 1만 원 이상 입력해야 계산됩니다.');
