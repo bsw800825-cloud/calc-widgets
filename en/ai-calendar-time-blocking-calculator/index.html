@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Calendar &amp; Time-Blocking Weekly Savings Calculator</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Calendar & Time-Blocking Weekly Savings Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800;color:#0f172a}
+.badge{font-size:11px;font-weight:700;background:#eef2ff;color:#4338ca;padding:4px 9px;border-radius:99px;border:1px solid #c7d2fe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#eef2ff;border:1px solid #a5b4fc;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:15px;font-weight:800;color:#312e81;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#4338ca;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#4338ca;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>AI Calendar &amp; Time-Blocking Weekly ROI Calculator</h2>
+    <span class="badge">Deep Work Estimator</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="hrs">Work Hours / Week</label>
+      <input id="hrs" type="number" value="40" min="10" max="80" oninput="calc()">
+    </div>
+    <div>
+      <label for="mtgs">Meetings / Week</label>
+      <input id="mtgs" type="number" value="12" min="0" max="50" oninput="calc()">
+    </div>
+    <div>
+      <label for="rate">Your Hourly Value ($ USD)</label>
+      <input id="rate" type="number" value="55" min="10" oninput="calc()">
+    </div>
+    <div>
+      <label for="tool">AI Scheduling Mode</label>
+      <select id="tool" onchange="calc()">
+        <option value="0.22">Auto-Blocking + Buffer (Reclaim / Motion)</option>
+        <option value="0.14">Manual Time-Blocking + AI Summary</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyShare()">Copy Calculator Link</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · Focus-Block Productivity Model</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All AI Productivity Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var hrs=Math.max(1,parseFloat(document.getElementById('hrs').value)||40);
+  var mtgs=Math.max(0,parseFloat(document.getElementById('mtgs').value)||0);
+  var rate=Math.max(1,parseFloat(document.getElementById('rate').value)||55);
+  var gain=parseFloat(document.getElementById('tool').value)||0.22;
+  var fragHours=Math.min(hrs*0.45, mtgs*0.38);
+  var saved=(fragHours*gain*1.8).toFixed(1);
+  var val=Math.round(saved*rate*4.3);
+  var box=document.getElementById('resBox');
+  box.innerHTML='<div class="r-title">Estimated Reclaimed Deep Work: '+saved+' hrs / week (~$'+val.toLocaleString()+'/mo value)</div>'+
+    '<div class="r-desc">Consolidating '+mtgs+' weekly meetings into batch windows cuts context-switching tax and protects roughly <b>'+(saved*4.3).toFixed(0)+' hours/month</b> for uninterrupted execution.</div>';
+  postH();
+}
+function copyShare(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/ai-calendar-time-blocking-calculator/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
