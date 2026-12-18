@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30-Day Wash Sale &amp; Tax-Loss Harvesting Calculator</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"30-Day Wash Sale & Tax-Loss Harvesting Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800}
+.badge{font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;padding:4px 9px;border-radius:99px;border:1px solid #a7f3d0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:15px;font-weight:800;color:#065f46;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#047857;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#047857;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>30-Day Wash-Sale Window &amp; Tax Savings Calculator</h2>
+    <span class="badge">IRS 61-Day Rule</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="sdate">Sale Date (Loss Realized)</label>
+      <input id="sdate" type="date" value="2026-12-18" onchange="calc()">
+    </div>
+    <div>
+      <label for="loss">Realized Capital Loss ($ USD)</label>
+      <input id="loss" type="number" value="4500" min="0" step="100" oninput="calc()">
+    </div>
+    <div>
+      <label for="rate">Marginal Tax Rate (Short-Term / Ordinary)</label>
+      <select id="rate" onchange="calc()">
+        <option value="0.22">22% Federal Bracket</option>
+        <option value="0.24">24% Federal Bracket</option>
+        <option value="0.32">32% Federal Bracket</option>
+        <option value="0.15">15% Long-Term Cap Gains</option>
+      </select>
+    </div>
+    <div>
+      <label for="gains">Do you have Capital Gains to offset?</label>
+      <select id="gains" onchange="calc()">
+        <option value="yes">Yes — offsetting realized gains</option>
+        <option value="no">No — offset up to $3,000 ordinary income</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyShare()">Copy Calculator Link</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · IRS Pub 550 (Wash Sales)</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Wealth &amp; Tax Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function fmt(d){return d.toISOString().slice(0,10);}
+function calc(){
+  var sdStr=document.getElementById('sdate').value||'2026-12-18';
+  var sd=new Date(sdStr+'T00:00:00');
+  var before=new Date(sd.getTime()-30*86400000);
+  var after=new Date(sd.getTime()+30*86400000);
+  var safe=new Date(sd.getTime()+31*86400000);
+  var loss=Math.max(0,parseFloat(document.getElementById('loss').value)||0);
+  var r=parseFloat(document.getElementById('rate').value)||0.22;
+  var g=document.getElementById('gains').value;
+  var deductible=g==='yes'?loss:Math.min(loss,3000);
+  var carry=g==='yes'?0:Math.max(0,loss-3000);
+  var saved=Math.round(deductible*r);
+  document.getElementById('resBox').innerHTML=
+    '<div class="r-title">Est. Tax Savings: $'+saved.toLocaleString()+' | Safe Re-Buy Date: '+fmt(safe)+'</div>'+
+    '<div class="r-desc"><b>61-Day Blackout Window:</b> Do NOT buy a substantially identical security (including in an IRA or spouse account) from <b>'+fmt(before)+'</b> through <b>'+fmt(after)+'</b>.'+
+    (carry>0?' Remaining <b>$'+carry.toLocaleString()+'</b> loss carries forward indefinitely.':'')+'</div>';
+  postH();
+}
+function copyShare(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/wash-sale-30day-tax-harvest-calculator/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
