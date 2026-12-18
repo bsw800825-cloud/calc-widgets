@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연체기록 보존기간·해제 시점 계산기 | 5영업일·30일·90일 신용평가 활용기간</title>
+<meta name="description" content="연체 금액·일수·건수, 최근 5년 장기연체·공공정보 이력, 완납일을 넣으면 CB 단기연체 공유(10만 원·5영업일), 신용평가 반영(30만 원·30일), 신용도판단정보(100만 원·90일) 단계와 완납 후 신용평가 활용기간(미활용·1년·3년·5년), 해제 예정일을 계산합니다. 5영업일은 주말·공휴일 제외 영업일 기준입니다.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연체기록 보존기간·해제 시점 계산기 | 5영업일·30일·90일">
+<meta property="og:description" content="연체 금액·일수로 단계를 판정하고, 완납 후 신용평가 활용기간(미활용·1년·3년·5년)과 해제 예정일을 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="연체기록 보존기간·해제 시점 계산기">
+<meta name="twitter:description" content="10만 원·5영업일 CB 단기연체 공유, 30만 원·30일 신용평가 반영, 100만 원·90일 신용도판단정보. 완납 후 활용기간과 해제 예정일을 계산합니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연체기록 보존기간·해제 시점 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "금융채무 연체 금액·일수·건수, 최근 5년 장기연체·공공정보 이력, 완납일을 입력해 CB 단기연체 공유(10만 원 이상·5영업일 이상), 신용평가 반영 기준(30만 원 이상·30일 이상), 장기연체 신용도판단정보(100만 원 이상·90일 이상) 단계를 판정하고, 완납 후 신용평가 활용기간(미활용·1년·3년·5년)과 해제 예정일을 계산합니다. NICE평가정보 공시 기준(2026년 12월 확인)을 반영했습니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "연체 5일·30일·90일 신용점수 차이 — 갚은 뒤 기록 남는 기간 (미활용·1년·3년·5년)",
+        "url": "https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "파이낸스 머니 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연체금을 모두 갚으면 기록도 바로 삭제되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 연체금 상환으로 현재 연체 상태는 해소되지만, 과거 연체 이력의 신용평가 활용은 일정 기간 지속될 수 있습니다. 단기연체와 장기연체는 적용 기준이 다르므로 본인의 등록기관과 해제 여부를 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10만 원 미만 또는 5영업일 미만 연체는 괜찮은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반적인 CB 단기연체정보 공유 기준에는 해당하지 않을 수 있습니다. 그렇더라도 금융회사 내부 연체 관리와 연체이자 발생까지 면제되는 것은 아닙니다. 납부 지연이 반복되지 않도록 관리해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "30일·30만 원 기준을 넘으면 무조건 1년간 남나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. NICE평가정보 공시 기준상 최근 5년간 신용도판단정보·공공정보 이력이 없고, 최근 3년간 신용정보사 장기연체 이력이 없으며, 단기연체 이력이 한 건뿐인 경우에만 연체기간과 금액에 따라 미활용 또는 1년 활용으로 구분됩니다. 그 밖의 이력 보유 유형은 3년 활용 대상이 될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "90일이 지나기 전에 채무조정을 신청하는 것이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상환이 어렵다면 가능한 한 일찍 상담받는 편이 좋습니다. 연체기간 30일 이하에는 신속채무조정, 31~89일에는 사전채무조정을 검토할 수 있습니다. 다만 개인별 자격과 채무조정 결과가 다르므로 신청 전에 상담을 통해 확인해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>연체기록 보존기간·해제 시점 계산기</h1>
+    <div class="badge">NICE평가정보 공시 기준(2026년 12월 확인) · 일반 개인 금융채무 기준</div>
+    <p class="sub">금융채무는 <b>10만 원·5영업일</b> 이상이면 단기연체 정보가 공유되고, <b>30만 원·30일</b> 이상은 신용평가에 반영, <b>100만 원·90일</b> 이상은 신용도판단정보로 등록될 수 있습니다. 내 조건의 <b>단계</b>와 <b>완납 후 활용기간·해제 예정일</b>을 계산합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>카드대금 35만 · 32일 · 1건</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>대출금 150만 · 95일 · 1건</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>카드대금 15만 · 10일 · 1건</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>30만 · 32일 · 2건</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="amount">연체 금액 (원) <span class="hint">연체 원금·대금 기준</span></label>
+      <input type="number" id="amount" min="0" max="9999999999" step="10000" value="350000" inputmode="numeric">
+      <div class="chips">
+        <button type="button" class="chip" data-set="amount" data-val="100000">10만</button>
+        <button type="button" class="chip" data-set="amount" data-val="300000">30만</button>
+        <button type="button" class="chip" data-set="amount" data-val="1000000">100만</button>
+        <button type="button" class="chip" data-set="amount" data-val="1500000">150만</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="days">연체 일수 (일) <span class="hint">달력 기준 · 5영업일은 주말 제외</span></label>
+      <input type="number" id="days" min="0" max="3650" step="1" value="32" inputmode="numeric">
+      <div class="chips">
+        <button type="button" class="chip" data-set="days" data-val="5">5</button>
+        <button type="button" class="chip" data-set="days" data-val="10">10</button>
+        <button type="button" class="chip" data-set="days" data-val="30">30</button>
+        <button type="button" class="chip" data-set="days" data-val="32">32</button>
+        <button type="button" class="chip" data-set="days" data-val="90">90</button>
+        <button type="button" class="chip" data-set="days" data-val="95">95</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="paid">완납일 (해제일) <span class="hint">해제 예정일 기산일</span></label>
+      <input type="date" id="paid">
+    </div>
+  </div>
+
+  <div class="optrow">
+    <div class="lbl">연체 건수 <span class="hint">CB 단기연체 건수</span></div>
+    <div class="opts" id="countOpts">
+      <label><input type="radio" name="count" value="1" checked><span><b>1건</b> · 단기연체 이력이 한 건</span></label>
+      <label><input type="radio" name="count" value="2"><span><b>2건 이상</b> · 여러 건 또는 반복 연체</span></label>
+    </div>
+  </div>
+
+  <div class="optrow">
+    <div class="lbl">최근 연체·공공정보 이력 <span class="hint">최근 5년 신용도판단정보·공공정보 / 최근 3년 장기연체</span></div>
+    <div class="opts" id="historyOpts">
+      <label><input type="radio" name="history" value="no" checked><span><b>없음</b> · 최근 5년 신용도판단정보·공공정보 이력, 최근 3년 장기연체 이력 모두 없음</span></label>
+      <label><input type="radio" name="history" value="yes"><span><b>있음</b> · 둘 중 하나라도 해당</span></label>
+    </div>
+  </div>
+
+  <details class="anote">
+    <summary>영업일 기준 정확히 계산하기 (연체 시작일 입력 · 선택)</summary>
+    <div class="ab">
+      <label class="f" for="start">연체 시작일 (선택) <span class="hint">입력하면 오늘까지 달력 일수·영업일을 자동 계산해 연체 일수 대신 사용</span></label>
+      <input type="date" id="start" style="margin-top:4px">
+      <div style="margin-top:5px">연체 시작일 다음 날부터 <b>오늘까지</b>의 달력 일수와 영업일(토·일 제외, 공휴일 미반영)을 계산합니다. 비워 두면 위의 <b>연체 일수</b>를 달력 일수로 보고, 5영업일 충족 여부를 보수적으로 판정합니다(달력 4일 이하=미만, 7일 이상=충족, 5~6일=경계).</div>
+    </div>
+  </details>
+
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl" id="hl">
+      <div class="k" id="hlK">연체 단계 판정</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc" id="cardA">
+        <div class="rk">연체 단계</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc" id="cardB">
+        <div class="rk">완납 후 신용평가 활용</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win" id="cardC">
+        <div class="rk">해제 예정일 (활용 종료)</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt cmp4 small" aria-label="연체 금액·기간 구간별 기준과 주요 영향">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">금액·기간 기준</th><th scope="col">주요 영향</th><th scope="col">완납 후</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>완납(해제) 후 신용평가 활용기간 상세 표 (NICE평가정보 공시 기준)</summary>
+    <div class="ab">
+      <table aria-label="완납 후 신용평가 활용기간 상세">
+        <thead><tr><th>구분</th><th>등록 기준</th><th>완납(해제) 후 신용평가 활용</th></tr></thead>
+        <tbody>
+          <tr><td>CB 단기연체 1건 · 30일 미만 또는 30만 원 미만</td><td>10만 원 이상·5영업일 이상</td><td>해제 후 미활용</td></tr>
+          <tr><td>CB 단기연체 1건 · 30일 이상이면서 30만 원 이상</td><td>10만 원 이상·5영업일 이상</td><td>해제 후 1년 활용</td></tr>
+          <tr><td>CB 단기연체 2건 이상 또는 기존 연체·공공정보 이력 보유</td><td>10만 원 이상·5영업일 이상</td><td>해제 후 3년 활용</td></tr>
+          <tr><td>비금융 장기연체(백화점·대부업 등)</td><td>50만 원 이상·3개월 이상</td><td>대부업·백화점(겸영카드업자) 등록 정보는 변제 후 3년, 그 외 비금융 업체 정보는 해제 후 미활용</td></tr>
+          <tr><td>금융 장기연체(신용도판단정보)</td><td>100만 원 이상·3개월 이상</td><td>변제 후 5년 (한국장학재단 학자금대출은 1년)</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px">첫 세 줄의 미활용·1년 구분은 최근 5년 내 한국신용정보원 신용도판단정보·공공정보 이력과 최근 3년 내 신용정보사 장기연체 이력이 없는 경우에 적용됩니다. 이력이 하나라도 있으면 3년 활용으로 분류됩니다. 참고로 개인사업자는 개인 기준(10만 원·5영업일) 외에도 원금 잔액 5만 원 이상·10일 이상 연체 시에도 단기연체 공유 대상이 될 수 있습니다.</div>
+    </div>
+  </details>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · NICE평가정보 공시 개인신용평점체계의 '활용정보 수집처 및 활용 기간'(2026년 12월 확인)과 공개된 해설 글의 표를 근거로 한 추정치입니다. 실제 등록과 신용평가 활용에는 연체 유형, 과거 이력, 채무 건수 등에 따른 예외가 있으므로, 실제 연체정보의 등록·해제 여부는 금융회사와 NICE·KCB 등 개인신용평가회사에 직접 조회해 확인하세요. 입력값은 브라우저 안에서만 계산되며 전송·저장되지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide" data-post="https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">💳 연체 5일·30일·90일 신용점수 차이 — 갚은 뒤 기록 남는 기간 (미활용·1년·3년·5년)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../ccrs-workout-check-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🤝 신용회복위원회 채무조정 자가진단 — 신속·사전·개인워크아웃 검토 후보</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://financemoneylab.tistory.com/entry/debt-relief-programs-by-overdue-days" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📅 연체 일수별 신속채무조정·프리워크아웃 — 며칠 연체됐을 때 쓸 수 있는 제도</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide" target="_blank" rel="noopener">
+    <b>연체 5일·30일·90일 신용점수 차이 — 갚은 뒤 기록 남는 기간 (미활용·1년·3년·5년) →</b>
+    <span>5영업일·10만 원 CB 단기연체 공유, 30만 원·30일 신용평가 반영, 100만 원·90일 신용도판단정보, 완납 후 활용기간(미활용·1년·3년·5년)과 가상 사례를 정리한 해설 글</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>연체금을 모두 갚으면 기록도 바로 삭제되나요?</dt>
+      <dd>아닙니다. 연체금 상환으로 현재 연체 상태는 해소되지만, 과거 연체 이력의 신용평가 활용은 일정 기간 지속될 수 있습니다. 단기연체와 장기연체는 적용 기준이 다르므로 본인의 등록기관과 해제 여부를 확인해야 합니다.</dd>
+      <dt>10만 원 미만 또는 5영업일 미만 연체는 괜찮은가요?</dt>
+      <dd>일반적인 CB 단기연체정보 공유 기준에는 해당하지 않을 수 있습니다. 그렇더라도 금융회사 내부 연체 관리와 연체이자 발생까지 면제되는 것은 아닙니다. 납부 지연이 반복되지 않도록 관리해야 합니다.</dd>
+      <dt>30일·30만 원 기준을 넘으면 무조건 1년간 남나요?</dt>
+      <dd>아닙니다. NICE평가정보 공시 기준상 최근 5년간 신용도판단정보·공공정보 이력이 없고, 최근 3년간 신용정보사 장기연체 이력이 없으며, 단기연체 이력이 한 건뿐인 경우에만 연체기간과 금액에 따라 미활용 또는 1년 활용으로 구분됩니다. 그 밖의 이력 보유 유형은 3년 활용 대상이 될 수 있습니다.</dd>
+      <dt>90일이 지나기 전에 채무조정을 신청하는 것이 유리한가요?</dt>
+      <dd>상환이 어렵다면 가능한 한 일찍 상담받는 편이 좋습니다. 연체기간 30일 이하에는 신속채무조정, 31~89일에는 사전채무조정을 검토할 수 있습니다. 다만 개인별 자격과 채무조정 결과가 다르므로 신청 전에 상담을 통해 확인해야 합니다.</dd>
+    </dl>
+    <p class="src">근거: NICE평가정보 공시 개인신용평점체계 '활용정보 수집처 및 활용 기간'(2026년 12월 확인), 한국신용정보원 신용도판단정보, 금융위원회 안내 · <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">금융위원회</a> · <a href="https://www.credit.or.kr" target="_blank" rel="noopener">신용회복위원회</a> · <a href="https://www.credit.or.kr" target="_blank" rel="noopener">신용회복위원회 채무조정 안내</a></p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"delinquency-record-2026",site:"https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/",cardNote:"참고용 계산 결과입니다. 실제 등록·해제 여부는 금융회사와 NICE·KCB 조회로 확인하세요."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-18: 연체기록 보존기간·해제 시점 계산기 — 5영업일·30일·90일 단계와 완납 후 활용기간(미활용·1년·3년·5년) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/';
+  var POST_URL='https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide';
+  var NAME='연체기록 보존기간·해제 시점 계산기';
+
+  var STAGES=[
+    {name:'초기 연체', basis:'5영업일 미만 또는 10만 원 미만', effect:'일반적인 단기연체정보 공유 기준 미충족', after:'별도 연체정보 활용 여부 확인 필요'},
+    {name:'단기연체 공유', basis:'10만 원 이상·5영업일 이상', effect:'CB사 등록 및 금융회사 간 공유 가능', after:'이력에 따라 평가 영향 지속'},
+    {name:'신용평가 반영 기준', basis:'30만 원 이상·30일 이상', effect:'신용평점에 불리하게 반영될 수 있음', after:'일정 기간 평가에 활용'},
+    {name:'장기연체', basis:'100만 원 이상·90일 이상', effect:'한국신용정보원 신용도판단정보 등록 대상', after:'해제 후 최장 5년간 평가 활용 가능'}
+  ];
+  var PRESETS={
+    p1:{amount:350000, days:32, count:'1', history:'no'},
+    p2:{amount:1500000, days:95, count:'1', history:'no'},
+    p3:{amount:150000, days:10, count:'1', history:'no'},
+    p4:{amount:300000, days:32, count:'2', history:'no'}
+  };
+
+  function pad2(n){ return ('0'+n).slice(-2); }
+  function isoToday(){ var t=new Date(); return t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(t.getDate()); }
+  function parseISO(s){ if(!s) return null; var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if(!m) return null; var d=new Date(+m[1], +m[2]-1, +m[3]); if(d.getFullYear()!==+m[1]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[3]) return null; return d; }
+  function fmtDate(d){ var wk=['일','월','화','수','목','금','토'][d.getDay()]; return d.getFullYear()+'.'+pad2(d.getMonth()+1)+'.'+pad2(d.getDate())+'('+wk+')'; }
+  function addYears(d,y){ return new Date(d.getFullYear()+y, d.getMonth(), d.getDate()); }
+  function diffDays(a,b){ return Math.round((b-a)/86400000); }
+  function bizDaysBetween(start, end){
+    var n=0, d=new Date(start.getFullYear(), start.getMonth(), start.getDate()+1);
+    var e=new Date(end.getFullYear(), end.getMonth(), end.getDate());
+    while(d<=e){ var w=d.getDay(); if(w!==0&&w!==6) n++; d.setDate(d.getDate()+1); }
+    return n;
+  }
+  function fmt(n){ var neg=n<0, s=String(Math.round(Math.abs(n))), out='', i; for(i=0;i<s.length;i++){ if(i>0&&(s.length-i)%3===0) out+=','; out+=s.charAt(i);} return (neg?'-':'')+out; }
+  function won(n){ return fmt(n)+'원'; }
+  function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+  function num(v,def){ var n=parseFloat(String(v==null?'':v).replace(/,/g,'')); return isFinite(n)?n:def; }
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHTML(id,h){ var e=$(id); if(e) e.innerHTML=h; }
+  function chk(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
+
+  function render(){
+    var paidEl=$('paid'); if(!paidEl.value) paidEl.value=isoToday();
+    var paidD=parseISO(paidEl.value)||parseISO(isoToday());
+
+    var amount=clamp(Math.round(num($('amount').value,0)),0,9999999999);
+    var daysIn=clamp(Math.round(num($('days').value,0)),0,3650);
+    var count=chk('count')||'1';
+    var history=chk('history')||'no';
+    var startD=parseISO($('start').value);
+    var todayD=parseISO(isoToday());
+
+    var useStart=false, days=daysIn, bizDays=null;
+    if(startD){
+      var dcal=diffDays(startD,todayD);
+      if(dcal>=0 && dcal<=3650){ useStart=true; days=dcal; bizDays=bizDaysBetween(startD,todayD); }
+    }
+    var bizState, bizText;
+    if(useStart){
+      bizState = (bizDays>=5)?'over':'under';
+      bizText = '영업일 '+bizDays+'일(주말 제외)';
+    } else if(days<=4){
+      bizState='under'; bizText = '달력 '+days+'일 → 영업일 5일 미만';
+    } else if(days>=7){
+      bizState='over'; bizText = '달력 '+days+'일 → 주말 2일을 끼어도 영업일 5일 이상';
+    } else {
+      bizState='edge'; bizText = '달력 '+days+'일 → 주말이 끼면 영업일 5일 미만일 수 있어 경계';
+    }
+    if(startD && !useStart) bizText += ' (연체 시작일이 미래이거나 범위를 벗어나 무시했습니다)';
+
+    var ge10=amount>=100000, ge30=amount>=300000, ge100=amount>=1000000;
+    var shared = ge10 && bizState==='over';
+    var edge = ge10 && bizState==='edge';
+
+    var warnEl=$('warnBox'), parts=[];
+    if(edge) parts.push('연체 금액 10만 원 이상이지만 연체 일수 '+days+'일은 주말을 끼면 영업일 5일 미만일 수 있습니다. 아래 접어 둔 "연체 시작일"을 입력하면 영업일로 정확히 계산합니다.');
+    if(startD && !useStart) parts.push('연체 시작일이 오늘이거나 미래라 계산에서 제외했습니다.');
+    if(parts.length){ warnEl.hidden=false; warnEl.innerHTML='<span class="wb">확인</span>'+parts.join(' '); }
+    else { warnEl.hidden=true; warnEl.innerHTML=''; }
+
+    /* 단계 판정 */
+    var stageKey, stageTitle, stageDesc, actIdx;
+    if(shared){
+      if(ge100 && days>=90){ stageKey='long'; stageTitle='장기연체 · 신용도판단정보'; stageDesc='100만 원·90일 이상 충족 — 한국신용정보원 신용도판단정보 등록 대상입니다. 완납 후 5년간 신용평가에 활용될 수 있습니다(학자금대출은 1년).'; actIdx=3; }
+      else if(ge30 && days>=30){ stageKey='eval'; stageTitle='신용평가 반영 (CB 단기연체)'; stageDesc='10만 원·5영업일 이상 공유 + 30만 원·30일 이상 충족 — 신용평점에 불리하게 반영될 수 있습니다.'; actIdx=2; }
+      else { stageKey='cb'; stageTitle='CB 단기연체 공유'; stageDesc='10만 원·5영업일 이상 충족 — CB사 등록·금융회사 간 공유 가능. 다만 30만 원·30일 기준에는 못 미쳐 신용평가 반영 기준은 아닙니다.'; actIdx=1; }
+    } else if(edge){
+      stageKey='edge'; stageTitle='경계 — 영업일 5일 확인 필요'; stageDesc='10만 원 이상이지만 연체 '+days+'일은 주말 포함 시 영업일 5일 미만일 수 있습니다. 연체 시작일을 입력해 영업일로 확인하세요.'; actIdx=1;
+    } else {
+      stageKey='pre'; stageTitle='공유 전 (초기 연체)'; stageDesc='10만 원·5영업일 기준 미충족 — 일반적인 단기연체정보 공유 기준에 해당하지 않습니다. 다만 금융회사 내부 연체 관리·연체이자는 별도입니다.'; actIdx=0;
+    }
+
+    /* 완납 후 활용기간 */
+    var utilYears=null, utilLabel='확인 필요', utilDesc='';
+    if(stageKey==='pre'){ utilLabel='해당 없음'; utilDesc='정보 공유 전 — 신용평가 활용 대상 아님(금융회사 내부 연체 관리·연체이자는 별도)'; }
+    else if(stageKey==='edge'){ utilLabel='확인 필요'; utilDesc='영업일 기준 5일 충족 여부에 따라 달라집니다'; }
+    else if(stageKey==='long'){ utilYears=5; utilLabel='5년'; utilDesc='변제 후 5년(한국장학재단 학자금대출은 1년)'; }
+    else {
+      if(count==='2' || history==='yes'){ utilYears=3; utilLabel='3년'; utilDesc='CB 단기연체 2건 이상 또는 기존 연체·공공정보 이력 보유'; }
+      else if(days>=30 && amount>=300000){ utilYears=1; utilLabel='1년'; utilDesc='CB 단기연체 1건 · 30일 이상이면서 30만 원 이상'; }
+      else { utilYears=0; utilLabel='미활용'; utilDesc='CB 단기연체 1건 · 30일 미만 또는 30만 원 미만 — 완납 즉시 신용평가에 활용되지 않음(기록 삭제와는 구분)'; }
+    }
+
+    /* 해제 예정일 */
+    var endD=null, endTxt='—', endSub=utilDesc;
+    if(utilYears===0){ endD=paidD; endTxt='완납 즉시'; endSub=fmtDate(paidD)+' · 완납 즉시 신용평가 미활용(기록 삭제 아님)'; }
+    else if(utilYears>0){ endD=addYears(paidD, utilYears); endTxt=fmtDate(endD); endSub='완납일 '+fmtDate(paidD)+' + '+utilYears+'년'; }
+
+    /* 헤드라인 */
+    setTxt('hlV', stageTitle);
+    var hlB=stageDesc;
+    if(utilYears!==null && utilYears>0) hlB+=' 완납 후 신용평가 활용 '+utilLabel+'(해제 예정일 '+fmtDate(endD)+').';
+    else if(utilYears===0) hlB+=' 완납 후 신용평가 활용 미활용(활용 종료 기준일 '+fmtDate(endD)+', 기록 삭제와는 구분).';
+    else if(stageKey==='pre') hlB+=' 완납 후 활용 해당 없음.';
+    setTxt('hlB', hlB);
+
+    setHTML('cardAv', stageTitle.replace(' (CB 단기연체)',''));
+    setHTML('cardAs', bizText+'<br>'+(amount>=100000?'10만 원 이상':'10만 원 미만')+' · '+(days>=30?'30일 이상':'30일 미만')+' · '+(days>=90?'90일 이상':'90일 미만'));
+    setHTML('cardBv', utilLabel);
+    setHTML('cardBs', utilDesc);
+    setHTML('cardCv', endTxt);
+    setHTML('cardCs', endSub);
+
+    /* 단계별 기준표 */
+    var tb='', i;
+    for(i=0;i<STAGES.length;i++){
+      var s=STAGES[i], act=(i===actIdx);
+      tb+='<tr'+(act?' class="final"':'')+'><th scope="row">'+s.name+'</th><td'+(act?' class="hlcell"':'')+'>'+s.basis+'</td><td>'+s.effect+'</td><td>'+s.after+'</td></tr>';
+    }
+    $('cmpBody').innerHTML=tb;
+
+    /* 계산 가정 */
+    var c=[];
+    c.push('<b>계산 기준</b> ① 일반적인 개인 금융채무 주요 기준을 정리한 NICE평가정보 공시 기준(2026년 12월 확인)입니다. 실제 등록과 신용평가 활용에는 연체 유형·과거 이력·채무 건수 등에 따라 예외가 있습니다.');
+    c.push('② 지금 입력: 금액 '+won(amount)+' (10만↑ '+(ge10?'✓':'✗')+' · 30만↑ '+(ge30?'✓':'✗')+' · 100만↑ '+(ge100?'✓':'✗')+') · 연체 '+days+'일(달력) → '+bizText+' → 5영업일 기준 '+(bizState==='over'?'충족':(bizState==='edge'?'경계':'미만'))+' · 완납일 '+fmtDate(paidD)+'.');
+    c.push('③ 5영업일은 주말·공휴일을 제외한 영업일 기준입니다. 시작일을 입력하지 않으면 달력 일수로 보수적으로 판정(4일 이하=미만, 7일 이상=충족, 5~6일=경계)합니다.');
+    c.push('④ "미활용"은 완납 즉시 신용평가에 활용되지 않는다는 뜻이며 기록 삭제와는 다릅니다.');
+    c.push('⑤ 비금융 장기연체(백화점·대부업 등)는 50만 원 이상·3개월 이상일 때 대부업·백화점(겸영카드업자) 등록 정보는 변제 후 3년, 그 외 비금융 업체 정보는 해제 후 미활용, 금융 장기연체(신용도판단정보)는 변제 후 5년(한국장학재단 학자금대출은 1년)입니다.');
+    c.push('⑥ 이력 조건은 최근 5년 내 한국신용정보원 신용도판단정보·공공정보 이력과 최근 3년 내 신용정보사 장기연체 이력이 없는 경우에 적용됩니다. 이력이 하나라도 있으면 3년 활용으로 분류됩니다.');
+    c.push('⑦ 연체일수만으로 결과가 확정되지 않으며 실제 등록·해제 여부는 금융회사와 NICE·KCB 등 개인신용평가회사에 직접 조회해 확인하세요.');
+    $('cond').innerHTML=c.join(' ');
+
+    /* 경계값 안내 */
+    var ref='<b>경계값 안내</b> · 10만 원·5영업일(단기연체 공유) / 30만 원·30일(신용평가 반영) / 100만 원·90일(신용도판단정보). ';
+    ref+='지금 입력: '+won(amount)+' · '+days+'일('+bizText+') · '+(count==='2'?'2건 이상':'1건')+' · 기존 이력 '+(history==='yes'?'있음':'없음')+'. ';
+    ref+='참고: 개인사업자는 원금 잔액 5만 원 이상·10일 이상 연체 시에도 단기연체 공유 대상이 될 수 있습니다.';
+    $('refNote').innerHTML=ref;
+
+    /* 프리셋 활성 표시 */
+    var pbs=document.querySelectorAll('.preset');
+    for(var j=0;j<pbs.length;j++){
+      var pv=PRESETS[pbs[j].getAttribute('data-preset')], on=false;
+      if(pv) on=(amount===pv.amount&&days===pv.days&&daysIn===pv.days&&count===pv.count&&history===pv.history&&!useStart);
+      if(on) pbs[j].classList.add('on'); else pbs[j].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, amount:amount, amountTxt:fmt(amount), days:days, daysIn:daysIn, bizDays:bizDays, bizText:bizText,
+      useStart:useStart, count:count, history:history,
+      ge10:ge10, ge30:ge30, ge100:ge100, shared:shared, edge:edge,
+      stageKey:stageKey, stageTitle:stageTitle, stageDesc:stageDesc,
+      utilYears:utilYears, utilLabel:utilLabel, utilDesc:utilDesc,
+      paidD:fmtDate(paidD), endTxt:endTxt, endSub:endSub,
+      countLabel:(count==='2'?'2건 이상':'1건'), historyLabel:(history==='yes'?'있음':'없음'),
+      cancelTxt:''
+    };
+
+    window.__cwSummary=function(){
+      if(!window.__cwCalc||!window.__cwCalc.ready) return [];
+      var k=window.__cwCalc;
+      var l1='연체 '+k.amountTxt+'원 · '+k.days+'일(달력) · '+k.countLabel+' · 기존 이력 '+k.historyLabel+' · 완납일 '+k.paidD;
+      var l2=k.stageTitle+' — '+(k.utilYears!==null&&k.utilYears>0?('완납 후 '+k.utilLabel+' 활용 · 해제 예정일 '+k.endTxt):(k.utilYears===0?'완납 후 미활용(즉시)':('완납 후 '+k.utilLabel)));
+      var l3='단계 기준: 10만 원·5영업일 공유(현재 '+(k.shared?'충족':(k.edge?'경계':'미충족'))+') · 30만 원·30일 신용평가 반영('+((k.ge30&&k.days>=30&&k.shared)?'충족':'미충족')+') · 100만 원·90일 신용도판단정보('+((k.ge100&&k.days>=90&&k.shared)?'충족':'미충족')+')';
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  /* 결과 복사 버튼 */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['[연체기록 보존기간·해제 시점 계산기]'].concat(window.__cwSummary());
+      lines.push('5영업일 기준: '+c.bizText+' / 완납 후 활용: '+c.utilLabel+' / 해제 예정일: '+c.endTxt);
+      lines.push('※ NICE평가정보 공시 기준(2026년 12월 확인). 참고용 추정이며 실제 등록·해제는 금융회사·NICE·KCB 조회로 확인하세요.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  function fire(el){ try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+  function pick(name,val){ var e=document.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(e){ e.checked=true; fire(e); } }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var p=PRESETS[btn.getAttribute('data-preset')]; if(!p) return;
+        $('amount').value=p.amount; $('days').value=p.days; $('start').value='';
+        pick('count',p.count); pick('history',p.history);
+        render();
+      });
+    })(pBtns[pi]);
+  }
+
+  var chips=document.querySelectorAll('.chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var t=ch.getAttribute('data-set'), v=ch.getAttribute('data-val');
+        var el=$(t); if(!el) return; el.value=v; fire(el); render();
+      });
+    })(chips[ci]);
+  }
+
+  var ins=document.querySelectorAll('.wrap input[type="number"],.wrap input[type="date"]');
+  for(var k=0;k<ins.length;k++) ins[k].addEventListener('input',render);
+  var rs=document.querySelectorAll('.wrap input[type="radio"]');
+  for(var r=0;r<rs.length;r++) rs[r].addEventListener('change',render);
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건','연체 금액', c.amountTxt+'원']);
+    R.push(['내 조건','연체 일수(달력)', c.days+'일'+(c.useStart?' (연체 시작일 기준)':'')]);
+    R.push(['내 조건','영업일 기준', c.bizText]);
+    R.push(['내 조건','연체 건수', c.countLabel]);
+    R.push(['내 조건','최근 5년 장기연체·공공정보 이력', c.historyLabel]);
+    R.push(['내 조건','완납일(해제일)', c.paidD]);
+    R.push(['결과','단기연체 공유(10만 원·5영업일)', (c.shared?'충족':(c.edge?'경계':'미충족'))]);
+    R.push(['결과','신용평가 반영(30만 원·30일)', ((c.shared&&c.ge30&&c.days>=30)?'충족':'미충족')]);
+    R.push(['결과','신용도판단정보(100만 원·90일)', ((c.shared&&c.ge100&&c.days>=90)?'충족':'미충족')]);
+    R.push(['결과','연체 단계', c.stageTitle]);
+    R.push(['결과','완납 후 신용평가 활용기간', c.utilLabel]);
+    R.push(['결과','해제 예정일(활용 종료)', c.endTxt]);
+    R.push(['결과','활용기간 산정 근거', c.utilDesc]);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/';
+  var POST=m.POST||'https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide';
+  var NAME=m.NAME||'연체기록 보존기간·해제 시점 계산기';
+  var POSTTEXT='연체 5일·30일·90일 신용점수 차이 — 갚은 뒤 기록 남는 기간 (미활용·1년·3년·5년)';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
