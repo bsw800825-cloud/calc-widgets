@@ -543,7 +543,7 @@
 
 <div class="standalone-only">
   <a class="cta" href="../">
-    <b>생활 계산기 허브 — 다른 계산기 19종 보기 →</b>
+    <b>생활 계산기 허브 — 다른 계산기 20종 보기 →</b>
     <span>전동휠체어·보청기·수동휠체어·욕창예방방석 건강보험 급여 계산기. 기준액·고시금액·실구입가 3자 비교, 일반 90%·차상위·의료급여 100%, 사전승인·처방전·검수 절차까지 2026년 고시 제2026-56호 기준으로 정리했습니다.</span>
   </a>
   <section class="faq">
@@ -836,7 +836,7 @@
     'power-a':{name:'전동휠체어 가군 (일반형)', short:'전동휠체어 가군', base:236, life:'6년', proc:'pre', gosi:true, gosiDef:236},
     'power-b':{name:'전동휠체어 나군·다군 (자세변경·아동형)', short:'전동휠체어 나·다군', base:380, life:'6년', proc:'pre', gosi:true, gosiDef:380},
     'scooter':{name:'의료용 스쿠터', short:'의료용 스쿠터', base:192, life:'6년', proc:'pre', gosi:true, gosiDef:192},
-    'hearing':{name:'보청기 (제품+초기 적합관리)', short:'보청기', base:131, calcBase:111, life:'5년', proc:'exam', gosi:true, gosiDef:111},
+    'hearing':{name:'보청기 (제품+초기 적합관리)', short:'보청기', base:131, calcBase:111, hearing:true, life:'5년', proc:'exam', gosi:true, gosiDef:111},
     'manual-general':{name:'수동휠체어 일반형', short:'수동휠체어 일반형', base:48, life:'5년', proc:'simple', gosi:true, gosiDef:48},
     'manual-active':{name:'수동휠체어 활동형', short:'수동휠체어 활동형', base:100, life:'5년', proc:'pre', gosi:true, gosiDef:100},
     'manual-tilt':{name:'수동휠체어 틸팅·리클라이닝형', short:'수동휠체어 틸팅·리클라이닝형', base:80, life:'5년', proc:'pre', gosi:true, gosiDef:80},
@@ -955,7 +955,7 @@
     setTxt('hlV', won(supportWon));
     var hlB='지급기준금액 '+manTxt(minVal)+' × '+pct(rate)+' ('+minLabel+'이 최저)';
     if(it.hearing) hlB+=' · 제품+초기 적합관리 111만 원 기준, 후기 적합관리 20만 원은 별도';
-    if(priceWon>0) hlB+=' · 실구입가 대비 '+supportPct+'%';
+    if(priceWon>0) hlB+=' · 실구입가 대비 '+supportPct.toFixed(1)+'%';
     setTxt('hlB', hlB);
 
     /* 3칸 카드 */
@@ -1204,7 +1204,7 @@
     R.push(['결과','법정 10% 본인부담', fmtWon(c.legalWon)]);
     R.push(['결과','기준·고시 초과분', fmtWon(c.excessWon)]);
     R.push(['결과','최종 본인부담액', fmtWon(c.selfWon)]);
-    R.push(['결과','실구입가 대비 지원율', c.supportPct+'%']);
+    R.push(['결과','실구입가 대비 지원율', c.supportPct.toFixed(1)+'%']);
     R.push(['결과','내구연한', c.life]);
     R.push(['절차','필수 절차', c.procShort]);
     if(c.hearing){
