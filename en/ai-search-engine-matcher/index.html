@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Search Engine Matcher (Perplexity vs ChatGPT vs Google)</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Search Engine Matcher","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800}
+.badge{font-size:11px;font-weight:700;background:#eef2ff;color:#4338ca;padding:4px 9px;border-radius:99px;border:1px solid #c7d2fe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#eef2ff;border:1px solid #a5b4fc;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:15px;font-weight:800;color:#312e81;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#4338ca;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#4338ca;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>Perplexity vs. ChatGPT Search vs. Google AI Matcher</h2>
+    <span class="badge">2026–2027 Workflow</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="task">What are you searching for?</label>
+      <select id="task" onchange="calc()">
+        <option value="cite">Fact-checking &amp; Cited Research Reports</option>
+        <option value="synth">Multi-step Reasoning + Writing Drafts</option>
+        <option value="local">Local Businesses, Maps, Flights &amp; Shopping</option>
+      </select>
+    </div>
+    <div>
+      <label for="verify">Citation Requirement</label>
+      <select id="verify" onchange="calc()">
+        <option value="strict">Must click primary source links</option>
+        <option value="fast">Quick synthesis is enough</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyShare()">Copy Matcher Link</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · Citation &amp; Hallucination Benchmarks</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All AI Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var t=document.getElementById('task').value;
+  var v=document.getElementById('verify').value;
+  var title='', msg='';
+  if(t==='cite' || (v==='strict' && t!=='local')){
+    title='Winner: Perplexity (Pro / Deep Research)';
+    msg='Perplexity attaches inline numbered citations to nearly every claim, making it fastest for verifying statistics, IRS/legal updates, and academic papers without switching tabs.';
+  } else if(t==='local'){
+    title='Winner: Google Search (AI Overviews + Maps / Shopping)';
+    msg='For live store hours, local reviews, flight prices, and real-time product inventory, Google\'s live index and Maps integration remain unmatched.';
+  } else {
+    title='Winner: ChatGPT Search (Conversational Follow-up + Drafting)';
+    msg='Best when search is only step 1 and you immediately need the findings turned into an email, comparison table, or code snippet in the same thread.';
+  }
+  document.getElementById('resBox').innerHTML='<div class="r-title">'+title+'</div><div class="r-desc">'+msg+'</div>';
+  postH();
+}
+function copyShare(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/ai-search-engine-matcher/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
