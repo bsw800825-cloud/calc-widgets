@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unknown Bluetooth Tracker Alert Emergency Checker</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unknown Bluetooth Tracker Alert Emergency Checker","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800;color:#0f172a}
+.badge{font-size:11px;font-weight:700;background:#fef2f2;color:#b91c1c;padding:4px 9px;border-radius:99px;border:1px solid #fecaca}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:14px;margin-bottom:12px}
+.res.low{background:#fffbeb;border-color:#fcd34d}
+.r-title{font-size:15px;font-weight:800;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.5;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#0f172a;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#b91c1c;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>Unknown AirTag / Bluetooth Tracker Emergency Response</h2>
+    <span class="badge">Apple + Android DULT</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="phone">Your Phone</label>
+      <select id="phone" onchange="calc()">
+        <option value="ios">iPhone (iOS 17.5+)</option>
+        <option value="and">Android (6.0+ Unknown Tracker Alerts)</option>
+      </select>
+    </div>
+    <div>
+      <label for="where">Where are you right now?</label>
+      <select id="where" onchange="calc()">
+        <option value="home">At home / parked outside my home</option>
+        <option value="transit">In transit / public place</option>
+      </select>
+    </div>
+    <div>
+      <label for="sound">Can you play a sound on it?</label>
+      <select id="sound" onchange="calc()">
+        <option value="found">Yes — found the physical tag</option>
+        <option value="cant">No — alert shows path, cannot find tag</option>
+      </select>
+    </div>
+    <div>
+      <label for="shared">Could it belong to a travel companion?</label>
+      <select id="shared" onchange="calc()">
+        <option value="no">No — traveling alone / unknown</option>
+        <option value="yes">Maybe — family / coworker nearby</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyShare()">Copy Response Guide Link</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · Apple &amp; Google Cross-Platform DULT Spec</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Privacy &amp; Safety Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+function calc(){
+  var ph=document.getElementById('phone').value;
+  var wh=document.getElementById('where').value;
+  var sn=document.getElementById('sound').value;
+  var sh=document.getElementById('shared').value;
+  var box=document.getElementById('resBox');
+  if(sh==='yes'){
+    box.className='res low';
+    box.innerHTML='<div class="r-title">Step 1: Confirm With Your Companion Before Disabling</div>'+
+      '<div class="r-desc">Ask your companion if they have an AirTag, Chipolo, or Pebblebee in their bag. If not, treat it as unknown and follow the 3-step scan below.</div>';
+  } else if(sn==='found'){
+    box.className='res';
+    box.innerHTML='<div class="r-title">Step 1: Screenshot Serial -> Step 2: Disable Battery -> Step 3: Report</div>'+
+      '<div class="r-desc"><b>Do NOT throw it away first.</b> Hold the top of your '+(ph==='ios'?'iPhone':'Android (NFC on)')+' to the white side of the tag to capture the serial number &amp; owner last-4 phone digits. Screenshot everything, then twist/pop the battery out and contact local police if you feel unsafe.</div>';
+  } else {
+    box.className='res';
+    box.innerHTML='<div class="r-title">Safety First: '+(wh==='home'?'Do Not Stay Isolated — Drive to a Public/Police Lot':'Check Coat Pockets, Bag Linings &amp; Wheel Wells')+'</div>'+
+      '<div class="r-desc">Screenshot the movement map in '+(ph==='ios'?'Find My':'Settings -> Safety &amp; Emergency -> Unknown Tracker Alerts')+'. Tap "Play Sound" in a quiet spot; check car wheel wells, bumper lip, trunk spare-tire well, and bag linings. If unsafe, go to a well-lit police station.</div>';
+  }
+  postH();
+}
+function copyShare(){navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/unknown-tracker-alert-checker/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
