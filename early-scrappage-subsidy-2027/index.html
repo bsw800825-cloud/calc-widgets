@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노후경유차 조기폐차 지원금 계산기 (2026~2027) | 4등급 최대 800만·5등급 300만</title>
+<meta name="description" content="배출가스 등급(4·5등급)과 총중량, 보험개발원 1분기 차량기준가액, 새 차 구매 계획(전기·수소·하이브리드), 소상공인·저소득층 우대를 넣으면 1차 폐차 지원금과 2차 차량구매 지원금, 상한 적용 후 예상 총 수령액이 바로 나옵니다. 2026년 지침과 2027년 5등급 종료·4등급 지속 기준.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="노후경유차 조기폐차 지원금 계산기 (2026~2027) | 4등급 최대 800만·5등급 300만">
+<meta property="og:description" content="4등급 경유차 3.5톤 미만은 1차 70% + 2차 30%(전기·수소·하이브리드)로 최대 800만 원, 5등급은 최대 300만 원(2026년 말 종료). 차량기준가액으로 예상 총 수령액을 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="노후경유차 조기폐차 지원금 계산기 (2026~2027)">
+<meta name="twitter:description" content="등급·총중량·차량기준가액·새 차 구매 계획을 넣으면 1차 폐차 지원금, 2차 차량구매 지원금, 상한 적용 후 예상 총 수령액이 나옵니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "노후경유차 조기폐차 지원금 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "배출가스 4·5등급 차량의 조기폐차 지원금을 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침과 한국자동차환경협회 기준으로 계산합니다. 총중량 3.5톤 미만 4등급 경유차 상한 800만 원(1차 70% + 2차 30%), 5등급 자동차 상한 300만 원(1차 100%, 2차 없음·2026년 말 지원 종료), 3.5톤 이상 배기량별 상한과 2차 신차 200%·중고차 100%를 반영하고 소상공인·저소득층 100만 원, 무공해차 50만 원, 5등급 DPF 부착불가 60/100만 원을 상한 내에서 더합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년에도 5등급 자동차 조기폐차 지원금을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 기후에너지환경부는 2026년 조기폐차 보조금 업무처리지침에서 배출가스 5등급 자동차(경유·휘발유·LPG 등)의 조기폐차와 매연저감장치 부착 지원을 2026년을 마지막으로 종료한다고 밝혔습니다. 2027년에는 5등급 차량은 신청할 수 없고 4등급 경유차 지원이 이어집니다. 다만 2026년 접수도 지자체별 예산 소진과 마감일이 있으니 남은 접수 기간을 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4등급 경유차 조기폐차 지원금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총중량 3.5톤 미만 4등급 경유차는 차량기준가액의 70%를 1차(폐차)로 받고, 전기·수소·하이브리드(경유 하이브리드 제외) 차량을 2025년 11월 1일 이후 신규 등록하면 기준가액의 30%를 2차(차량구매)로 더 받아 상한 800만 원까지 받습니다. 예를 들어 기준가액 500만 원이면 1차 350만 원 + 2차 150만 원 = 500만 원이고, 전기·수소차 신규 등록이면 무공해차 50만 원이 상한 내에서 더해집니다. 내연기관차를 사면 2차 지원은 없고 1차 70%에서 끝납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5등급 3.5톤 미만은 얼마나 받고 2차 지원은 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총중량 3.5톤 미만 5등급 자동차는 차량기준가액의 100%를 1차(폐차)로 받고 상한은 300만 원입니다. 2026년부터 5등급 3.5톤 미만은 2차(차량구매) 지원이 폐지되어 새 차를 사도 추가 지원이 없습니다. 소상공인·저소득층 100만 원, 5등급 3.5톤 미만 저감장치(DPF) 부착불가 차량(승용 등 60만·화물·특수 100만 원), 전기·수소차 신규 등록 50만 원(지자체 시행)은 상한 300만 원 내에서 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.5톤 이상 대형차는 얼마까지 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총중량 3.5톤 이상은 배기량 구간별 상한이 4등급 경유차 720만·1,600만·2,400만·7,800만 원, 5등급 자동차 440만·750만·1,100만·3,000만 원입니다(3,500cc 이하→7,500cc 초과 순). 1차는 기준가액의 100%, 2차는 신차 200%·중고차 100%를 상한 내에서 받습니다. 신차는 배출가스 1·2등급(전기·수소·하이브리드) 또는 유로6 이상 경유차로 폐차 차량과 배기량·최대적재량이 같거나 작아야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소상공인·저소득층 우대는 얼마이고 중복되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기초생활수급자·차상위계층(저소득층)이나 소상공인 확인서를 내면 기본보조금에 100만 원을 더해 상한액 범위 내에서 지원합니다. 저소득층과 소상공인은 중복 지원되지 않고, 증빙서류는 조기폐차 신청 때 제출해야 합니다. 저소득층은 연 2대, 소상공인은 업종별 연 4대(광업·제조업·건설업·운수업 9대)로 지원 대수가 제한됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  [hidden]{display:none !important}
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  select{
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;
+    text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  }
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .sliderow{margin-top:8px}
+  .sliderow .st{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .sliderow .lbl{font-size:11px;font-weight:600;color:#475569}
+  .sliderow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10px;margin-left:2px}
+  .sliderow .val{font-size:12px;font-weight:700;color:#1e3a5f;white-space:nowrap}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;
+    height:22px;margin:2px 0 0;background:transparent;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#e3eaf3}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6.5px;
+    border-radius:50%;background:#1e3a5f;border:2px solid #fff;box-shadow:0 1px 3px rgba(15,32,56,.3);
+  }
+  input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#e3eaf3}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#1e3a5f;border:2px solid #fff}
+  input[type=range]:focus{outline:none}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(30,58,95,.2)}
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+  .opts input[type=checkbox]:checked + span:before{content:"✓ ";font-weight:700;color:#1e3a5f}
+  .opts input:disabled + span{opacity:.45;cursor:not-allowed}
+  .opts label.off span{cursor:not-allowed}
+  .opts.g4{grid-template-columns:repeat(4,1fr);gap:5px}
+  .opts.g4 span{text-align:center;padding:7px 4px;font-size:11px}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff;border-bottom:1px solid #eef2f7}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.five thead th:first-child,.cmpt.five tbody th{width:56px}
+  .cmpt.five thead th,.cmpt.five tbody td{text-align:right;padding-right:5px;padding-left:5px}
+  .cmpt.five thead th:first-child,.cmpt.five tbody th{text-align:left}
+  .cmpt.five tbody th{font-size:10px}
+  .cmpt.five tbody td{font-size:10.5px}
+  .cmpt.five thead th.curcol{background:#dce9f7;color:#1e3a5f}
+  .cmpt.five tbody td.curcol{background:#eef4fb;color:#1e3a5f;font-weight:700}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+
+  .rows{border-top:1px solid #eef2f7}
+  .rows .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .rows .r:last-child{border-bottom:0}
+  .rows .r .k{font-size:12px;color:#475569;min-width:0}
+  .rows .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .rows .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .rows .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .rows .r .v.ww{white-space:normal;text-align:right}
+  .rows .r.hot{background:#f2f7fb}
+  .rows .r.hot .v{color:#1e3a5f}
+  .rows .r.cut .v{color:#b23a26}
+
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  .nexts{margin-top:0}
+  .nexts .nextbar:last-child{margin-bottom:0}
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],select{font-size:12.5px;padding:6px 7px}
+    select{padding-right:22px;background-position:right 7px center}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .opts span em{font-size:9.5px}
+    .opts.g4 span{font-size:10px;padding:6px 3px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .rows .r{padding:6px 10px}
+    .rows .r .k{font-size:11px;overflow-wrap:anywhere}
+    .rows .r .k i{display:block;margin-left:0;font-size:9.5px;white-space:normal}
+    .rows .r .v{font-size:12px}
+    .rows .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt.five thead th:first-child,.cmpt.five tbody th{width:50px;font-size:9px;line-height:1.35}
+    .cmpt.five th,.cmpt.five td{font-size:9px;padding:5px 2px}
+    .cmpt.five thead th{font-size:9px;letter-spacing:-0.2px}
+    .cmpt.five tbody td{font-size:9.2px;letter-spacing:-0.2px}
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+    .opts.g4{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>노후경유차 조기폐차 지원금 계산기</h1>
+    <div class="badge">기후에너지환경부 2026년 조기폐차 보조금 지침 · 한국자동차환경협회 기준</div>
+    <p class="sub">4·5등급 노후차를 폐차할 때 받는 <b>1차 폐차 지원금</b>과 전기·수소·하이브리드차를 새로 등록할 때 받는 <b>2차 차량구매 지원금</b>, 소상공인·저소득층·무공해차 추가지원을 <b>상한액 범위</b>에서 한 번에 계산합니다.</p>
+    <div class="yearbadge" id="endBadge" hidden></div>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>4등급 · 500만 · 전기차 신규</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>5등급 · 300만 · 폐차만</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>4등급 대형 · 200만 · 신차</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="grade">배출가스 등급 · 차종 구분 <span class="hint">총중량 3.5톤 미만 / 이상</span></label>
+      <select id="grade">
+        <option value="g4s" selected>4등급 경유차 · 3.5톤 미만 (상한 800만 원)</option>
+        <option value="g5s">5등급 자동차 · 3.5톤 미만 (2026년 종료 · 300만 원)</option>
+        <option value="g4b">4등급 경유차 · 3.5톤 이상 대형</option>
+        <option value="g5b">5등급 자동차 · 3.5톤 이상 대형 (2026년 종료)</option>
+      </select>
+    </div>
+
+    <div class="fld wide" id="ccRow" hidden>
+      <label class="f" style="display:block;margin-top:0">배기량 구간 <span class="hint">총중량 3.5톤 이상 대형 · 상한이 구간별로 다릅니다</span></label>
+      <div class="opts g4" id="ccOpts">
+        <label><input type="radio" name="cc" value="c1" checked><span><b>3,500cc 이하</b></span></label>
+        <label><input type="radio" name="cc" value="c2"><span><b>3,500~5,500cc</b></span></label>
+        <label><input type="radio" name="cc" value="c3"><span><b>5,500~7,500cc</b></span></label>
+        <label><input type="radio" name="cc" value="c4"><span><b>7,500cc 초과</b></span></label>
+      </div>
+      <div class="tiernote" id="ccNote"></div>
+    </div>
+
+    <div class="fld wide">
+      <label class="f" for="base">차량기준가액 <span class="hint">만 원 · 보험개발원 1분기 차량기준가액표 기준 (예: 500 = 500만 원)</span></label>
+      <input type="number" id="base" min="0" max="10000" step="10" value="500" inputmode="numeric">
+      <div class="chips">
+        <button type="button" class="chip" data-set="base" data-val="150">150만</button>
+        <button type="button" class="chip" data-set="base" data-val="300">300만</button>
+        <button type="button" class="chip" data-set="base" data-val="500">500만</button>
+        <button type="button" class="chip" data-set="base" data-val="800">800만</button>
+        <button type="button" class="chip" data-set="base" data-val="1200">1,200만</button>
+      </div>
+      <div class="sliderow">
+        <div class="st">
+          <div class="lbl">슬라이더로 조절 <span class="hint">0 ~ 3,000만 원</span></div>
+          <div class="val" id="baseEcho">500만 원</div>
+        </div>
+        <input type="range" id="baseR" min="0" max="3000" step="10" value="500" aria-label="차량기준가액 슬라이더 (만 원)">
+      </div>
+    </div>
+  </div>
+
+  <details class="anote">
+    <summary>3.5톤 이상 대형차 상한과 2차 지원 조건 (배기량 구간별)</summary>
+    <div class="ab">
+      4등급 경유차 상한은 <b>3,500cc 이하 720만 · 3,500~5,500cc 1,600만 · 5,500~7,500cc 2,400만 · 7,500cc 초과 7,800만 원</b>, 5등급 자동차는 <b>440만 · 750만 · 1,100만 · 3,000만 원</b>입니다. 1차는 차량기준가액의 100%, 2차는 신차 200%·중고차 100%(상한 내)이고, 신차는 배출가스 1·2등급(전기·수소·하이브리드) 또는 유로6 이상 경유차로 폐차 차량과 배기량·최대적재량이 같거나 작아야 합니다(20% 범위 내 증가 인정). 덤프트럭·콘크리트믹서트럭·콘크리트펌프트럭(4등급 10,000만·5등급 4,000만 원)과 지게차·굴착기는 이 계산기에 넣지 않았습니다.
+    </div>
+  </details>
+
+  <div class="optrow">
+    <div class="lbl">새 차 구매 계획 <span class="hint">2차(차량구매) 지원금이 달라집니다</span></div>
+    <div class="opts" id="planOpts">
+      <label><input type="radio" name="plan" value="none" checked><span><b>폐차만</b> <em>새 차 미구매 · 일반 내연차 구매 → 2차 0%</em></span></label>
+      <label><input type="radio" name="plan" value="ev"><span><b>전기·수소차 신규 등록 (무공해차)</b> <em>4등급 3.5톤 미만 2차 30% + 50만 원 · 3.5톤 이상 신차 200%</em></span></label>
+      <label><input type="radio" name="plan" value="hybrid"><span><b>하이브리드(경유 제외) 신차 구매</b> <em>4등급 3.5톤 미만 2차 30% · 3.5톤 이상 신차 200%</em></span></label>
+      <label id="usedOpt" hidden><input type="radio" name="plan" value="used"><span><b>중고차 구매</b> <em>3.5톤 이상 대형만 · 2차 100%</em></span></label>
+    </div>
+    <div class="tiernote" id="planNote"></div>
+  </div>
+
+  <div class="optrow">
+    <div class="lbl">우대 · 추가 조건 <span class="hint">해당할 때만 체크 · 상한액 범위 내에서 더해집니다</span></div>
+    <div class="opts" id="extraOpts">
+      <label><input type="checkbox" id="low"><span><b>소상공인 또는 저소득층(기초수급·차상위)</b> <em>기본보조금 +100만 원 · 둘 중 하나만 인정</em></span></label>
+      <label id="dpfLbl"><input type="checkbox" id="dpf"><span><b>5등급 저감장치(DPF) 부착 불가 차량</b> <em>5등급 · 3.5톤 미만 차량만 해당 · 승용 등 60만 / 화물·특수 100만 원</em></span></label>
+    </div>
+    <div id="dpfRow" hidden>
+      <div class="seg2">
+        <label><input type="radio" name="dpftype" value="car" checked><span>승용 등 +60만 원</span></label>
+        <label><input type="radio" name="dpftype" value="truck"><span>화물·특수 +100만 원</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl" id="hl">
+      <div class="k" id="hlK">예상 총 수령액 (상한 적용 후)</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc" id="cardA">
+        <div class="rk">1차 폐차 지원금</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc" id="cardB">
+        <div class="rk">2차 차량구매 지원금</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win" id="cardC">
+        <div class="rk">우대·무공해 추가금</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt five" aria-label="차량기준가액 300만·500만·800만·1,200만 원별 1차·2차·추가지원과 총 수령액 비교">
+        <thead>
+          <tr><th scope="col">기준가액</th><th scope="col" data-b="300">300만</th><th scope="col" data-b="500">500만</th><th scope="col" data-b="800">800만</th><th scope="col" data-b="1200">1,200만</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="rows" id="detailRows"></div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 「대기환경보전법」 제58조·시행규칙 제79조, 「특정경유자동차 등의 저공해 조치 및 보조금 지급 등에 관한 규정」, 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침(2026.2.11.)과 한국자동차환경협회 안내를 바탕으로 한 추정치입니다. 2027년 세부 금액·접수 일정은 관할 지자체 공고와 자동차 배출가스 종합전산시스템(mecar.or.kr)이 최종 기준입니다. 입력값은 브라우저 안에서만 계산되며 전송·저장되지 않습니다.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../car-bond-discount-2026/" data-post="https://mobilitycarlab.tistory.com/entry/car-bond-purchase-discount-exemption-2027" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">📄 자동차 등록 공채 매입·할인 비용 계산기 (2026)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/car-acquisition-tax-benefits-small-ev-hydrogen-hybrid-2026" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">🚗 친환경차(전기·수소·하이브리드) 취득세·등록세 감면 2026</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/car-scrapping-deregistration-seized-car-refund-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">🚙 자동차 폐차·차령초과말소·압류차 환급 절차</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/entry/car-scrapping-deregistration-seized-car-refund-guide" target="_blank" rel="noopener">
+    <b>조기폐차 전에 확인할 폐차 절차와 말소등록·환급 총정리 →</b>
+    <span>자동차 폐차 절차, 차령초과말소와 압류차 환급, 자동차세·보험료 환불까지 정리한 해설 글</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2027년에도 5등급 자동차 조기폐차 지원금을 받을 수 있나요?</dt>
+      <dd>아니요. 기후에너지환경부는 2026년 조기폐차 보조금 업무처리지침에서 배출가스 5등급 자동차(경유·휘발유·LPG 등)의 조기폐차와 매연저감장치 부착 지원을 2026년을 마지막으로 종료한다고 밝혔습니다. 2027년에는 5등급 차량은 신청할 수 없고 4등급 경유차 지원이 이어집니다. 다만 2026년 접수도 지자체별 예산 소진과 마감일이 있으니 남은 접수 기간을 확인해야 합니다.</dd>
+      <dt>4등급 경유차 조기폐차 지원금은 얼마인가요?</dt>
+      <dd>총중량 3.5톤 미만 4등급 경유차는 차량기준가액의 70%를 1차(폐차)로 받고, 전기·수소·하이브리드(경유 하이브리드 제외) 차량을 2025년 11월 1일 이후 신규 등록하면 기준가액의 30%를 2차(차량구매)로 더 받아 상한 800만 원까지 받습니다. 예를 들어 기준가액 500만 원이면 1차 350만 원 + 2차 150만 원 = 500만 원이고, 전기·수소차 신규 등록이면 무공해차 50만 원이 상한 내에서 더해집니다. 내연기관차를 사면 2차 지원은 없고 1차 70%에서 끝납니다.</dd>
+      <dt>5등급 3.5톤 미만은 얼마나 받고 2차 지원은 없나요?</dt>
+      <dd>총중량 3.5톤 미만 5등급 자동차는 차량기준가액의 100%를 1차(폐차)로 받고 상한은 300만 원입니다. 2026년부터 5등급 3.5톤 미만은 2차(차량구매) 지원이 폐지되어 새 차를 사도 추가 지원이 없습니다. 소상공인·저소득층 100만 원, 5등급 3.5톤 미만 저감장치(DPF) 부착불가 차량(승용 등 60만·화물·특수 100만 원), 전기·수소차 신규 등록 50만 원(지자체 시행)은 상한 300만 원 내에서 더해집니다.</dd>
+      <dt>3.5톤 이상 대형차는 얼마까지 받나요?</dt>
+      <dd>총중량 3.5톤 이상은 배기량 구간별 상한이 4등급 경유차 720만·1,600만·2,400만·7,800만 원, 5등급 자동차 440만·750만·1,100만·3,000만 원입니다(3,500cc 이하→7,500cc 초과 순). 1차는 기준가액의 100%, 2차는 신차 200%·중고차 100%를 상한 내에서 받습니다. 신차는 배출가스 1·2등급(전기·수소·하이브리드) 또는 유로6 이상 경유차로 폐차 차량과 배기량·최대적재량이 같거나 작아야 합니다.</dd>
+      <dt>소상공인·저소득층 우대는 얼마이고 중복되나요?</dt>
+      <dd>기초생활수급자·차상위계층(저소득층)이나 소상공인 확인서를 내면 기본보조금에 100만 원을 더해 상한액 범위 내에서 지원합니다. 저소득층과 소상공인은 중복 지원되지 않고, 증빙서류는 조기폐차 신청 때 제출해야 합니다. 저소득층은 연 2대, 소상공인은 업종별 연 4대(광업·제조업·건설업·운수업 9대)로 지원 대수가 제한됩니다.</dd>
+    </dl>
+    <p class="src">근거: 「대기환경보전법」 제58조·시행규칙 제79조, 「특정경유자동차 등의 저공해 조치 및 보조금 지급 등에 관한 규정」, 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침(2026.2.11.), 한국자동차환경협회 보조금 지원 안내 · <a href="https://www.mecar.or.kr/main.do" target="_blank" rel="noopener">자동차 배출가스 종합전산시스템</a> · <a href="https://www.gwangju.go.kr/envi/contentsView.do?pageId=envi220" target="_blank" rel="noopener">광주광역시 조기폐차 지원 안내</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%EA%B8%B0%ED%99%98%EA%B2%BD%EB%B3%B4%EC%A0%84%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 대기환경보전법</a></p>
+  </section>
+</div>
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"early-scrappage-subsidy-2027",site:"https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/"};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+  }
+  /* 꼬리 물기: iframe에서는 data-post 원문 글, 단독에서는 관련 위젯 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,'참고용 계산 결과입니다. 최종 지원금은 한국자동차환경협회·지자체 심사로 확정됩니다.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-18: 노후경유차 조기폐차 지원금 계산기 (티4 56호) — 2026년 지침 + 2027년 5등급 종료·4등급 지속 */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/';
+  /* 티4 56호 발행 후 56호 원문 URL로 교체 (임시: 관련 티4 폐차 글) */
+  var POST_URL='https://mobilitycarlab.tistory.com/entry/car-scrapping-deregistration-seized-car-refund-guide';
+  var NAME='노후경유차 조기폐차 지원금 계산기';
+
+  var GLBL={g4s:'4등급 경유차 · 3.5톤 미만',g5s:'5등급 자동차 · 3.5톤 미만',g4b:'4등급 경유차 · 3.5톤 이상',g5b:'5등급 자동차 · 3.5톤 이상'};
+  var CCLBL={c1:'3,500cc 이하',c2:'3,500~5,500cc',c3:'5,500~7,500cc',c4:'7,500cc 초과'};
+  var CAPBIG={g4b:{c1:720,c2:1600,c3:2400,c4:7800},g5b:{c1:440,c2:750,c3:1100,c4:3000}};
+  var PLBL={none:'폐차만',ev:'전기·수소차 신규 등록',hybrid:'하이브리드(경유 제외) 신차',used:'중고차 구매'};
+  var PSHORT={none:'폐차만(내연차 포함)',ev:'전기·수소차 신규 등록',hybrid:'하이브리드 신차',used:'중고차 구매'};
+  var CMP_BASES=[300,500,800,1200];
+
+  function fmt(n){
+    n=Math.round(n);
+    var neg=n<0, s=String(Math.abs(n)), out='', i;
+    for(i=0;i<s.length;i++){ if(i>0 && (s.length-i)%3===0) out+=','; out+=s.charAt(i); }
+    return (neg?'-':'')+out;
+  }
+  function mf(x){
+    var n=Math.round(x*10)/10, a=Math.floor(n), d=Math.round((n-a)*10);
+    return fmt(a)+(d? '.'+d : '');
+  }
+  function wan(won){
+    if(!won || won<=0) return '0원';
+    var m=won/10000;
+    if(Math.abs(m-Math.round(m))<0.0001) return Math.round(m)+'만 원';
+    return (Math.round(m*10)/10)+'만 원';
+  }
+  function manNum(won){
+    if(!won) return '—';
+    var m=won/10000;
+    if(Math.abs(m-Math.round(m))<0.0001) return Math.round(m)+'만';
+    return (Math.round(m*10)/10)+'만';
+  }
+  function radioVal(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHTML(id,h){ var e=$(id); if(e) e.innerHTML=h; }
+
+  /* 등급·차종·구매계획·우대조건 → 지원율과 상한 (금액 단위: 만 원) */
+  function specFor(grade, cc, plan, low, dpf, dpftype){
+    var g4=(grade==='g4s'||grade==='g4b');
+    var big=(grade==='g4b'||grade==='g5b');
+    var cap, r1, r2=0, evExtra=0, dpfExtra=0;
+    if(!big){
+      cap = g4 ? 800 : 300;
+      r1 = g4 ? 0.70 : 1.00;
+      if(g4 && (plan==='ev' || plan==='hybrid')) r2 = 0.30;
+      if(plan==='ev') evExtra = 50;
+    }else{
+      cap = CAPBIG[grade][cc];
+      r1 = 1.00;
+      if(plan==='ev' || plan==='hybrid') r2 = 2.00;
+      else if(plan==='used') r2 = 1.00;
+    }
+    var lowExtra = low ? 100 : 0;
+    if(dpf && grade==='g5s') dpfExtra = (dpftype==='truck') ? 100 : 60;
+    return {cap:cap, r1:r1, r2:r2, lowExtra:lowExtra, evExtra:evExtra, dpfExtra:dpfExtra, big:big, g4:g4};
+  }
+
+  /* 기준가액(만 원) → 1차·2차·추가지원과 상한 절삭 (천 원 미만 절사) */
+  function calcAt(baseMan, sp){
+    var baseWon=Math.round(baseMan*10000);
+    var capWon=sp.cap*10000;
+    var raw1=Math.floor(baseWon*sp.r1/1000)*1000;
+    var raw2=Math.floor(baseWon*sp.r2/1000)*1000;
+    var rawExtra=Math.round((sp.lowExtra+sp.evExtra+sp.dpfExtra)*10000);
+    var a1=Math.min(raw1, capWon);
+    var a2=Math.min(raw2, Math.max(0, capWon-a1));
+    var ae=Math.min(rawExtra, Math.max(0, capWon-a1-a2));
+    var total=a1+a2+ae;
+    var rawTotal=raw1+raw2+rawExtra;
+    return {baseWon:baseWon, capWon:capWon, raw1:raw1, raw2:raw2, rawExtra:rawExtra, a1:a1, a2:a2, ae:ae, total:total, rawTotal:rawTotal, cut:rawTotal-total};
+  }
+
+  function extraParts(sp, dpftype){
+    var a=[];
+    if(sp.lowExtra) a.push('소상공인·저소득 +'+sp.lowExtra+'만');
+    if(sp.evExtra) a.push('무공해차(전기·수소) +'+sp.evExtra+'만');
+    if(sp.dpfExtra) a.push('DPF 부착불가('+(dpftype==='truck'?'화물·특수':'승용 등')+') +'+sp.dpfExtra+'만');
+    return a;
+  }
+
+  function render(){
+    var grade=$('grade').value; if(!GLBL[grade]) grade='g4s';
+    var big=(grade==='g4b'||grade==='g5b');
+    var g4=(grade==='g4s'||grade==='g4b');
+
+    $('ccRow').hidden=!big;
+    var cc=big?(radioVal('cc')||'c1'):'c1';
+    if(big){
+      setHTML('ccNote','지금 선택: <b>'+GLBL[grade]+' · '+CCLBL[cc]+'</b> → 상한 <b>'+fmt(CAPBIG[grade][cc])+'만 원</b>');
+    }
+
+    var plan=radioVal('plan')||'none';
+    $('usedOpt').hidden=!big;
+    if(!big && plan==='used'){
+      var rn=document.querySelector('input[name="plan"][value="none"]');
+      if(rn) rn.checked=true;
+      plan='none';
+    }
+
+    /* DPF 부착불가 추가지원: 5등급 · 3.5톤 미만만 활성화 */
+    var dpfApplicable=(grade==='g5s');
+    var dpfEl=$('dpf');
+    dpfEl.disabled=!dpfApplicable;
+    $('dpfLbl').className=dpfApplicable?'':'off';
+    if(!dpfApplicable) dpfEl.checked=false;
+    var dpf=dpfApplicable && dpfEl.checked;
+    var dpftype=radioVal('dpftype')||'car';
+    $('dpfRow').hidden=!dpf;
+    var low=$('low').checked;
+
+    /* 기준가액 (만 원) */
+    var bv=parseFloat(String($('base').value||'').replace(/,/g,''));
+    if(isNaN(bv)) bv=500;
+    if(bv<0) bv=0;
+    if(bv>10000) bv=10000;
+    var baseMan=Math.round(bv*10)/10;
+    var brv=Math.max(0,Math.min(3000, baseMan));
+    if(parseFloat($('baseR').value)!==brv) $('baseR').value=brv;
+    setTxt('baseEcho', mf(baseMan)+'만 원');
+
+    var sp=specFor(grade, cc, plan, low, dpf, dpftype);
+    var c=calcAt(baseMan, sp);
+
+    /* 헤드라인 */
+    var condLbl=GLBL[grade]+(big?' · '+CCLBL[cc]:'')+' · 기준가액 '+mf(baseMan)+'만 원 · '+PLBL[plan]+(low?' · 소상공인·저소득':(dpf?' · DPF 부착불가':''));
+    setTxt('hlV', wan(c.total));
+    setTxt('hlB', condLbl+(c.cut>0 ? ' · 상한 '+wan(c.capWon)+' 초과분 '+wan(c.cut)+' 절삭' : ' · 상한 '+wan(c.capWon)+' 이내'));
+
+    /* 3칸 요약 카드 */
+    setTxt('cardAv', wan(c.a1));
+    setTxt('cardAs', '기준가액 '+mf(baseMan)+'만 원 × '+Math.round(sp.r1*100)+'%'+(c.a1<c.raw1?' · 상한 적용':'')+(c.raw1>0&&c.a1<=0?' · 상한 소진':''));
+
+    setTxt('cardBv', wan(c.a2));
+    var bnote;
+    if(sp.r2<=0){
+      bnote=(grade==='g5s') ? '5등급 3.5톤 미만은 2차 지원 없음(2026년 폐지)' : '폐차만 · 2차 추가 지원 없음';
+    }else{
+      bnote='기준가액 '+mf(baseMan)+'만 원 × '+Math.round(sp.r2*100)+'%'+(sp.r2===0.3?' (전기·수소·하이브리드 신규)':(sp.r2===2?' (신차)':' (중고차)'))+(c.a2<c.raw2?' · 상한 적용':'');
+    }
+    setTxt('cardBs', bnote);
+
+    setTxt('cardCv', wan(c.ae));
+    var ep=extraParts(sp, dpftype);
+    var cnote=ep.length ? ep.join(' · ') : '해당 조건 없음';
+    if(c.rawExtra>0 && c.ae<c.rawExtra) cnote+=' → 상한 내 '+((c.rawExtra-c.ae)/10000)+'만 원만 반영';
+    setTxt('cardCs', cnote);
+
+    /* 경고·안내 배지 */
+    var wtext;
+    if(grade==='g5s'||grade==='g5b'){
+      wtext='<span class="wb">종료</span><b>5등급 자동차</b> 조기폐차·저감장치(DPF) 지원은 <b>2026년 말 종료</b>됩니다. 2027년에는 신청할 수 없으니, 관할 지자체의 남은 접수 기간과 예산을 지금 확인하세요.';
+    }else{
+      wtext='<span class="wb">확인</span><b>4등급 경유차</b> 조기폐차 지원은 2027년에도 이어집니다. 다만 2027년 상한·접수 일정과 지자체 추가지원은 <b>관할 지자체 공고</b>가 최종 기준입니다.';
+    }
+    if(c.cut>0){
+      wtext+='<br><span class="wb">상한</span>합계가 상한액('+fmt(c.capWon)+'원)을 넘어 <b>'+fmt(c.cut)+'원</b>이 절삭되었습니다.';
+    }
+    $('warnBox').innerHTML=wtext; $('warnBox').hidden=false;
+
+    /* 5등급 종료 배지 */
+    var eb=$('endBadge');
+    if(grade==='g5s'||grade==='g5b'){
+      eb.textContent='5등급 자동차는 2026년 말 지원 종료 — 2027년에는 신청할 수 없습니다';
+      eb.hidden=false;
+    }else{
+      eb.hidden=true; eb.textContent='';
+    }
+
+    /* 구매 계획 안내 */
+    if(grade==='g4s'){
+      setHTML('planNote','지금 조건: <b>4등급 · 3.5톤 미만</b> → 전기·수소·하이브리드(경유 제외) 신규 등록이면 2차 30%, 전기·수소는 무공해차 50만 원 추가(상한 내). 일반 내연차면 2차 없이 1차 70%만.');
+    }else if(grade==='g5s'){
+      setHTML('planNote','지금 조건: <b>5등급 · 3.5톤 미만</b> → 2차 지원 없음(2026년 폐지). 전기·수소차 신규 등록 시 무공해차 50만 원은 지자체 공고에 따라 받을 수 있습니다(상한 300만 원 내).');
+    }else if(grade==='g4b'){
+      setHTML('planNote','지금 조건: <b>4등급 · 3.5톤 이상</b> → 1차 100% + 신차(전기·수소·하이브리드·유로6 경유) 200% 또는 중고차 100% (상한 내).');
+    }else{
+      setHTML('planNote','지금 조건: <b>5등급 · 3.5톤 이상</b> → 1차 100% + 신차 200% 또는 중고차 100% (상한 내). 5등급은 2026년 말 지원 종료.');
+    }
+
+    /* 기준가액별 비교표 (300·500·800·1,200만 원) */
+    var tb='', ri, bi, ths;
+    var rowDefs=[
+      ['1차', function(x){ return x.a1; }],
+      ['2차', function(x){ return x.a2; }],
+      ['추가', function(x){ return x.ae; }],
+      ['총액', function(x){ return x.total; }]
+    ];
+    for(ri=0; ri<rowDefs.length; ri++){
+      tb+='<tr'+(ri===3?' class="final"':'')+'><th scope="row">'+rowDefs[ri][0]+'</th>';
+      for(bi=0; bi<CMP_BASES.length; bi++){
+        var bx=CMP_BASES[bi];
+        var bc=calcAt(bx, sp);
+        tb+='<td'+(baseMan===bx?' class="curcol"':'')+'>'+manNum(rowDefs[ri][1](bc))+'</td>';
+      }
+      tb+='</tr>';
+    }
+    $('cmpBody').innerHTML=tb;
+    ths=document.querySelectorAll('.cmpt.five thead th[data-b]');
+    for(var ti=0; ti<ths.length; ti++){
+      if(parseFloat(ths[ti].getAttribute('data-b'))===baseMan) ths[ti].classList.add('curcol');
+      else ths[ti].classList.remove('curcol');
+    }
+
+    /* 상세 내역 */
+    var rows='';
+    rows+='<div class="r"><div class="k">차량기준가액 <i>보험개발원 1분기 기준 · 자가용</i></div><div class="v">'+fmt(c.baseWon)+'원</div></div>';
+    rows+='<div class="r"><div class="k">적용 상한액 <i>1차+2차+추가 지원 포함</i></div><div class="v">'+fmt(c.capWon)+'원</div></div>';
+    rows+='<div class="r"><div class="k">상한 적용 전 합계 <i>1차 '+wan(c.raw1)+' + 2차 '+wan(c.raw2)+' + 추가 '+wan(c.rawExtra)+'</i></div><div class="v">'+fmt(c.rawTotal)+'원</div></div>';
+    rows+='<div class="r'+(c.cut>0?' cut':'')+'"><div class="k">상한 절삭액 <i>'+(c.cut>0?'상한 초과분 차감':'없음')+'</i></div><div class="v">'+(c.cut>0?'−'+fmt(c.cut)+'원':'없음')+'</div></div>';
+    rows+='<div class="r hot"><div class="k">최종 예상 총 수령액 <i>상한 적용 후</i></div><div class="v">'+fmt(c.total)+'원</div></div>';
+    $('detailRows').innerHTML=rows;
+
+    /* 계산식·근거 */
+    var formula;
+    if(!big){
+      if(g4){
+        formula='1차 = 기준가액 × 70% → 2차 = 기준가액 × 30%(전기·수소·하이브리드 신규 등록 시) → 추가지원 = 소상공인·저소득 100만 · 무공해차 50만(전기·수소 신규, 해당 시) → 합계가 상한 800만 원을 넘으면 상한까지.';
+      }else{
+        formula='1차 = 기준가액 × 100% → 2차 없음(2026년 폐지) → 추가지원 = 소상공인·저소득 100만 · DPF 부착불가 60/100만 · 무공해차 50만(전기·수소 신규, 지자체 시행, 해당 시) → 합계가 상한 300만 원을 넘으면 상한까지.';
+      }
+    }else{
+      formula='1차 = 기준가액 × 100% → 2차 = 기준가액 × '+(plan==='used'?'100%(중고차)':(plan==='none'?'0%(폐차만)':'200%(신차)'))+' → 추가지원 = 소상공인·저소득 100만(해당 시) → 합계가 상한 '+fmt(sp.cap)+'만 원('+CCLBL[cc]+')을 넘으면 상한까지.';
+    }
+    var note;
+    if(grade==='g4s'){
+      note='2차는 2025.11.1. 이후 신규 등록(중고 여부 무관, 이륜차·상품용 제외)된 3.5톤 미만 전기·수소·하이브리드(경유 하이브리드 제외) 차량이 대상입니다. 5등급은 2026년 말 지원 종료, 4등급은 2027년에도 지속되며 세부 일정은 지자체 공고를 확인하세요.';
+    }else if(grade==='g5s'){
+      note='5등급 자동차(경유·휘발유·LPG 등)는 2026년 말 지원 종료입니다. 3.5톤 미만 5등급은 2026년부터 2차 지원이 폐지되었습니다. DPF 부착불가 추가지원은 시스템에서 확인되는 차량 또는 제작사 확인서 제출 차량만 인정됩니다.';
+    }else if(grade==='g4b'){
+      note='신차 2차 지원은 배출가스 1·2등급(전기·수소·하이브리드) 또는 유로6 이상 경유차로 폐차 차량과 배기량·최대적재량이 같거나 작아야 합니다(20% 범위 내 증가 인정). 중고차는 1·2등급 중 2017.10.1. 이후 제작 차량입니다.';
+    }else{
+      note='신차 2차 지원은 배출가스 1·2등급 또는 유로6 이상 경유차 조건이고, 5등급 자동차 지원은 2026년 말로 종료됩니다.';
+    }
+    $('cond').innerHTML='<b>계산식</b> '+formula
+      +' <i>(기준가액 최소지급 단위 천 원, 천 원 미만 절사)</i>'
+      +'<br><b>적용 기준</b> '+GLBL[grade]+(big?' · '+CCLBL[cc]:'')+' · 1차 '+Math.round(sp.r1*100)+'% · 상한 '+fmt(sp.cap)+'만 원 · 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침·한국자동차환경협회.'
+      +'<br><b>확인 사항</b> '+note;
+
+    /* 안내 박스 */
+    $('refNote').innerHTML='<b>차량기준가액</b>은 보험개발원 1분기 차량기준가액표(자가용 기준) 또는 행정안전부 시가표준액입니다. 표에 없는 연식은 최근 연식 가액에서 매년 15% 감가하고, 2006년 이전 제작차는 2006년식과 같은 기준을 적용합니다. '
+      +'<b>무공해차(전기·수소) 50만 원</b> 추가지원은 지자체 공고에 따라 시행하지 않는 곳도 있습니다(예: 부천시 2026년 공고 폐지). 서울 녹색교통지역 4등급 경유차 100만 원처럼 지자체가 따로 얹는 추가지원은 이 계산기에 포함하지 않았습니다.';
+
+    /* 프리셋 활성 표시 */
+    var pbs=document.querySelectorAll('.preset');
+    for(var j=0;j<pbs.length;j++){
+      var pv=PRESETS[pbs[j].getAttribute('data-preset')], on=false;
+      if(pv) on=(grade===pv.grade && (!big || cc===pv.cc) && baseMan===pv.base && plan===pv.plan && low===pv.low && dpf===pv.dpf && (!dpf || dpftype===pv.dpftype));
+      if(on) pbs[j].classList.add('on'); else pbs[j].classList.remove('on');
+    }
+
+    /* 공유·카드·CSV용 스냅샷 */
+    window.__cwCalc={
+      valid:true, grade:grade, gradeLbl:GLBL[grade]+(big?' · '+CCLBL[cc]:''), cc:big?cc:'', ccLbl:big?CCLBL[cc]:'—',
+      base:baseMan, baseTxt:mf(baseMan), plan:plan, planLbl:PSHORT[plan],
+      low:low, dpf:dpf, dpftype:dpftype,
+      extraLbl: ep.length ? ep.join(' · ') : '해당 없음',
+      cap:sp.cap, capTxt:fmt(c.capWon),
+      r1:Math.round(sp.r1*100), r2:Math.round(sp.r2*100),
+      a1:c.a1, a1Txt:fmt(c.a1), a2:c.a2, a2Txt:fmt(c.a2), ae:c.ae, aeTxt:fmt(c.ae),
+      raw1:c.raw1, raw1Txt:fmt(c.raw1), raw2:c.raw2, raw2Txt:fmt(c.raw2), rawExtra:c.rawExtra, rawExtraTxt:fmt(c.rawExtra),
+      rawTotal:c.rawTotal, rawTotalTxt:fmt(c.rawTotal), cut:c.cut, cutTxt:fmt(c.cut),
+      total:c.total, totalTxt:fmt(c.total), totalWan:wan(c.total),
+      cmp:CMP_BASES.map(function(bx){ var bc=calcAt(bx, sp); return {base:bx, a1:bc.a1, a2:bc.a2, ae:bc.ae, total:bc.total}; })
+    };
+
+    /* 결과 복사용 요약 */
+    window.__cwSummary=function(){
+      var cc2=window.__cwCalc; if(!cc2||!cc2.grade) return [];
+      var l1=cc2.gradeLbl+' · 기준가액 '+cc2.baseTxt+'만 원 · '+cc2.planLbl+(cc2.low?' · 소상공인·저소득':(cc2.dpf?' · DPF 부착불가':''));
+      var l2='예상 총 수령액 '+cc2.totalWan+' (1차 '+wan(cc2.a1)+' + 2차 '+wan(cc2.a2)+' + 추가 '+wan(cc2.ae)+')';
+      var l3='상한 '+fmt(cc2.cap)+'만 원'+(cc2.cut>0?' · 상한 절삭 '+cc2.cutTxt+'원':' · 상한 절삭 없음');
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){
+    return window.__cwSummary?window.__cwSummary():[];
+  }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  /* 결과 복사 버튼 */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{};
+      if(!c.valid) return;
+      var lines=['[노후경유차 조기폐차 지원금 계산기]'].concat(window.__cwSummary?window.__cwSummary():[]);
+      lines.push('1차 '+c.a1Txt+'원 / 2차 '+c.a2Txt+'원 / 추가 '+c.aeTxt+'원 · 상한 '+c.capTxt+'원'+(c.cut>0?' (절삭 '+c.cutTxt+'원)':' (절삭 없음)'));
+      lines.push('※ 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침·한국자동차환경협회 기준. 2027년 5등급 종료·4등급 지자체 공고 확인.');
+      lines.push('참고: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){
+        btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패';
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000);
+      }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false;
+        ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){}
+        document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); });
+      }else{ fallback(txt); }
+    });
+  })();
+
+  /* 프리셋 */
+  var PRESETS={
+    p1:{grade:'g4s',cc:'c1',base:500,plan:'ev',low:false,dpf:false,dpftype:'car'},
+    p2:{grade:'g5s',cc:'c1',base:300,plan:'none',low:false,dpf:false,dpftype:'car'},
+    p3:{grade:'g4b',cc:'c1',base:200,plan:'ev',low:false,dpf:false,dpftype:'car'}
+  };
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  function pick(name,val){
+    var e=document.querySelector('input[name="'+name+'"][value="'+val+'"]');
+    if(e){ e.checked=true; fire(e); }
+  }
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var p=PRESETS[btn.getAttribute('data-preset')]; if(!p) return;
+        $('grade').value=p.grade;
+        $('base').value=p.base;
+        $('baseR').value=Math.min(3000,p.base);
+        $('low').checked=p.low;
+        $('dpf').checked=p.dpf;
+        pick('cc',p.cc); pick('plan',p.plan); pick('dpftype',p.dpftype);
+        fire($('grade'));
+        render();
+      });
+    })(pBtns[pi]);
+  }
+
+  /* 빠른 입력 칩 */
+  var chips=document.querySelectorAll('.chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var t=ch.getAttribute('data-set'), v=ch.getAttribute('data-val');
+        var el=$(t); if(!el) return;
+        el.value=v;
+        if(t==='base'){ $('baseR').value=Math.min(3000, parseFloat(v)); }
+        fire(el); render();
+      });
+    })(chips[ci]);
+  }
+
+  /* 입력 이벤트 */
+  $('base').addEventListener('input',render);
+  $('base').addEventListener('change',render);
+  $('base').addEventListener('blur',function(){
+    var raw=String($('base').value||'').replace(/,/g,'').trim();
+    if(raw!==''){ var n=parseFloat(raw); if(!isNaN(n)){ n=Math.round(n*10)/10; $('base').value=String(Math.max(0,Math.min(10000,n))); } }
+    render();
+  });
+  $('baseR').addEventListener('input',function(){ $('base').value=$('baseR').value; render(); });
+  $('grade').addEventListener('change',render);
+  var rs=document.querySelectorAll('input[name="cc"],input[name="plan"],input[name="dpftype"]');
+  for(var r=0;r<rs.length;r++) rs[r].addEventListener('change',render);
+  $('low').addEventListener('change',render);
+  $('dpf').addEventListener('change',render);
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.valid){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건','배출가스 등급·차종', c.gradeLbl]);
+    if(c.cc) R.push(['내 조건','배기량 구간', c.ccLbl]);
+    R.push(['내 조건','차량기준가액', c.baseTxt+'만 원']);
+    R.push(['내 조건','새 차 구매 계획', c.planLbl]);
+    R.push(['내 조건','우대·추가 조건', c.extraLbl]);
+    R.push(['결과','예상 총 수령액 (상한 적용 후)', c.totalTxt+'원']);
+    R.push(['결과','1차 폐차 지원금', c.a1Txt+'원 (기준가액 × '+c.r1+'%)']);
+    R.push(['결과','2차 차량구매 지원금', c.a2Txt+'원 (기준가액 × '+c.r2+'%)']);
+    R.push(['결과','우대·무공해 추가금', c.aeTxt+'원']);
+    R.push(['결과','적용 상한액', c.capTxt+'원']);
+    R.push(['결과','상한 적용 전 합계', c.rawTotalTxt+'원']);
+    R.push(['결과','상한 절삭 여부', c.cut>0?'절삭 '+c.cutTxt+'원':'절삭 없음']);
+    for(var i=0;i<c.cmp.length;i++){
+      var x=c.cmp[i];
+      R.push(['기준가액별 비교', x.base+'만 원 총 수령액', String(Math.round(x.total))+'원 (1차 '+String(Math.round(x.a1))+' + 2차 '+String(Math.round(x.a2))+' + 추가 '+String(Math.round(x.ae))+')']);
+    }
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/entry/car-scrapping-deregistration-seized-car-refund-guide';
+  var NAME=m.NAME||'노후경유차 조기폐차 지원금 계산기';
+  var POSTTEXT='자동차 폐차·차령초과말소·압류차 환급 절차';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
