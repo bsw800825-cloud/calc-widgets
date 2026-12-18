@@ -870,7 +870,7 @@
 
     /* 헤드라인 */
     setTxt('hlV', T.name);
-    setTxt('hlB', '연체 '+OVERDUE_LABEL[overdue]+' 기준 우선 검토 후보 · 이자 조정: '+T.interest+' · 원금 감면: '+T.principal+' · 공통 자격 '+passCount+'/5 충족'+(passCount<5?' (확인 필요 항목 있음)':' — 신청 검토 가능(심사 결과에 따름)'));
+    setTxt('hlB', OVERDUE_LABEL[overdue]+' 기준 우선 검토 후보 · 이자 조정: '+T.interest+' · 원금 감면: '+T.principal+' · 공통 자격 '+passCount+'/5 충족'+(passCount<5?' (확인 필요 항목 있음)':' — 신청 검토 가능(심사 결과에 따름)'));
 
     setHTML('cardAv', passCount+'/5<small>충족</small>');
     if(fails.length) setHTML('cardAs', '확인 필요: '+fails.join(' · '));
