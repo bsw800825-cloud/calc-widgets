@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Review Feedback Builder (SBI Framework)</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Performance Review Feedback Builder","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:transparent;color:#0f172a;padding:6px}
+.wrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hdr h2{font-size:17px;font-weight:800}
+.badge{font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;padding:4px 9px;border-radius:99px;border:1px solid #a7f3d0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+select,input{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;background:#f8fafc;color:#0f172a}
+.res{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px}
+.r-title{font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px}
+.r-desc{font-size:13px;line-height:1.55;color:#334155}
+button{cursor:pointer;border:none;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;background:#0f172a;color:#fff}
+.tail{margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:#475569}
+.tail a{color:#047857;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>Performance Review Feedback Builder (SBI Model)</h2>
+    <span class="badge">Manager Copy-Paste</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="tone">Review Type</label>
+      <select id="tone" onchange="calc()">
+        <option value="exceed">Exceeds Expectations (Promotion / Praise)</option>
+        <option value="meets">Meets Expectations (Steady + Growth)</option>
+        <option value="coach">Needs Improvement (Constructive Coaching)</option>
+      </select>
+    </div>
+    <div>
+      <label for="area">Focus Area</label>
+      <select id="area" onchange="calc()">
+        <option value="exec">Project Execution &amp; Deadlines</option>
+        <option value="comm">Cross-Team Communication</option>
+      </select>
+    </div>
+  </div>
+  <div class="res" id="resBox"></div>
+  <button onclick="copyDraft()">Copy Review Draft</button>
+  <div class="tail">
+    <span>Last Verified: Dec 2026 · Situation-Behavior-Impact (SBI) Standard</span>
+    <span>More: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Productivity Tools &rarr;</a></span>
+  </div>
+</div>
+<script>
+var curTxt='';
+function calc(){
+  var t=document.getElementById('tone').value;
+  var a=document.getElementById('area').value;
+  if(t==='exceed'){
+    curTxt=a==='exec'?'During Q3/Q4 product launches, [Name] proactively identified bottlenecks two weeks ahead of schedule and automated the QA checklist, cutting release delays by 30%. Next step: mentor junior peers on risk planning.':'During cross-functional sprint reviews, [Name] translated technical trade-offs into clear business options for stakeholders, accelerating sign-off by 4 days.';
+  } else if(t==='meets'){
+    curTxt=a==='exec'?'[Name] consistently delivered assigned deliverables on time with minimal rework. To reach the next level in 2027, focus on flagging upstream dependencies earlier when scope shifts.':'[Name] keeps team channels updated reliably. Next quarter, aim to summarize concrete next steps and owners at the end of client calls.';
+  } else {
+    curTxt=a==='exec'?'In the last two sprint cycles, missed handoff updates caused 3-day delays for downstream teams. Going forward, let\'s implement a mid-week status check so blockers surface 48 hours before deadlines.':'During recent stakeholder meetings, key scope changes were not documented in writing, leading to misaligned expectations. Next step: send a 3-bullet recap email within 2 hours of each review.';
+  }
+  document.getElementById('resBox').innerHTML='<div class="r-title">Ready-to-Edit SBI Draft:</div><div class="r-desc">'+curTxt+'</div>';
+  postH();
+}
+function copyDraft(){navigator.clipboard&&navigator.clipboard.writeText(curTxt);alert('Draft copied!');}
+function postH(){var h=Math.ceil(document.getElementById('wrap').getBoundingClientRect().bottom+10);parent.postMessage({type:'calc-widget-resize',height:h,path:'/en/performance-review-feedback-builder/'},'*');}
+window.addEventListener('load',function(){calc();[50,250,800,1500].forEach(function(t){setTimeout(postH,t);});});
+if(window.ResizeObserver){new ResizeObserver(postH).observe(document.getElementById('wrap'));}
+</script>
+</body>
+</html>
