@@ -1,0 +1,155 @@
+<div class="quick-answer" style="border-left:4px solid #2563eb;padding:12px 16px;background:#f8fafc;margin:16px 0;">
+<p><strong>Short answer:</strong> A 28-inch suitcase cannot ride a Seoul city bus: the city-bus luggage limit is 50 × 40 × 20 cm and under 20 kg, roughly a 20-inch carry-on. The subway does take it, up to 158 cm across the three sides and 32 kg, but two 28-inch cases only work off-peak, through elevator exits, in the first or last car.</p>
+</div>
+
+<p>So the reliable arrival plan for two 28-inch cases is a 6000-series airport limousine, which takes one 28–32 inch bag per passenger under 20 kg, or a booked van, taxi, or same-day luggage delivery when both cases belong to one traveler. Inside Seoul, pay for a short taxi between an elevator-connected station and the hotel rather than forcing two cases through a long transfer.</p>
+
+<p>This is a planning problem, not a failure of Seoul's transit network. Seoul has an extensive subway and bus system, but a route designed for commuters carrying backpacks is not automatically suitable for travelers moving 100 lb of checked luggage. The important question is not simply how to reach the hotel. It is how to reach it without being refused boarding, missing a connection, or paying for an unexpected second taxi.</p>
+
+<div class="calc-widget-box" style="margin:18px 0;">
+  <iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/incheon-two-suitcases-transit-planner/" style="width:100%;height:420px;border:0;border-radius:14px;overflow:hidden;" loading="lazy" title="Incheon Airport 2 Large Suitcases Transit Planner"></iframe>
+</div>
+
+<h2>Compare the real cost of moving two large suitcases</h2>
+
+<p>The following estimates are planning ranges, not guaranteed quotes. Actual fares depend on distance, traffic, service type, exchange rates, and whether luggage delivery is available for the route and delivery window.</p>
+
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;">
+<table style="min-width:600px;width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;">
+<colgroup>
+<col style="width:23%;">
+<col style="width:20%;">
+<col style="width:19%;">
+<col style="width:18%;">
+<col style="width:20%;">
+</colgroup>
+<thead>
+<tr>
+<th style="border:1px solid #ddd;padding:8px;">Route</th>
+<th style="border:1px solid #ddd;padding:8px;">Luggage Capacity</th>
+<th style="border:1px solid #ddd;padding:8px;">Stair/Transfer Risk</th>
+<th style="border:1px solid #ddd;padding:8px;">Typical Cost (USD)</th>
+<th style="border:1px solid #ddd;padding:8px;">Best Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #ddd;padding:8px;">Standard Subway + Bus</td>
+<td style="border:1px solid #ddd;padding:8px;">No guaranteed space for two 28-inch cases; bus restrictions apply</td>
+<td style="border:1px solid #ddd;padding:8px;">High, especially at transfers and crowded exits</td>
+<td style="border:1px solid #ddd;padding:8px;">About $1–$3 per person for a typical short urban journey</td>
+<td style="border:1px solid #ddd;padding:8px;">Light luggage and off-peak travel</td>
+</tr>
+<tr>
+<td style="border:1px solid #ddd;padding:8px;">Standard Taxi (2 Riders + 2 Large Bags)</td>
+<td style="border:1px solid #ddd;padding:8px;">Vehicle-dependent; two large cases are not guaranteed to fit</td>
+<td style="border:1px solid #ddd;padding:8px;">Low after pickup, but loading can fail</td>
+<td style="border:1px solid #ddd;padding:8px;">About $10–$35 for many in-city trips; airport trips cost more</td>
+<td style="border:1px solid #ddd;padding:8px;">Short direct trips if the driver confirms capacity</td>
+</tr>
+<tr>
+<td style="border:1px solid #ddd;padding:8px;">AREX + Elevator Exit / Same-Day Luggage Delivery</td>
+<td style="border:1px solid #ddd;padding:8px;">Suitable for carrying bags on the train; delivery capacity depends on provider</td>
+<td style="border:1px solid #ddd;padding:8px;">Moderate with a verified elevator route; low if bags are delivered</td>
+<td style="border:1px solid #ddd;padding:8px;">AREX roughly $3–$8 per person, plus any delivery fee</td>
+<td style="border:1px solid #ddd;padding:8px;">Travelers who can separate themselves from their luggage</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>These figures are broad budgeting estimates. AREX fares differ between the all-stop and express services, while taxi fares rise with distance, traffic, and applicable surcharges. Luggage delivery is priced separately and may not be available for every hotel, flight arrival time, or baggage size.</p>
+
+<h2>Why the usual “just take the subway” advice breaks down</h2>
+
+<p>Generic travel directions often calculate walking distance and transfer time without considering the physical size of a suitcase. A transfer that takes a commuter five minutes may take much longer when two large cases must be pulled through a crowded passage. At stations such as Hongik University, Jongno 3-ga, and Express Bus Terminal, the station layout and chosen transfer route can involve substantial underground walking.</p>
+
+<p>Elevators are not necessarily beside the platform or the exit closest to a hotel. A traveler may reach the correct station but discover that the nearest exit has stairs, forcing a detour through another passage. Add rush-hour crowds, escalator queues, and narrow train doors, and the advertised journey time becomes unrealistic.</p>
+
+<p>City buses present a different issue. Seoul's bus carriage rules restrict hand-carried items by size and weight, and drivers may refuse items that obstruct passenger movement or create a safety problem. The commonly cited Seoul city-bus limit is 50 × 40 × 20 cm and under 20 kg per passenger. A 28-inch checked suitcase is far beyond those dimensions. Do not assume a driver will make an exception because the bus looks relatively empty.</p>
+
+<p>For a practical overview of airport arrival routes and the differences between train, bus, and taxi options, see the <a href="https://koreatraveliving.blogspot.com/2026/11/incheon-airport-to-seoul-arex-limousine-bus-taxi.html">Incheon Airport to Seoul transportation guide</a>.</p>
+
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIvapg50FH6AesFHgq_sEa3vS4q5-fR7DEhyAVZ-Hayi_QfgYEpDwGoaTlIk9CkUaJGrD7qdooH9S-8j6MXYdmSYLrQ6Y22b5F_X78HG3cE0nhBHFDTA2aW-zgbyIzmqtB5SlgB83rYads175KzuhA69EyMkmnZK-VpaSVrKXejY262QvugHdWNvMPAPGs/s1280/thumb-seoul-luggage-1.jpg" width="1280" height="720" alt="" style="max-width:100%;height:auto;display:block;margin:16px 0;" />
+
+<h2>Four luggage mistakes that can disrupt a Seoul itinerary</h2>
+
+<h3>Assuming a city bus will accept every suitcase</h3>
+
+<p>A city bus may look like the most convenient option when a stop is directly outside an airport bus terminal or subway station. But a 28-inch case is not comparable to a small carry-on. It can block the aisle, interfere with the doors, occupy space needed by standing passengers, or be difficult to keep stable while the vehicle turns and brakes.</p>
+
+<p>Seoul's bus carriage conditions allow restrictions on luggage that exceeds the permitted dimensions or interferes with safe movement. Even when a particular driver allows a bag, that does not create a reliable plan for two oversized cases. A crowded vehicle or a different route can produce a different decision.</p>
+
+<p><strong>Better plan:</strong> Use a city bus only when you have confirmed that your luggage meets the applicable rules and can be carried safely. For two large checked cases, choose a direct taxi with confirmed capacity, an airport limousine route whose baggage allowance fits your cases, or a rail route with a manageable station exit. Do not build a time-sensitive connection around the assumption that a city bus will accept oversized luggage.</p>
+
+<h3>Choosing a subway transfer by travel time alone</h3>
+
+<p>Subway route planners are useful, but the fastest route is not always the easiest route with heavy bags. Two 50-lb suitcases are awkward on escalators, difficult to maneuver through ticket gates, and tiring to pull along long underground corridors. A transfer with a short train wait can still involve several minutes of walking between platforms.</p>
+
+<p>Rush hour makes the problem worse. On busy lines, passengers may have little room to position two large cases without blocking doors or standing areas. Travelers who try to board at the last moment may need to wait for another train. A missed connection can also affect a reserved dinner, timed attraction, or hotel check-in plan.</p>
+
+<p><strong>Better plan:</strong> Search the route with station exits and elevators in mind, not just the line changes. Check whether the origin, transfer station, and destination have accessible elevator routes. Allow extra time for walking and boarding, and avoid weekday commuter peaks when possible. If the final walk from the station is long or steep, consider a short taxi from a less complicated station rather than forcing the entire journey onto the subway.</p>
+
+<h3>Booking a standard sedan without confirming trunk space</h3>
+
+<p>A standard taxi can be a comfortable option for two travelers, but the word “taxi” does not guarantee a large luggage compartment. Two 28-inch suitcases may not fit in the trunk of a standard midsize sedan. Some vehicles have different trunk shapes, and the space available can be reduced by the vehicle's design or other equipment.</p>
+
+<p>Seoul's official travel guide describes standard taxis as suitable for ordinary passenger trips and identifies large or call-van taxis as an option for groups with more luggage. That distinction matters. A booking app may assign a standard sedan even when the pickup location is an airport and the passengers have two full-size checked bags. If the cases do not fit, the driver may be unable to take the ride. The travelers then have to request another vehicle, wait again, and potentially pay more during a busy period.</p>
+
+<p><strong>Better plan:</strong> Select a larger vehicle or van category when available, and enter the number and approximate dimensions of the bags in the booking notes. If the app does not let you confirm capacity, contact the service or choose a vehicle category designed for extra luggage. A larger fare can be cheaper than ordering two separate standard taxis. Before loading, confirm that both cases fit safely with the trunk closed; never assume a driver can carry an unsecured suitcase in the passenger area.</p>
+
+<h3>Relying on an unreserved airport limousine at a busy time</h3>
+
+<p>Airport limousine buses are designed to connect Incheon Airport with major areas of Seoul, and they can be an excellent choice for travelers staying near a route stop. They generally offer a more luggage-friendly experience than an ordinary city bus because baggage can be loaded separately from the passenger cabin. But the route, baggage allowance, ticketing method, and available seats still matter.</p>
+
+<p>Some routes allow on-site ticket purchases, while others provide advance booking options. A traveler who arrives during a busy evening period, a holiday, or a major event may find that the preferred departure is full or that the next bus leaves too late for the planned schedule. Luggage space and loading rules also vary by operator. Do not assume that two oversized cases will automatically be accepted just because the service is called an airport limousine.</p>
+
+<p><strong>Better plan:</strong> Check the exact route, terminal, departure time, ticket availability, and baggage conditions before leaving the arrival hall. Incheon Airport's official bus search and reservation page provides route information and links to booking services. If the next suitable departure is unavailable, compare AREX or a pre-booked larger taxi rather than waiting without a backup.</p>
+
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDcf92ywCujGSieLt3jVo_xHP_VJF-Qr6X5HH04p3DiMXXunDa1hi2GQRA6Et16pbKlmeVR997mB6y1qhA54pRfBpdeZJb0tbzVmtbQpUhDVY8Ag2Cjg9313u7VeisPB-NXV0H_qjm09Uzp4suP0kfVVjEyT0mUM1ezPRPRGH7bPWHFl3O3EjGjjRgoI0E/s1280/thumb-seoul-luggage-2.jpg" width="1280" height="720" alt="" style="max-width:100%;height:auto;display:block;margin:16px 0;" />
+
+<h2>Build a luggage-smart arrival and departure plan</h2>
+
+<p>A reliable plan starts before the flight. Write down the hotel address in English and Korean, identify the nearest practical drop-off point, and check the walking route from that point to the entrance. A hotel described as “near the station” may still be uphill, across a busy road, or several blocks from the elevator exit.</p>
+
+<ul>
+<li><strong>Before departure:</strong> Measure each suitcase, note its approximate weight, and confirm whether your airport bus or taxi option can carry both cases.</li>
+<li><strong>At Incheon Airport:</strong> Check the correct terminal, bus stop, ticket counter, and train departure. Allow time for immigration, baggage claim, and walking through the terminal.</li>
+<li><strong>For AREX:</strong> Choose between the express and all-stop service based on your destination and schedule. Check the station layout and elevator exit before committing to the final subway transfer.</li>
+<li><strong>For a taxi:</strong> Choose a suitable vehicle category and confirm that two large cases fit before the ride begins. If you need a van, book one rather than hoping a standard sedan will work.</li>
+<li><strong>For luggage delivery:</strong> Confirm accepted suitcase dimensions, weight limits, pickup deadline, delivery window, hotel acceptance, and what happens if a flight is delayed.</li>
+<li><strong>For departure day:</strong> Work backward from the airline's check-in deadline. Leave extra time for traffic, elevator detours, ticket queues, and any luggage handoff procedure.</li>
+</ul>
+
+<p>Travelers who want to explore Seoul before hotel check-in or after checkout can also consider luggage storage. However, large suitcases may exceed locker dimensions, and not every station has a suitable large locker available. Read the <a href="https://koreatraveliving.blogspot.com/2026/11/seoul-subway-lockers-airport-hotel-luggage-delivery.html">Seoul subway luggage storage guide</a> before making storage part of the day's route.</p>
+
+<p>For official information, check the <a href="https://www.airport.kr/ap_en/1504/subview.do">Incheon International Airport bus search and reservation page</a> for routes and ticketing, the <a href="https://www.airport.kr/ap_en/1503/subview.do">airport bus terminal information</a> for terminal locations and booking notices, and the <a href="https://english.visitseoul.net/getting-around-seoul">official Seoul travel guide to transportation</a> for taxi categories and local transit guidance. Service details can change, so verify them close to your travel date.</p>
+
+<h2>Frequently asked questions</h2>
+
+<details>
+<summary>Can I bring a 28-inch suitcase onto the Seoul subway?</summary>
+<p>Large suitcases can be carried on the subway, but that does not mean every journey will be comfortable or easy. You must keep the luggage under control, avoid blocking doors and aisles, and make room for other passengers. Two 28-inch cases are particularly difficult during rush hour and at stations with long transfers. Check elevator access and allow extra time.</p>
+</details>
+
+<details>
+<summary>Will a standard Seoul taxi fit two 28-inch suitcases?</summary>
+<p>There is no reliable guarantee. Some vehicles may have enough trunk space, while others will not. The official Seoul travel guide recommends large or call-van taxis for passengers with several pieces of luggage. For two oversized checked cases, choose a larger vehicle category and confirm capacity before the trip.</p>
+</details>
+
+<details>
+<summary>Is the airport limousine bus better than AREX for large luggage?</summary>
+<p>It depends on where you are staying. A limousine bus can reduce transfers if it stops near your hotel and has space for your cases. AREX offers a predictable rail journey to its stations, but you may still need a subway transfer or taxi. Compare the complete door-to-door route, not just the airport-to-city segment.</p>
+</details>
+
+<details>
+<summary>Can I send my suitcases to my hotel on the day I arrive?</summary>
+<p>Some luggage delivery services offer airport-to-hotel or same-day delivery, but availability depends on the provider, arrival time, hotel location, baggage size, and weight. Confirm the pickup deadline and delivery window in advance. Also ask whether the hotel will accept and hold the bags before your room is ready.</p>
+</details>
+
+<h2>Plan for the suitcases, not just the map</h2>
+
+<p>Two 28-inch suitcases change the practical value of Seoul's buses, subway transfers, and standard taxis.</p>
+<p>Choose a route with confirmed luggage capacity, manageable walking, and a realistic arrival time.</p>
+<p>A slightly more expensive direct ride or luggage delivery can protect the first day of a Korea trip from unnecessary delays.</p>
+<p style="font-size:13px;color:#64748b;margin-top:16px;"><em>Sources &amp; Verification: Last Verified Dec 2026 (AREX &amp; Seoul Airport Limousine Official Rules).</em></p>
