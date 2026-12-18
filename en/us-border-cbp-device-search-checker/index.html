@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U.S. Border (CBP) Device Search Rights &amp; Pre-Flight Hygiene Checker (2027)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "U.S. Border (CBP) Device Search Rights & Pre-Flight Hygiene Checker",
+  "url": "https://bsw800825-cloud.github.io/calc-widgets/en/us-border-cbp-device-search-checker/",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Interactive 2027 CBP Directive 3340-049B checker for U.S. Citizens, Green Card holders, and Visa/ESTA travelers covering Basic vs. Advanced device searches and pre-flight device hygiene."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --line: #e2e8f0; --accent: #1d4ed8; --accent-soft: #dbeafe;
+    --warn: #b45309; --warn-soft: #fef3c7; --risk: #b91c1c; --risk-soft: #fee2e2;
+    --good: #15803d; --good-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: transparent; color: var(--ink); line-height: 1.45; }
+  .wrap { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); }
+  .head { padding: 18px 20px 14px; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; }
+  .head h1 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .head p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+  .tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+  .tab-btn { flex: 1; padding: 11px 10px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab-btn.active { color: var(--accent); background: #fff; border-bottom-color: var(--accent); }
+  .body { padding: 16px 20px 18px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; color: var(--ink); background: #fff; }
+  .verdict { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 12px; }
+  .verdict.good { background: var(--good-soft); border-color: #86efac; }
+  .verdict.warn { background: var(--warn-soft); border-color: #fcd34d; }
+  .verdict.risk { background: var(--risk-soft); border-color: #fca5a5; }
+  .verdict h3 { margin: 0 0 4px; font-size: 14.5px; }
+  .verdict p { margin: 0; font-size: 12.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+  .chk-list { display: grid; gap: 7px; margin-bottom: 12px; }
+  .chk-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: #f8fafc; font-size: 12.5px; cursor: pointer; }
+  .chk-item input { margin-top: 2px; accent-color: var(--accent); }
+  .score-bar { padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 13px; font-weight: 700; color: #1e40af; margin-bottom: 10px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line); }
+  .btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tail { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .tail a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .status-msg { font-size: 11.5px; color: var(--good); font-weight: 600; margin-left: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>U.S. Border (CBP) Device Search Rights Checker</h1>
+    <p>Check your legal exposure under CBP Directive 3340-049B and audit your pre-flight device hygiene</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="rights">1. Border Rights Matrix</button>
+    <button class="tab-btn" data-tab="hygiene">2. Pre-Flight Checklist</button>
+  </div>
+  <div class="body">
+    <div id="panel-rights" class="panel active">
+      <div class="grid">
+        <div class="field">
+          <label for="status">Traveler Immigration Status</label>
+          <select id="status">
+            <option value="citizen">U.S. Citizen</option>
+            <option value="lpr">Lawful Permanent Resident (Green Card)</option>
+            <option value="visa" selected>Visa / ESTA / Foreign Visitor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="search-type">Inspection Type Requested</label>
+          <select id="search-type">
+            <option value="basic" selected>Basic Search (Manual Scroll, Offline)</option>
+            <option value="advanced">Advanced Search (External Forensics / Copy)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lock">Device Lock Method</label>
+          <select id="lock">
+            <option value="bio">Face ID / Touch ID Enabled</option>
+            <option value="pass" selected>Strong Alphanumeric Passcode Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="verdict-box" class="verdict warn"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Rule Dimension</th>
+            <th>CBP Policy Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Basic Search Threshold</strong></td><td>No suspicion required; device must be disconnected from network (Airplane Mode).</td></tr>
+          <tr><td><strong>Advanced Search Threshold</strong></td><td>Requires reasonable suspicion of unlawful activity or national security concern + supervisor approval.</td></tr>
+          <tr><td><strong>If Device Is Detained</strong></td><td>Request a CBP custody receipt (Form 6051D or equivalent) with officer name/badge.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="panel-hygiene" class="panel">
+      <div class="score-bar" id="hygiene-score">Pre-Flight Readiness: 0 / 6 Completed</div>
+      <div class="chk-list">
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Disable Biometrics Before Landing:</strong> Switch to a strong alphanumeric passcode (6+ random characters or passphrase).</span></label>
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Verify Full-Disk Encryption:</strong> Confirm FileVault (Mac), BitLocker (Windows), or iOS/Android hardware encryption is active.</span></label>
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Sign Out of Cloud-Cached Work Apps:</strong> Log out of Slack, Gmail, Drive, and Notion—Airplane Mode does not clear local cache.</span></label>
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Separate Travel Profile / Clean Device:</strong> Carry only travel-necessary files; leave sensitive client/NDA archives at home.</span></label>
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Back Up &amp; Clear Browser Sessions:</strong> Save an encrypted backup before departure and clear sensitive browser tabs/cookies at home.</span></label>
+        <label class="chk-item"><input type="checkbox" class="h-chk"> <span><strong>Know Your Detention Protocol:</strong> Never obstruct officers, and request a custody receipt (Form 6051D) if a device is held.</span></label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-share">Copy Share Link</button>
+      <button class="btn" id="btn-png">Save Summary PNG</button>
+      <button class="btn" id="btn-embed">Copy Embed Code</button>
+      <span class="status-msg" id="status-msg"></span>
+    </div>
+
+    <div class="tail">
+      <span>Related: <a href="https://bsw800825-cloud.github.io/calc-widgets/en/byod-mdm-privacy-checker/" target="_blank" rel="noopener">BYOD &amp; MDM Privacy Checker</a></span>
+      <a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Free Tools &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function sendHeight() {
+    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  [50, 250, 800, 1500].forEach(function(ms) { setTimeout(sendHeight, ms); });
+
+  var statusEl = document.getElementById('status');
+  var typeEl = document.getElementById('search-type');
+  var lockEl = document.getElementById('lock');
+  var vBox = document.getElementById('verdict-box');
+  var msgEl = document.getElementById('status-msg');
+
+  function updateVerdict() {
+    var st = statusEl.value;
+    var tp = typeEl.value;
+    var lk = lockEl.value;
+    var cls = 'warn', title = '', body = '';
+
+    if (st === 'citizen') {
+      cls = 'good';
+      title = 'U.S. Citizen: Cannot Be Denied Entry for Refusing Passcode';
+      body = 'CBP cannot bar a U.S. citizen from entering the U.S. for refusing to unlock a device. However, CBP can detain the device for secondary/forensic inspection and issue a custody receipt. ';
+    } else if (st === 'lpr') {
+      cls = 'warn';
+      title = 'Green Card Holder (LPR): Strong Reentry Rights, Device Detention Risk';
+      body = 'Lawful Permanent Residents generally cannot be summarily turned away solely for refusing a passcode, but refusal often triggers prolonged secondary inspection and device detention. ';
+    } else {
+      cls = 'risk';
+      title = 'Visa / ESTA / Foreign Visitor: Refusal Can Result in Entry Denial';
+      body = 'Foreign nationals do not have an absolute right to enter the U.S. Refusing to unlock a device during a lawful CBP inspection can lead to inadmissibility and immediate return flights. ';
+    }
+
+    if (tp === 'advanced') {
+      body += 'Because this is an Advanced Search (external equipment), CBP policy requires reasonable suspicion plus supervisory approval. ';
+    } else {
+      body += 'Under a Basic Search (manual scroll), CBP requires no suspicion, though the device must remain offline. ';
+    }
+
+    if (lk === 'bio') {
+      body += 'Warning: Biometrics (Face ID / Touch ID) offer weaker practical protection than an alphanumeric passcode.';
+    }
+
+    vBox.className = 'verdict ' + cls;
+    vBox.innerHTML = '<h3>' + title + '</h3><p>' + body + '</p>';
+    sendHeight();
+  }
+
+  function updateHygiene() {
+    var chks = document.querySelectorAll('.h-chk');
+    var done = 0;
+    chks.forEach(function(c) { if (c.checked) done++; });
+    document.getElementById('hygiene-score').textContent = 'Pre-Flight Readiness: ' + done + ' / ' + chks.length + ' Completed';
+    sendHeight();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  [statusEl, typeEl, lockEl].forEach(function(el) { el.addEventListener('change', updateVerdict); });
+  document.querySelectorAll('.h-chk').forEach(function(c) { c.addEventListener('change', updateHygiene); });
+
+  function flash(m) { msgEl.textContent = m; setTimeout(function() { msgEl.textContent = ''; }, 2400); }
+
+  document.getElementById('btn-share').addEventListener('click', function() {
+    var url = location.origin + location.pathname + '?s=' + statusEl.value + '&t=' + typeEl.value;
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    flash('Link copied!');
+  });
+
+  document.getElementById('btn-embed').addEventListener('click', function() {
+    var code = '<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/us-border-cbp-device-search-checker/" style="width:100%;height:640px;border:0;" loading="lazy"></iframe>';
+    if (navigator.clipboard) navigator.clipboard.writeText(code);
+    flash('Embed code copied!');
+  });
+
+  document.getElementById('btn-png').addEventListener('click', function() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 760; canvas.height = 300;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 760, 300);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 760, 64);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('U.S. Border (CBP) Device Search Rights Summary', 24, 40);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(vBox.querySelector('h3').textContent, 24, 104);
+    ctx.fillStyle = '#334155'; ctx.font = '14px sans-serif';
+    ctx.fillText('Status: ' + statusEl.value.toUpperCase() + '  |  Search: ' + typeEl.value.toUpperCase() + '  |  Lock: ' + lockEl.value.toUpperCase(), 24, 140);
+    ctx.fillText(document.getElementById('hygiene-score').textContent, 24, 178);
+    var a = document.createElement('a');
+    a.download = 'cbp-device-search-summary.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    flash('PNG saved!');
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('s')) statusEl.value = params.get('s');
+  if (params.get('t')) typeEl.value = params.get('t');
+  updateVerdict();
+  updateHygiene();
+})();
+</script>
+</body>
+</html>
