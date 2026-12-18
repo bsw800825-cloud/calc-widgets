@@ -828,13 +828,13 @@
   function wan(won){
     if(!won || won<=0) return '0원';
     var m=won/10000;
-    if(Math.abs(m-Math.round(m))<0.0001) return Math.round(m)+'만 원';
+    if(Math.abs(m-Math.round(m))<0.0001) return fmt(Math.round(m))+'만 원';
     return (Math.round(m*10)/10)+'만 원';
   }
   function manNum(won){
     if(!won) return '—';
     var m=won/10000;
-    if(Math.abs(m-Math.round(m))<0.0001) return Math.round(m)+'만';
+    if(Math.abs(m-Math.round(m))<0.0001) return fmt(Math.round(m))+'만';
     return (Math.round(m*10)/10)+'만';
   }
   function radioVal(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
@@ -1075,7 +1075,7 @@
       var cc2=window.__cwCalc; if(!cc2||!cc2.grade) return [];
       var l1=cc2.gradeLbl+' · 기준가액 '+cc2.baseTxt+'만 원 · '+cc2.planLbl+(cc2.low?' · 소상공인·저소득':(cc2.dpf?' · DPF 부착불가':''));
       var l2='예상 총 수령액 '+cc2.totalWan+' (1차 '+wan(cc2.a1)+' + 2차 '+wan(cc2.a2)+' + 추가 '+wan(cc2.ae)+')';
-      var l3='상한 '+fmt(cc2.cap)+'만 원'+(cc2.cut>0?' · 상한 절삭 '+cc2.cutTxt+'원':' · 상한 절삭 없음');
+      var l3='상한 '+fmt(cc2.cap)+'만 원'+(cc2.cut>0?' · 상한 절삭 '+wan(cc2.cut):' · 상한 절삭 없음');
       return [l1,l2,l3];
     };
   }
@@ -1187,6 +1187,7 @@
   var d=document;
   function q(s,r){return (r||d).querySelector(s);}
   function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function fn(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
   function rows(){
     var c=window.__cwCalc||{}, m=window.__cw||{};
     var R=[['구분','항목','값']];
@@ -1205,7 +1206,7 @@
     R.push(['결과','상한 절삭 여부', c.cut>0?'절삭 '+c.cutTxt+'원':'절삭 없음']);
     for(var i=0;i<c.cmp.length;i++){
       var x=c.cmp[i];
-      R.push(['기준가액별 비교', x.base+'만 원 총 수령액', String(Math.round(x.total))+'원 (1차 '+String(Math.round(x.a1))+' + 2차 '+String(Math.round(x.a2))+' + 추가 '+String(Math.round(x.ae))+')']);
+      R.push(['기준가액별 비교', x.base+'만 원 총 수령액', fn(x.total)+'원 (1차 '+fn(x.a1)+' + 2차 '+fn(x.a2)+' + 추가 '+fn(x.ae)+')']);
     }
     if(m.POST) R.push(['참고','원문 글', m.POST]);
     if(m.SITE) R.push(['참고','계산기', m.SITE]);
