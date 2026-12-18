@@ -514,7 +514,7 @@
     function sendHeight() {
       const h = document.documentElement.scrollHeight;
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "calc-widget-height", height: h, slug: "procedure-active-stop-restart-planner" }, "*");
+        window.parent.postMessage({ type: "calc-widget-resize", height: h, path: window.location.pathname }, "*");
       }
     }
 
