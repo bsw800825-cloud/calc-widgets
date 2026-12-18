@@ -140,7 +140,8 @@
 <script>
 (function() {
   function sendHeight() {
-    var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    var wrap = document.querySelector('.wrap');
+    var h = Math.ceil(wrap ? wrap.getBoundingClientRect().bottom + 8 : document.body.scrollHeight);
     window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
   }
   if (typeof ResizeObserver !== 'undefined') {
