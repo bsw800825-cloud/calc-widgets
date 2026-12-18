@@ -313,7 +313,7 @@
       </div>
     </div>
     <div class="fld">
-      <label class="f" for="pre">단축 전 주 소정근로시간 <span class="hint">20~40시간</span></label>
+      <label class="f" for="pre">단축 전 주 소정근로시간 <span class="hint">20~40</span></label>
       <input type="number" id="pre" min="20" max="40" step="1" value="40" inputmode="numeric">
       <div class="chips">
         <button type="button" class="chip" data-set="pre" data-val="40">40</button>
@@ -322,7 +322,7 @@
       </div>
     </div>
     <div class="fld">
-      <label class="f" for="post">단축 후 주 소정근로시간 <span class="hint">15~35시간 (법정 허용)</span></label>
+      <label class="f" for="post">단축 후 주 소정근로시간 <span class="hint">15~35 (법정)</span></label>
       <input type="number" id="post" min="15" max="35" step="1" value="20" inputmode="numeric">
       <div class="chips">
         <button type="button" class="chip" data-set="post" data-val="35">35</button>
@@ -333,7 +333,7 @@
       </div>
     </div>
     <div class="fld">
-      <label class="f" for="leave">미사용 육아휴직 잔여 <span class="hint">0~12개월 · 2배 가산</span></label>
+      <label class="f" for="leave">미사용 육아휴직 잔여 <span class="hint">0~12개월</span></label>
       <input type="number" id="leave" min="0" max="12" step="1" value="0" inputmode="numeric">
       <div class="chips">
         <button type="button" class="chip" data-set="leave" data-val="0">0</button>
@@ -854,9 +854,9 @@
       cc=(wage>0 && hr<pre)?calcAt(wage,pre,hr):null;
       var cls=(hr===post)?' class="cur"':'';
       if(!cc){
-        tb+='<tr'+cls+'><th scope="row">주 '+hr+'시간</th><td colspan="4" class="na">'+(hr>=pre?'단축 전 시간('+pre+'h) 이상':'—')+'</td></tr>';
+        tb+='<tr'+cls+'><th scope="row">'+hr+'시간</th><td colspan="4" class="na">'+(hr>=pre?'단축 전 시간('+pre+'h) 이상':'—')+'</td></tr>';
       }else{
-        tb+='<tr'+cls+'><th scope="row">주 '+hr+'시간</th><td>'+won(cc.company)+'</td><td>'+won(cc.benefit)+'</td><td>'+won(cc.total)+'</td><td>'+ratePct(cc.rate)+'</td></tr>';
+        tb+='<tr'+cls+'><th scope="row">'+hr+'시간</th><td>'+won(cc.company)+'</td><td>'+won(cc.benefit)+'</td><td>'+won(cc.total)+'</td><td>'+ratePct(cc.rate)+'</td></tr>';
       }
     }
     $('cmpBody').innerHTML=tb;
