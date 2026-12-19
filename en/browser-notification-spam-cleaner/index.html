@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Notification Spam &amp; Permission Cleaner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 999px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; margin-bottom: 12px; }
+  .box { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Browser Popup Permission Reset Guide</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <label for="br">Select Your Browser</label>
+  <select id="br">
+    <option value="chrome">Google Chrome (Desktop / Android)</option>
+    <option value="edge">Microsoft Edge</option>
+    <option value="safari">Apple Safari (macOS / iOS)</option>
+  </select>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  const MAP={
+    chrome:'<strong>Chrome Reset Path:</strong> Open <code>chrome://settings/content/notifications</code> → Under "Allowed to send notifications", click ⋮ → Remove every unfamiliar site. Also check Camera, Mic, and Clipboard permissions on the same Site Settings page.',
+    edge:'<strong>Edge Reset Path:</strong> Open <code>edge://settings/content/notifications</code> → Remove unknown domains under Allow, and toggle "Quiet notification requests" on.',
+    safari:'<strong>Safari Reset Path:</strong> Safari → Settings → Websites → Notifications (and Camera/Microphone) → Set unfamiliar sites to Deny and uncheck "Allow websites to ask for permission to send notifications".'
+  };
+  function render(){
+    document.getElementById('out').innerHTML=MAP[document.getElementById('br').value];
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.getElementById('br').addEventListener('change',render);
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
