@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Sun Stick Real SPF & 15g Tube Lifespan Calculator</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#d97706;--accent-soft:#fef3c7;--border:#e2e8f0;--good:#059669;--warn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .hdr h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:#92400e}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  .fld{display:flex;flex-direction:column;gap:4px}
+  .fld label{font-size:12px;font-weight:700;color:var(--muted)}
+  .fld select,.fld input{padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  .range-row{display:flex;align-items:center;gap:10px}
+  .range-row input[type=range]{flex:1;accent-color:var(--accent)}
+  .range-val{min-width:62px;text-align:right;font-weight:800;font-size:14px;color:var(--accent)}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  @media(max-width:520px){.res-grid{grid-template-columns:1fr}}
+  .kpi{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .kpi .k{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .kpi .v{font-size:20px;font-weight:800;margin-top:3px}
+  .kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .bar-box{margin-top:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 12px}
+  .bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px}
+  .track{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .25s ease}
+  .verdict{margin-top:10px;padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600}
+  .v-warn{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+  .v-mid{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+  .v-ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+  .foot{margin-top:10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="hdr">
+    <h2>☀️ Korean Sun Stick Real SPF & 15g Tube Lifespan</h2>
+    <span class="badge">2 mg/cm² Dosimetry</span>
+  </div>
+  <div class="grid">
+    <div class="fld">
+      <label for="formula">Sun Stick Formula Type</label>
+      <select id="formula">
+        <option value="matte">Matte Wax / Soft-Blur (e.g., Tocobo, ~0.032 g/pass)</option>
+        <option value="slick">Slick Balm / Clear Gel (e.g., Abib, ~0.023 g/pass)</option>
+        <option value="mineral">Dense Mineral Stick (e.g., Benton, ~0.037 g/pass)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label for="passes">Passes per Zone (Back &amp; Forth Swipes)</label>
+      <div class="range-row">
+        <input id="passes" type="range" min="2" max="40" value="4" step="1">
+        <span class="range-val" id="passesVal">4 passes</span>
+      </div>
+    </div>
+    <div class="fld">
+      <label for="stickG">Stick Net Weight (g)</label>
+      <input id="stickG" type="number" min="5" max="50" step="1" value="15">
+    </div>
+    <div class="fld">
+      <label for="reapply">Reapplications per Day</label>
+      <select id="reapply">
+        <option value="1">1×/day (Midday touch-up over liquid base)</option>
+        <option value="2" selected>2×/day (Commute + afternoon outdoors)</option>
+        <option value="3">3×/day (Full outdoor / beach day)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="res-grid">
+    <div class="kpi">
+      <div class="k">Estimated Real SPF</div>
+      <div class="v" id="realSpf">~9</div>
+      <div class="s" id="spfSub">From SPF 50+ label</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Face Deposit / Session</div>
+      <div class="v" id="grams">0.13 g</div>
+      <div class="s">Target 2 mg/cm² ≈ 0.76 g</div>
+    </div>
+    <div class="kpi">
+      <div class="k">15g Stick Lifespan</div>
+      <div class="v" id="days">58 days</div>
+      <div class="s" id="usesSub">115 sessions total</div>
+    </div>
+  </div>
+
+  <div class="bar-box">
+    <div class="bar-top">
+      <span>Coverage vs. ISO 24444 Lab Standard (0.76 g face)</span>
+      <span id="pctLabel">17%</span>
+    </div>
+    <div class="track"><div class="fill" id="fillBar" style="width:17%"></div></div>
+  </div>
+
+  <div class="verdict v-warn" id="verdict"></div>
+
+  <div class="foot">
+    <span>Model: Lab Muffin 2023 precision-scale averages (face ~380 cm², 0.76 g for SPF 50).</span>
+    <span>Last Verified Dec 2026</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const RATES = { matte: 0.032, slick: 0.023, mineral: 0.037 };
+  const TARGET_G = 0.76;
+  const LABEL_SPF = 50;
+
+  const $ = id => document.getElementById(id);
+  function calc(){
+    const f = $('formula').value;
+    const p = Math.max(1, parseInt($('passes').value, 10) || 4);
+    const stick = Math.max(5, parseFloat($('stickG').value) || 15);
+    const rep = Math.max(1, parseInt($('reapply').value, 10) || 2);
+
+    $('passesVal').textContent = p + (p === 1 ? ' pass' : ' passes');
+
+    // Diminishing transfer above ~20 passes due to waxy slide-back
+    const rawG = p <= 20 ? p * RATES[f] : 20 * RATES[f] + (p - 20) * RATES[f] * 0.55;
+    const dep = Math.min(0.85, rawG);
+    const ratio = Math.min(1, dep / TARGET_G);
+    // Nonlinear protection curve (approx between linear & square-root reality)
+    const effSpf = Math.max(2, Math.round(Math.pow(LABEL_SPF, Math.pow(ratio, 0.78))));
+    const pct = Math.min(100, Math.round((dep / TARGET_G) * 100));
+    const sessions = Math.max(1, Math.floor(stick / dep));
+    const days = Math.max(1, Math.floor(sessions / rep));
+
+    $('realSpf').textContent = 'SPF ~' + effSpf;
+    $('spfSub').textContent = pct >= 95 ? 'Meets SPF 50+ target' : 'Below SPF 50+ label';
+    $('grams').textContent = dep.toFixed(2) + ' g';
+    $('days').textContent = days + ' days';
+    $('usesSub').textContent = sessions + ' sessions (' + stick + ' g stick)';
+    $('pctLabel').textContent = pct + '%';
+    $('fillBar').style.width = pct + '%';
+
+    const v = $('verdict');
+    if (pct < 40) {
+      v.className = 'verdict v-warn';
+      v.textContent = '⚠️ Under-dosed (' + pct + '% of 2 mg/cm²). 4 passes alone leave real protection around SPF ~' + effSpf + '. Use a full liquid/lotion base in the morning and keep the stick for midday top-ups.';
+    } else if (pct < 80) {
+      v.className = 'verdict v-mid';
+      v.textContent = '⚡ Partial coverage (' + pct + '% of 2 mg/cm²). Good as a midday booster over a morning liquid SPF base, but still short of standalone SPF 50+ protection.';
+    } else {
+      v.className = 'verdict v-ok';
+      v.textContent = '✅ Near-full clinical dose (' + pct + '% of 2 mg/cm²). Expect heavy film feel and fast stick depletion (' + days + ' days at ' + rep + '×/day).';
+    }
+    sendHeight();
+  }
+
+  function sendHeight(){
+    const wrap = $('wrap');
+    const h = Math.ceil(wrap.getBoundingClientRect().bottom + 10);
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: location.pathname, height: h }, '*');
+    } catch(e){}
+  }
+
+  ['formula','passes','stickG','reapply'].forEach(id => $(id).addEventListener('input', calc));
+  window.addEventListener('resize', sendHeight);
+  calc();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(sendHeight, ms));
+})();
+</script>
+</body>
+</html>
