@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Cushion Gray-Cast &amp; Oxidation Fixer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #fce7f3; color: #be185d; padding: 4px 8px; border-radius: 999px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; margin-bottom: 12px; }
+  .box { border: 1px solid #fbcfe8; background: #fdf2f8; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; color: #831843; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Cushion Foundation Gray-Cast Fixer</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <label for="cause">When Does Your Cushion Turn Gray / Ashy?</label>
+  <select id="cause">
+    <option value="immediately">Immediately after tapping on (ashy cast)</option>
+    <option value="noon" selected>Looks fine at 9 AM, turns gray/dull by noon</option>
+    <option value="patchy">Separates and darkens around nose &amp; T-zone</option>
+  </select>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  const FIX={
+    immediately:'<strong>Shade / Tone-Up Mismatch:</strong> High titanium dioxide + too-light pink/neutral shades (17–21) look ashy on warm/olive skin. Switch to a warm-beige shade (21W/23N) or apply a sheer peach color corrector underneath.',
+    noon:'<strong>Sebum + Sunscreen Oxidation:</strong> Excess oil reacting with chemical/zinc sunscreen shifts pigment gray. Wait 5–10 minutes after sunscreen before tapping cushion, and blot excess skincare oil with a tissue first.',
+    patchy:'<strong>Over-Application in One Tap:</strong> Always press the puff onto the inner palette lid first to remove excess formula, then tap thin micro-layers and lightly dust translucent powder only on the T-zone.'
+  };
+  function render(){
+    document.getElementById('out').innerHTML=FIX[document.getElementById('cause').value];
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.getElementById('cause').addEventListener('change',render);
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
