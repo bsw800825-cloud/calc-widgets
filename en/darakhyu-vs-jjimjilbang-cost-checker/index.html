@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incheon Darakhyu vs. Seoul Jjimjilbang Overnight Cost Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; color: #0f172a; }
+  .badge { font-size: 11px; font-weight: 600; background: #eef2ff; color: #3730a3; padding: 4px 8px; border-radius: 999px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tab { flex: 1; padding: 8px 10px; font-size: 13px; font-weight: 600; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; color: #475569; cursor: pointer; text-align: center; }
+  .tab.active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  .field select, .field input { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+  .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #f8fafc; }
+  .card.win { border-color: #0284c7; background: #f0f9ff; }
+  .card h4 { font-size: 13px; color: #334155; margin-bottom: 4px; }
+  .price { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: #475569; line-height: 1.45; }
+  .alert { padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.5; margin-bottom: 8px; }
+  .alert.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+  .alert.danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  .alert.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; text-align: left; }
+  th { font-weight: 700; color: #334155; background: #f8fafc; }
+  .foot { font-size: 11px; color: #64748b; margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Darakhyu Capsule vs. Seoul Jjimjilbang Checker</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="cost">Cost &amp; Stay Checker</button>
+    <button class="tab" data-tab="rules">T1 Renovation &amp; Rules</button>
+  </div>
+
+  <div id="tab-cost" class="panel active">
+    <div class="grid">
+      <div class="field">
+        <label for="stayDate">Stay Window</label>
+        <select id="stayDate">
+          <option value="pre">Through Jan 18, 2027 (T1 &amp; T2 Open)</option>
+          <option value="post" selected>Jan 19, 2027+ (T1 Renovation Pause)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="terminal">Arrival / Departure Terminal</label>
+        <select id="terminal">
+          <option value="t1">Incheon Terminal 1 (T1)</option>
+          <option value="t2">Incheon Terminal 2 (T2)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="guests">Travelers &amp; Room Type</label>
+        <select id="guests">
+          <option value="1s">1 Guest · Single (Shared Shower)</option>
+          <option value="1p">1 Guest · Single + Private Shower</option>
+          <option value="2s">2 Guests · Double (Shared Shower)</option>
+          <option value="2p">2 Guests · Double + Private Shower</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="arrivalTime">Arrival / Check-in Time</label>
+        <select id="arrivalTime">
+          <option value="day">Daytime 08:00–20:00 (3h block)</option>
+          <option value="night" selected>Late Night 23:00–02:00 (12h / 40% taxi)</option>
+          <option value="late20">Evening / Early 20:00–23:00 or 02:00–04:00 (20% taxi)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bags">Large Checked Suitcases</label>
+        <select id="bags">
+          <option value="0">Carry-on / Backpack only</option>
+          <option value="1" selected>1 Large Suitcase (24–28")</option>
+          <option value="2">2+ Large Suitcases</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="transit">Immigration Status</label>
+        <select id="transit">
+          <option value="landside" selected>Entering Korea (Clearing Immigration)</option>
+          <option value="airside">Airside Transit Only (No Korean Entry)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="statusAlert"></div>
+    <div id="cardsOut" class="cards"></div>
+  </div>
+
+  <div id="tab-rules" class="panel">
+    <table>
+      <thead>
+        <tr><th>Feature</th><th>Darakhyu (ICN)</th><th>Seoul 24h Jjimjilbang</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>T1 Status (Jan 19, 2027+)</td><td><strong>Paused for renovation</strong> (Use T2 B1)</td><td>Open 24h (Requires city transfer)</td></tr>
+        <tr><td>Location</td><td>Landside Transportation Center (B1/L1)</td><td>Central Seoul (Hongdae, Myeongdong, etc.)</td></tr>
+        <tr><td>Airside Transit Access</td><td>No (Must clear immigration)</td><td>No (Must clear immigration)</td></tr>
+        <tr><td>Weekday Rate (12h / Night)</td><td>₩69,000–₩94,000 (+₩10,000/hr)</td><td>₩15,000–₩22,000 entry + taxi/storage</td></tr>
+        <tr><td>Private Lockable Bed</td><td>Yes (Quiet capsule pod)</td><td>No (Shared floor mats / snoring)</td></tr>
+        <tr><td>28" Suitcase Storage</td><td>Fits inside room / desk area</td><td>Often too big for locker; front-desk fee</td></tr>
+      </tbody>
+    </table>
+    <div class="alert warn" style="margin-top:10px;">
+      <strong>Terminal Transfer Note:</strong> If T1 Darakhyu is closed for your 2027 date and you book T2, take free Airport Shuttle 03 (departs T2 L3 Doors 6–7) or AREX All-Stop back to T1.
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Rates: Walkerhill Darakhyu weekday VAT-incl. &amp; Seoul Metro taxi notice.</span>
+    <span>1 USD ≈ ₩1,400 est.</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const ROOMS = {
+    '1s': { label: 'Single (Shared Shower)', day: 32000, night: 69000, pax: 1 },
+    '1p': { label: 'Single + Private Shower', day: 38000, night: 79000, pax: 1 },
+    '2s': { label: 'Double (Shared Shower)', day: 41000, night: 85000, pax: 2 },
+    '2p': { label: 'Double + Private Shower', day: 48000, night: 94000, pax: 2 }
+  };
+
+  function krw(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  function usd(n) { return '~$' + Math.round(n / 1400); }
+
+  function render() {
+    const stayDate = document.getElementById('stayDate').value;
+    const terminal = document.getElementById('terminal').value;
+    const gKey = document.getElementById('guests').value;
+    const arr = document.getElementById('arrivalTime').value;
+    const bags = parseInt(document.getElementById('bags').value, 10);
+    const transit = document.getElementById('transit').value;
+
+    const r = ROOMS[gKey];
+    const dPrice = arr === 'day' ? r.day : r.night;
+    const jEntry = (arr === 'day' ? 14000 : 18000) * r.pax;
+    const taxi = arr === 'day' ? 9000 : (arr === 'night' ? 76000 : 65000);
+    const bagFee = bags * 8000;
+    const jTotal = jEntry + taxi + bagFee;
+
+    let alertHtml = '';
+    if (transit === 'airside') {
+      alertHtml = '<div class="alert danger"><strong>Airside Stop:</strong> Neither Darakhyu nor Seoul jjimjilbangs are accessible without clearing Korean immigration. Use the airside Transit Hotel or free Nap Zones instead.</div>';
+    } else if (stayDate === 'post' && terminal === 't1') {
+      alertHtml = '<div class="alert warn"><strong>T1 Renovation Alert (Jan 19, 2027+):</strong> Darakhyu Terminal 1 pauses reservations from Jan 19, 2027. Book <strong>T2 B1</strong> (allow 15–20 min free Shuttle 03 / AREX transfer) or check T1 B1 <em>SPA at Home</em>.</div>';
+    } else {
+      alertHtml = '<div class="alert ok"><strong>Landside Eligible:</strong> Clear immigration &amp; baggage claim first. Darakhyu is inside the Transportation Center; jjimjilbang requires city transit.</div>';
+    }
+    document.getElementById('statusAlert').innerHTML = alertHtml;
+
+    const dWin = dPrice <= jTotal;
+    document.getElementById('cardsOut').innerHTML =
+      '<div class="card ' + (dWin ? 'win' : '') + '">' +
+        '<h4>Darakhyu Capsule (' + (stayDate === 'post' ? 'T2 B1' : terminal.toUpperCase()) + ')</h4>' +
+        '<div class="price">' + krw(dPrice) + ' <span style="font-size:13px;font-weight:600;color:#64748b;">(' + usd(dPrice) + ')</span></div>' +
+        '<div class="sub">' + r.label + ' · ' + (arr === 'day' ? '3h Day-Use (08:00–20:00)' : '12h Overnight Block') + '<br>Zero city taxi or extra bag fees. Quiet private pod.</div>' +
+      '</div>' +
+      '<div class="card ' + (!dWin ? 'win' : '') + '">' +
+        '<h4>Seoul 24h Jjimjilbang (Real Total)</h4>' +
+        '<div class="price">' + krw(jTotal) + ' <span style="font-size:13px;font-weight:600;color:#64748b;">(' + usd(jTotal) + ')</span></div>' +
+        '<div class="sub">Entry ' + krw(jEntry) + ' + Transit/Taxi ' + krw(taxi) + (bagFee ? ' + Bag ' + krw(bagFee) : '') + '<br>Shared mat floor; lockers too small for 28" bags.</div>' +
+      '</div>';
+
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const wrap = document.querySelector('.wrap');
+    if (!wrap) return;
+    const h = Math.ceil(wrap.getBoundingClientRect().bottom + 8);
+    window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: window.location.pathname }, '*');
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      sendHeight();
+    });
+  });
+
+  document.querySelectorAll('select').forEach(el => el.addEventListener('change', render));
+  render();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(sendHeight, ms));
+  window.addEventListener('resize', sendHeight);
+})();
+</script>
+</body>
+</html>
