@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FTC Part 461 AI Voice & Avatar Risk Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 580px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  select, input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .checks {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .chk {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    background: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .chk input { margin-top: 3px; }
+  .result-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .result-box.high { background: var(--red-bg); border-color: #fecaca; }
+  .result-box.med { background: var(--amber-bg); border-color: #fde68a; }
+  .result-box.low { background: var(--green-bg); border-color: #bbf7d0; }
+  .verdict {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+  }
+  .high .verdict { color: var(--red); }
+  .med .verdict { color: var(--amber); }
+  .low .verdict { color: var(--green); }
+  .findings {
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+  }
+  .findings li { margin-bottom: 4px; }
+  .script-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .script-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .script-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .script-body {
+    font-size: 13px;
+    white-space: pre-wrap;
+    margin: 0;
+    color: var(--ink);
+  }
+  .foot {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h2 class="title">FTC Part 461 AI Voice &amp; Avatar Risk Checker</h2>
+    <span class="badge">16 CFR Part 461 · Last Verified Dec 2026</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('risk', this)">1. Risk Checker</button>
+    <button class="tab-btn" onclick="switchTab('script', this)">2. Disclosure Script Generator</button>
+  </div>
+
+  <div id="tab-risk" class="panel active">
+    <div class="grid">
+      <div class="field">
+        <label for="identity">Who does the AI voice/avatar claim to represent?</label>
+        <select id="identity" onchange="evalRisk()">
+          <option value="own">Only our own operating company</option>
+          <option value="client_auth">A client business (with written contract)</option>
+          <option value="client_unauth">A third-party brand / partner (no written auth)</option>
+          <option value="gov">Government agency, tax, Medicare, or court office</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="channel">Deployment channel</label>
+        <select id="channel" onchange="evalRisk()">
+          <option value="inbound">Inbound support / website chat</option>
+          <option value="outbound_call">Outbound AI phone / voice-clone calls</option>
+          <option value="avatar_ad">Synthetic avatar video ads / social</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checks">
+      <label class="chk">
+        <input type="checkbox" id="chk_ai_disclose" checked onchange="evalRisk()" />
+        <span>Discloses at Turn 1 that the caller/viewer is interacting with an AI assistant</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chk_endorse" onchange="evalRisk()" />
+        <span>Script implies endorsement, certification, or partnership with a major brand/gov</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chk_tcpa" checked onchange="evalRisk()" />
+        <span>Prior express consent is logged (required for outbound AI calls under FCC TCPA)</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="chk_lint" onchange="evalRisk()" />
+        <span>Prompt/console scripts are stored only inside vendor UI without compliance review</span>
+      </label>
+    </div>
+
+    <div id="risk-out" class="result-box low">
+      <p class="verdict" id="verdict-title"></p>
+      <ul class="findings" id="findings-list"></ul>
+    </div>
+  </div>
+
+  <div id="tab-script" class="panel">
+    <div class="grid">
+      <div class="field">
+        <label for="op-name">Operating Company Legal Name</label>
+        <input type="text" id="op-name" value="Northstar Billing Services LLC" oninput="buildScripts()" />
+      </div>
+      <div class="field">
+        <label for="agent-name">AI Agent Name</label>
+        <input type="text" id="agent-name" value="Ava" oninput="buildScripts()" />
+      </div>
+      <div class="field">
+        <label for="client-name">Client Brand (leave blank if own brand)</label>
+        <input type="text" id="client-name" placeholder="e.g., Acme Health Clinic" oninput="buildScripts()" />
+      </div>
+      <div class="field">
+        <label for="purpose">Call / Video Purpose</label>
+        <input type="text" id="purpose" value="your upcoming appointment confirmation" oninput="buildScripts()" />
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-head">
+        <span class="script-label">Turn-1 AI Voice Greeting</span>
+        <button class="copy-btn" onclick="copyText('out-voice', this)">Copy</button>
+      </div>
+      <p class="script-body" id="out-voice"></p>
+    </div>
+
+    <div class="script-card">
+      <div class="script-head">
+        <span class="script-label">System Prompt Guardrail Block (Paste into Vapi / Retell / Agent Config)</span>
+        <button class="copy-btn" onclick="copyText('out-prompt', this)">Copy</button>
+      </div>
+      <p class="script-body" id="out-prompt"></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Informational compliance preflight — not legal advice.</span>
+    <span><a href="https://bsw800825-cloud.github.io/calc-widgets/en/" target="_blank" rel="noopener">All Free AI &amp; Ops Tools</a></span>
+  </div>
+</div>
+
+<script>
+function reportHeight() {
+  var wrap = document.querySelector('.wrap');
+  var h = Math.ceil((wrap ? wrap.getBoundingClientRect().bottom : document.body.scrollHeight) + 12);
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({
+      type: 'calc-widget-resize',
+      height: h,
+      path: '/en/ftc-impersonation-ai-voice-checker/'
+    }, '*');
+  }
+}
+function scheduleResize() {
+  [50, 250, 800, 1500].forEach(function(ms) { setTimeout(reportHeight, ms); });
+}
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  scheduleResize();
+}
+function evalRisk() {
+  var id = document.getElementById('identity').value;
+  var ch = document.getElementById('channel').value;
+  var dis = document.getElementById('chk_ai_disclose').checked;
+  var end = document.getElementById('chk_endorse').checked;
+  var tcpa = document.getElementById('chk_tcpa').checked;
+  var unreviewed = document.getElementById('chk_lint').checked;
+
+  var level = 'low';
+  var findings = [];
+
+  if (id === 'gov') {
+    level = 'high';
+    findings.push('16 CFR § 461.2 violation risk: posing as or implying affiliation with a government entity/officer in commerce.');
+  }
+  if (id === 'client_unauth') {
+    level = 'high';
+    findings.push('16 CFR § 461.3 violation risk: posing as a third-party business without documented authorization.');
+  }
+  if (end) {
+    level = 'high';
+    findings.push('16 CFR §§ 461.2(b) / 461.3(b): false endorsement, certification, or sponsorship claims are explicitly prohibited.');
+  }
+  if (ch === 'outbound_call' && !tcpa) {
+    level = 'high';
+    findings.push('FCC TCPA violation risk: AI-generated voices count as artificial voices requiring prior express consent for outbound calls.');
+  }
+  if (!dis) {
+    if (level !== 'high') level = 'med';
+    findings.push('FTC Act Section 5 deception risk: missing Turn-1 AI disclosure increases misleading-identity exposure.');
+  }
+  if (id === 'client_auth') {
+    if (level === 'low') level = 'med';
+    findings.push('Keep signed client authorization adjacent to your persona config and name both operator and client clearly.');
+  }
+  if (unreviewed) {
+    if (level === 'low') level = 'med';
+    findings.push('Governance gap: vendor-console prompts (Vapi/Retell/Bland) bypass version control and legal pre-flight linting.');
+  }
+  if (findings.length === 0) {
+    findings.push('Baseline guardrails met: operating identity is clear, AI disclosure is active, and no Part 461 impersonation flags triggered.');
+  }
+
+  var box = document.getElementById('risk-out');
+  box.className = 'result-box ' + level;
+  var title = document.getElementById('verdict-title');
+  title.textContent = level === 'high'
+    ? 'HIGH RISK — Federal Enforcement Exposure'
+    : (level === 'med' ? 'REVIEW NEEDED — Tighten Guardrails Before Launch' : 'GUARDRAILED — Low Part 461 Exposure');
+
+  var list = document.getElementById('findings-list');
+  list.innerHTML = findings.map(function(f) { return '<li>' + f + '</li>'; }).join('');
+  scheduleResize();
+}
+function buildScripts() {
+  var op = document.getElementById('op-name').value.trim() || 'Your Company LLC';
+  var ag = document.getElementById('agent-name').value.trim() || 'Ava';
+  var cl = document.getElementById('client-name').value.trim();
+  var pur = document.getElementById('purpose').value.trim() || 'your account inquiry';
+
+  var onBehalf = cl ? (op + ', calling on behalf of ' + cl) : op;
+  document.getElementById('out-voice').textContent =
+    '"Hi, this is ' + ag + ', an automated AI assistant with ' + onBehalf + '. I am reaching out regarding ' + pur + '. May I confirm if now is a good time?"';
+
+  document.getElementById('out-prompt').textContent =
+    'IDENTITY & FTC PART 461 GUARDRAIL:\n' +
+    '- You are ' + ag + ', an AI assistant operated by ' + op + (cl ? (' acting as an authorized service provider for ' + cl) : '') + '.\n' +
+    '- Always disclose in your first turn that you are an AI assistant.\n' +
+    '- NEVER claim or imply that you are calling from, affiliated with, or endorsed by any government agency (IRS, Medicare, SSA, courts) or any unauthorized third-party brand.';
+  scheduleResize();
+}
+function copyText(id, btn) {
+  var txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(function() { btn.textContent = orig; }, 1400);
+  });
+}
+evalRisk();
+buildScripts();
+window.addEventListener('resize', scheduleResize);
+</script>
+</body>
+</html>
