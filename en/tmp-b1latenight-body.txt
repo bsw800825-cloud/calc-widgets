@@ -1,0 +1,223 @@
+<div style="background:#f4f7fb;border-left:4px solid #1d4ed8;padding:16px 20px;margin:20px 0;text-align:left;border-radius:6px;font-style:normal;"><p style="margin:6px 0;"><strong>QUICK ANSWER</strong></p> <p style="margin:6px 0;">Seoul's last subway trains leave between roughly 11:30 PM and midnight, and the exact departure depends on the station, line and direction &#8212; a train that passes your station at 11:55 PM may still be too late for your transfer. Plan around midnight, confirm the final connection while you still have options, and treat any later train as a bonus.</p> <p style="margin:6px 0;">After that the numbers change fast: Owl Buses (N-routes) start around midnight, make their final departures between about 3 and 4 AM and charge a flat &#8361;2,500 adult fare, while regular sedans add a late-night surcharge from 10 PM to 4 AM &#8212; 40% between 11 PM and 2 AM and 20% from 10&#8211;11 PM and 2&#8211;4 AM &#8212; on a night flagfall of roughly &#8361;5,800&#8211;&#8361;6,700 for the first 1.6 km.</p></div>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0;" />
+<div style="text-align: center; margin: 18px 0;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_MQCiUrfGM5e-OcH1BD8PfEF2rhEebFrVWDgN9sLyIvIj9sYwyZIWhHGqWwNyyzRs8_X7nbBjQMf8XQzFEfIGvX7N9AnQh_5WHnBP2qPF3wR-3N8TOFJpsSXCNP0H7a0sjXwqWycKY-dUPWH5pQn6sjZjwb5yFWH5tdr3ilQ9Thyphenhyphen8ikUf3dCVhXfL6LKN/s1280/thumb-seoul-night-1.jpg" alt="Late-night Seoul street with a night bus and subway entrance after midnight" style="width: 100%; max-width: 1280px; height: auto;" /></div>
+<div class="calc-widget-box" style="margin:18px 0;">
+<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/seoul-late-night-nbus-taxi-checker/" style="width:100%;height:380px;border:0;border-radius:14px;overflow:hidden;" loading="lazy" title="Seoul Late-Night N-Bus &amp; Taxi Fare Checker"></iframe>
+</div>
+<h2>1. Seoul Transportation After Midnight: Your Main Options</h2>
+<p style="margin:14px 0;line-height:1.75;">Seoul is a relatively easy city to navigate, even late at night. However, its transportation system changes considerably after midnight.</p>
+<p style="margin:14px 0;line-height:1.75;">During the day, subway trains and city buses provide extensive coverage. After the subway closes, travelers must rely on a smaller network of night buses, taxis, or overnight businesses.</p>
+<p style="margin:14px 0;line-height:1.75;">The important distinction is that Seoul does not have one universal midnight shutdown time. Different subway lines and stations have different final departures.</p>
+<p style="margin:14px 0;line-height:1.75;">Here is how the main options compare.</p>
+<div style="overflow-x:auto;margin:20px 0;"><table style="width:100%;border-collapse:collapse;font-size:15px;"><colgroup><col style="width:20%;" /><col style="width:20%;" /><col style="width:20%;" /><col style="width:20%;" /><col style="width:20%;" /></colgroup><thead><tr><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Transportation</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Typical Hours</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Typical Cost</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Best Use</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Main Catch</th></tr></thead><tbody><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Subway</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Early morning to around midnight</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">₩1,550 / $1.10+</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Fast travel before closing</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Last train varies by station and direction</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Owl Bus (N-Bus)</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Around midnight–4 AM</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">₩2,500 / $1.75</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Affordable overnight travel</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Limited routes and waiting times</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Regular Taxi</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">24 hours</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Approximately ₩5,800–₩6,700 starting fare at night / $4–$4.60</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Direct transportation</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Night surcharge and possible waiting</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Walking or waiting</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Anytime</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Free, excluding purchases</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Short distances or waiting for morning</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Weather, distance, and personal safety</td></tr></tbody></table></div>
+<p style="margin:14px 0;line-height:1.75;"><em>USD amounts are approximate conversions. Actual costs depend on exchange rates, distance, and applicable fares.</em></p>
+<p style="margin:14px 0;line-height:1.75;">For a broader explanation of public transportation, payment cards, and subway transfers, see the <a href="https://koreatraveliving.blogspot.com/2026/11/complete-seoul-subway-climate-card.html" target="_blank" rel="noopener noreferrer">Seoul Subway & Climate Card Guide</a>.</p>
+<h2>2. When Does the Seoul Subway Stop Running?</h2>
+<p style="margin:14px 0;line-height:1.75;">Most visitors should plan around midnight as a practical cutoff, rather than assuming they can catch a train at 12:30 AM.</p>
+<p style="margin:14px 0;line-height:1.75;">However, there is an important difference between the last train leaving your station and the last train reaching its final destination.</p>
+<p style="margin:14px 0;line-height:1.75;">For example, a train might depart a station shortly before midnight but continue traveling for some time afterward. Another station on the same line may have an earlier final departure.</p>
+<h3>Weekdays vs. Weekends and Holidays</h3>
+<p style="margin:14px 0;line-height:1.75;">Subway operating hours are not identical across every line or station.</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;"><strong>Monday–Friday:</strong> Final departures vary by line, station, and direction. Many services end around midnight.</li><li style="margin-bottom:6px;"><strong>Saturday:</strong> Some last-train schedules differ from weekday schedules. Check the Saturday timetable rather than assuming weekday times apply.</li><li style="margin-bottom:6px;"><strong>Sunday:</strong> Sunday and public-holiday schedules may have earlier or otherwise different departures.</li><li style="margin-bottom:6px;"><strong>Major public holidays:</strong> Seoul sometimes introduces extended transportation services, including additional subway and bus operations. These are temporary arrangements announced separately.</li></ul>
+<p style="margin:14px 0;line-height:1.75;">For example, the Seoul Metropolitan Government has announced extended subway operations during major holiday periods, demonstrating why travelers should check current holiday notices rather than rely on normal schedules.</p>
+<h3>How to Check Your Last Train</h3>
+<p style="margin:14px 0;line-height:1.75;">Two navigation apps are particularly useful:</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">NAVER Map</li><li style="margin-bottom:6px;">KakaoMap</li></ul>
+<p style="margin:14px 0;line-height:1.75;">Follow these steps:</p>
+<ol style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Open the app and enter your current station.</li><li style="margin-bottom:6px;">Enter your destination.</li><li style="margin-bottom:6px;">Select public transportation.</li><li style="margin-bottom:6px;">Check the departure time and estimated arrival time.</li><li style="margin-bottom:6px;">Look for the final available train connection.</li><li style="margin-bottom:6px;">Confirm that every transfer is possible before the connecting service ends.</li></ol>
+<p style="margin:14px 0;line-height:1.75;">Do not rely only on the estimated journey duration. A route that requires two transfers may become impossible if the connecting train has already stopped operating.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Practical tip:</strong> Start checking your return journey around 10:30–11:00 PM if you are staying out late. This gives you time to change plans before the final train disappears.</p>
+<p style="margin:14px 0;line-height:1.75;">Official information:<br />
+<a href="https://english.seoul.go.kr/service/movement/public-transportation/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/service/movement/public-transportation/</a></p>
+<h2>3. Seoul Owl Bus: The Affordable Way Home After Midnight</h2>
+<p style="margin:14px 0;line-height:1.75;">Seoul's Owl Bus, also called the N-Bus, is a dedicated late-night public transportation service.</p>
+<p style="margin:14px 0;line-height:1.75;">The buses are recognizable by route numbers beginning with the letter N, such as N13, N15, and N26.</p>
+<p style="margin:14px 0;line-height:1.75;">Unlike ordinary city buses, Owl Buses operate specifically to serve passengers traveling after regular public transportation hours.</p>
+<h3>Operating Hours and Routes</h3>
+<p style="margin:14px 0;line-height:1.75;">Seoul's night buses generally begin operating around midnight, with many routes completing their final departures between approximately 3:00 and 4:00 AM.</p>
+<p style="margin:14px 0;line-height:1.75;">The exact timetable depends on the route and direction.</p>
+<p style="margin:14px 0;line-height:1.75;">Some important routes include:</p>
+<div style="overflow-x:auto;margin:20px 0;"><table style="width:100%;border-collapse:collapse;font-size:15px;"><colgroup><col style="width:50%;" /><col style="width:50%;" /></colgroup><thead><tr><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Route</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">General Coverage</th></tr></thead><tbody><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N13</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Sanggye-dong – Jangji-dong</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N15</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Ui-dong – Sadang Station</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N16</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Dobongsan – Onsu-dong</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N26</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Banghwa-dong – Sinnae-dong</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N30</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Gangil-dong – Seoul Station</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N37</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Jingwan-dong – Jangji-dong</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N61</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Sinjeong-dong – Nowon Station</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">N62</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">Sinjeong-dong – Myeonmok-dong</td></tr></tbody></table></div>
+<p style="margin:14px 0;line-height:1.75;">These are broad route descriptions, not guarantees that every tourist attraction or hotel is directly served.</p>
+<p style="margin:14px 0;line-height:1.75;">A bus might pass through a useful neighborhood without stopping exactly where you need to go.</p>
+<p style="margin:14px 0;line-height:1.75;">Always check the actual stop locations and departure times before leaving.</p>
+<p style="margin:14px 0;line-height:1.75;">For current route information, use Seoul's official transportation information system:</p>
+<p style="margin:14px 0;line-height:1.75;"><a href="https://topis.seoul.go.kr/" target="_blank" rel="noopener noreferrer">https://topis.seoul.go.kr/</a></p>
+<p style="margin:14px 0;line-height:1.75;">Seoul's official transportation guide:<br />
+<a href="https://english.seoul.go.kr/wp-content/uploads/2026/05/2026-Living-in-Seoul.pdf" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/wp-content/uploads/2026/05/2026-Living-in-Seoul.pdf</a></p>
+<h3>How Much Does an Owl Bus Cost?</h3>
+<p style="margin:14px 0;line-height:1.75;">The standard adult fare is:</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Transportation card: ₩2,500 (approximately $1.75)</li><li style="margin-bottom:6px;">Cash: ₩2,500 (approximately $1.75)</li></ul>
+<p style="margin:14px 0;line-height:1.75;">The fare is substantially cheaper than taking a taxi across Seoul.</p>
+<p style="margin:14px 0;line-height:1.75;">Unlike regular buses, Owl Buses do not receive the standard early-morning fare discount.</p>
+<h3>Can You Use T-Money or the Climate Card?</h3>
+<p style="margin:14px 0;line-height:1.75;">Yes.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>T-Money</strong></p>
+<ol style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Make sure your card has sufficient balance.</li><li style="margin-bottom:6px;">Board through the front door.</li><li style="margin-bottom:6px;">Tap your card on the reader.</li><li style="margin-bottom:6px;">Tap again when exiting through the rear door.</li></ol>
+<p style="margin:14px 0;line-height:1.75;"><strong>Climate Card</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Seoul-licensed late-night buses, including Owl Buses, are included in the Climate Card's applicable transportation coverage.</p>
+<p style="margin:14px 0;line-height:1.75;">However, remember that the current short-term Climate Card and resident-oriented pass arrangements have different eligibility and purchasing conditions.</p>
+<p style="margin:14px 0;line-height:1.75;">Do not assume that every transportation pass sold in Korea covers every bus operating in the metropolitan area.</p>
+<p style="margin:14px 0;line-height:1.75;">Official Climate Card information:<br />
+<a href="https://english.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/policy/transportation/climate-card/</a></p>
+<h2>4. Taking a Taxi Safely at 1 AM</h2>
+<div style="text-align: center; margin: 18px 0;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggjOmIPNbsscHpfR_wN9jKQC2MdyflndFbv_W4-CSzUF6S6nbjEpbxbTHJcqhFD_KKJdtZrKMmbYdH1CkSixpcw0Y8n9R6mzQHkn54kO8epycb5nz59MFHJBJIYh0jot09tVC5tFZuYlAVgM1_pE865NhKEfHQRAgopIz9ElJd8af3A7hgALO1uYYVqEsK/s1280/thumb-seoul-night-2.jpg" alt="Licensed Seoul taxi at night with fare meter and app booking at 1 AM" style="width: 100%; max-width: 1280px; height: auto;" /></div>
+<p style="margin:14px 0;line-height:1.75;">When there is no suitable Owl Bus route, a taxi is usually the most practical option.</p>
+<p style="margin:14px 0;line-height:1.75;">Seoul has a large taxi network, and regular licensed taxis operate throughout the night.</p>
+<p style="margin:14px 0;line-height:1.75;">However, the price can increase significantly during late-night hours.</p>
+<h3>Seoul's Late-Night Taxi Surcharge</h3>
+<p style="margin:14px 0;line-height:1.75;">For regular Seoul sedan taxis, the official fare structure is:</p>
+<div style="overflow-x:auto;margin:20px 0;"><table style="width:100%;border-collapse:collapse;font-size:15px;"><colgroup><col style="width:50%;" /><col style="width:50%;" /></colgroup><thead><tr><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Time</th><th style="border:1px solid #cbd5e1;padding:10px;background:#f1f5f9;text-align:left;">Late-Night Surcharge</th></tr></thead><tbody><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">10 PM–11 PM</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">20%</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">11 PM–2 AM</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">40%</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">2 AM–4 AM</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">20%</td></tr><tr><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">4 AM onward</td><td style="border:1px solid #cbd5e1;padding:10px;text-align:left;">No late-night surcharge</td></tr></tbody></table></div>
+<p style="margin:14px 0;line-height:1.75;">The regular taxi base fare is:</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Daytime: ₩4,800 for the first 1.6 km.</li><li style="margin-bottom:6px;">10 PM–11 PM: ₩5,800 for the first 1.6 km.</li><li style="margin-bottom:6px;">11 PM–2 AM: ₩6,700 for the first 1.6 km.</li><li style="margin-bottom:6px;">2 AM–4 AM: ₩5,800 for the first 1.6 km.</li></ul>
+<p style="margin:14px 0;line-height:1.75;">These are starting fares, not the total cost of a journey.</p>
+<p style="margin:14px 0;line-height:1.75;">Distance, traffic, waiting time, and certain additional surcharges can increase the final amount.</p>
+<p style="margin:14px 0;line-height:1.75;">For example, a ride between Hongdae and Gangnam can cost considerably more than a short trip within the same neighborhood.</p>
+<p style="margin:14px 0;line-height:1.75;">Official Seoul taxi fare information:<br />
+<a href="https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/</a></p>
+<h3>Which Taxi App Should American Travelers Use?</h3>
+<p style="margin:14px 0;line-height:1.75;">Three services are worth knowing.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>1. Kakao T</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Kakao T is one of Korea's most widely used taxi-booking services.</p>
+<p style="margin:14px 0;line-height:1.75;">It provides:<br />
+- Pickup and destination entry.<br />
+- Driver and vehicle identification.<br />
+- Different taxi categories.<br />
+- Fare and payment options.</p>
+<p style="margin:14px 0;line-height:1.75;">Some functions may require additional account verification or payment setup.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>2. k.ride</strong></p>
+<p style="margin:14px 0;line-height:1.75;">For international travelers, k.ride is often the easier option.</p>
+<p style="margin:14px 0;line-height:1.75;">It was developed by Kakao Mobility specifically for foreign visitors.</p>
+<p style="margin:14px 0;line-height:1.75;">Useful features include:<br />
+- English-language interface.<br />
+- Registration using Google, Apple, or email.<br />
+- Support for overseas credit cards.<br />
+- Estimated fares.<br />
+- Translation features for communication with drivers.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>3. Uber Taxi</strong></p>
+<p style="margin:14px 0;line-height:1.75;">American travelers who already use Uber may find Uber Taxi familiar.</p>
+<p style="margin:14px 0;line-height:1.75;">The service is available in South Korea, and existing Uber users can generally use the same app to request participating local taxis.</p>
+<p style="margin:14px 0;line-height:1.75;">Do not confuse Uber Taxi with Uber Black. Premium vehicle services can have different pricing.</p>
+<h3>How to Book a Taxi at 1 AM</h3>
+<p style="margin:14px 0;line-height:1.75;">Follow this procedure:</p>
+<ol style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Open Kakao T, k.ride, or Uber.</li><li style="margin-bottom:6px;">Enter your pickup location and destination.</li><li style="margin-bottom:6px;">Select a regular taxi unless you specifically need a larger or premium vehicle.</li><li style="margin-bottom:6px;">Review the estimated fare.</li><li style="margin-bottom:6px;">Confirm the booking.</li><li style="margin-bottom:6px;">Check the vehicle's license plate and driver details.</li><li style="margin-bottom:6px;">Match the plate number before entering.</li><li style="margin-bottom:6px;">Share your trip information with someone you trust if traveling alone.</li></ol>
+<p style="margin:14px 0;line-height:1.75;">Avoid accepting unsolicited rides from people approaching you outside nightlife venues.</p>
+<p style="margin:14px 0;line-height:1.75;">Use an app-booked or clearly licensed taxi instead.</p>
+<p style="margin:14px 0;line-height:1.75;">For additional details, read the <a href="https://koreatraveliving.blogspot.com/2026/11/south-korea-taxi-guide-kakao-t-k-ride-uber.html" target="_blank" rel="noopener noreferrer">South Korea Taxi Guide</a>.</p>
+<h2>5. Where Can You Wait Safely Until Morning?</h2>
+<p style="margin:14px 0;line-height:1.75;">Sometimes paying for a taxi is unnecessary, particularly if your accommodation is not far away or you are waiting for the first subway.</p>
+<p style="margin:14px 0;line-height:1.75;">However, standing outside for several hours is rarely a good idea.</p>
+<p style="margin:14px 0;line-height:1.75;">Seoul has several alternatives.</p>
+<h3>Jjimjilbang: Korean 24-Hour Bathhouses</h3>
+<p style="margin:14px 0;line-height:1.75;">A jjimjilbang is a Korean bathhouse and relaxation facility.</p>
+<p style="margin:14px 0;line-height:1.75;">Many larger facilities offer:<br />
+- Hot and cold bathing areas.<br />
+- Heated relaxation rooms.<br />
+- Sleeping areas.<br />
+- Showers and changing facilities.<br />
+- Food and drinks.</p>
+<p style="margin:14px 0;line-height:1.75;">Some operate 24 hours, although not every facility offers overnight access.</p>
+<p style="margin:14px 0;line-height:1.75;">Typical prices vary, but approximately ₩10,000–₩20,000 ($7–$14) is a reasonable planning range for many basic facilities. Premium locations may cost more.</p>
+<p style="margin:14px 0;line-height:1.75;">Before visiting, confirm:<br />
+- Whether the facility is open overnight.<br />
+- Whether overnight sleeping is permitted.<br />
+- Whether admission includes access to sleeping areas.<br />
+- Whether there are separate charges for additional services.</p>
+<p style="margin:14px 0;line-height:1.75;">A jjimjilbang can be a particularly useful option if you have several hours before your next transportation connection.</p>
+<h3>24-Hour Convenience Stores</h3>
+<p style="margin:14px 0;line-height:1.75;">Convenience stores such as CU, GS25, and 7-Eleven are common throughout Seoul.</p>
+<p style="margin:14px 0;line-height:1.75;">Many operate 24 hours and sell:<br />
+- Coffee and bottled drinks.<br />
+- Instant noodles.<br />
+- Sandwiches and snacks.<br />
+- Basic travel necessities.</p>
+<p style="margin:14px 0;line-height:1.75;">Some have seating areas, but not all do.</p>
+<p style="margin:14px 0;line-height:1.75;">A convenience store is useful for a short break, buying something warm, or checking your route.</p>
+<p style="margin:14px 0;line-height:1.75;">However, do not assume that a small store will allow customers to sit for several hours.</p>
+<h3>24-Hour Cafés</h3>
+<p style="margin:14px 0;line-height:1.75;">Some cafés operate throughout the night, especially in busy commercial districts.</p>
+<p style="margin:14px 0;line-height:1.75;">However, Seoul's café opening hours vary considerably.</p>
+<p style="margin:14px 0;line-height:1.75;">Search for 24-hour cafés using NAVER Map or KakaoMap, and confirm the latest business hours before walking there.</p>
+<p style="margin:14px 0;line-height:1.75;">A café that closes at 2 AM is not a reliable place to wait until 5:30 AM.</p>
+<h3>Winter Weather Matters</h3>
+<p style="margin:14px 0;line-height:1.75;">Seoul's winter nights can become particularly uncomfortable.</p>
+<p style="margin:14px 0;line-height:1.75;">Temperatures can fall below freezing, approximately 32°F, and wind can make waiting outdoors unpleasant.</p>
+<p style="margin:14px 0;line-height:1.75;">If you are visiting between December and February, plan an indoor waiting location rather than assuming you can comfortably walk around until sunrise.</p>
+<h2>6. Realistic Late-Night Scenarios in Seoul</h2>
+<p style="margin:14px 0;line-height:1.75;">Knowing the transportation options is useful. Understanding how they work in actual tourist neighborhoods is even better.</p>
+<h3>Scenario 1: Hongdae After a Night Out</h3>
+<p style="margin:14px 0;line-height:1.75;">You are enjoying Hongdae's nightlife and leave a restaurant or bar at 12:30 AM.</p>
+<p style="margin:14px 0;line-height:1.75;">The subway is no longer a dependable option.</p>
+<p style="margin:14px 0;line-height:1.75;">Your first choice should be to check whether an N-Bus serves your destination.</p>
+<p style="margin:14px 0;line-height:1.75;">Hongdae is a busy transportation and nightlife area, so there may be several nearby pickup points.</p>
+<p style="margin:14px 0;line-height:1.75;">If the available route does not go close to your hotel, use k.ride or Kakao T.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Best approach:</strong> Check the N-Bus first, then compare the taxi estimate.</p>
+<p style="margin:14px 0;line-height:1.75;">Do not spend 30 minutes walking to a distant bus stop simply to save a small amount of money.</p>
+<h3>Scenario 2: Itaewon Around 2 AM</h3>
+<p style="margin:14px 0;line-height:1.75;">You are in Itaewon with friends and decide to return to your hotel at 2 AM.</p>
+<p style="margin:14px 0;line-height:1.75;">At this time, the standard Seoul sedan taxi surcharge has dropped from 40% to 20%.</p>
+<p style="margin:14px 0;line-height:1.75;">This can make a taxi more attractive, especially when traveling with two or three people who can share the cost.</p>
+<p style="margin:14px 0;line-height:1.75;">However, demand can still be high around popular nightlife streets.</p>
+<p style="margin:14px 0;line-height:1.75;">Move to a safe, accessible pickup point and request a licensed taxi through an app.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Best approach:</strong> Use a taxi app and verify the vehicle before boarding.</p>
+<p style="margin:14px 0;line-height:1.75;">If you are traveling alone, avoid isolated side streets while searching for a pickup location.</p>
+<h3>Scenario 3: Myeongdong or Gangnam at 4 AM</h3>
+<p style="margin:14px 0;line-height:1.75;">You are finishing a very late evening in Myeongdong or Gangnam.</p>
+<p style="margin:14px 0;line-height:1.75;">The Owl Bus network may still be useful, depending on the route and its final departure.</p>
+<p style="margin:14px 0;line-height:1.75;">Alternatively, you can wait indoors until the subway begins operating again.</p>
+<p style="margin:14px 0;line-height:1.75;">The first subway services generally begin around 5:30 AM, although exact departure times vary.</p>
+<p style="margin:14px 0;line-height:1.75;">If you are in Gangnam, there are numerous commercial facilities, but you should still verify which businesses remain open overnight.</p>
+<p style="margin:14px 0;line-height:1.75;">In Myeongdong, do not assume that shops and cafés will remain open simply because the streets are busy.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Best approach:</strong> Compare the remaining N-Bus departures with the taxi cost. If neither works, choose a confirmed 24-hour indoor location.</p>
+<h2>7. Personal Safety After Midnight</h2>
+<p style="margin:14px 0;line-height:1.75;">South Korea is generally a safe destination for international travelers.</p>
+<p style="margin:14px 0;line-height:1.75;">The U.S. Department of State currently classifies South Korea as Level 1: Exercise Normal Precautions.</p>
+<p style="margin:14px 0;line-height:1.75;">However, a low overall crime rate does not mean travelers should abandon common-sense precautions.</p>
+<p style="margin:14px 0;line-height:1.75;">A few habits make late-night travel easier:</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">Keep your phone charged before going out.</li><li style="margin-bottom:6px;">Save your hotel address in Korean and English.</li><li style="margin-bottom:6px;">Avoid walking alone through unfamiliar, poorly lit streets.</li><li style="margin-bottom:6px;">Do not leave drinks unattended in nightlife venues.</li><li style="margin-bottom:6px;">Verify taxi details before entering.</li><li style="margin-bottom:6px;">Avoid unlicensed transportation offers.</li><li style="margin-bottom:6px;">Keep your passport and valuables secure.</li><li style="margin-bottom:6px;">Share your live location or trip details with a trusted person when appropriate.</li></ul>
+<p style="margin:14px 0;line-height:1.75;">For emergencies in South Korea:</p>
+<ul style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;"><strong>112:</strong> Police.</li><li style="margin-bottom:6px;"><strong>119:</strong> Fire and medical emergencies.</li><li style="margin-bottom:6px;"><strong>1330:</strong> Korea Travel Helpline, offering multilingual tourism assistance.</li></ul>
+<p style="margin:14px 0;line-height:1.75;">Official U.S. travel advisory: U.S. Department of State — South Korea Travel Advisory (travel.state.gov)</p>
+<h2>8. Frequently Asked Questions</h2>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q1. Does the Seoul subway stop exactly at midnight?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">No. Midnight is a useful planning guideline, not a universal closing time. Last departures differ by station, line, direction, and day of the week.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q2. Do Owl Buses operate until 6 AM?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Generally, no. Seoul's regular N-Bus service operates mainly from around midnight until approximately 3–4 AM, depending on the route. Check individual timetables rather than assuming service continues until sunrise.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q3. Can American tourists use T-Money on Owl Buses?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Yes. T-Money is accepted on Seoul's Owl Buses. Simply tap when boarding and exiting.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q4. Does the Climate Card cover night buses?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Yes. Seoul-licensed late-night buses, including Owl Buses, are included in the applicable Climate Card coverage. Check current pass eligibility and coverage before purchasing.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q5. Is it expensive to take a taxi at 1 AM?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">The late-night surcharge is 40% between 11 PM and 2 AM for regular Seoul sedan taxis. The final fare also depends on distance and traffic.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q6. Is Uber available in Seoul?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Yes. Uber Taxi connects passengers with participating local taxis. Kakao T and k.ride are also useful alternatives.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q7. Can I stay overnight in a convenience store?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">You can use a 24-hour convenience store for a short break if it has customer seating. However, stores are not overnight accommodation, and staff may ask customers not to occupy seats for extended periods.</p>
+<p style="margin:14px 0;line-height:1.75;"><strong>Q8. What is the safest option if I miss the last subway?</strong></p>
+<p style="margin:14px 0;line-height:1.75;">Choose between a suitable Owl Bus, an app-booked licensed taxi, or a confirmed indoor facility. The best option depends on your destination, available routes, and how long you need to wait.</p>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0;" />
+<h2>Final Thoughts: Plan Your Return Before the Night Gets Late</h2>
+<p style="margin:14px 0;line-height:1.75;">Seoul offers several ways to travel after midnight, but the options become more limited once the subway stops operating.</p>
+<p style="margin:14px 0;line-height:1.75;">The Owl Bus is usually the most economical alternative. Taxis provide the greatest flexibility, while jjimjilbangs and selected 24-hour businesses can help when waiting until morning makes more sense.</p>
+<p style="margin:14px 0;line-height:1.75;">For American visitors, the most useful preparation is simple: install NAVER Map, KakaoMap, and a suitable taxi app before arriving in Korea. Save your accommodation address and check the last train before beginning a late-night outing.</p>
+<p style="margin:14px 0;line-height:1.75;">Seoul can be enjoyed well after midnight. The key is knowing how you will get back before you lose your easiest transportation option.</p>
+<hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0;" />
+<p style="margin:14px 0;line-height:1.75;"><strong>Official Sources and Travel References</strong></p>
+<p style="margin:14px 0;line-height:1.75;">1. Seoul Metropolitan Government – Public Transportation<br />
+<a href="https://english.seoul.go.kr/service/movement/public-transportation/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/service/movement/public-transportation/</a></p>
+<p style="margin:14px 0;line-height:1.75;">2. Seoul Metropolitan Government – 2026 Living in Seoul Guide<br />
+<a href="https://english.seoul.go.kr/wp-content/uploads/2026/05/2026-Living-in-Seoul.pdf" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/wp-content/uploads/2026/05/2026-Living-in-Seoul.pdf</a></p>
+<p style="margin:14px 0;line-height:1.75;">3. Seoul Metropolitan Government – Bus Fares<br />
+<a href="https://english.seoul.go.kr/policy/transportation/modes-of-transport/bus/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/policy/transportation/modes-of-transport/bus/</a></p>
+<p style="margin:14px 0;line-height:1.75;">4. Seoul Metropolitan Government – Climate Card<br />
+<a href="https://english.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/policy/transportation/climate-card/</a></p>
+<p style="margin:14px 0;line-height:1.75;">5. Seoul Metropolitan Government – Taxi Fares<br />
+<a href="https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/" target="_blank" rel="noopener noreferrer">https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/</a></p>
+<p style="margin:14px 0;line-height:1.75;">6. Korea Tourism Organization – Ride-Hailing Apps in Korea<br />
+<a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=197907" target="_blank" rel="noopener noreferrer">https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=197907</a></p>
+<p style="margin:14px 0;line-height:1.75;">7. Korea Tourism Organization – Essential Travel Apps<br />
+<a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590034" target="_blank" rel="noopener noreferrer">https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1590034</a></p>
+<ol style="margin:12px 0 12px 22px;padding:0;"><li style="margin-bottom:6px;">U.S. Department of State – South Korea Travel Advisory (travel.state.gov)</li></ol>
+<p style="margin:14px 0;line-height:1.75;">9. Seoul TOPIS – Transportation Information System<br />
+<a href="https://topis.seoul.go.kr/" target="_blank" rel="noopener noreferrer">https://topis.seoul.go.kr/</a></p>
+<p style="font-size:13px;color:#64748b;margin-top:16px;"><em>Sources &amp; Verification: Last Verified Dec 2026 (Seoul Metro, Seoul Metropolitan Government &amp; Seoul TOPIS Official Data).</em></p>
