@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul Late-Night N-Bus &amp; Taxi Fare Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #dbeafe; color: #1d4ed8; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .box { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Seoul Late-Night N-Bus vs. Taxi Checker</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="hr">Departure Time (KST)</label>
+      <select id="hr">
+        <option value="23">23:00–23:59 (Last Subway / +20% Taxi)</option>
+        <option value="00" selected>00:00–02:00 (Peak +40% Taxi / N-Bus)</option>
+        <option value="02">02:00–04:00 (+20% Taxi / N-Bus)</option>
+      </select>
+    </div>
+    <div>
+      <label for="dist">Trip Distance</label>
+      <select id="dist">
+        <option value="short">Short (3–5 km, e.g. Hongdae → Sinchon)</option>
+        <option value="med" selected>Medium (8–12 km, e.g. Itaewon → Myeongdong)</option>
+        <option value="long">Long (15–20 km, e.g. Gangnam → Hongdae)</option>
+      </select>
+    </div>
+  </div>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  function render(){
+    const h=document.getElementById('hr').value, d=document.getElementById('dist').value;
+    const base=d==='short'?7500:d==='med'?14000:22000;
+    const mult=h==='00'?1.4:1.2;
+    const est=Math.round((base*mult)/100)*100;
+    const nbus='₩2,500 (T-money flat night-bus fare, 23:30–05:00)';
+    document.getElementById('out').innerHTML='<strong>Estimated Taxi ('+(h==='00'?'+40% Peak Surcharge':'+20% Surcharge')+'):</strong> ~₩'+est.toLocaleString()+'<br><strong>Seoul N-Bus Alternative:</strong> '+nbus+' — check Naver Map for N-Bus stops (N13, N15, N16, N26, N37, N62).';
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
