@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IRS Notice 2026-72 Breakroom vs. Cafeteria Meal Deduction Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --brand: #0f766e;
+    --brand-soft: #f0fdfa;
+    --warn: #b91c1c;
+    --warn-soft: #fef2f2;
+    --mid: #b45309;
+    --mid-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .title { font-size: 17px; font-weight: 700; margin: 0 0 3px; }
+  .sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); border: 1px solid #99f6e4;
+    white-space: nowrap;
+  }
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px;
+  }
+  .tab {
+    border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+    padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+  select, input[type="number"] {
+    width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 13.5px; background: #fff; color: var(--ink);
+  }
+  .result {
+    border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: var(--bg);
+  }
+  .result.pct100 { background: var(--brand-soft); border-color: #99f6e4; }
+  .result.pct50 { background: var(--mid-soft); border-color: #fde68a; }
+  .result.pct0 { background: var(--warn-soft); border-color: #fecaca; }
+  .r-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .r-rate { font-size: 22px; font-weight: 800; }
+  .r-tag { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.8); }
+  .r-desc { font-size: 13px; margin: 0 0 8px; color: var(--ink); }
+  .r-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12.5px; background: rgba(255,255,255,0.75); padding: 10px; border-radius: 8px; }
+  .mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .mini-tbl th, .mini-tbl td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  .mini-tbl th { color: var(--muted); font-weight: 600; }
+  .foot { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="head">
+    <div>
+      <h2 class="title">IRS Notice 2026-72 Meal Deduction Checker (2026–2027)</h2>
+      <p class="sub">Check whether breakroom coffee, snacks, or meals stay 50% deductible or drop to 0% under IRC § 274(o).</p>
+    </div>
+    <span class="badge">Notice 2026-72 · IRC § 274(o)</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('checker', this)">1. Deduction Checker</button>
+    <button class="tab" onclick="switchTab('matrix', this)">2. Quick Rule Matrix</button>
+  </div>
+
+  <div id="panel-checker" class="panel active">
+    <div class="grid">
+      <div>
+        <label for="expenseType">Expense Category</label>
+        <select id="expenseType" onchange="calc()">
+          <option value="breakroom">Breakroom Coffee, Water & Light Snacks (§ 132(e)(1))</option>
+          <option value="cafeteria">Employer-Operated Cafeteria / Dining Room (§ 132(e)(2))</option>
+          <option value="convenience">Free Shift / Overtime Meals for Employer Convenience (§ 119)</option>
+          <option value="party">Company-Wide Holiday Party or Picnic (§ 274(e)(4))</option>
+          <option value="sold">Meals Sold to Employees/Customers at Full Value (§ 274(e)(8))</option>
+        </select>
+      </div>
+      <div>
+        <label for="facilityLink">Relation to Qualifying On-Site Cafeteria</label>
+        <select id="facilityLink" onchange="calc()">
+          <option value="none">No qualifying cafeteria / Separate floor & separate delivery</option>
+          <option value="contiguous">Contiguous (adjacent) to cafeteria OR prepared/delivered there</option>
+        </select>
+      </div>
+      <div>
+        <label for="annualSpend">Annual Food & Beverage Spend ($)</label>
+        <input type="number" id="annualSpend" value="3600" min="0" step="100" oninput="calc()" />
+      </div>
+      <div>
+        <label for="taxRate">Combined Federal + State Marginal Tax Rate (%)</label>
+        <input type="number" id="taxRate" value="28" min="0" max="55" step="1" oninput="calc()" />
+      </div>
+    </div>
+
+    <div class="result pct50" id="resBox">
+      <div class="r-top">
+        <div class="r-rate" id="resRate">50% Deductible</div>
+        <div class="r-tag" id="resCitation">IRC § 274(n)(1) · Notice 2026-72 Ex. 5(3)</div>
+      </div>
+      <p class="r-desc" id="resDesc"></p>
+      <div class="r-meta">
+        <div><strong>Deductible Amount:</strong> <span id="resDeduct">$1,800</span></div>
+        <div><strong>Est. Tax Savings:</strong> <span id="resTax">$504</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-matrix" class="panel">
+    <table class="mini-tbl">
+      <thead>
+        <tr>
+          <th>2026–2027 Expense Scenario</th>
+          <th>Deduction</th>
+          <th>Authority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Breakroom coffee/snacks (no cafeteria, or separate floor & separate stock)</td><td><strong>50%</strong></td><td>Notice 2026-72 § 3.02(3)</td></tr>
+        <tr><td>Snacks/smoothie bar adjacent to a qualifying cafeteria</td><td><strong>0%</strong></td><td>IRC § 274(o)(1)</td></tr>
+        <tr><td>Food prepared in cafeteria & moved to another floor</td><td><strong>0%</strong></td><td>Notice 2026-72 Ex. 5(4)</td></tr>
+        <tr><td>Free meals excluded under employer-convenience (§ 119)</td><td><strong>0%</strong></td><td>IRC § 274(o)(2)</td></tr>
+        <tr><td>Company-wide holiday party / picnic for all staff</td><td><strong>100%</strong></td><td>IRC § 274(e)(4)</td></tr>
+        <tr><td>Meals sold to employees/customers for full consideration</td><td><strong>100%</strong></td><td>IRC § 274(e)(8)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">Educational estimate based on IRS Notice 2026-72 (Dec 2026) and IRC § 274(o) for amounts paid after Dec 31, 2025. Confirm bookkeeping classifications with a CPA.</div>
+</div>
+
+<script>
+function sendHeight() {
+  var h = Math.ceil(document.getElementById('widgetRoot').getBoundingClientRect().bottom + 12);
+  window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: window.location.pathname }, '*');
+}
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  setTimeout(sendHeight, 30);
+}
+function calc() {
+  var type = document.getElementById('expenseType').value;
+  var link = document.getElementById('facilityLink').value;
+  var spend = Math.max(0, parseFloat(document.getElementById('annualSpend').value) || 0);
+  var rate = Math.max(0, Math.min(60, parseFloat(document.getElementById('taxRate').value) || 0)) / 100;
+
+  var pct = 0, cls = 'pct0', cite = 'IRC § 274(o)', desc = '';
+  if (type === 'party') {
+    pct = 1.0; cls = 'pct100'; cite = 'IRC § 274(e)(4) · § 274(n)(2)';
+    desc = 'Company-wide social events (holiday parties, summer picnics) remain 100% deductible if primarily for non-highly compensated employees.';
+  } else if (type === 'sold') {
+    pct = 1.0; cls = 'pct100'; cite = 'IRC § 274(e)(8) · Notice 2026-72 § 3.02(2)(c)';
+    desc = 'Meals sold to customers or employees for full and adequate consideration are not disallowed under § 274(o) and remain 100% deductible.';
+  } else if (type === 'cafeteria') {
+    pct = 0; cls = 'pct0'; cite = 'IRC § 274(o)(1) · Notice 2026-72 § 3.02(1)';
+    desc = 'Operating expenses and associated food/beverages for an employer-operated eating facility (§ 132(e)(2)) are 0% deductible after Dec 31, 2025.';
+  } else if (type === 'convenience') {
+    pct = 0; cls = 'pct0'; cite = 'IRC § 274(o)(2) · § 119(a)';
+    desc = 'Employer-provided meals excluded from employee income for the convenience of the employer are 0% deductible starting in 2026.';
+  } else {
+    if (link === 'none') {
+      pct = 0.5; cls = 'pct50'; cite = 'IRC § 274(n)(1) · Notice 2026-72 Ex. 5(3)';
+      desc = 'Ordinary breakroom coffee, water, and snacks unrelated to (and not contiguous with or prepared in) a qualifying cafeteria stay 50% deductible.';
+    } else {
+      pct = 0; cls = 'pct0'; cite = 'IRC § 274(o)(1) · Notice 2026-72 § 3.02(3)';
+      desc = 'Refreshments contiguous with a qualifying cafeteria, or prepared/delivered through it, are "associated with" the facility and drop to 0% deductible.';
+    }
+  }
+
+  var deduct = Math.round(spend * pct);
+  var tax = Math.round(deduct * rate);
+  var box = document.getElementById('resBox');
+  box.className = 'result ' + cls;
+  document.getElementById('resRate').textContent = Math.round(pct * 100) + '% Deductible';
+  document.getElementById('resCitation').textContent = cite;
+  document.getElementById('resDesc').textContent = desc;
+  document.getElementById('resDeduct').textContent = '$' + deduct.toLocaleString();
+  document.getElementById('resTax').textContent = '$' + tax.toLocaleString();
+  sendHeight();
+}
+calc();
+[50, 250, 800, 1500].forEach(function(ms){ setTimeout(sendHeight, ms); });
+window.addEventListener('resize', sendHeight);
+</script>
+</body>
+</html>
