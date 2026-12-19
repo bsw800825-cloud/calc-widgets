@@ -5,6 +5,7 @@
 
 주소 기준: https://bsw800825-cloud.github.io/calc-widgets/  
 사이트맵: https://bsw800825-cloud.github.io/calc-widgets/sitemap.xml
+변경 기준 인덱스(JSON): https://bsw800825-cloud.github.io/calc-widgets/changes.json  
 
 ## 한국어 생활 계산기 (30종)
 

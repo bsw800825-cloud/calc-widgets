@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-19T21:38:00+09:00",
+  "site": "https://bsw800825-cloud.github.io/calc-widgets/",
+  "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
+  "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
+  "status_values": {
+    "confirmed": "법령·고시·조례·공식 지침으로 시행일·기준이 확정됨",
+    "projected": "발표된 계획안·예산안·목표 기준의 예상치(미확정)",
+    "ongoing": "시행일 구분 없이 상시 적용 중인 법령·제도·공시 기준",
+    "pending": "공고·발표 전으로 확정 내용 미공개",
+    "sunset": "종료·폐지가 확정되었거나 종료 예정"
+  },
+  "review_note": "key_changes는 경량 요약이며, 수치·세부 기준은 각 위젯·해설 글과 primary_source_url 원문을 기준으로 확인하세요.",
+  "items": [
+    {
+      "id": "loan-repayment-quiz-2026",
+      "title": "대출 상환방식 1:1 진단 퀴즈",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/loan-repayment-methods-early-repayment-fee-guide",
+      "effective_date": "2025-01-13",
+      "status": "ongoing",
+      "legal_basis": "대출 상환방식별 원리금 계산(원리금균등·원금균등), 2025.1.13. 시행 중도상환수수료 실비용 산정 기준",
+      "key_changes": [
+        "원리금균등·원금균등 대출 상환방식 비교, 중도상환수수료 실비용 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "basic-livelihood-2027",
+      "title": "기초생활수급자 자가진단 계산기",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/",
+      "article_url": "https://lifetipslab.tistory.com/entry/4th-basic-livelihood-security-plan-2027-welfare-changes",
+      "effective_date": "2027-01-01",
+      "status": "confirmed",
+      "legal_basis": "보건복지부 제4차 기초생활보장 종합계획(2027~2029)·2027년 기준 중위소득·2026년 사업안내",
+      "key_changes": [
+        "2027년 1월 시행 기초생활보장 선정기준·제4차 종합계획 반영"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "basic-livelihood-car-2026",
+      "title": "기초생활수급자 자동차 소득환산 계산기",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/basic-livelihood-car-asset-exemption-2026",
+      "effective_date": "2026-01-01",
+      "status": "confirmed",
+      "legal_basis": "보건복지부 고시 제2025-204호(2026.1.1. 시행) 자동차 재산가액 산정기준, 2026년 생계급여 선정기준",
+      "key_changes": [
+        "2026년 1월 시행 자동차 재산가액 산정기준 고시 반영"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "youth-leap-termination-2026",
+      "title": "청년도약계좌 중도해지 손익 계산기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/youth-leap-termination-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/youth-leap-account-early-termination-3year-guide",
+      "effective_date": "2025-01-01",
+      "status": "confirmed",
+      "legal_basis": "조세특례제한법 제91조의22·시행령 제93조의8, 금융위원회 2024.12.26. 보도자료",
+      "key_changes": [
+        "2025년 1월 이후 납입분 청년도약계좌 정부기여금 기준 반영"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "separation-certificate-2026",
+      "title": "이직확인서 10일 만료·직권처리 D-Day 진단기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/separation-certificate-delay-direct-request-penalty",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "고용보험법 제42조·제43조 제4항·제118조, 시행규칙 제82조의2, 시행령 별표(과태료)",
+      "key_changes": [
+        "고용보험법상 이직확인서 10일 발급기한·직권처리 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "pm-kickboard-penalty-2026",
+      "title": "전동킥보드 범칙금·면허 정지/취소 진단기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/pm-kickboard-penalty-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/electric-kickboard-dui-penalty-license-suspension",
+      "effective_date": "2026-12-03",
+      "status": "confirmed",
+      "legal_basis": "도로교통법 제2조·제43조·제44조·제82조·제93조·제94조·제156조, 시행령 별표 8, 시행규칙 별표 28",
+      "key_changes": [
+        "2026년 12월 3일 시행 도로교통법 기준 전동킥보드 범칙금·면허 처분"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "nursing-caregiving-2027",
+      "title": "요양병원 간병비 본인부담 모의계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/nursing-caregiving-2027/",
+      "article_url": "https://caremedicallab.tistory.com/entry/2027-nursing-hospital-caregiving-insurance-pilot-cost",
+      "effective_date": null,
+      "status": "projected",
+      "legal_basis": "보건복지부 요양병원 간병서비스 제도화 시범사업 추진계획 공청회 자료(2026.12.9.)",
+      "key_changes": [
+        "2027년 요양병원 간병비 시범사업 추진계획안(공청회 단계·최종 확정 전)"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "hira-bill-check-2026",
+      "title": "심평원 진료비 확인요청 대상·서류 자가진단기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/hira-medical-bill-check-noncovered-refund-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "국민건강보험법 제48조·시행규칙 제22조의3, 의료법 시행규칙 제15조, 심평원 진료비 확인 서비스 안내",
+      "key_changes": [
+        "국민건강보험법상 심평원 진료비 확인요청 대상·서류·처리기간 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "ev-charging-cost-2026",
+      "title": "전기차 충전비 vs 기름값 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/ev-charging-cost-vs-gasoline-2026",
+      "effective_date": "2026-08-01",
+      "status": "confirmed",
+      "legal_basis": "기후에너지환경부 공공 충전요금 개편(2026.8.1.), 한국전력 전기요금제, 오피넷 유가정보",
+      "key_changes": [
+        "2026년 8월 1일 공공 전기차 충전요금 개편 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "winter-heating-cost-2026",
+      "title": "겨울 난방비 절감 계산기",
+      "channel": "티1",
+      "category": "생활·에너지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/winter-boiler-away-mode-vs-lower-temp-2026",
+      "effective_date": "2026-12",
+      "status": "ongoing",
+      "legal_basis": "한국에너지공단 냉난방 효율개선 지원안내센터, 서울시 기후환경본부, 2026년 12월 서울 주택용 도시가스 요금",
+      "key_changes": [
+        "2026년 12월 서울 도시가스 요금 기준 겨울 난방비 절감 계산"
+      ],
+      "primary_source_url": "https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&boardNo=10024875",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "severance-delay-interest-2026",
+      "title": "퇴직금 지연이자 계산기 (연 20%·14일 기산일)",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/severance-pay-extension-20-percent-delay-interest-2026",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "근로기준법 제37조·시행령 제17조, 근로자퇴직급여 보장법 제9조·시행령 제18조·제44조, 고용노동부 1350 행정해석",
+      "key_changes": [
+        "근로기준법상 퇴직금 지급기한·지연이자 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/근로기준법",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "cancer-medical-aid-2026",
+      "title": "암환자 의료비 지원 대상·한도 자가진단기 (2026)",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/cancer-patient-medical-expense-support-3m-2026",
+      "effective_date": "2026-01-01",
+      "status": "confirmed",
+      "legal_basis": "암관리법 제13조·시행령 제10조, 보건복지부고시 제2025-212호(2026.1.1. 시행)",
+      "key_changes": [
+        "2026년 시행 암환자 의료비 지원 고시 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000270006",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "rent-tax-vs-cash-receipt-2026",
+      "title": "월세 세액공제 vs 현금영수증 소득공제 계산기",
+      "channel": "티2",
+      "category": "세금",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/rent-tax-credit-vs-cash-receipt-2026",
+      "effective_date": "2026년 귀속",
+      "status": "confirmed",
+      "legal_basis": "조세특례제한법 제95조의2·제126조의2, 소득세법 제55조, 2026년 귀속 기준",
+      "key_changes": [
+        "2026년 귀속 월세 세액공제·현금영수증 소득공제 비교 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "car-bond-discount-2026",
+      "title": "자동차 등록 공채 매입·할인 비용 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/car-bond-discount-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/car-bond-purchase-discount-exemption-2027",
+      "effective_date": "2026-01-01 (서울) / 2026-07-01 (경기)",
+      "status": "confirmed",
+      "legal_basis": "도시철도법 제21조·시행령 별표 2(2025.8.26. 개정), 서울특별시 도시철도공채 조례(제9928호)·경기도 지역개발기금 설치 조례·인천광역시 고시·부산광역시 도시철도채권 조례",
+      "key_changes": [
+        "2026년 자동차 등록 공채 매입률·면제 조례·고시 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2098693",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "home-based-medical-care-2027",
+      "title": "장기요양 재택의료센터 본인부담금 계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/home-based-medical-care-2027/",
+      "article_url": "https://caremedicallab.tistory.com/entry/long-term-care-home-medical-center-cost-2027",
+      "effective_date": "2027-01-01",
+      "status": "confirmed",
+      "legal_basis": "장기요양 재택의료센터 시범사업 지침, 일차의료 방문진료 수가 시범사업, 노인장기요양보험법 제40조·시행령 제15조의8, 제5차 장기요양위원회 의결(2026.10.30.)",
+      "key_changes": [
+        "2027년 장기요양 재택의료센터 방문간호 수가·참여기관 확대 반영"
+      ],
+      "primary_source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "national-pension-makeup-2027",
+      "title": "국민연금 추납(추가납입) 손익 계산기",
+      "channel": "티1",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/national-pension-makeup-2027/",
+      "article_url": "https://lifetipslab.tistory.com/entry/national-pension-makeup-2027-119-months",
+      "effective_date": "2027-01-01",
+      "status": "confirmed",
+      "legal_basis": "국민연금법 제61조·제88조·제92조, 부칙(법률 제20903호) 제4조, 부칙(법률 제21146호) 제3조, 시행령 제52조·제62조, 보건복지부고시 제2026-31호",
+      "key_changes": [
+        "2027년 1월 국민연금 보험료율 인상 적용(추납 손익 기준)"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&datClsCd=010102&joNo=009200&lsNm=%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95&mode=10",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "childcare-reduced-hours-benefit-2026",
+      "title": "육아기 근로시간 단축 급여 계산기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/childcare-reduced-hours-benefit-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/childcare-reduced-hours-benefit-2027-calculation",
+      "effective_date": "2026-01-01",
+      "status": "confirmed",
+      "legal_basis": "고용보험법 제73조의2·시행령 제104조의2(2026.1.1. 시행)·시행규칙 제116조, 남녀고용평등법 제19조의2",
+      "key_changes": [
+        "2026년 1월 시행 육아기 근로시간 단축 급여 지원 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "early-scrappage-subsidy-2027",
+      "title": "노후경유차 조기폐차 지원금 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/early-scrappage-subsidy-4th-5th-grade-2026-2027",
+      "effective_date": "2026-02-11",
+      "status": "sunset",
+      "legal_basis": "대기환경보전법 제58조·시행규칙 제79조, 기후에너지환경부 2026년 조기폐차 보조금 업무처리지침(2026.2.11.), 한국자동차환경협회",
+      "key_changes": [
+        "배출가스 5등급 조기폐차 지원 2026년 말 종료·4등급 2027년 세부 일정은 지자체 공고 전"
+      ],
+      "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8C%80%EA%B8%B0%ED%99%98%EA%B2%BD%EB%B3%B4%EC%A0%84%EB%B2%95",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "dormant-asset-claim-2026",
+      "title": "휴면예금·휴면보험금·미수령 주식 소멸시효·수령 창구 판정기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/dormant-asset-claim-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/dormant-deposits-insurance-unclaimed-stocks-claim-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "서민의 금융생활 지원에 관한 법률 제2조·제40조·제43조·제45조, 상법 제54조·제662조·제464조의2, 금융결제원 어카운트인포·내보험찾아줌·서민금융진흥원·한국예탁결제원 안내",
+      "key_changes": [
+        "휴면예금·휴면보험금·미수령 주식 소멸시효·공식 수령 창구 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%84%9C%EB%AF%BC%EC%9D%98%20%EA%B8%88%EC%9C%B5%EC%83%9D%ED%99%9C%20%EC%A7%80%EC%9B%90%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "disability-aid-benefit-2026",
+      "title": "장애인 보조기기·보청기·전동휠체어 건강보험 급여 & 본인부담 계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/disability-aid-health-insurance-benefit-guide-2026",
+      "effective_date": "2026-03-25",
+      "status": "confirmed",
+      "legal_basis": "국민건강보험법 제51조·시행규칙 제26조·별표 7, 보건복지부고시 제2026-56호(2026.3.25. 시행)",
+      "key_changes": [
+        "2026년 3월 시행 장애인보조기기 보험급여 기준 고시 반영"
+      ],
+      "primary_source_url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000276312&chrClsCd=010202",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "school-zone-fine-2026",
+      "title": "스쿨존 속도위반 과태료·벌점 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/school-zone-fine-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/school-zone-fine-penalty-points-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "도로교통법 제27조제7항, 시행령 제88조제4항·제93조제2항, 시행령 별표 8(범칙금)",
+      "key_changes": [
+        "스쿨존 시간대 가중 과태료·범칙금·벌점 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "delinquency-record-2026",
+      "title": "연체기록 보존기간·해제 시점 계산기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/delinquency-5-90-days-credit-info-record-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "NICE평가정보 공시 개인신용평점체계 '활용정보 수집처 및 활용 기간'(2026년 12월 확인), 한국신용정보원 신용도판단정보",
+      "key_changes": [
+        "CB 단기연체 공유·신용평가 반영·활용기간 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "ccrs-workout-check-2026",
+      "title": "신용회복위원회 채무조정 자가진단",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/ccrs-workout-check-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/ccrs-debt-adjustment-workout-comparison-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "신용회복지원협약(신용회복위원회 채무조정 제도 안내, 2026년 12월 기준)",
+      "key_changes": [
+        "신용회복위원회 신속·사전·개인워크아웃 채무조정 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "diabetes-cgm-benefit-2026",
+      "title": "당뇨 소모성 재료·연속혈당측정기 건강보험 지원금 계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/diabetes-cgm-benefit-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/%EB%8B%B9%EB%87%A8%EB%B3%91-%EC%86%8C%EB%AA%A8%EC%84%B1-%EC%9E%AC%EB%A3%8C%C2%B7%EC%97%B0%EC%86%8D%ED%98%88%EB%8B%B9%EC%B8%A1%EC%A0%95%EA%B8%B0-%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98-%EC%A7%80%EC%9B%90-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EC%8B%A0%EC%B2%AD-%EB%B0%A9%EB%B2%95",
+      "effective_date": "2026-12-01",
+      "status": "confirmed",
+      "legal_basis": "국민건강보험법 시행규칙 별표 7(요양비), 보건복지부 고시(2026-12-01 시행 — 연속혈당측정용 전극 중증도 기준)",
+      "key_changes": [
+        "2026년 12월 1일 시행 연속혈당측정기 급여 중증도 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "card-annual-fee-refund-2026",
+      "title": "신용카드 중도해지 연회비 일할 환불 계산기",
+      "channel": "티1",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/card-annual-fee-refund-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/credit-card-early-cancellation-annual-fee-refund-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "여신전문금융업법 제16조의5 제2항, 시행령 제6조의11",
+      "key_changes": [
+        "여신전문금융업법상 신용카드 중도해지 연회비 일할 환불 기준"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "munhwa-nuri-2027",
+      "title": "2027 문화누리카드 자동재충전 판정·가구 지원금 계산기",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/",
+      "article_url": "https://lifetipslab.tistory.com/entry/2027-culture-nuri-card-auto-recharge-50000-won",
+      "effective_date": "2027",
+      "status": "projected",
+      "legal_basis": "문화누리카드 누리집·지자체 공지(2026-12), 국회 예산안·기금운용계획안 검토보고(문화체육관광위원회, 2026.11)",
+      "key_changes": [
+        "2027년 문화누리카드 자동재충전 기준 개편(2027년 지원금은 발급 공고 전)"
+      ],
+      "primary_source_url": null,
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "infertility-leave-benefit-2026",
+      "title": "난임치료휴가 유급 4일 급여 계산기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/infertility-leave-benefit-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/infertility-treatment-leave-4-paid-days-benefit-2027",
+      "effective_date": "2026-11-27",
+      "status": "confirmed",
+      "legal_basis": "남녀고용평등과 일·가정 양립 지원에 관한 법률 제18조의3·제37조·제39조, 고용보험법 제75조·제76조, 고용노동부 2026-11-27 시행 안내",
+      "key_changes": [
+        "2026년 11월 27일 시행 난임치료휴가 유급 확대 기준"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/남녀고용평등과일ㆍ가정양립지원에관한법률",
+      "last_verified": "2026-12-19",
+      "next_review_date": null
+    },
+    {
+      "id": "truck-fuel-subsidy-2026",
+      "title": "화물차 유가보조금·월 한도량 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/truck-fuel-subsidy-limit-calculation-2026-2027",
+      "effective_date": "2026-10-01",
+      "status": "confirmed",
+      "legal_basis": "국토교통부고시 제2026-525호(2026.10.1. 시행) 제6조~제9조, 여객자동차 유가보조금 지급지침 제5조, 국토교통부 보도자료(2026.5.12.)",
+      "key_changes": [
+        "2026년 10월 1일 시행 화물차 유가보조금 고시·유가연동보조금 연말 지급기한"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=169815391",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "card-point-cashout-2026",
+      "title": "신용카드 포인트 현금화·소멸시효 계산기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/card-point-cashout-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/credit-card-points-cash-conversion-expiry-2027",
+      "effective_date": null,
+      "status": "projected",
+      "legal_basis": "금융위원회 「카드 포인트 현금화 서비스 이용 실적 및 소비자 안내사항」(2021.1.15), 금융위원회 카드뉴스(2026.12.1), 상법 제64조, 신용카드 개인회원 표준약관 제15조⑦",
+      "key_changes": [
+        "2027년 5월 카드 포인트 지역사랑상품권 전환 추진(개통 목표·미확정)"
+      ],
+      "primary_source_url": "https://www.fsc.go.kr/no040101?cnId=3572",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-05-01"
+    },
+    {
+      "id": "family-care-allowance-2026",
+      "title": "장기요양 가족요양비 자격 판정·일할 계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/family-care-allowance-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/long-term-care-family-care-allowance-240450-guide",
+      "effective_date": "2026",
+      "status": "confirmed",
+      "legal_basis": "노인장기요양보험법 제24조·시행령 제12조·시행규칙 제20조, 보건복지부고시 제2025-247호 제79조, 「가족요양비 지급 및 의사소견서 제출 제외대상 섬·벽지지역 고시」(제2026-198호)",
+      "key_changes": [
+        "2026년 가족요양비 지급액 고시 적용·2027년 금액 미공고"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=160912003",
+      "last_verified": "2026-12-19",
+      "next_review_date": "2027-01-01"
+    }
+  ]
+}
