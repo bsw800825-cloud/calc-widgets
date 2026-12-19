@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Niacinamide Total Dose Calculator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #fce7f3; color: #be185d; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .box { border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; border: 1px solid #fbcfe8; background: #fdf2f8; color: #831843; }
+  .ok { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Niacinamide Layering Stack Calculator</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="toner">Toner / Essence %</label>
+      <select id="toner"><option value="0">0% (None)</option><option value="2" selected>~2% (Brightening Toner)</option><option value="5">5% (Niacinamide Toner)</option></select>
+    </div>
+    <div>
+      <label for="serum">Main Serum %</label>
+      <select id="serum"><option value="0">0%</option><option value="5">5%</option><option value="10" selected>10% (Booster)</option></select>
+    </div>
+    <div>
+      <label for="cream">Cream / Sunscreen %</label>
+      <select id="cream"><option value="0">0%</option><option value="2" selected>~2% (Barrier Cream/SPF)</option><option value="4">4–5%</option></select>
+    </div>
+  </div>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  function render(){
+    const tot=(+document.getElementById('toner').value)+(+document.getElementById('serum').value)+(+document.getElementById('cream').value);
+    const el=document.getElementById('out');
+    if(tot>10){
+      el.className='box';
+      el.innerHTML='<strong>Stack Warning (~'+tot+'% Combined Exposure):</strong> Clinical efficacy peaks at 2–5%. Stacking multiple niacinamide products past 10% commonly triggers stinging, warmth, and redness. Drop the 10% serum or switch to a plain hydrating toner/cream.';
+    } else if(tot>=2){
+      el.className='box ok';
+      el.innerHTML='<strong>Sweet Spot (~'+tot+'% Combined Exposure):</strong> Inside the 2–5% (up to 10% max) gentle zone for barrier support and tone evening without irritation.';
+    } else {
+      el.className='box ok';
+      el.innerHTML='<strong>Minimal Exposure ('+tot+'%):</strong> Very low risk of niacinamide flushing.';
+    }
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
