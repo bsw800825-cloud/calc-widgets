@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>California DROP & 2027 State Data Broker Deletion Rights Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --brand: #1d4ed8;
+    --brand-soft: #eff6ff;
+    --ok: #0f766e;
+    --ok-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent; color: var(--ink); line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .title { font-size: 17px; font-weight: 700; margin: 0 0 3px; }
+  .sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); border: 1px solid #bfdbfe; white-space: nowrap; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .tab { border: 1px solid var(--line); background: var(--bg); color: var(--muted); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; background: #fff; color: var(--ink); }
+  .result { border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: var(--bg); }
+  .result.ca { background: var(--ok-soft); border-color: #99f6e4; }
+  .result.state { background: var(--brand-soft); border-color: #bfdbfe; }
+  .result.none { background: var(--warn-soft); border-color: #fde68a; }
+  .r-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .r-title { font-size: 18px; font-weight: 800; }
+  .r-tag { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.85); }
+  .r-desc { font-size: 13px; margin: 0 0 8px; }
+  .r-list { margin: 0; padding-left: 18px; font-size: 12.5px; }
+  .r-list li { margin-bottom: 4px; }
+  .foot { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="head">
+    <div>
+      <h2 class="title">California DROP & 2027 State Data Broker Deletion Checker</h2>
+      <p class="sub">Check whether you qualify for California's 650+ broker DROP portal or state-level opt-out/deletion laws.</p>
+    </div>
+    <span class="badge">2026–2027 Rules</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('state', this)">1. State Eligibility Checker</button>
+    <button class="tab" onclick="switchTab('status', this)">2. DROP Status Decoder</button>
+  </div>
+
+  <div id="panel-state" class="panel active">
+    <div class="grid">
+      <div>
+        <label for="resState">Your State of Residence</label>
+        <select id="resState" onchange="updateState()">
+          <option value="CA">California (CA)</option>
+          <option value="TX">Texas (TX) — TDPSA</option>
+          <option value="VA">Virginia (VA) — VCDPA</option>
+          <option value="CO">Colorado (CO) — CPA (UOOM / GPC)</option>
+          <option value="CT">Connecticut (CT) — CTDPA (UOOM / GPC)</option>
+          <option value="OR">Oregon (OR) — OCPA (UOOM / GPC)</option>
+          <option value="FL">Florida (FL) — FDBR</option>
+          <option value="OTHER_LAW">Other State with Comprehensive Privacy Law (DE, IA, IN, KY, MD, MN, MT, NE, NH, NJ, RI, TN, UT)</option>
+          <option value="NO_LAW">State Without a Comprehensive Consumer Privacy Law (e.g., NY, IL, PA, OH, GA, NC)</option>
+        </select>
+      </div>
+      <div>
+        <label for="idSet">Identifiers You Plan to Submit</label>
+        <select id="idSet" onchange="updateState()">
+          <option value="full">Name + Phone + Email + Optional MAID / VIN</option>
+          <option value="basic">Name + Email only (no phone / MAID / VIN)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result ca" id="stateBox">
+      <div class="r-top">
+        <div class="r-title" id="stateTitle">Eligible for California DROP (One-Stop Deletion)</div>
+        <div class="r-tag" id="stateTag">650+ Registered Data Brokers</div>
+      </div>
+      <p class="r-desc" id="stateDesc"></p>
+      <ul class="r-list" id="stateList"></ul>
+    </div>
+  </div>
+
+  <div id="panel-status" class="panel">
+    <div style="margin-bottom:12px;">
+      <label for="dropStatus">Select a Status Shown in Your DROP Dashboard</label>
+      <select id="dropStatus" onchange="updateStatus()">
+        <option value="deleted">Record deleted</option>
+        <option value="exempted">Record exempted</option>
+        <option value="optedout">Record opted out of sale</option>
+        <option value="notfound">Record not found</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+    <div class="result state" id="statusBox">
+      <div class="r-top">
+        <div class="r-title" id="statusTitle">Record deleted</div>
+        <div class="r-tag" id="statusTag">Ongoing 45-Day Cycle</div>
+      </div>
+      <p class="r-desc" id="statusDesc"></p>
+      <ul class="r-list" id="statusList"></ul>
+    </div>
+  </div>
+
+  <div class="foot">Educational guidance based on CalPrivacy DROP rules (SB 362) and 2026–2027 U.S. state privacy statutes. Not legal advice.</div>
+</div>
+
+<script>
+function sendHeight() {
+  var h = Math.ceil(document.getElementById('widgetRoot').getBoundingClientRect().bottom + 12);
+  window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: window.location.pathname }, '*');
+}
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  setTimeout(sendHeight, 30);
+}
+function updateState() {
+  var st = document.getElementById('resState').value;
+  var id = document.getElementById('idSet').value;
+  var box = document.getElementById('stateBox');
+  var title = document.getElementById('stateTitle');
+  var tag = document.getElementById('stateTag');
+  var desc = document.getElementById('stateDesc');
+  var list = document.getElementById('stateList');
+  var items = [];
+
+  if (st === 'CA') {
+    box.className = 'result ca';
+    title.textContent = 'Eligible for California DROP (One-Stop Deletion)';
+    tag.textContent = 'SB 362 · 45-Day Rolling Deletion';
+    desc.textContent = 'Verify California residency via California Identity Gateway, then submit one hashed request covering 650+ registered data brokers.';
+    items.push('Data brokers must process DROP requests at least every 45 days; allow up to 90 days for dashboard status updates.');
+    items.push('Non-compliant brokers face $200/day per consumer fines plus CalPrivacy enforcement costs.');
+    if (id === 'basic') {
+      items.push('Tip: Name + email alone often yields "Record not found" on ad-tech and auto brokers—add phone, MAID, or VIN if needed.');
+    } else {
+      items.push('Submitting phone, email, and optional MAID/VIN maximizes broker match rates without exposing raw data (hashed locally).');
+    }
+  } else if (st === 'NO_LAW') {
+    box.className = 'result none';
+    title.textContent = 'Not Eligible for DROP · No Comprehensive State Privacy Law';
+    tag.textContent = 'Manual Opt-Out + Federal Rules';
+    desc.textContent = 'DROP is restricted to verified California residents, and your state currently lacks a comprehensive consumer privacy statute.';
+    items.push('Send direct opt-out requests to major people-search sites (Whitepages, Spokeo, BeenVerified, LexisNexis).');
+    items.push('Enable Global Privacy Control (GPC) in your browser and opt out of financial/credit sharing under GLBA and FCRA (OptOutPrescreen.com).');
+    items.push('Check Vermont/Texas broker registries if you want to identify major active data brokers.');
+  } else {
+    box.className = 'result state';
+    title.textContent = 'Not Eligible for DROP · Use State Deletion & Universal Opt-Out';
+    tag.textContent = 'Direct Broker Requests + GPC';
+    desc.textContent = 'California DROP blocks non-residents at residency verification, but your state grants enforceable deletion and sale opt-out rights.';
+    if (st === 'CO' || st === 'CT' || st === 'OR' || st === 'TX' || st === 'OTHER_LAW') {
+      items.push('Turn on Global Privacy Control (GPC) in Chrome/Firefox/Brave—Colorado, Connecticut, Oregon, Texas, and several other states recognize universal opt-out signals.');
+    }
+    items.push('Submit individual deletion/opt-out requests to top data brokers citing your state privacy law (45-day response window in most states).');
+    items.push('Use OptOutPrescreen.com and DMAchoice to stop credit/marketing list sales alongside broker opt-outs.');
+  }
+  list.innerHTML = items.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  sendHeight();
+}
+function updateStatus() {
+  var v = document.getElementById('dropStatus').value;
+  var box = document.getElementById('statusBox');
+  var title = document.getElementById('statusTitle');
+  var tag = document.getElementById('statusTag');
+  var desc = document.getElementById('statusDesc');
+  var list = document.getElementById('statusList');
+  var map = {
+    deleted: ['ca', 'Record deleted', 'Cleared & Monitored', 'The broker matched your hashed identifiers and deleted all non-exempt personal information.', ['Brokers must keep your record deleted on an ongoing 45-day cycle even if they re-acquire data later.', 'Save your 8–10 character DROP ID privately to re-check status.']],
+    exempted: ['none', 'Record exempted', 'Statutory Exemption', 'The broker matched your record but is legally permitted to retain it under an exemption.', ['Common exemptions: public government records, FCRA credit reporting, HIPAA, or data you gave the company directly.', 'You can still request suppression directly on people-search front ends where offered.']],
+    optedout: ['state', 'Record opted out of sale', 'Multiple Consumer Match', 'The broker matched multiple consumers to your submitted identifiers, so it halted sale/sharing instead of deleting.', ['Data may remain on file, but the broker cannot sell or share it.', 'Add more specific identifiers (such as phone or MAID) in DROP if you want a unique-person deletion match.']],
+    notfound: ['state', 'Record not found', 'No Hash Match Yet', 'The broker did not find a match for your submitted identifiers in its current records.', ['Does not guarantee the broker has zero data—it may hold a different email, old phone, or MAID/VIN.', 'Brokers must continue checking new incoming data against your DROP ID every 45 days.']],
+    pending: ['none', 'Pending', 'In 45/90-Day Queue', 'The broker has not yet reported its initial download/deletion cycle result back to DROP.', ['Allow up to 90 days after submitting your request for status updates to populate.', 'Do not submit duplicate DROP requests—one profile updates continuously.']]
+  };
+  var d = map[v];
+  box.className = 'result ' + d[0];
+  title.textContent = d[1];
+  tag.textContent = d[2];
+  desc.textContent = d[3];
+  list.innerHTML = d[4].map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  sendHeight();
+}
+updateState();
+updateStatus();
+[50, 250, 800, 1500].forEach(function(ms){ setTimeout(sendHeight, ms); });
+window.addEventListener('resize', sendHeight);
+</script>
+</body>
+</html>
