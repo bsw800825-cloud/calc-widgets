@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화물차 유가보조금·월 한도량 계산기 (2026 고시 · 유가연동 최대 280원 · 경유·LPG·수소)</title>
+<meta name="description" content="화물차 유가보조금 계산기. 연료(경유·LPG·수소)와 최대적재량(톤급)을 고르고 월 주유량, 오피넷 등록지 직전 주 평균 경유가격, 유류세 연동 보조금 단가를 넣으면 월 지급한도량, 인정 주유량, 한도 초과 주유량, ℓ당 보조금(유류세 연동 + 유가연동 1·2호 최대 280원/ℓ), 월 예상 유가보조금(10원 미만 절사), 차주 월 실부담 유류비가 나옵니다. 국토교통부고시 제2026-525호(2026.10.1 시행) 기준.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="화물차 유가보조금·월 한도량 계산기 (2026.10.1 고시 · 유가연동 최대 280원/ℓ)">
+<meta property="og:description" content="톤급별 월 지급한도량(1톤 683ℓ~12톤 초과 4,308ℓ, LPG 1.5배, 수소 kg)과 유류세 연동 + 유가연동보조금(1호 183.21 + 2호 96.79 = 최대 280원/ℓ), 한도 초과분 전액 부담, 차주 실부담을 계산합니다. 유가연동 2026.12.31 지급기간 기준·미연장 시나리오 비교.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="화물차 유가보조금·월 한도량 계산기 (2026 고시)">
+<meta name="twitter:description" content="톤급별 한도, 유류세 연동+유가연동(최대 280원/ℓ), 한도 초과 부담, 차주 실부담 계산. 수소 5,000원/kg.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "화물차 유가보조금·월 한도량 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "국토교통부고시 제2026-525호(2026.10.1 시행) 「화물자동차 유가보조금 관리 규정」 기준으로 연료(경유·LPG·수소), 최대적재량(톤급), 월 실제 주유량, 오피넷 등록지 직전 주 평균 경유가격, 유류세 연동 보조금 단가를 넣으면 월 지급한도량·인정 주유량·한도 초과 주유량, ℓ당 보조금(유류세 연동 + 유가연동보조금 1호·2호, 최대 280원/ℓ), 월 예상 유가보조금 총액(10원 미만 절사), 차주 월 실부담 유류비가 계산됩니다. 유류세 연동 보조금은 주유일 유류세액에서 2001년 6월 유류세액(경유 183.21원/ℓ·LPG 23.39원/ℓ)을 뺀 금액이고, 유가연동보조금은 경유 사업용 화물차 전용으로 2026.12.31까지 한시 지급(연장 여부 미공고)이며 체크를 해제하면 미연장 시나리오와 비교합니다. 수소 화물차는 kg당 5,000원 고정입니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "모빌리티 카 랩 — 자동차·모빌리티 생활 계산기와 해설",
+        "url": "https://mobilitycarlab.tistory.com/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "모빌리티 카 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "화물차 유가보조금은 리터당 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-19 기준 경유는 유류세 연동 보조금 213.00원/ℓ에 유가연동보조금이 더해집니다. 등록지 직전 주 오피넷 평균 경유가가 1,850원이면 유가연동 1호가 105.00원/ℓ라 ℓ당 318.00원이고, 2,100원 이상이면 1호 183.21원 + 2호 96.79원 = 280.00원이 더해져 ℓ당 493.00원(상한)입니다. LPG는 유류세 연동 115.14원/ℓ만, 수소는 kg당 5,000원 고정입니다. 유류세 인하율이 바뀌면 유류세 연동 단가도 함께 바뀝니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유가연동보조금 1호와 2호는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1호는 {경유가격 − 1,700원} × 70%, 상한 183.21원/ℓ(경유가 1,961.73원에서 상한)입니다. 2호는 2026년 5월 29일부터 추가된 구간으로 {경유가격 − 1,961.73원} × 70%이고, 경유가가 2,100원을 넘으면 더 늘지 않으며 상한은 96.79원/ℓ입니다. 두 구간을 합치면 ℓ당 최대 280.00원입니다(국토교통부고시 제2026-525호 제8조 제2항)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경유가격은 주유한 주유소의 결제단가로 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 고시 제8조 제2항 제3호는 한국석유공사 오피넷이 발표하는 차량 등록지의 '지역별 주유소 평균가격' 중 주유받은 직전 주의 평균가격을 적용하도록 합니다. 지역을 알기 어려우면 전국 평균 판매가격을 적용할 수 있습니다. 비싼 주유소에서 넣어도 보조금 단가는 같으므로 싼 주유소를 찾는 것이 그대로 이득입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "톤급별 월 지급한도량은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "경유는 1톤 이하 683ℓ, 3톤 이하 1,014ℓ, 5톤 이하 1,547ℓ, 8톤 이하 2,220ℓ, 10톤 이하 2,700ℓ, 12톤 이하 3,059ℓ, 12톤 초과 4,308ℓ입니다. LPG는 경유 한도에 50%를 가산하고(1톤 이하 1,024ℓ ~ 12톤 초과 6,462ℓ), 수소는 10톤 이하 807kg, 12톤 이하 913kg, 12톤 초과 1,284kg입니다(제7조)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LPG·수소 화물차도 유가연동보조금을 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유가연동보조금은 경유를 연료로 사용하는 사업용 화물자동차에만 적용됩니다(제6조 제1항 제2호 단서). LPG 화물차는 유류세 연동 보조금(경유 183.21원 대신 LPG 23.39원 기준)만, 수소 화물차는 kg당 5,000원의 수소 연료보조금만 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유가연동보조금은 2027년에도 계속 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현행 고시(제2026-525호, 2026.10.1 시행)가 준용하는 여객자동차 유가보조금 지급지침 제5조는 유가연동보조금 지급기간을 2026년 12월 31일까지로 정하고 있습니다. 2027년 연장 여부는 2026-12-19 현재 공고되지 않았으니 연말에 고시 개정이나 국토교통부 공지를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한도량을 넘겨 주유하면 보조금은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지급한도량 범위 안에서만 보조금이 지급됩니다(제9조 제1항). 한도를 넘는 주유량은 보조금이 없어 전액 본인이 부담합니다. 이 계산기는 한도 내 인정 주유량과 한도 초과 주유량을 나눠 보조금과 실부담을 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보조금은 어떻게 지급되고, 10원 미만은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "유류구매카드로 결제·기록한 주유량에 지급단가를 곱해 지급하며(제9조 제1항), 국고금 관리법 제47조를 준용해 10원 미만은 절사합니다(제9조 제3항). 신용카드는 대금 청구 시 보조금을 뺀 금액이 청구되고 체크카드는 3일 내 입금됩니다(제12조). 신규 허가·양수·법인합병·상속·위수탁차주 변경 월은 한도량을 해당 일 기준으로 일할 계산합니다(제7조 제5항)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-19 화물차 유가보조금 위젯: 연료 3택 · 톤급 7구간 · 팁 박스 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px}
+  .seg3 label{display:block;min-width:0;position:relative}
+  .seg3 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg3 span{display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seg3 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg3 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+  .segt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}
+  .segt label{display:block;min-width:0;position:relative}
+  .segt label[hidden]{display:none !important}
+  .segt input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .segt span{display:block;text-align:center;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:5px 2px;cursor:pointer;line-height:1.3}
+  .segt span b{display:block;font-size:10.5px;font-weight:700;color:#475569;white-space:nowrap}
+  .segt span em{display:block;font-style:normal;font-size:10px;font-weight:700;color:#1e3a5f;white-space:nowrap}
+  .segt input:checked + span{background:#1e3a5f;border-color:#1e3a5f}
+  .segt input:checked + span b,.segt input:checked + span em{color:#fff}
+  .segt input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .oilna{margin-top:5px;font-size:10.5px;color:#5b6b80;line-height:1.55;overflow-wrap:anywhere}
+  .oilna[hidden]{display:none !important}
+  .exi[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .chip[hidden]{display:none !important}
+  @media (max-width:560px){
+    .seg3 span{font-size:10.5px;padding:7px 4px}
+    .segt{gap:3px}
+    .segt span b{font-size:9.5px}
+    .segt span em{font-size:9.5px}
+    .tipbox{font-size:10.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>화물차 유가보조금·월 한도량 계산기 (2026.10.1 고시)</h1>
+    <div class="badge">기준일 2026.12.19 · 국토교통부고시 제2026-525호(2026.10.1 시행) · 경유·LPG·수소</div>
+    <p class="sub">연료와 <b>최대적재량(톤급)</b>, 월 주유량, <b>등록지 직전 주 오피넷 평균 경유가격</b>을 넣으면 <b>월 지급한도량·인정 주유량·한도 초과 주유량</b>, <b>ℓ당 보조금(유류세 연동 + 유가연동 1·2호, 최대 280원/ℓ)</b>, <b>월 예상 유가보조금(10원 미만 절사)</b>, <b>차주 월 실부담 유류비</b>를 계산합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>경유 · 1톤 이하 한도 683ℓ · 1,850원</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>경유 · 5톤 이하 한도 1,547ℓ · 1,850원</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>25톤 평균 2,402ℓ · 경유 2,100원 (상한)</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>12톤 초과 4,308ℓ · 경유 2,100원 상한 비교</span></button>
+  </div>
+
+  <div class="optrow">
+    <div class="lbl">연료 종류 <span class="hint">유가연동보조금은 경유 전용 · 수소는 kg당 고정</span></div>
+    <div class="seg3" id="fuelSeg">
+      <label><input type="radio" name="fuel" value="d" checked><span>경유</span></label>
+      <label><input type="radio" name="fuel" value="l"><span>LPG</span></label>
+      <label><input type="radio" name="fuel" value="h"><span>수소</span></label>
+    </div>
+  </div>
+
+  <div class="optrow">
+    <div class="lbl">최대적재량(톤급) <span class="hint">칸 아래 숫자가 그 톤급의 월 지급한도량 (제7조)</span></div>
+    <div class="segt" id="tonSeg">
+      <label data-ton="1"><input type="radio" name="ton" value="1" checked><span><b>1톤 이하</b><em>683ℓ</em></span></label>
+      <label data-ton="3"><input type="radio" name="ton" value="3"><span><b>3톤 이하</b><em>1,014ℓ</em></span></label>
+      <label data-ton="5"><input type="radio" name="ton" value="5"><span><b>5톤 이하</b><em>1,547ℓ</em></span></label>
+      <label data-ton="8"><input type="radio" name="ton" value="8"><span><b>8톤 이하</b><em>2,220ℓ</em></span></label>
+      <label data-ton="10"><input type="radio" name="ton" value="10"><span><b>10톤 이하</b><em>2,700ℓ</em></span></label>
+      <label data-ton="12"><input type="radio" name="ton" value="12"><span><b>12톤 이하</b><em>3,059ℓ</em></span></label>
+      <label data-ton="12p"><input type="radio" name="ton" value="12p"><span><b>12톤 초과</b><em>4,308ℓ</em></span></label>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="vol"><span id="volLab">월 실제 주유량 (ℓ)</span> <span class="hint" id="volHint">한도 초과분은 보조금 없이 전액 부담</span></label>
+      <input type="number" id="vol" inputmode="decimal" value="683" min="0" max="1000000" step="1">
+      <div class="chips">
+        <button type="button" class="chip" data-act="fill-limit">한도까지 채우기</button>
+        <button type="button" class="chip" data-set="vol" data-val="100">100</button>
+        <button type="button" class="chip" data-set="vol" data-val="500">500</button>
+        <button type="button" class="chip" data-set="vol" data-val="1000">1,000</button>
+        <button type="button" class="chip" data-set="vol" data-val="2000">2,000</button>
+      </div>
+    </div>
+
+    <div class="fld wide">
+      <label class="f" for="price"><span id="priceLab">오피넷 등록지 직전 주 평균 경유가격 (원/ℓ)</span> <span class="hint" id="priceHint">내가 결제한 주유소 단가가 아니라 등록지 지역 평균</span></label>
+      <input type="number" id="price" inputmode="decimal" value="1850" min="0" max="100000" step="1">
+    </div>
+
+    <div class="fld wide" id="taxFld">
+      <label class="f" for="tax"><span id="taxLab">유류세 연동 보조금 단가 (원/ℓ)</span> <span class="hint" id="taxHint">주유일 유류세액 − 2001년 6월 유류세액 183.21원/ℓ</span></label>
+      <input type="number" id="tax" inputmode="decimal" value="213" min="0" max="10000" step="0.01">
+      <div class="chips" id="taxChips">
+        <button type="button" class="chip" data-tax="213" data-f="d">213 (경유 25% 인하)</button>
+        <button type="button" class="chip" data-tax="292.66" data-f="d">292.66 (10% 인하)</button>
+        <button type="button" class="chip" data-tax="345.54" data-f="d">345.54 (인하 전)</button>
+        <button type="button" class="chip" data-tax="115.14" data-f="l">115.14 (LPG 현행)</button>
+        <button type="button" class="chip" data-tax="151.57" data-f="l">151.57 (LPG 이전)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="refbox" id="h2Note" hidden><b>수소 화물차</b> — 수소 연료보조금은 kg당 <b>5,000원/kg 고정</b>입니다(제8조③). 유류세 연동·유가연동보조금은 해당 없습니다. 월 한도량은 10톤 이하 807kg / 12톤 이하 913kg / 12톤 초과 1,284kg입니다(제7조④).</div>
+
+  <div class="exbox">
+    <label class="exi" id="oilRow"><input type="checkbox" id="oil" checked><span><b>유가연동보조금 포함</b> (현행 고시 지급기간 2026.12.31까지 · 경유 전용) — 체크를 풀면 2027년 미연장 시나리오(유류세 연동만)로 계산합니다</span></label>
+    <div class="oilna" id="oilNa" hidden></div>
+    <label class="exi"><input type="checkbox" id="vat"><span><b>일반과세자 부가세 매입세액 참고</b> 표시 (판매가 ÷ 11 매입세액 공제 반영)</span></label>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">월 예상 유가보조금 (10원 미만 절사)</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk">월 지급한도량</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">인정 주유량</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk">차주 월 실부담 유류비</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="화물차 유가보조금·한도량 계산 내역">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">내용 · 금액</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>톤급별 월 지급한도량 전체 표 (제7조) — 경유·LPG·수소</summary>
+    <div class="ab">
+      <h4>경유·LPG 사업용 화물차 (최대적재량 기준 · 월)</h4>
+      <table>
+        <tr><th>구분</th><th>1톤 이하</th><th>3톤 이하</th><th>5톤 이하</th><th>8톤 이하</th><th>10톤 이하</th><th>12톤 이하</th><th>12톤 초과</th></tr>
+        <tr><td>경유(ℓ)</td><td>683</td><td>1,014</td><td>1,547</td><td>2,220</td><td>2,700</td><td>3,059</td><td>4,308</td></tr>
+        <tr><td>LPG(ℓ)</td><td>1,024</td><td>1,521</td><td>2,320</td><td>3,330</td><td>4,050</td><td>4,588</td><td>6,462</td></tr>
+      </table>
+      <div style="margin-top:5px">LPG 한도는 경유 한도에 50%를 가산한 것입니다(제7조②). 683×1.5=1,024.5처럼 소수점이 생기는 구간은 카드사 한도 조회 표기(1톤 이하 1,024ℓ·5톤 이하 2,320ℓ)에 맞춰 소수점 이하를 절사했습니다.</div>
+      <h4 style="margin-top:6px">수소 화물차 (최대적재량 기준 · 월)</h4>
+      <table>
+        <tr><th>톤급 구분</th><th>10톤 이하</th><th>12톤 이하</th><th>12톤 초과</th></tr>
+        <tr><td>월 지급한도량(kg)</td><td>807</td><td>913</td><td>1,284</td></tr>
+      </table>
+      <div style="margin-top:5px">구난형·특수작업형 특수자동차는 총중량에 따른 별도 기준을 적용합니다(제7조③). 신규 허가(양수·법인합병·상속, 위·수탁차주 변경, 지급한도량 변경 포함) 차량의 월 한도량은 해당 일을 기준으로 일할 계산합니다(제7조⑤).</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>보조금 산식 — 유류세 연동 + 유가연동 1호·2호 (제8조 · 유가연동 최대 280원/ℓ)</summary>
+    <div class="ab">
+      <h4>① 유류세 연동 보조금 (경유·LPG · 상시)</h4>
+      <div>유류 구매일 현재 유류세액 − 2001년 6월 당시 유류세액(경유 183.21원/ℓ · LPG 23.39원/ℓ). 유류세 인하율이 바뀌면 단가도 함께 바뀝니다. 2026년 예시 — 경유 213.00원/ℓ(25% 인하, 2026.3.27~) · 292.66원/ℓ(10% 인하) · 345.54원/ℓ(인하 전), LPG 115.14원/ℓ(2026.7.30~) · 151.57원/ℓ(이전).</div>
+      <h4>② 유가연동보조금 (경유 사업용 화물차 전용 · 2026.12.31까지)</h4>
+      <div>1호 = {경유가격 − 1,700원/ℓ} × 70%, 상한 183.21원/ℓ (경유가 1,961.73원에서 상한)</div>
+      <div>2호 = {경유가격 − 1,961.73원/ℓ} × 70%, 경유가격 2,100원/ℓ 상한 → 상한 96.79원/ℓ (2026.5.29~)</div>
+      <div><b>1호 + 2호 합계 최대 280.00원/ℓ</b> (경유가 2,100원 이상일 때)</div>
+      <table style="margin-top:5px">
+        <tr><th>등록지 평균 경유가(원/ℓ)</th><th>1호</th><th>2호</th><th>합계</th></tr>
+        <tr><td>1,700 이하</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>1,800</td><td>70.00</td><td>0</td><td>70.00</td></tr>
+        <tr><td>1,850</td><td>105.00</td><td>0</td><td>105.00</td></tr>
+        <tr><td>1,900</td><td>140.00</td><td>0</td><td>140.00</td></tr>
+        <tr><td>1,961.73</td><td>183.21</td><td>0</td><td>183.21</td></tr>
+        <tr><td>2,000</td><td>183.21</td><td>26.79</td><td>210.00</td></tr>
+        <tr><td>2,100 이상</td><td>183.21</td><td>96.79</td><td>280.00</td></tr>
+      </table>
+      <div style="margin-top:5px">경유가격은 내가 결제한 주유소 단가가 아니라, 한국석유공사 <b>오피넷</b>이 발표하는 차량 등록지의 "지역별 주유소 평균가격" 중 주유받은 직전 주의 평균가격입니다(제8조②3). 지역을 알기 어려우면 전국 평균 판매가격을 적용할 수 있습니다.</div>
+      <h4>③ 수소 화물차</h4>
+      <div>kg당 <b>5,000원/kg 고정</b>(제8조③). 향후 연료 가격 변동을 고려해 조정될 수 있습니다.</div>
+      <h4>④ 끝수 계산</h4>
+      <div>「국고금 관리법」 제47조를 준용해 보조금은 <b>10원 미만 절사</b>합니다(제9조③).</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>유가연동보조금 지급기간 2026.12.31 — 2027년 연장 여부는 별도 공지·고시 확인 필요</summary>
+    <div class="ab">
+      <div>「화물자동차 유가보조금 관리 규정」 제6조②는 지급기간을 「여객자동차 유가보조금 지급지침」 제5조에 따르게 하고, 그 조문은 유가연동보조금(1호·2호)을 <b>2026년 12월 31일까지</b>로 정하고 있습니다(국토교통부고시 제2026-524호·제2026-525호, 2026.10.1 시행).</div>
+      <div style="margin-top:5px"><b>2027년 이후 연장 여부는 2026-12-19 현재 공고된 바 없습니다.</b> 국가법령정보센터의 고시 개정이나 국토교통부 별도 공지로 확인해야 합니다.</div>
+      <div style="margin-top:5px">유류세 연동 보조금(경유 213.00원/ℓ·LPG 115.14원/ℓ)은 이 지급기간 조항과 별개로 계속됩니다. 이 계산기에서 "유가연동보조금 포함" 체크를 풀면 유가연동보조금이 사라진 경우(유류세 연동만)의 보조금과 실부담을 바로 비교할 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>지급 대상 · 유류구매카드 · 일반과세자 부가세 매입세액(판매가 ÷ 11) 참고</summary>
+    <div class="ab">
+      <div><b>대상</b> — 사업용 화물자동차(경유·LPG·수소). 유가연동보조금은 그중 경유 차량만입니다(제6조①2 단서). 유류구매카드(신용·체크·거래·자가주유카드)로 결제·기록해야 지급되고(제13조), 신규 허가·양수 등은 허가일(양수는 신고 수리일)부터 1개월 내 카드를 신청해야 합니다(제17조①).</div>
+      <div style="margin-top:5px"><b>지급액</b> — 실제 주유량 × 지급단가, 월 지급한도량 범위 내(제9조①). 잔여 한도와 주유 내역은 유가보조금 통합 한도관리 시스템(truckcard.kr · 콜센터 1588-8713)에서 확인할 수 있습니다(제4조10).</div>
+      <div style="margin-top:5px"><b>부가세 매입세액 참고</b> — 일반과세자는 주유소 세금계산서의 부가세(판매가 ÷ 11 = 공급대가 × 10/110)를 매입세액으로 공제받을 수 있어, 공제 후 실부담은 실부담 − 판매가 ÷ 11이 됩니다. 간이과세자·면세 사업자 등은 해당 없습니다. 표시 금액은 참고용입니다.</div>
+      <div style="margin-top:5px"><b>실부담 계산 방식</b> — 오피넷 기준 경유가격을 그대로 판매가로 보고(같은 가격에 주유했다고 가정) 주유금액 − 월 보조금으로 계산합니다. 실제 주유소 결제단가가 다르면 실부담만 그만큼 달라지고, 보조금 단가는 오피넷 등록지 직전 주 평균가로 정해집니다.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=169815391" target="_blank" rel="noopener">국토교통부고시 제2026-525호 원문(법제처)</a> · <a href="https://govbrief.kr/scan/2100000285556/8/" target="_blank" rel="noopener">govbrief 고시 제8조(지급단가)</a> · <a href="https://govbrief.kr/scan/2100000285556/7/" target="_blank" rel="noopener">govbrief 고시 제7조(지급한도량)</a> · <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1151&itrfldNo=4&itritmNo=2&itrrlNo=1" target="_blank" rel="noopener">찾기쉬운 생활법령 화물자동차 운송사업(개인)</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148964231" target="_blank" rel="noopener">대한민국 정책브리핑(2026.5.12)</a> · <a href="https://govbrief.kr/scan/2100000285636/5/" target="_blank" rel="noopener">여객자동차 유가보조금 지급지침 제5조(govbrief)</a> · <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">한국석유공사 오피넷</a>
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 국토교통부고시 제2026-525호 「화물자동차 유가보조금 관리 규정」(2026.10.1 시행) 제6조~제9조, 여객자동차 유가보조금 지급지침 제5조, 대한민국 정책브리핑(2026.5.12) 기준입니다. 유류세 연동 보조금 단가(경유 213.00원/ℓ·LPG 115.14원/ℓ)는 2026-12-19 기준 예시이며 유류세 인하율이 바뀌면 직접 수정해야 합니다. 판매가 기본값은 경유 1,850원/ℓ · LPG 1,180원/ℓ(2026-12-18 오피넷 자동차용 부탄 전국 평균 1,177.93원) · 수소 10,650원/kg(2026년 12월 수소충전소 판매가 예시)으로, 실제 결제 단가로 바꿔 쓰세요. 유가연동보조금의 경유가격은 내가 결제한 주유소 단가가 아니라 차량 등록지의 직전 주 오피넷 지역별 주유소 평균가격이므로, 여기서는 같은 가격으로 주유했다고 가정해 실부담을 계산합니다. 유가연동보조금 지급기간은 현행 고시상 2026-12-31까지이고 2027년 연장 여부는 아직 공고되지 않았습니다. 실제 지급액은 카드사 정산과 등록지 관할관청 판단에 따르며, 입력값은 브라우저 안에서만 계산·저장되지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../early-scrappage-subsidy-2027/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🚛 노후경유차 조기폐차 지원금 계산기 (2026~2027)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/ev-charging-cost-vs-gasoline-2026" data-post="https://mobilitycarlab.tistory.com/entry/ev-charging-cost-vs-gasoline-2026" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">🔌 전기차 충전비 vs 기름값 계산기 — 완속 295원·초급속 393원</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/car-bond-purchase-discount-exemption-2027" data-post="https://mobilitycarlab.tistory.com/entry/car-bond-purchase-discount-exemption-2027" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">🏛️ 자동차 등록 공채 매입·할인 비용 계산기 (2026)</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/" target="_blank" rel="noopener">
+    <b>모빌리티 카 랩에서 화물차 유가보조금·한도량 해설 보기 →</b>
+    <span>2026.10.1 고시 기준 톤급별 월 지급한도량, 유류세 연동·유가연동보조금(최대 280원/ℓ) 산식, 2026.12.31 지급기간과 2027년 연장 여부를 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>화물차 유가보조금은 리터당 얼마인가요?</dt>
+      <dd>2026-12-19 기준 경유는 유류세 연동 보조금 213.00원/ℓ에 유가연동보조금이 더해집니다. 등록지 직전 주 오피넷 평균 경유가가 1,850원이면 유가연동 1호가 105.00원/ℓ라 ℓ당 318.00원이고, 2,100원 이상이면 1호 183.21원 + 2호 96.79원 = 280.00원이 더해져 ℓ당 493.00원(상한)입니다. LPG는 유류세 연동 115.14원/ℓ만, 수소는 kg당 5,000원 고정입니다. 유류세 인하율이 바뀌면 유류세 연동 단가도 함께 바뀝니다.</dd>
+      <dt>유가연동보조금 1호와 2호는 무엇이 다른가요?</dt>
+      <dd>1호는 {경유가격 − 1,700원} × 70%, 상한 183.21원/ℓ(경유가 1,961.73원에서 상한)입니다. 2호는 2026년 5월 29일부터 추가된 구간으로 {경유가격 − 1,961.73원} × 70%이고, 경유가가 2,100원을 넘으면 더 늘지 않으며 상한은 96.79원/ℓ입니다. 두 구간을 합치면 ℓ당 최대 280.00원입니다(국토교통부고시 제2026-525호 제8조 제2항).</dd>
+      <dt>경유가격은 주유한 주유소의 결제단가로 계산하나요?</dt>
+      <dd>아니요. 고시 제8조 제2항 제3호는 한국석유공사 오피넷이 발표하는 차량 등록지의 &#x27;지역별 주유소 평균가격&#x27; 중 주유받은 직전 주의 평균가격을 적용하도록 합니다. 지역을 알기 어려우면 전국 평균 판매가격을 적용할 수 있습니다. 비싼 주유소에서 넣어도 보조금 단가는 같으므로 싼 주유소를 찾는 것이 그대로 이득입니다.</dd>
+      <dt>톤급별 월 지급한도량은 얼마인가요?</dt>
+      <dd>경유는 1톤 이하 683ℓ, 3톤 이하 1,014ℓ, 5톤 이하 1,547ℓ, 8톤 이하 2,220ℓ, 10톤 이하 2,700ℓ, 12톤 이하 3,059ℓ, 12톤 초과 4,308ℓ입니다. LPG는 경유 한도에 50%를 가산하고(1톤 이하 1,024ℓ ~ 12톤 초과 6,462ℓ), 수소는 10톤 이하 807kg, 12톤 이하 913kg, 12톤 초과 1,284kg입니다(제7조).</dd>
+      <dt>LPG·수소 화물차도 유가연동보조금을 받나요?</dt>
+      <dd>유가연동보조금은 경유를 연료로 사용하는 사업용 화물자동차에만 적용됩니다(제6조 제1항 제2호 단서). LPG 화물차는 유류세 연동 보조금(경유 183.21원 대신 LPG 23.39원 기준)만, 수소 화물차는 kg당 5,000원의 수소 연료보조금만 받습니다.</dd>
+      <dt>유가연동보조금은 2027년에도 계속 받을 수 있나요?</dt>
+      <dd>현행 고시(제2026-525호, 2026.10.1 시행)가 준용하는 여객자동차 유가보조금 지급지침 제5조는 유가연동보조금 지급기간을 2026년 12월 31일까지로 정하고 있습니다. 2027년 연장 여부는 2026-12-19 현재 공고되지 않았으니 연말에 고시 개정이나 국토교통부 공지를 확인하세요.</dd>
+      <dt>한도량을 넘겨 주유하면 보조금은 어떻게 되나요?</dt>
+      <dd>지급한도량 범위 안에서만 보조금이 지급됩니다(제9조 제1항). 한도를 넘는 주유량은 보조금이 없어 전액 본인이 부담합니다. 이 계산기는 한도 내 인정 주유량과 한도 초과 주유량을 나눠 보조금과 실부담을 계산합니다.</dd>
+      <dt>보조금은 어떻게 지급되고, 10원 미만은 어떻게 되나요?</dt>
+      <dd>유류구매카드로 결제·기록한 주유량에 지급단가를 곱해 지급하며(제9조 제1항), 국고금 관리법 제47조를 준용해 10원 미만은 절사합니다(제9조 제3항). 신용카드는 대금 청구 시 보조금을 뺀 금액이 청구되고 체크카드는 3일 내 입금됩니다(제12조). 신규 허가·양수·법인합병·상속·위수탁차주 변경 월은 한도량을 해당 일 기준으로 일할 계산합니다(제7조 제5항).</dd>
+    </dl>
+    <p class="src">근거: 국토교통부고시 제2026-525호 「화물자동차 유가보조금 관리 규정」(2026.10.1 시행) 제6조~제9조, 여객자동차 유가보조금 지급지침(제2026-524호) 제5조 · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=169815391" target="_blank" rel="noopener">국토교통부고시 제2026-525호 원문(법제처)</a> · <a href="https://govbrief.kr/scan/2100000285556/8/" target="_blank" rel="noopener">govbrief 고시 제8조(지급단가)</a> · <a href="https://govbrief.kr/scan/2100000285556/7/" target="_blank" rel="noopener">govbrief 고시 제7조(지급한도량)</a> · <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=1151&itrfldNo=4&itritmNo=2&itrrlNo=1" target="_blank" rel="noopener">찾기쉬운 생활법령 화물자동차 운송사업(개인)</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148964231" target="_blank" rel="noopener">대한민국 정책브리핑(2026.5.12)</a> · <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷</a></p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"truck-fuel-subsidy-2026",site:"https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/",cardNote:"참고용 계산 결과입니다. 2026-10-01 시행 국토교통부고시 제2026-525호 기준 · 실제 지급액은 등록지 직전 주 오피넷 평균가·카드사 정산에 따릅니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-19: 화물차 유가보조금·월 한도량 계산기 (국토교통부고시 제2026-525호, 2026.10.1 시행) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/';
+  var POST_URL='https://mobilitycarlab.tistory.com/';
+  var NAME='화물차 유가보조금·월 한도량 계산기';
+
+/*PURE_START*/
+  var FUEL_NAME={d:'경유', l:'LPG', h:'수소'};
+  var TON_D=[['1','1톤 이하',683],['3','3톤 이하',1014],['5','5톤 이하',1547],['8','8톤 이하',2220],['10','10톤 이하',2700],['12','12톤 이하',3059],['12p','12톤 초과',4308]];
+  var TON_H=[['10','10톤 이하',807],['12','12톤 이하',913],['12p','12톤 초과',1284]];
+  var OIL_BASE1=1700, OIL_RATE=0.7, OIL_CAP1=183.21, OIL_BASE2=1961.73, OIL_CAP2=96.79, OIL_PRICE_CAP=2100, H2_UNIT=5000;
+  var LPG_DEF_TAX=115.14, D_DEF_TAX=213;
+
+  function round2(x){ return Math.round((x+1e-9)*100)/100; }
+  function floor10(x){ return Math.floor((x+1e-6)/10)*10; }
+  function tonList(fuel){ return (fuel==='h') ? TON_H : TON_D; }
+  function tonRow(fuel, ton){
+    var L=tonList(fuel), i;
+    for(i=0;i<L.length;i++){ if(L[i][0]===ton) return L[i]; }
+    return null;
+  }
+  function limitOf(fuel, ton){
+    var L=tonList(fuel), r=tonRow(fuel, ton)||L[0];
+    if(fuel==='l') return Math.floor(r[2]*1.5);
+    return r[2];
+  }
+  function oilRates(price){
+    var p=Math.max(0, price);
+    var r1=round2(Math.min(Math.max(p-OIL_BASE1,0)*OIL_RATE, OIL_CAP1));
+    var r2=round2(Math.min(Math.max(p-OIL_BASE2,0)*OIL_RATE, OIL_CAP2));
+    return {r1:r1, r2:r2, oil:round2(r1+r2)};
+  }
+  function computeCore(inp){
+    var fuel=inp.fuel, ton=inp.ton;
+    var lim=limitOf(fuel, ton);
+    var vol=Math.max(0, inp.vol);
+    var recognized=Math.min(vol, lim);
+    var excess=Math.max(0, vol-lim);
+    var price=Math.max(0, inp.price);
+    var tax=(fuel==='h') ? 0 : Math.max(0, inp.tax);
+    var or=oilRates(price);
+    var r1=(fuel==='d')?or.r1:0;
+    var r2=(fuel==='d')?or.r2:0;
+    var oilAll=(fuel==='d')?or.oil:0;
+    var oilNow=(fuel==='d' && inp.oilOn)?oilAll:0;
+    var per=(fuel==='h') ? H2_UNIT : round2(tax + oilNow);
+    var perWith=(fuel==='h') ? H2_UNIT : round2(tax + oilAll);
+    var rawSub=recognized*per;
+    var subsidy=floor10(rawSub);
+    var subWith=(fuel==='d')?floor10(recognized*perWith):subsidy;
+    var subWithout=(fuel==='d')?floor10(recognized*round2(tax)):subsidy;
+    var purchase=Math.round(vol*price);
+    var burden=purchase-subsidy;
+    var inPurchase=Math.round(recognized*price);
+    var inBurden=inPurchase-subsidy;
+    var excessBurden=Math.round(excess*price);
+    var vat=Math.round(purchase/11);
+    var burdenAfterVat=burden-vat;
+    var usePct=(lim>0)?Math.min(100, Math.round(recognized/lim*100)):0;
+    var L=tonList(fuel), idx=0, i;
+    for(i=0;i<L.length;i++){ if(L[i][0]===ton){ idx=i; break; } }
+    var nextRow=(idx<L.length-1)?L[idx+1]:null;
+    var prevRow=(idx>0)?L[idx-1]:null;
+    function limOfRow(row){
+      if(!row) return 0;
+      return (fuel==='l') ? Math.floor(row[2]*1.5) : row[2];
+    }
+    var nextLim=limOfRow(nextRow), prevLim=limOfRow(prevRow);
+    return {
+      limit:lim, vol:vol, recognized:recognized, excess:excess, price:price, tax:tax,
+      r1:r1, r2:r2, oilAll:oilAll, oilNow:oilNow, per:per, perWith:perWith,
+      rawSub:rawSub, subsidy:subsidy, subWith:subWith, subWithout:subWithout,
+      purchase:purchase, burden:burden, inPurchase:inPurchase, inBurden:inBurden, excessBurden:excessBurden,
+      vat:vat, burdenAfterVat:burdenAfterVat, usePct:usePct,
+      nextName:nextRow?nextRow[1]:'', nextLimit:nextLim, nextDiff:nextRow?Math.abs(nextLim-lim):0,
+      prevName:prevRow?prevRow[1]:'', prevLimit:prevLim, prevDiff:prevRow?Math.abs(lim-prevLim):0,
+      isMax:(!nextRow && !!prevRow)
+    };
+  }
+/*PURE_END*/
+
+  function fmt(n){ var neg=n<0, s=String(Math.round(Math.abs(n))), out='', i; for(i=0;i<s.length;i++){ if(i>0&&(s.length-i)%3===0) out+=','; out+=s.charAt(i);} return (neg?'-':'')+out; }
+  function fmt2(n){ var r=Math.round(n*100)/100, neg=r<0, s=Math.abs(r).toFixed(2), p=s.split('.');
+    var w=p[0], out='', i; for(i=0;i<w.length;i++){ if(i>0&&(w.length-i)%3===0) out+=','; out+=w.charAt(i);} return (neg?'-':'')+out+'.'+p[1]; }
+  function fmtQ(n){ var r=Math.round(n*100)/100, s=r.toFixed(2).replace(/\.?0+$/,''), p=s.split('.'); var whole=fmt(parseInt(p[0],10)); return p[1]?whole+'.'+p[1]:whole; }
+  function won(n){ return fmt(n)+'원'; }
+  function wonRaw(n){ var r=Math.round(n*100)/100; return (Math.abs(r-Math.round(r))<1e-9 ? fmt(Math.round(r)) : fmt2(r))+'원'; }
+  function num(v,def){ var n=parseFloat(String(v==null?'':v).replace(/,/g,'')); return isFinite(n)?n:def; }
+  function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function chk(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
+  function tick(el){ if(!el) return; try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+
+  var FC={
+    d:{unit:'ℓ', volLabel:'월 실제 주유량 (ℓ)', volHint:'한도 초과분은 보조금 없이 전액 부담',
+       priceLabel:'오피넷 등록지 직전 주 평균 경유가격 (원/ℓ)', priceHint:'내가 결제한 주유소 단가가 아니라 등록지 지역 평균',
+       taxLabel:'유류세 연동 보조금 단가 (원/ℓ)', taxHint:'주유일 유류세액 − 2001년 6월 유류세액 183.21원/ℓ',
+       defPrice:1850, defTax:213, priceKey:'오피넷 등록지 직전 주 평균 경유가격(원/ℓ)'},
+    l:{unit:'ℓ', volLabel:'월 실제 충전량 (ℓ)', volHint:'LPG 한도는 경유 한도 × 1.5 (제7조②)',
+       priceLabel:'LPG 판매가 (원/ℓ)', priceHint:'충전소 판매가 — 실부담 계산용',
+       taxLabel:'유류세 연동 보조금 단가 (원/ℓ)', taxHint:'주유일 유류세액 − 2001년 6월 유류세액 23.39원/ℓ',
+       defPrice:1180, defTax:115.14, priceKey:'LPG 판매가(원/ℓ)'},
+    h:{unit:'kg', volLabel:'월 실제 충전량 (kg)', volHint:'kg당 5,000원 고정 (제8조③)',
+       priceLabel:'수소 판매가 (원/kg)', priceHint:'충전소 판매가 — 실부담 계산용',
+       taxLabel:'', taxHint:'', defPrice:10650, defTax:0, priceKey:'수소 판매가(원/kg)'}
+  };
+
+  function paintTonSeg(fuel){
+    var L=tonList(fuel), labs=document.querySelectorAll('#tonSeg label'), i, j;
+    for(i=0;i<labs.length;i++){
+      var k=labs[i].getAttribute('data-ton'), row=null;
+      for(j=0;j<L.length;j++){ if(L[j][0]===k) row=L[j]; }
+      if(!row){ labs[i].hidden=true; continue; }
+      labs[i].hidden=false;
+      labs[i].querySelector('b').textContent=row[1];
+      labs[i].querySelector('em').textContent=fmt(limitOf(fuel,k))+(fuel==='h'?'kg':'ℓ');
+    }
+  }
+
+  function render(){
+    var fuel=chk('fuel')||'d';
+    var fc=FC[fuel]||FC.d;
+    var tonEl=document.querySelector('input[name="ton"]:checked');
+    var ton=tonEl?tonEl.value:'1';
+    if(!tonRow(fuel, ton)){ var segL=tonList(fuel)[0][0]; var te=document.querySelector('input[name="ton"][value="'+segL+'"]'); if(te){ te.checked=true; ton=segL; } }
+    paintTonSeg(fuel);
+
+    setTxt('volLab', fc.volLabel); setTxt('volHint', fc.volHint);
+    setTxt('priceLab', fc.priceLabel); setTxt('priceHint', fc.priceHint);
+    if($('taxFld')) $('taxFld').hidden=(fuel==='h');
+    setTxt('taxLab', fc.taxLabel); setTxt('taxHint', fc.taxHint);
+    if($('h2Note')) $('h2Note').hidden=(fuel!=='h');
+    if($('oilRow')) $('oilRow').hidden=(fuel!=='d');
+    if($('oilNa')){
+      $('oilNa').hidden=(fuel==='d');
+      $('oilNa').textContent=(fuel==='l')
+        ? '유가연동보조금은 경유 사업용 화물차 전용입니다 — LPG 화물차는 유류세 연동 보조금만 받습니다(제6조①2 단서).'
+        : '수소 화물차는 kg당 5,000원의 수소 연료보조금만 받습니다(제8조③).';
+    }
+    var tchips=document.querySelectorAll('#taxChips .chip');
+    for(var ti=0;ti<tchips.length;ti++){ tchips[ti].hidden=(tchips[ti].getAttribute('data-f')!==fuel); }
+
+    var vol=Math.max(0, Math.round(num($('vol').value,0)*100)/100);
+    var price=Math.max(0, num($('price').value,0));
+    var tax=(fuel==='h')?0:Math.max(0, num($('tax').value,0));
+    var oilOn=!!(($('oil')||{}).checked)&&fuel==='d';
+    var vatOn=!!(($('vat')||{}).checked);
+
+    var r=computeCore({fuel:fuel, ton:ton, vol:vol, price:price, tax:tax, oilOn:oilOn});
+    var unit=fc.unit;
+    var tonRowNow=tonRow(fuel, ton)||tonList(fuel)[0];
+    var tonTxt=tonRowNow[1];
+
+    /* 헤드라인 */
+    setTxt('hlV', won(r.subsidy));
+    var hb;
+    if(fuel==='h'){
+      hb='인정 충전량 '+fmtQ(r.recognized)+'kg × kg당 5,000원 = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy);
+    } else if(fuel==='l'){
+      hb='인정 주유량 '+fmtQ(r.recognized)+'ℓ × ℓ당 '+fmt2(r.per)+'원 (유류세 연동 '+fmt2(r.tax)+'원) = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy);
+    } else if(oilOn){
+      hb='인정 '+fmtQ(r.recognized)+'ℓ × ℓ당 '+fmt2(r.per)+'원 (유류세 연동 '+fmt2(r.tax)+' + 유가연동 '+fmt2(r.oilNow)+') = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy);
+    } else {
+      hb='인정 '+fmtQ(r.recognized)+'ℓ × ℓ당 '+fmt2(r.per)+'원 (유류세 연동만 · 유가연동 미포함) = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy);
+    }
+    if(r.excess>0) hb+=' · 한도 초과 '+fmtQ(r.excess)+unit+'는 보조금 0원';
+    setTxt('hlB', hb);
+
+    /* 카드 A: 월 지급한도량 */
+    setTxt('cardAv', fmtQ(r.limit)+unit);
+    if(fuel==='l') setTxt('cardAs', tonTxt+' · LPG — 경유 '+fmt(tonRowSlow(ton))+'ℓ × 1.5 (제7조②)');
+    else if(fuel==='h') setTxt('cardAs', tonTxt+' · 수소 (제7조④ · 최대적재량 기준)');
+    else setTxt('cardAs', tonTxt+' · 경유 (제7조① · 최대적재량 기준)');
+
+    /* 카드 B: 인정 주유량 */
+    setTxt('cardBv', fmtQ(r.recognized)+unit);
+    if(r.excess>0) setTxt('cardBs', '한도 초과 '+fmtQ(r.excess)+unit+' — 초과분은 보조금 0원 · 전액 부담');
+    else setTxt('cardBs', '한도 소진 '+r.usePct+'%'+(r.usePct>=100?' (한도까지 가득)':' · 남은 한도 '+fmtQ(r.limit-r.recognized)+unit));
+
+    /* 카드 C: 차주 월 실부담 유류비 */
+    setTxt('cardCv', won(r.burden));
+    setTxt('cardCs', '주유금액 '+won(r.purchase)+' − 보조금 '+won(r.subsidy)+(r.excess>0?' (한도 초과 '+won(r.excessBurden)+' 전액 부담 포함)':''));
+
+    /* 주의 배지 */
+    var warns=[];
+    if(vol<=0) warns.push('<span class="wb">입력 확인</span>월 실제 주유량을 입력하세요.');
+    if(r.excess>0) warns.push('<span class="wb">한도 초과 '+fmtQ(r.excess)+unit+'</span>월 지급한도 '+fmtQ(r.limit)+unit+'를 넘는 '+fmtQ(r.excess)+unit+'에는 보조금이 없어 전액 본인 부담('+won(r.excessBurden)+')입니다.');
+    if(fuel==='d' && price>0 && price<OIL_BASE1) warns.push('<span class="wb">경유가 1,700원 이하</span>유가연동보조금은 0원입니다(기준가격 1,700원/ℓ 초과분의 70%).');
+    if(fuel==='d' && price>OIL_PRICE_CAP) warns.push('<span class="wb">경유가 2,100원 초과</span>유가연동보조금은 경유가 2,100원 기준 상한(1호 183.21 + 2호 96.79 = 280.00원/ℓ)으로 계산했습니다.');
+    if(fuel==='d' && !oilOn) warns.push('<span class="wb">유가연동 미포함</span>2027년 미연장 시나리오입니다 — 유류세 연동 '+fmt2(r.tax)+'원/ℓ만 반영했습니다. 현행 고시 지급기간은 2026.12.31까지입니다.');
+    if(fuel==='l') warns.push('<span class="wb">LPG 유류세 연동만</span>LPG 화물차는 유가연동보조금 대상이 아니고 유류세 연동 보조금만 받습니다. 한도는 경유 한도 × 1.5입니다.');
+    if(fuel==='h') warns.push('<span class="wb">수소 고정 단가</span>수소 화물차는 kg당 5,000원의 수소 연료보조금만 받습니다(제8조③).');
+    if(fuel!=='h' && tax<=0) warns.push('<span class="wb">단가 확인</span>유류세 연동 보조금 단가가 0원입니다. 주유일 유류세액 − 2001년 6월 유류세액으로 입력하세요.');
+    var wb=$('warnBox');
+    if(wb){ if(warns.length){ wb.hidden=false; wb.innerHTML=warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    /* 한 줄 요약 */
+    var tip;
+    if(fuel==='h'){
+      if(r.isMax) tip='<b>수소는 kg당 5,000원 고정</b>(제8조③) · '+tonTxt+'('+fmtQ(r.limit)+'kg)은 최대 구간 — '+r.prevName+'('+fmtQ(r.prevLimit)+'kg)와 월 한도 '+fmtQ(r.prevDiff)+'kg 차이!';
+      else tip='<b>수소는 kg당 5,000원 고정</b>(제8조③) · '+tonTxt+'('+fmtQ(r.limit)+'kg) vs '+r.nextName+'('+fmtQ(r.nextLimit)+'kg)는 월 한도 '+fmtQ(r.nextDiff)+'kg 차이!';
+    } else if(r.isMax){
+      tip='<b>'+tonTxt+'('+fmtQ(r.limit)+unit+') — 최대 구간입니다.</b> '+r.prevName+'('+fmtQ(r.prevLimit)+unit+')와 월 한도 '+fmtQ(r.prevDiff)+unit+' 차이!'+(fuel==='l'?' · LPG 한도는 경유 한도의 1.5배(제7조②)':'');
+    } else {
+      var extra=floor10(r.nextDiff*r.per);
+      tip='<b>'+tonTxt+'('+fmtQ(r.limit)+unit+') vs '+r.nextName+'('+fmtQ(r.nextLimit)+unit+')는 월 한도 '+fmtQ(r.nextDiff)+unit+' 차이!</b> 다음 구간이면 한도를 다 채웠을 때 지금 단가(ℓ당 '+fmt2(r.per)+'원) 기준 월 최대 '+won(extra)+'을 더 받습니다.'+(fuel==='l'?' · LPG 한도는 경유 한도의 1.5배(제7조②)':'');
+    }
+    if($('tipLine')) $('tipLine').innerHTML=tip;
+
+    /* 표 */
+    var rows=[];
+    rows.push(['연료 · 톤급', FUEL_NAME[fuel]+' · '+tonTxt]);
+    if(fuel==='l') rows.push(['월 지급한도량', fmtQ(r.limit)+'ℓ (경유 '+fmt(tonRowSlow(ton))+'ℓ × 1.5 — 제7조②)']);
+    else if(fuel==='h') rows.push(['월 지급한도량', fmtQ(r.limit)+'kg ('+tonTxt+' — 제7조④)']);
+    else rows.push(['월 지급한도량', fmtQ(r.limit)+'ℓ ('+tonTxt+' — 제7조①)']);
+    rows.push(['실제 '+(fuel==='h'?'충전량':'주유량'), fmtQ(r.vol)+unit]);
+    rows.push(['인정 '+(fuel==='h'?'충전량':'주유량'), fmtQ(r.recognized)+unit+' (한도 내 — 보조금 대상)']);
+    rows.push(['한도 초과 '+(fuel==='h'?'충전량':'주유량'), r.excess>0 ? (fmtQ(r.excess)+unit+' — 보조금 0원 · 전액 본인 부담') : ('0'+unit+' (없음)')]);
+
+    if(fuel==='d'){
+      rows.push(['ℓ당 유류세 연동', fmt2(r.tax)+'원 — 주유일 유류세액 − 183.21원']);
+      rows.push(['ℓ당 유가연동 1호', fmt2(r.r1)+'원 = (경유가 '+fmtQ(price)+' − 1,700) × 70%'+(r.r1>=OIL_CAP1?' → 상한 183.21':'')]);
+      rows.push(['ℓ당 유가연동 2호', fmt2(r.r2)+'원 = (경유가 '+fmtQ(price)+' − 1,961.73) × 70%'+(price>=OIL_PRICE_CAP?' → 상한 96.79 (경유가 2,100원 상한)':'')]);
+      if(!oilOn) rows.push(['유가연동보조금', '미포함 — 2027년 미연장 시나리오 (유류세 연동만 반영)']);
+      rows.push(['ℓ당 보조금 합계', fmt2(r.per)+'원/ℓ = 유류세 연동 '+fmt2(r.tax)+' + 유가연동 '+fmt2(r.oilNow)]);
+    } else if(fuel==='l'){
+      rows.push(['ℓ당 유류세 연동', fmt2(r.tax)+'원 — 주유일 유류세액 − 23.39원']);
+      rows.push(['유가연동보조금', '해당 없음 — LPG 화물차는 유류세 연동 보조금만 (경유 전용)']);
+      rows.push(['ℓ당 보조금 합계', fmt2(r.per)+'원/ℓ']);
+    } else {
+      rows.push(['수소 연료보조금', '5,000원/kg 고정 (제8조③)']);
+      rows.push(['kg당 보조금 합계', '5,000원/kg']);
+    }
+
+    rows.push(['월 예상 유가보조금 총액', won(r.subsidy)+' = '+fmtQ(r.recognized)+unit+' × '+fmt2(r.per)+'원 = '+wonRaw(r.rawSub)+' → 10원 미만 절사', true]);
+    rows.push(['주유금액 (판매가 기준)', won(r.purchase)+' = '+fmtQ(r.vol)+unit+' × '+fmtQ(price)+'원']);
+    rows.push(['한도 내 실부담', won(r.inBurden)+' = '+won(r.inPurchase)+' − 보조금 '+won(r.subsidy)]);
+    rows.push(['한도 초과분 부담', won(r.excessBurden)+(r.excess>0?' = '+fmtQ(r.excess)+unit+' × '+fmtQ(price)+'원 (전액)':' (한도 초과 없음)')]);
+    rows.push(['차주 월 실부담 유류비', won(r.burden)+' = 주유금액 '+won(r.purchase)+' − 보조금 '+won(r.subsidy), true]);
+    if(vatOn){
+      rows.push(['부가세 매입세액 참고', won(r.vat)+' = 주유금액 ÷ 11 (일반과세자 매입세액 공제 참고)']);
+      rows.push(['공제 후 실부담 참고', won(r.burdenAfterVat)+' = 실부담 '+won(r.burden)+' − 매입세액 '+won(r.vat)]);
+    }
+    if(fuel==='d'){
+      if(oilOn) rows.push(['유가연동 미연장 시 (2027)', '보조금 '+won(r.subWithout)+' · 실부담 '+won(r.purchase-r.subWithout)+' (+'+won(r.subWith-r.subWithout)+')']);
+      else rows.push(['유가연동 포함 시 (현행)', '보조금 '+won(r.subWith)+' · 실부담 '+won(r.purchase-r.subWith)+' (−'+won(r.subWith-r.subWithout)+')']);
+    }
+    var tb='';
+    for(var i=0;i<rows.length;i++){ tb+='<tr'+(rows[i][2]?' class="final"':'')+'><th scope="row">'+rows[i][0]+'</th><td>'+rows[i][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    /* 계산식 */
+    var c1=[];
+    if(fuel==='d'){
+      if(oilOn){
+        c1.push('<b>계산식</b> 유가연동 1호 = (경유가 '+fmtQ(price)+' − 1,700) × 70% = '+fmt2(r.r1)+'원/ℓ (상한 183.21). 유가연동 2호 = (경유가 '+fmtQ(price)+' − 1,961.73) × 70% = '+fmt2(r.r2)+'원/ℓ (상한 96.79 · 경유가 2,100원 상한). ℓ당 보조금 = 유류세 연동 '+fmt2(r.tax)+' + 유가연동 '+fmt2(r.oilNow)+' = '+fmt2(r.per)+'원/ℓ.');
+      } else {
+        c1.push('<b>계산식</b> 유가연동보조금 미포함(2027년 미연장 시나리오) — 유류세 연동 '+fmt2(r.tax)+'원/ℓ만 반영했습니다(현행대로면 ℓ당 '+fmt2(r.perWith)+'원).');
+      }
+      c1.push('인정 주유량 = min(실제 '+fmtQ(r.vol)+'ℓ, 한도 '+fmtQ(r.limit)+'ℓ) = '+fmtQ(r.recognized)+'ℓ (한도 초과 '+fmtQ(r.excess)+'ℓ).');
+      c1.push('월 보조금 = '+fmtQ(r.recognized)+'ℓ × '+fmt2(r.per)+'원 = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy)+'.');
+      c1.push('차주 실부담 = 한도 내 주유금액 '+won(r.inPurchase)+' − 보조금 '+won(r.subsidy)+' + 한도 초과분 '+won(r.excessBurden)+' = '+won(r.burden)+'.');
+      if(oilOn) c1.push('유가연동보조금이 2027년에 연장되지 않으면 월 보조금은 '+won(r.subWithout)+'으로 '+won(r.subWith-r.subWithout)+' 줄고 실부담은 그만큼 늘어납니다.');
+    } else if(fuel==='l'){
+      c1.push('<b>계산식</b> ℓ당 보조금 = 유류세 연동 '+fmt2(r.tax)+'원/ℓ (LPG는 유가연동보조금 없음). 한도 = 경유 '+fmt(tonRowSlow(ton))+'ℓ × 1.5 = '+fmtQ(r.limit)+'ℓ.');
+      c1.push('인정 주유량 = min(실제 '+fmtQ(r.vol)+'ℓ, 한도 '+fmtQ(r.limit)+'ℓ) = '+fmtQ(r.recognized)+'ℓ (한도 초과 '+fmtQ(r.excess)+'ℓ).');
+      c1.push('월 보조금 = '+fmtQ(r.recognized)+'ℓ × '+fmt2(r.per)+'원 = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy)+'.');
+      c1.push('차주 실부담 = 한도 내 주유금액 '+won(r.inPurchase)+' − 보조금 '+won(r.subsidy)+' + 한도 초과분 '+won(r.excessBurden)+' = '+won(r.burden)+'.');
+    } else {
+      c1.push('<b>계산식</b> kg당 보조금 = 5,000원/kg 고정(제8조③). 한도 = '+tonTxt+' '+fmtQ(r.limit)+'kg(제7조④).');
+      c1.push('인정 충전량 = min(실제 '+fmtQ(r.vol)+'kg, 한도 '+fmtQ(r.limit)+'kg) = '+fmtQ(r.recognized)+'kg (한도 초과 '+fmtQ(r.excess)+'kg).');
+      c1.push('월 보조금 = '+fmtQ(r.recognized)+'kg × 5,000원 = '+wonRaw(r.rawSub)+' → 10원 미만 절사 '+won(r.subsidy)+'.');
+      c1.push('차주 실부담 = 한도 내 충전금액 '+won(r.inPurchase)+' − 보조금 '+won(r.subsidy)+' + 한도 초과분 '+won(r.excessBurden)+' = '+won(r.burden)+'.');
+    }
+    if(vatOn) c1.push('일반과세자 부가세 매입세액 참고 = 주유금액 ÷ 11 = '+won(r.vat)+' → 공제 후 실부담 참고 '+won(r.burdenAfterVat)+'.');
+    if($('cond')) $('cond').innerHTML=c1.join(' ');
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-19 · 국토교통부고시 제2026-525호(2026.10.1 시행)</b> · 지금 입력: '+FUEL_NAME[fuel]+' · '+tonTxt+' · 한도 '+fmtQ(r.limit)+unit+' · 월 주유 '+fmtQ(r.vol)+unit+' · 판매가 '+fmtQ(price)+'원/'+unit+(fuel==='h'?'':' · 유류세 연동 '+fmt2(r.tax)+'원/ℓ')+(fuel==='d'?(' · 유가연동보조금 '+(oilOn?'포함(2026.12.31까지)':'미포함')):'')+' → 월 보조금 '+won(r.subsidy)+' · 차주 실부담 '+won(r.burden)+'.';
+    }
+
+    /* 프리셋 활성 표시 */
+    var pbs=document.querySelectorAll('.preset');
+    for(var pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=PRESETS[pk], onp=false;
+      if(pv){
+        onp=(fuel===pv.fuel && ton===pv.ton && r.vol===pv.vol && price===pv.price && (fuel==='h'?true:tax===pv.tax) && (fuel==='d' ? oilOn===pv.oil : true));
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    var priceLabel=(fuel==='d')?'오피넷 등록지 직전 주 평균 경유가격(원/ℓ)':(fuel==='l'?'LPG 판매가(원/ℓ)':'수소 판매가(원/kg)');
+    window.__cwCalc={
+      ready:true, fuel:fuel, fuelTxt:FUEL_NAME[fuel], ton:ton, tonTxt:tonTxt, unit:unit,
+      limit:r.limit, limitTxt:fmtQ(r.limit), vol:r.vol, volTxt:fmtQ(r.vol),
+      price:r.price, priceTxt:fmtQ(r.price), priceLabel:priceLabel,
+      tax:r.tax, taxTxt:fmt2(r.tax), oilOn:oilOn, vatOn:vatOn,
+      r1:r.r1, r1Txt:fmt2(r.r1), r2:r.r2, r2Txt:fmt2(r.r2), oil:r.oilNow, oilTxt:fmt2(r.oilNow),
+      oilAll:r.oilAll, oilAllTxt:fmt2(r.oilAll), per:r.per, perTxt:fmt2(r.per), perWith:r.perWith, perWithTxt:fmt2(r.perWith),
+      recognized:r.recognized, recognizedTxt:fmtQ(r.recognized), excess:r.excess, excessTxt:fmtQ(r.excess), usePct:r.usePct,
+      rawSub:r.rawSub, rawSubTxt:wonRaw(r.rawSub), subsidy:r.subsidy, subsidyTxt:fmt(r.subsidy),
+      purchase:r.purchase, purchaseTxt:fmt(r.purchase), inPurchase:r.inPurchase, inPurchaseTxt:fmt(r.inPurchase),
+      inBurden:r.inBurden, inBurdenTxt:fmt(r.inBurden), excessBurden:r.excessBurden, excessBurdenTxt:fmt(r.excessBurden),
+      burden:r.burden, burdenTxt:fmt(r.burden),
+      vat:r.vat, vatTxt:fmt(r.vat), burdenAfterVat:r.burdenAfterVat, burdenAfterVatTxt:fmt(r.burdenAfterVat),
+      subWith:r.subWith, subWithTxt:fmt(r.subWith), subWithout:r.subWithout, subWithoutTxt:fmt(r.subWithout),
+      burdenWithOilTxt:fmt(r.purchase-r.subWith), burdenNoOilTxt:fmt(r.purchase-r.subWithout),
+      nextName:r.nextName, nextLimitTxt:fmtQ(r.nextLimit), nextDiffTxt:fmtQ(r.nextDiff), isMax:r.isMax
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var u=c.unit;
+      var l1=c.fuelTxt+' · '+c.tonTxt+' · 월 주유 '+c.volTxt+u+' (한도 '+c.limitTxt+u+') · 기준가 '+c.priceTxt+'원/'+u+(c.fuel==='d'?(' · 유가연동 '+(c.oilOn?'포함':'미포함')):'');
+      var l2;
+      if(c.fuel==='d') l2='월 유가보조금 '+c.subsidyTxt+'원 (ℓ당 '+c.perTxt+'원 = 유류세 연동 '+c.taxTxt+' + 유가연동 '+c.oilTxt+')';
+      else if(c.fuel==='l') l2='월 유가보조금 '+c.subsidyTxt+'원 (ℓ당 '+c.perTxt+'원 = 유류세 연동 '+c.taxTxt+')';
+      else l2='월 수소 연료보조금 '+c.subsidyTxt+'원 (kg당 5,000원 고정)';
+      var l3='차주 월 실부담 '+c.burdenTxt+'원 · 한도 소진 '+c.usePct+'%'+(c.excess>0?' · 한도 초과 '+c.excessTxt+u:'');
+      return [l1,l2,l3];
+    };
+  }
+
+  function tonRowSlow(ton){
+    var i, L=TON_D;
+    for(i=0;i<L.length;i++){ if(L[i][0]===ton) return L[i][2]; }
+    return 683;
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  /* ---- 프리셋 ---- */
+  var PRESETS={
+    p1:{fuel:'d', ton:'1', vol:683, price:1850, tax:213, oil:true},
+    p2:{fuel:'d', ton:'5', vol:1547, price:1850, tax:213, oil:true},
+    p3:{fuel:'d', ton:'12p', vol:2402, price:2100, tax:213, oil:true},
+    p4:{fuel:'d', ton:'12p', vol:4308, price:2100, tax:213, oil:true}
+  };
+
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var u=c.unit;
+      var lines=['['+NAME+' — 2026-12-19 기준 · 국토교통부고시 제2026-525호]'];
+      lines.push('내 조건: '+c.fuelTxt+' · '+c.tonTxt+' · 월 주유 '+c.volTxt+u+' · '+c.priceLabel+' '+c.priceTxt+'원/'+u+(c.fuel==='h'?'':' · 유류세 연동 보조금 단가 '+c.taxTxt+'원/ℓ')+(c.fuel==='d'?(' · 유가연동보조금 '+(c.oilOn?'포함(2026.12.31 지급기간)':'미포함 — 2027 미연장 시나리오')):''));
+      lines.push('월 지급한도량 '+c.limitTxt+u+' · 인정 주유량 '+c.recognizedTxt+u+' · 한도 초과 '+c.excessTxt+u);
+      if(c.fuel==='d') lines.push('ℓ당 보조금 '+c.perTxt+'원 = 유류세 연동 '+c.taxTxt+' + 유가연동 1호 '+c.r1Txt+' + 2호 '+c.r2Txt+(c.oilOn?'':' (미포함 → 유가연동 제외)'));
+      else if(c.fuel==='l') lines.push('ℓ당 보조금 '+c.perTxt+'원 = 유류세 연동 '+c.taxTxt+' (LPG는 유가연동보조금 없음)');
+      else lines.push('kg당 보조금 5,000원 고정 (수소 연료보조금)');
+      lines.push('월 예상 유가보조금 '+c.subsidyTxt+'원 (10원 미만 절사) · 차주 월 실부담 유류비 '+c.burdenTxt+'원');
+      lines.push('주유금액 '+c.purchaseTxt+'원 → 한도 내 실부담 '+c.inBurdenTxt+'원 + 한도 초과분 '+c.excessBurdenTxt+'원');
+      if(c.vatOn) lines.push('참고: 부가세 매입세액 '+c.vatTxt+'원(판매가÷11) → 공제 후 실부담 참고 '+c.burdenAfterVatTxt+'원');
+      if(c.fuel==='d') lines.push(c.oilOn ? ('유가연동보조금 미연장(2027) 시: 보조금 '+c.subWithoutTxt+'원 (−'+(c.subWith-c.subWithout)+'원) · 실부담 '+c.burdenNoOilTxt+'원') : ('유가연동보조금 포함(현행) 시: 보조금 '+c.subWithTxt+'원 · 실부담 '+c.burdenWithOilTxt+'원'));
+      lines.push('※ 유가연동보조금 지급기간은 현행 고시 기준 2026.12.31까지(2027년 연장 여부 미공고) · 경유가격은 오피넷 등록지 직전 주 평균');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  function pick(name,val){ var e=document.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(e){ e.checked=true; tick(e); } }
+  var noConvert=false;
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var p=PRESETS[btn.getAttribute('data-preset')]; if(!p) return;
+        noConvert=true;
+        pick('fuel', p.fuel); pick('ton', p.ton);
+        $('vol').value=p.vol; $('price').value=p.price; $('tax').value=p.tax;
+        var oe=$('oil'); if(oe) oe.checked=!!p.oil;
+        var ve=$('vat'); if(ve) ve.checked=false;
+        noConvert=false;
+        render();
+      });
+    })(pBtns[pi]);
+  }
+
+  var chips=document.querySelectorAll('.wrap .chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var act=ch.getAttribute('data-act');
+        if(act==='fill-limit'){
+          var f=chk('fuel')||'d';
+          var te=document.querySelector('input[name="ton"]:checked');
+          var t=te?te.value:'1';
+          $('vol').value=limitOf(f,t);
+          render(); return;
+        }
+        var tv=ch.getAttribute('data-tax');
+        if(tv!==null && tv!==''){ $('tax').value=tv; render(); return; }
+        var t2=ch.getAttribute('data-set'), v=ch.getAttribute('data-val');
+        if(t2 && $(t2)){ $(t2).value=v; render(); }
+      });
+    })(chips[ci]);
+  }
+
+  /* 연료를 바꾸면 그 연료의 기본 판매가·유류세 연동 단가로 채운다 */
+  var fuelIns=document.querySelectorAll('input[name="fuel"]');
+  for(var fi=0;fi<fuelIns.length;fi++){
+    fuelIns[fi].addEventListener('change',function(){
+      if(noConvert) return;
+      var f=chk('fuel')||'d';
+      var fc=FC[f]||FC.d;
+      $('price').value=fc.defPrice;
+      $('tax').value=(f==='h')?0:fc.defTax;
+      render();
+    });
+  }
+
+  var ins=document.querySelectorAll('.wrap input');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    var U=c.unit;
+    R.push(['내 조건', '연료', c.fuelTxt]);
+    R.push(['내 조건', '최대적재량(톤급)', c.tonTxt]);
+    R.push(['내 조건', '월 실제 주유량(' + U + ')', c.volTxt]);
+    R.push(['내 조건', c.priceLabel, c.priceTxt + '원/' + U]);
+    if (c.fuel !== 'h') R.push(['내 조건', '유류세 연동 보조금 단가(원/ℓ)', c.taxTxt]);
+    if (c.fuel === 'd') R.push(['내 조건', '유가연동보조금 포함', c.oilOn ? '포함 (현행 고시 지급기간 2026.12.31)' : '미포함 (2027년 미연장 시나리오)']);
+    R.push(['결과', '월 지급한도량(' + U + ')', c.limitTxt]);
+    R.push(['결과', '인정 주유량(' + U + ')', c.recognizedTxt]);
+    R.push(['결과', '한도 초과 주유량(' + U + ')', c.excessTxt]);
+    if (c.fuel === 'd') {
+      R.push(['보조금 단가', '유류세 연동(원/ℓ)', c.taxTxt]);
+      R.push(['보조금 단가', '유가연동보조금 1호(원/ℓ)', c.r1Txt]);
+      R.push(['보조금 단가', '유가연동보조금 2호(원/ℓ)', c.r2Txt]);
+      R.push(['보조금 단가', 'ℓ당 보조금 합계(원/ℓ)', c.perTxt]);
+    } else if (c.fuel === 'l') {
+      R.push(['보조금 단가', '유류세 연동(원/ℓ)', c.taxTxt]);
+      R.push(['보조금 단가', '유가연동보조금', '해당 없음(LPG)']);
+      R.push(['보조금 단가', 'ℓ당 보조금 합계(원/ℓ)', c.perTxt]);
+    } else {
+      R.push(['보조금 단가', '수소 연료보조금(원/kg)', '5000']);
+    }
+    R.push(['결과', '월 예상 유가보조금 총액(원)', c.subsidyTxt]);
+    R.push(['결과', '주유금액(원)', c.purchaseTxt]);
+    R.push(['결과', '한도 내 실부담(원)', c.inBurdenTxt]);
+    R.push(['결과', '한도 초과분 전액 부담(원)', c.excessBurdenTxt]);
+    R.push(['결과', '차주 월 실부담 유류비(원)', c.burdenTxt]);
+    R.push(['참고', '부가세 매입세액 참고(판매가÷11, 원)', c.vatTxt]);
+    R.push(['참고', '부가세 공제 후 실부담 참고(원)', c.burdenAfterVatTxt]);
+    R.push(['참고', '유가연동 포함 시 월 보조금(원)', c.subWithTxt]);
+    R.push(['참고', '유가연동 미연장 시 월 보조금(원)', c.subWithoutTxt]);
+    R.push(['참고', '유가연동 미연장 시 차주 실부담(원)', c.burdenNoOilTxt]);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/';
+  var NAME=m.NAME||'화물차 유가보조금·월 한도량 계산기';
+  var POSTTEXT='모빌리티 카 랩 — 자동차·모빌리티 생활 계산기와 해설';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
