@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Interview Scorecard &amp; Bias Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #e0e7ff; color: #3730a3; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .out { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Structured Interview Scorecard Generator</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="role">Role Focus</label>
+      <select id="role">
+        <option value="eng">Engineering / Technical</option>
+        <option value="pm">Product / Operations</option>
+        <option value="sales">Sales / Customer Success</option>
+      </select>
+    </div>
+    <div>
+      <label for="stage">Interview Stage</label>
+      <select id="stage">
+        <option value="screen">1st Screen (30 min)</option>
+        <option value="panel" selected>Core Competency Panel (45 min)</option>
+      </select>
+    </div>
+  </div>
+  <div id="out" class="out"></div>
+</div>
+<script>
+(function(){
+  const DATA={
+    eng:'1. Problem Decomposition (1-4): Did candidate clarify constraints before coding?\n2. Trade-off Reasoning (1-4): Explained latency, cost, and failure modes?\n3. Code/System Clarity (1-4): Edge cases & testing handled?\nBias Check: Score only observed evidence—never "culture fit" vibes.',
+    pm:'1. Prioritization Rigor (1-4): Defined clear impact vs. effort metrics?\n2. Stakeholder Alignment (1-4): Concrete example of resolving conflict?\n3. Execution Ownership (1-4): Owned a miss and measurable fix?\nBias Check: Use identical core questions across all candidates.',
+    sales:'1. Discovery Depth (1-4): Diagnosed buyer pain before pitching?\n2. Objection Handling (1-4): Responded with evidence, not pressure?\n3. Pipeline Hygiene (1-4): Clear next steps & qualification criteria?\nBias Check: Anchor 1-4 ratings to behavioral examples.'
+  };
+  function render(){
+    const r=document.getElementById('role').value, s=document.getElementById('stage').value;
+    document.getElementById('out').textContent='['+(s==='screen'?'30-Min Screen':'45-Min Core Panel')+' Rubric]\n'+DATA[r];
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
