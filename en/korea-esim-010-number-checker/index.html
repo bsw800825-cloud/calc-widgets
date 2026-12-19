@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea eSIM vs. Airport SIM (010 Number) Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #dbeafe; color: #1d4ed8; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .box { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
+  .warn { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+  .ok { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Korea eSIM vs. 010 Number SIM Selector</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="days">Trip Length</label>
+      <select id="days">
+        <option value="short">1–5 Days (Short Trip)</option>
+        <option value="med" selected>6–15 Days</option>
+        <option value="long">16–30+ Days</option>
+      </select>
+    </div>
+    <div>
+      <label for="need010">Need Korean Restaurant Waitlists / Calls?</label>
+      <select id="need010">
+        <option value="no">Data Only (Maps, KakaoTalk, Uber)</option>
+        <option value="yes" selected>Yes (010 Number for SMS / Waitlists)</option>
+      </select>
+    </div>
+  </div>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  function render(){
+    const d=document.getElementById('days').value, n=document.getElementById('need010').value;
+    const el=document.getElementById('out');
+    if(n==='yes'){
+      el.className='box warn';
+      el.innerHTML='<strong>Choose Airport / Official Carrier eSIM with 010 Voice+SMS (SKT / KT / LG U+):</strong> Data-only travel eSIMs (Airalo/Ubigi) have no 010 number and get blocked at Korean restaurant kiosks. Bring your physical passport at ICN arrival counter to activate voice/SMS.';
+    } else {
+      el.className='box ok';
+      el.innerHTML='<strong>Data-Only eSIM Works Fine ('+(d==='short'?'~₩10,000–₩18,000':d==='med'?'~₩25,000–₩40,000':'~₩45,000–₩65,000')+'):</strong> Verify your phone is carrier-unlocked before departure. Use CatchTable Global or Uber with your home email/card.';
+    }
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
