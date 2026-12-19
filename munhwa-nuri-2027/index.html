@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 문화누리카드 자동재충전 판정·가구 지원금 계산기 | 3만→5만 원 개편·최대 21만 원</title>
+<meta name="description" content="2026년 문화누리카드 지원금 사용액과 2027년 수급자격·카드 유효기간·우편 수령등록 여부를 넣으면 2027년 자동재충전 대상인지, 3만→5만 원으로 바뀐 기준에 얼마가 부족한지(예: 15,000원)와 2026-12-31 23:59까지 써야 할 금액을 판정합니다. 가구 인원과 생애주기(13~18세·60~64세)·89개 인구감소지역 거주 여부를 넣으면 2027년 예산안(검토보고) 기준 가구별 예상 지원금(1인 15만·16만·20만·21만 원)을 계산합니다. 2027년 지원금은 발급 공고 전 예상치(미확정)입니다.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 문화누리카드 자동재충전 판정·가구 지원금 계산기 | 3만→5만 원 개편">
+<meta property="og:description" content="3만 5천 원만 쓴 경우(함정) → 2027년 자동재충전 탈락 위험, 15,000원 부족. 5만 원 이상 쓰고 수급자격 유지 시 자동재충전. 2027 예산안 기준 1인 15만 원(+생애주기 1만·인구감소지역 5만, 최대 21만 원·예상치).">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 문화누리카드 자동재충전 판정·지원금 계산기">
+<meta name="twitter:description" content="3만→5만 원 개편으로 3만 5천 원 사용자는 15,000원 부족. 자동재충전 판정과 2027 예산안 기준 가구별 예상 지원금(15·16·20·21만 원)을 계산합니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 문화누리카드 자동재충전 판정·가구 지원금 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/",
+      "applicationCategory": "LifestyleApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "2026년 문화누리카드 지원금 사용액으로 2027년 자동재충전 대상 여부를 판정합니다. 2027년부터 자동재충전 사용 실적 기준이 발급 후 3만 원 이상에서 5만 원 이상으로 바뀌며, 사용기간 마감은 2026-12-31 23:59입니다. 2027년 수급자격 유지, 카드 유효기간(2027년 1월 이후), 우편 수령등록, 제외 사유를 함께 판정해 부족 금액과 2026-12-31까지 써야 할 금액을 안내합니다. 가구 인원(일반·생애주기)·89개 인구감소지역 거주 여부로 2027년 예산안·검토보고 기준 가구별 예상 지원금(1인 15만·16만·20만·21만 원)을 계산합니다. 2027년 지원금은 발급 공고 전 예상치(미확정)입니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "라이프 팁스 랩 — 복지급여·생활비 제도 해설과 계산기",
+        "url": "https://lifetipslab.tistory.com/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "라이프 팁스 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 문화누리카드 자동재충전 기준은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년에 발급받은 문화누리카드로 2026년 지원금 중 5만 원 이상을 쓰고(기존 3만 원 이상에서 변경), 2027년에도 수급자격을 유지하면 별도 신청 없이 소지한 카드에 2027년 지원금이 충전됩니다. 사용기간 마감인 2026년 12월 31일(목) 23시 59분까지 결제가 완료되어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3만 5천 원을 썼는데 2027년 자동재충전이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예전 기준인 3만 원은 넘었지만 2027년 기준 5만 원에는 15,000원이 모자라 사용 실적 요건을 채우지 못합니다. 2026년 12월 31일 23시 59분까지 15,000원 이상 더 쓰면 요건을 맞출 수 있습니다. 다만 자동재충전에서 빠지는 것이지 지원 자격이 없어지는 것은 아니어서, 자격이 유지되면 2027년 발급 일정에 신규 발급(재충전)을 신청할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5만 원 기준은 카드에 남은 잔액 5만 원인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 2026년 지원금으로 실제 결제한 누적 사용액이 5만 원 이상이어야 합니다. 카드에 5만 원이 남아 있거나 본인충전금을 쓴 것만으로는 해당하지 않습니다. 남은 국가지원금은 2026년 12월 31일 23시 59분이 지나면 국고로 반납되고 다음 해로 이월되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5만 원 이상 썼는데도 자동재충전에서 제외되는 경우는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 수급자격 미유지, 카드 유효기간이 2027년 1월까지인 경우, 우편 수령 후 수령등록 미완료, 분실신고(사고등록)·사용정지 등 오류 카드, 2026년 기준 복지시설 발급자, 개명·주민등록번호 변경 미반영(농협·주민센터 양쪽 반영 필요), 주민등록 말소나 자격검증 시점 수급자격 일시 정지 등이 대표적입니다. 이 목록은 2026년 자동재충전 안내(자격검증 2026년 1월 6~8일 기준)를 옮긴 것으로, 2027년 세부 기준은 발급 공고에서 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 문화누리카드 지원금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 말~2월 초 발급 공고 전이라 확정되지 않았습니다. 2026년 11월 국회 예산안·기금운용계획안 검토보고(문화체육관광위원회)의 문화체육관광부 계획안 기준으로는 1인당 기본 15만 원을 유지하고, 청소년(13~18세)·시니어(60~64세)에게 연 1만 원, 89개 인구감소지역 거주자에게 연 5만 원을 추가해 최대 21만 원입니다. 이 금액은 예산안 기준 예상치(미확정)이며 최종 금액과 조건은 발급 공고에서 정해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동재충전이 안 되면 2027년 카드를 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 자동재충전은 편의 제도이고, 수급자격이 있으면 2027년 발급 일정에 주민센터·누리집·모바일앱·전화 ARS로 신규 발급 또는 재충전을 신청할 수 있습니다. 카드 유효기간이 만료된 경우에는 재발급을 신청하면 충전까지 받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가족 카드 잔액을 합쳐 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주민등록표상 같은 세대원 카드는 한 장에 국가지원금 잔액을 합산할 수 있고 최대 15장까지 가능합니다. 사회복지시설 거주자와 외국인 세대원은 합산할 수 없습니다. 합산은 신청한 해에만 유효해 다음 해 다시 신청해야 하고, 한 번 합산한 카드는 그해 사용기간이 끝날 때까지 나눌 수 없습니다. 미성년자 카드를 대표카드로 정하면 숙박 가맹점 결제가 제한될 수 있으니 주의하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동재충전 여부는 언제 확인할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 자동재충전 추진 시기와 확인 방법은 아직 공고 전입니다. 2026년에는 1월 중 자동재충전을 진행하고 1월 말 완료 문자를 보냈으며, 2월 2일부터 주민센터·누리집·고객센터(ARS)·모바일 앱에서 확인할 수 있었습니다. 2027년에도 비슷한 일정이면 1월 말~2월 초 발급 공고와 함께 안내됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>2027 문화누리카드 자동재충전·지원금 계산기</h1>
+    <div class="badge">자동재충전 기준 3만 → 5만 원 개편 · 사용 마감 2026.12.31(목) 23:59 · 2027 지원금은 예산안 기준(공고 전)</div>
+    <p class="sub">2026년 지원금을 <b>5만 원 이상</b> 쓰고 2027년에도 수급자격을 유지하면 별도 신청 없이 기존 카드에 2027년 지원금이 충전됩니다. <b>3만 5천 원만 쓴 경우</b>처럼 예전 기준(3만 원)은 넘었는데 새 기준(5만 원)에 못 미치는 경우가 함정입니다. 2026년 사용액으로 자동재충전 여부를 판정하고, 2027년 예산안 기준 가구별 예상 지원금을 계산합니다.</p>
+  </div>
+
+  <div class="tabs2" role="tablist" aria-label="계산기 탭">
+    <label><input type="radio" name="tab" value="1" checked><span>① 자동재충전 판정</span></label>
+    <label><input type="radio" name="tab" value="2"><span>② 가구 지원금 계산</span></label>
+  </div>
+
+  <div class="tabpanel" id="panel1" role="tabpanel" aria-label="2027 자동재충전 판정">
+    <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+    <div class="presets p2x2" id="presets">
+      <button type="button" class="preset" data-preset="p1"><span>3만 5천 원만 쓴 경우 (함정!)</span></button>
+      <button type="button" class="preset" data-preset="p2"><span>5만 원 이상 사용 완료 (5만 2천 원)</span></button>
+      <button type="button" class="preset" data-preset="p3"><span>전액 미사용 (신규 신청 대상)</span></button>
+      <button type="button" class="preset" data-preset="p4"><span>우편 미등록·만료 카드</span></button>
+    </div>
+
+    <div class="grid2">
+      <div class="fld wide">
+        <label class="f" for="usage">2026년 문화누리카드 지원금 사용액 (원) <span class="hint">2026년 지원금으로 실제 결제한 금액 — 카드 잔액 아님</span></label>
+        <input type="number" id="usage" min="0" max="160000" step="1000" value="35000" inputmode="numeric">
+        <div class="chips">
+          <button type="button" class="chip" data-set="usage" data-val="0">0원</button>
+          <button type="button" class="chip" data-set="usage" data-val="10000">1만</button>
+          <button type="button" class="chip" data-set="usage" data-val="30000">3만</button>
+          <button type="button" class="chip" data-set="usage" data-val="35000">3만 5천</button>
+          <button type="button" class="chip" data-set="usage" data-val="50000">5만</button>
+          <button type="button" class="chip" data-set="usage" data-val="52000">5만 2천</button>
+          <button type="button" class="chip" data-set="usage" data-val="150000">15만</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="optrow">
+      <div class="lbl">2027년에도 수급자격(기초생활수급자·차상위계층)을 유지하나요? <span class="hint">자격검증 시점 기준</span></div>
+      <div class="seg2">
+        <label><input type="radio" name="qual" value="yes" checked><span>유지한다</span></label>
+        <label><input type="radio" name="qual" value="no"><span>유지하지 못한다</span></label>
+      </div>
+    </div>
+
+    <div class="optrow">
+      <div class="lbl">카드 유효기간이 2027년 1월 이후까지인가요? <span class="hint">카드 앞면 유효기간</span></div>
+      <div class="seg2">
+        <label><input type="radio" name="valid" value="yes" checked><span>2027년 1월 이후</span></label>
+        <label><input type="radio" name="valid" value="no"><span>2027년 1월까지 만료</span></label>
+      </div>
+    </div>
+
+    <div class="optrow">
+      <div class="lbl">우편 수령등록을 완료했나요? <span class="hint">주민센터에서 직접 받은 카드도 '완료'로 선택</span></div>
+      <div class="seg2">
+        <label><input type="radio" name="mail" value="yes" checked><span>완료</span></label>
+        <label><input type="radio" name="mail" value="no"><span>미완료</span></label>
+      </div>
+    </div>
+
+    <div class="exbox">
+      <div class="lbl">해당되면 체크하세요 <span class="hint">2026년 자동재충전 안내의 제외 사유 · 하나라도 해당되면 제외</span></div>
+      <label class="exi"><input type="checkbox" id="ex1"><span>분실신고(사고등록)·사용정지 등 오류 카드</span></label>
+      <label class="exi"><input type="checkbox" id="ex2"><span>2026년 기준 복지시설 발급자(시설 거주자)</span></label>
+      <label class="exi"><input type="checkbox" id="ex3"><span>개명·주민등록번호 변경을 농협·주민센터에 반영하지 않음</span></label>
+      <label class="exi"><input type="checkbox" id="ex4"><span>주민등록 말소 또는 자격검증 시점 수급자격 일시 정지</span></label>
+    </div>
+
+    <div class="warn" id="warnBox" hidden></div>
+
+    <div class="result">
+      <div class="hl" id="hl">
+        <div class="k" id="hlK">2027년 자동재충전 판정</div>
+        <div class="v" id="hlV">-</div>
+        <div class="b" id="hlB"></div>
+      </div>
+
+      <div class="cards3">
+        <div class="rc">
+          <div class="rk">2026년 지원금 사용액</div>
+          <div class="rv" id="cardAv">-</div>
+          <div class="rs" id="cardAs"></div>
+        </div>
+        <div class="rc">
+          <div class="rk">더 써야 할 금액</div>
+          <div class="rv" id="cardBv">-</div>
+          <div class="rs" id="cardBs"></div>
+        </div>
+        <div class="rc win">
+          <div class="rk">사용기간 마감</div>
+          <div class="rv" id="cardCv">-</div>
+          <div class="rs" id="cardCs"></div>
+        </div>
+      </div>
+
+      <div class="tblwrap">
+        <table class="cmpt two2" aria-label="2027 문화누리카드 자동재충전 판정 내역">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">내용 · 금액</th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div class="cond" id="cond"></div>
+    </div>
+
+    <div class="refbox" id="refNote"></div>
+
+    <details class="anote">
+      <summary>2026년 자동재충전 제외 대상 전체 목록 (2026년 공고 기준 · 2027년 세부 기준은 발급 공고 확인)</summary>
+      <div class="ab">
+        <div><b>① 자격</b> — 자격검증일 기준 수급자격이 없는 사람(2026년은 1월 6~8일 검증), 주민등록 말소, 자격검증 시점에 수급자격이 일시 정지된 사람</div>
+        <div style="margin-top:5px"><b>② 카드 유효기간</b> — 그해 1월까지가 유효기간인 카드 소지자(2026년 기준 2026년 1월까지 → 2027년은 2027년 1월까지). 만료자는 재발급 신청 후 충전 가능</div>
+        <div style="margin-top:5px"><b>③ 카드 상태</b> — 사망자·사망의심자, 사고등록카드(분실신고 등), 사용정지카드(본인 요청) 등 오류 카드 보유자</div>
+        <div style="margin-top:5px"><b>④ 수령등록</b> — 우편수령 후 수령등록을 하지 않은 카드 보유자</div>
+        <div style="margin-top:5px"><b>⑤ 시설 발급</b> — 전년도 기준 복지시설 발급자(시설 거주자)</div>
+        <div style="margin-top:5px"><b>⑥ 사용 실적</b> — 전년도 카드 발급 후 지원금을 3만 원 이상 사용하지 않은 자(2027년 기준 5만 원 미만, 전액 미사용 포함)</div>
+        <div style="margin-top:5px"><b>⑦ 개인정보 변경</b> — 카드 발급 이후 자격검증기간 사이에 개명·주민등록번호를 변경한 사람. 자격검증기간 전까지 농협과 문화누리카드 담당자를 통해 변경 신청을 완료하면 자동재충전 가능</div>
+        <div style="margin-top:5px"><b>⑧ 기타</b> — 주민등록 말소, 자격검증 시점에 일시적으로 자격이 중지된 자 등</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="tabpanel" id="panel2" role="tabpanel" aria-label="2027 가구별 예상 지원금 계산" hidden>
+    <div class="presetlab">가구 조건 입력 <span>2027년 예산안(검토보고) 기준 · 발급 공고 전 예상치</span></div>
+    <div class="warn2">2027년 1인 기본 <b>15만 원</b>·생애주기 추가 <b>1만 원</b>·인구감소지역 추가 <b>5만 원</b>은 국회 예산안·기금운용계획안 검토보고(2026.11) 기준 <b>예상치</b>입니다. 2027년 1월 말~2월 초 발급 공고 전이므로 확정 금액이 아닙니다.</div>
+
+    <div class="grid2">
+      <div class="fld">
+        <label class="f" for="genN">일반 대상 인원 <span class="hint">만 6~12세·19~59세·65세 이상</span></label>
+        <input type="number" id="genN" min="0" max="15" step="1" value="1" inputmode="numeric">
+        <div class="chips">
+          <button type="button" class="chip" data-set="genN" data-val="0">0</button>
+          <button type="button" class="chip" data-set="genN" data-val="1">1</button>
+          <button type="button" class="chip" data-set="genN" data-val="2">2</button>
+          <button type="button" class="chip" data-set="genN" data-val="3">3</button>
+          <button type="button" class="chip" data-set="genN" data-val="4">4</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label class="f" for="lifeN">생애주기 추가 대상 인원 <span class="hint">청소년 13~18세·준고령 60~64세 · +1만 원/인</span></label>
+        <input type="number" id="lifeN" min="0" max="15" step="1" value="0" inputmode="numeric">
+        <div class="chips">
+          <button type="button" class="chip" data-set="lifeN" data-val="0">0</button>
+          <button type="button" class="chip" data-set="lifeN" data-val="1">1</button>
+          <button type="button" class="chip" data-set="lifeN" data-val="2">2</button>
+          <button type="button" class="chip" data-set="lifeN" data-val="3">3</button>
+        </div>
+      </div>
+    </div>
+    <div class="tiernote">6세 이상만 대상입니다 — 2026년 기준 6세 이상은 <b>2020.12.31. 이전 출생자</b>였고, 2027년 출생연도 기준은 발급 공고에서 확인하세요. <b>2021년 12월 31일 이후 출생(2022년생 이후)은 입력에서 빼세요.</b> 2026년 생애주기 추가 대상은 청소년기 13~18세(2008~2013년생), 준고령기 60~64세(1962~1966년생)였습니다.</div>
+
+    <div class="optrow">
+      <div class="lbl">89개 인구감소지역에 거주하나요? <span class="hint">2027년 예산안: 89개 지역 주민 39만 명에 연 5만 원 추가</span></div>
+      <div class="seg2">
+        <label><input type="radio" name="depop" value="no" checked><span>해당 없음</span></label>
+        <label><input type="radio" name="depop" value="yes"><span>거주 (해당 지역)</span></label>
+      </div>
+    </div>
+
+    <div class="warn" id="warn2Box" hidden></div>
+
+    <div class="result">
+      <div class="hl">
+        <div class="k" id="hl2K">2027년 가구 예상 지원금 (예산안 기준 · 공고 전 예상치)</div>
+        <div class="v" id="hl2V">-</div>
+        <div class="b" id="hl2B"></div>
+      </div>
+
+      <div class="cards3">
+        <div class="rc">
+          <div class="rk">가구 내 대상 인원</div>
+          <div class="rv" id="card2Av">-</div>
+          <div class="rs" id="card2As"></div>
+        </div>
+        <div class="rc">
+          <div class="rk">1인당 예상 금액</div>
+          <div class="rv" id="card2Bv">-</div>
+          <div class="rs" id="card2Bs"></div>
+        </div>
+        <div class="rc win">
+          <div class="rk">가구 총 합계 (예상치)</div>
+          <div class="rv" id="card2Cv">-</div>
+          <div class="rs" id="card2Cs"></div>
+        </div>
+      </div>
+
+      <div class="tblwrap">
+        <table class="cmpt two2" aria-label="2027년 1인당 예상 지원금 내역 (15만·16만·20만·21만 원)">
+          <thead>
+            <tr><th scope="col">유형</th><th scope="col">1인당 예상 금액 (예산안 기준)</th></tr>
+          </thead>
+          <tbody id="perBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tblwrap">
+        <table class="cmpt two2" aria-label="2027년 가구별 예상 지원금 합계">
+          <thead>
+            <tr><th scope="col">가구 합계</th><th scope="col">계산 내역</th></tr>
+          </thead>
+          <tbody id="cmp2Body"></tbody>
+        </table>
+      </div>
+
+      <div class="cond" id="cond2"></div>
+    </div>
+
+    <div class="refbox" id="refNote2"></div>
+
+    <details class="anote">
+      <summary>2027년 예산안 근거 — 왜 '예상치(미확정)'인가</summary>
+      <div class="ab">
+        <div><b>국회 예산안·기금운용계획안 검토보고(문화체육관광위원회, 2026.11)</b> — 2027년 통합문화이용권 계획안 3,221억 3,100만 원. 기본 지원금 1인당 연 15만 원 유지, 지원 인원 286만 3,541명, 생애주기별 추가 지원 연 1만 원 × 청소년(13~18세)·시니어(60~64세) 421,123명, 인구감소지역 추가 지원 연 5만 원 × 389,186명(89개 지역), 국비 분담률 70%.</div>
+        <div style="margin-top:5px"><b>문화체육관광부 2027년 예산안 보도자료(2026-09-04)</b> — 기초생활수급자·차상위계층 지원 대상을 270만 명 → 286만 명으로 늘리고, 89개 인구감소지역 주민 39만 명에게 5만 원을 추가 지원. 통합문화이용권 2,915억 원 → 3,221억 원.</div>
+        <div style="margin-top:5px"><b>2026-12-03 문체부 2027년 예산 확정 보도자료</b> — 9조 6,307억 원(예산안 9조 6,345억 원에서 조정)으로 확정. 통합문화이용권 1인당 금액은 따로 적혀 있지 않음.</div>
+        <div style="margin-top:5px"><b>확정 시점</b> — 2027년 발급 공고는 1월 말~2월 초로 예상됩니다(2026년은 2월 2일 발급 시작·금액 발표). 그때까지 15·16·20·21만 원은 예상치(미확정)입니다.</div>
+      </div>
+    </details>
+
+    <details class="anote">
+      <summary>세대별 카드 잔액 합산 — 최대 15장 (같은 세대 · 당해 연도만)</summary>
+      <div class="ab">
+        <div><b>대상</b> — 주민등록표상 같은 세대원 카드는 한 장에 국가지원금 잔액을 합산해 쓸 수 있습니다. <b>최대 15장</b>까지 가능하고, 사회복지시설 거주자와 외국인 세대원은 합산할 수 없습니다.</div>
+        <div style="margin-top:5px"><b>신청</b> — 주민센터 방문(합산 신청서) 또는 문화누리카드 누리집(카드발급/잔액확인 → 세대별 카드 잔액 합산 신청). 합산 처리 1일, 1일 1회 신청.</div>
+        <div style="margin-top:5px"><b>유효기간</b> — 합산은 신청한 해에만 유효해 다음 해에는 다시 신청해야 합니다(자동재충전 대상자도 동일). 한 번 합산한 카드는 그해 사용기간이 끝날 때까지 다시 나눌 수 없습니다. 본인충전금은 합산할 수 없습니다.</div>
+        <div style="margin-top:5px"><b>주의</b> — 미성년자 카드를 세대별 합산 대표카드로 선택하면 숙박 가맹점(호텔·숙소·예약플랫폼) 결제가 제한될 수 있습니다.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 2027년 자동재충전 기준(발급 후 5만 원 이상 사용 · 2027년 수급자격 유지)과 사용기간 마감 2026-12-31 23:59는 문화누리카드 누리집·지자체 공지(2026년 12월)에 근거합니다. 제외 사유 목록은 2026년 자동재충전 안내(자격검증 2026-01-06~08 기준)를 참고한 것이며, 2027년 자격검증일·세부 기준은 발급 공고에서 확인하세요. 2027년 지원금(1인 기본 15만 원·생애주기 1만 원·인구감소지역 5만 원)은 국회 예산안·기금운용계획안 검토보고(2026.11) 기준 <b>예상치(미확정)</b>이며 2027년 1월 말~2월 초 발급 공고에서 확정됩니다. 입력값은 브라우저 안에서만 계산되며 전송·저장되지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://lifetipslab.tistory.com/" data-post="https://lifetipslab.tistory.com/" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📚 라이프 팁스 랩 — 복지급여·생활비 해설과 계산기 모음</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/2027-median-income-increase-welfare-benefit-standards" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📊 2027년 기준 중위소득 6.70% 인상 — 생계·주거·의료·교육급여 기준과 달라지는 지원액</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/2026-energy-voucher-eligibility-amount-application-use" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">🔋 에너지바우처 12월 31일 신청 마감 — 4인 이상 70만 1,300원 받는 조건</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lifetipslab.tistory.com/" target="_blank" rel="noopener">
+    <b>라이프 팁스 랩에서 문화누리카드·복지급여 해설 보기 →</b>
+    <span>2027년 자동재충전 기준 변경(3만→5만 원, 12월 31일 23:59 마감)과 2027년 예산안 기준 지원금(기본 15만 원·생애주기 1만 원·인구감소지역 5만 원) 해설은 라이프 팁스 랩에서 확인하세요.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2027년 문화누리카드 자동재충전 기준은 무엇인가요?</dt>
+      <dd>2026년에 발급받은 문화누리카드로 2026년 지원금 중 5만 원 이상을 쓰고(기존 3만 원 이상에서 변경), 2027년에도 수급자격을 유지하면 별도 신청 없이 소지한 카드에 2027년 지원금이 충전됩니다. 사용기간 마감인 2026년 12월 31일(목) 23시 59분까지 결제가 완료되어야 합니다.</dd>
+      <dt>3만 5천 원을 썼는데 2027년 자동재충전이 되나요?</dt>
+      <dd>예전 기준인 3만 원은 넘었지만 2027년 기준 5만 원에는 15,000원이 모자라 사용 실적 요건을 채우지 못합니다. 2026년 12월 31일 23시 59분까지 15,000원 이상 더 쓰면 요건을 맞출 수 있습니다. 다만 자동재충전에서 빠지는 것이지 지원 자격이 없어지는 것은 아니어서, 자격이 유지되면 2027년 발급 일정에 신규 발급(재충전)을 신청할 수 있습니다.</dd>
+      <dt>5만 원 기준은 카드에 남은 잔액 5만 원인가요?</dt>
+      <dd>아닙니다. 2026년 지원금으로 실제 결제한 누적 사용액이 5만 원 이상이어야 합니다. 카드에 5만 원이 남아 있거나 본인충전금을 쓴 것만으로는 해당하지 않습니다. 남은 국가지원금은 2026년 12월 31일 23시 59분이 지나면 국고로 반납되고 다음 해로 이월되지 않습니다.</dd>
+      <dt>5만 원 이상 썼는데도 자동재충전에서 제외되는 경우는?</dt>
+      <dd>2027년 수급자격 미유지, 카드 유효기간이 2027년 1월까지인 경우, 우편 수령 후 수령등록 미완료, 분실신고(사고등록)·사용정지 등 오류 카드, 2026년 기준 복지시설 발급자, 개명·주민등록번호 변경 미반영(농협·주민센터 양쪽 반영 필요), 주민등록 말소나 자격검증 시점 수급자격 일시 정지 등이 대표적입니다. 이 목록은 2026년 자동재충전 안내(자격검증 2026년 1월 6~8일 기준)를 옮긴 것으로, 2027년 세부 기준은 발급 공고에서 확인해야 합니다.</dd>
+      <dt>2027년 문화누리카드 지원금은 얼마인가요?</dt>
+      <dd>2027년 1월 말~2월 초 발급 공고 전이라 확정되지 않았습니다. 2026년 11월 국회 예산안·기금운용계획안 검토보고(문화체육관광위원회)의 문화체육관광부 계획안 기준으로는 1인당 기본 15만 원을 유지하고, 청소년(13~18세)·시니어(60~64세)에게 연 1만 원, 89개 인구감소지역 거주자에게 연 5만 원을 추가해 최대 21만 원입니다. 이 금액은 예산안 기준 예상치(미확정)이며 최종 금액과 조건은 발급 공고에서 정해집니다.</dd>
+      <dt>자동재충전이 안 되면 2027년 카드를 못 받나요?</dt>
+      <dd>아닙니다. 자동재충전은 편의 제도이고, 수급자격이 있으면 2027년 발급 일정에 주민센터·누리집·모바일앱·전화 ARS로 신규 발급 또는 재충전을 신청할 수 있습니다. 카드 유효기간이 만료된 경우에는 재발급을 신청하면 충전까지 받을 수 있습니다.</dd>
+      <dt>가족 카드 잔액을 합쳐 쓸 수 있나요?</dt>
+      <dd>주민등록표상 같은 세대원 카드는 한 장에 국가지원금 잔액을 합산할 수 있고 최대 15장까지 가능합니다. 사회복지시설 거주자와 외국인 세대원은 합산할 수 없습니다. 합산은 신청한 해에만 유효해 다음 해 다시 신청해야 하고, 한 번 합산한 카드는 그해 사용기간이 끝날 때까지 나눌 수 없습니다. 미성년자 카드를 대표카드로 정하면 숙박 가맹점 결제가 제한될 수 있으니 주의하세요.</dd>
+      <dt>자동재충전 여부는 언제 확인할 수 있나요?</dt>
+      <dd>2027년 자동재충전 추진 시기와 확인 방법은 아직 공고 전입니다. 2026년에는 1월 중 자동재충전을 진행하고 1월 말 완료 문자를 보냈으며, 2월 2일부터 주민센터·누리집·고객센터(ARS)·모바일 앱에서 확인할 수 있었습니다. 2027년에도 비슷한 일정이면 1월 말~2월 초 발급 공고와 함께 안내됩니다.</dd>
+    </dl>
+    <p class="src">근거: 문화누리카드 누리집(2027년 자동재충전 대상자 자격요건 변경 안내, 2026년 12월) · 진도군청 공지(2026-12-16) · 청주시 흥덕구 공지(2026-12-09) · 국회 예산안·기금운용계획안 검토보고(문화체육관광위원회, 2026.11) · 문화체육관광부 2027년 예산안 보도자료(2026-09-04) · <a href="https://www.mnuri.kr/" target="_blank" rel="noopener">문화누리카드 누리집</a> · <a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener">복지로</a></p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"munhwa-nuri-2027",site:"https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/",cardNote:"참고용 계산 결과입니다. 2027년 지원금은 예산안(검토보고) 기준 예상치이며 실제 기준은 발급 공고를 확인하세요."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-19: 2027 문화누리카드 자동재충전 판정 & 가구별 예상 지원금 계산기 */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/';
+  var POST_URL='https://lifetipslab.tistory.com/';
+  var NAME='2027 문화누리카드 자동재충전 판정·가구 지원금 계산기';
+
+  var REQ=50000, OLDREQ=30000, MAXUSE=160000;
+  var PER_GEN=150000, PER_LIFE=160000, ADD_LIFE=10000, ADD_DEPOP=50000;
+
+  var PRESETS={
+    p1:{usage:35000, qual:'yes', valid:'yes', mail:'yes', ex:[false,false,false,false]},
+    p2:{usage:52000, qual:'yes', valid:'yes', mail:'yes', ex:[false,false,false,false]},
+    p3:{usage:0, qual:'yes', valid:'yes', mail:'yes', ex:[false,false,false,false]},
+    p4:{usage:60000, qual:'yes', valid:'no', mail:'no', ex:[false,false,false,false]}
+  };
+  var EXL=[
+    {id:'ex1', t:'분실신고(사고등록)·사용정지 등 오류 카드'},
+    {id:'ex2', t:'2026년 기준 복지시설 발급자(시설 거주자)'},
+    {id:'ex3', t:'개명·주민등록번호 변경 미반영(농협·주민센터)'},
+    {id:'ex4', t:'주민등록 말소 또는 자격 일시 정지'}
+  ];
+
+  function fmt(n){ var neg=n<0, s=String(Math.round(Math.abs(n))), out='', i; for(i=0;i<s.length;i++){ if(i>0&&(s.length-i)%3===0) out+=','; out+=s.charAt(i);} return (neg?'-':'')+out; }
+  function won(n){ return fmt(n)+'원'; }
+  function manwon(n){ return Math.round(n/10000)+'만 원'; }
+  function num(v,def){ var n=parseFloat(String(v==null?'':v).replace(/,/g,'')); return isFinite(n)?n:def; }
+  function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHTML(id,h){ var e=$(id); if(e) e.innerHTML=h; }
+  function chk(name){ var e=document.querySelector('input[name="'+name+'"]:checked'); return e?e.value:''; }
+  function tick(el){ if(!el) return; try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+
+  function render(){
+    var tab=chk('tab')||'1';
+    var pn1=$('panel1'), pn2=$('panel2');
+    if(pn1) pn1.hidden=(tab!=='1');
+    if(pn2) pn2.hidden=(tab!=='2');
+
+    /* ================= 탭 1: 2027 자동재충전 판정 ================= */
+    var rawUse=Math.round(num($('usage').value,35000));
+    var usage=clamp(rawUse,0,MAXUSE);
+    var qual=chk('qual')||'yes', valid=chk('valid')||'yes', mail=chk('mail')||'yes';
+    var exOn=[], exTitles=[];
+    for(var ei=0; ei<EXL.length; ei++){ var ce=$(EXL[ei].id); var on=!!(ce&&ce.checked); exOn.push(on); if(on) exTitles.push(EXL[ei].t); }
+
+    var usageOk=(usage>=REQ), oldOk=(usage>=OLDREQ);
+    var shortAmt=Math.max(0, REQ-usage);
+    var usedTxt=fmt(usage), shortTxt=fmt(shortAmt);
+    var reasons=[];
+    if(qual!=='yes') reasons.push('2027년 수급자격 미유지');
+    if(valid!=='yes') reasons.push('카드 유효기간 만료(2027년 1월까지)');
+    if(mail!=='yes') reasons.push('우편 수령등록 미완료');
+    for(var ri=0; ri<exTitles.length; ri++) reasons.push(exTitles[ri]);
+
+    var verdict, verdictTxt, hlB;
+    if(reasons.length){
+      verdict='excluded'; verdictTxt='자동재충전 제외';
+      var rr=reasons.slice();
+      if(!usageOk) rr.push('2026년 사용액 5만 원 미달('+shortTxt+'원 부족)');
+      hlB=rr.join(' · ');
+      hlB += (qual==='yes') ? ' — 자격이 유지되면 2027년 발급 일정에 신규 발급·재충전으로 받을 수 있습니다.' : ' — 2027년 수급자격이 없으면 자동재충전 대상이 아닙니다. 자격을 다시 얻으면 2027년 발급 일정에 신청하세요.';
+    } else if(!usageOk){
+      verdict='short'; verdictTxt='탈락 위험 — '+shortTxt+'원 부족';
+      hlB='2026년 사용액 '+usedTxt+'원은 5만 원 기준에 '+shortTxt+'원 모자랍니다. 2026-12-31(목) 23:59까지 '+shortTxt+'원 이상 더 쓰면 사용 요건을 채웁니다.'+(oldOk?' 예전 기준(3만 원)은 넘었지만 2027년 기준은 5만 원입니다.':'');
+    } else {
+      verdict='eligible'; verdictTxt='자동재충전 대상';
+      hlB='5만 원 이상 사용 충족 · 2027년 수급자격 유지 · 별도 신청 없이 기존 카드에 2027년 지원금 충전';
+    }
+    setTxt('hlV', verdictTxt);
+    setTxt('hlB', hlB);
+
+    var c1=[];
+    if(rawUse>MAXUSE) c1.push('2026년 지원금은 최대 16만 원(기본 15만 원 + 생애주기 1만 원)입니다. 160,000원으로 계산했습니다.');
+    if(rawUse<0) c1.push('사용액은 0원 이상이어야 합니다. 0원으로 계산했습니다.');
+    if(!usageOk) c1.push('5만 원 기준은 카드 잔액이 아니라 2026년 지원금으로 실제 결제한 금액입니다. 남은 잔액이 부족 금액보다 적으면 요건을 채울 수 없으니 누리집의 카드사용내역·잔액을 함께 확인하세요.');
+    if(verdict==='eligible') c1.push('남은 지원금은 2026-12-31(목) 23:59 이후 국고로 반납(이월 없음)되니 기간 안에 모두 쓰세요.');
+    if(reasons.length) c1.push('제외 사유에 해당하면 사용액과 관계없이 자동재충전 대상에서 빠집니다. 수령등록 누락·유효기간 만료(재발급)처럼 고칠 수 있는 사유는 2027년 발급 일정에 맞춰 처리하세요.');
+    var wb=$('warnBox');
+    if(wb){ if(c1.length){ wb.hidden=false; wb.innerHTML='<span class="wb">확인</span>'+c1.join(' '); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    setTxt('cardAv', won(usage));
+    setHTML('cardAs', usageOk ? '5만 원 기준 충족' : ('5만 원 기준에 '+shortTxt+'원 부족'));
+    setTxt('cardBv', shortAmt>0 ? won(shortAmt) : '0원');
+    setHTML('cardBs', shortAmt>0 ? '2026-12-31 23:59까지 2026년 지원금으로 더 쓰기' : '이미 5만 원 이상 사용 요건 충족');
+    setTxt('cardCv', '2026.12.31(목) 23:59');
+    setHTML('cardCs', '사용기간 마감 — 결제 완료 기준<br>남은 금액 소멸(다음 해 이월 안 됨)');
+
+    var t1=[];
+    t1.push(['사용액', won(usage)+(oldOk&&!usageOk?' — 예전 기준(3만 원) 충족, 2027년 기준(5만 원) 미달':'')]);
+    t1.push(['2027년 기준', '발급 후 5만 원 이상 사용 (기존 3만 원 이상 → 변경)']);
+    t1.push(['사용 요건', usageOk?('충족 ('+usedTxt+'원 ≥ 50,000원)'):('미달 — '+shortTxt+'원 부족')]);
+    t1.push(['수급자격 유지', qual==='yes'?'유지 (2027년 자격검증 시점 기준)':'미유지 — 제외']);
+    t1.push(['카드 유효기간', valid==='yes'?'2027년 1월 이후 — 가능':'2027년 1월까지 만료 — 제외(재발급 필요)']);
+    t1.push(['우편 수령등록', mail==='yes'?'완료(또는 우편 수령 아님)':'미완료 — 제외(누리집·앱에서 수령등록)']);
+    t1.push(['기타 제외 사유', exTitles.length?exTitles.join(' / '):'없음']);
+    t1.push(['판정', verdictTxt, true]);
+    t1.push(['더 쓸 금액', shortAmt>0?(won(shortAmt)+' 이상 (2026-12-31 23:59까지)'):'없음 — 사용 요건 충족']);
+    var tb='';
+    for(var i=0;i<t1.length;i++){ tb+='<tr'+(t1[i][2]?' class="final"':'')+'><th scope="row">'+t1[i][0]+'</th><td>'+t1[i][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    var cc1=[];
+    cc1.push('<b>기준</b> 2027년도 문화누리카드 자동재충전 대상자 자격요건 변경 안내 — (기존) 발급 후 3만 원 이상 사용이력 → (변경) 발급 후 5만 원 이상 사용이력. 2026년 지원금 중 5만 원 이상 사용하고 2027년에도 수급자격을 유지하면 별도 신청 없이 소지한 카드에 2027년 지원금이 충전됩니다.');
+    cc1.push('<b>기한</b> 사용기간 마감은 2026년 12월 31일(목) 23시 59분까지이며, 이 시각까지 결제가 완료되어야 합니다. 남은 금액은 다음 해로 이월되지 않고 국고로 반납됩니다.');
+    cc1.push('<b>금액 해석</b> 5만 원은 카드 잔액 5만 원이 아니라 2026년 지원금으로 실제 결제한 금액입니다. 카드에 5만 원이 남아 있거나 본인충전금을 쓴 것만으로는 해당하지 않습니다.');
+    cc1.push('<b>제외 사유</b> 2027년 수급자격 미유지, 카드 유효기간이 2027년 1월까지인 경우, 우편 수령등록 미완료, 분실신고(사고등록)·사용정지 등 오류 카드, 2026년 기준 복지시설 발급자, 개명·주민등록번호 변경 미반영, 주민등록 말소·자격 일시 정지 등 — 2026년 자동재충전 안내(자격검증 2026-01-06~08 기준)를 옮긴 목록이라 2027년 자격검증일·세부 기준은 발급 공고에서 확인하세요.');
+    cc1.push('<b>탈락 시</b> 자동재충전 대상이 아니어도 수급자격이 있으면 2027년 발급 일정에 주민센터·누리집·모바일앱·ARS로 신규 발급(재충전)을 신청할 수 있습니다. 자동재충전과 신규 신청은 별개입니다.');
+    if($('cond')) $('cond').innerHTML=cc1.join(' ');
+
+    if($('refNote')) $('refNote').innerHTML='<b>공식 근거</b> · 2027년도 문화누리카드 자동재충전 대상자 자격요건 변경 안내(2026년 12월) — (기존) 발급 후 3만 원 이상 사용이력 → (변경) 발급 후 5만 원 이상 사용이력 · 사용기간 마감 2026-12-31(목) 23:59 · 2026년 지원금 중 5만 원 이상 사용 + 2027년 수급자격 유지 시 별도 신청 없이 소지 카드에 충전. 지금 입력: '+usedTxt+'원 → '+(usageOk?'5만 원 요건 충족':shortTxt+'원 부족')+'.';
+
+    /* ================= 탭 2: 2027년 가구별 예상 지원금 ================= */
+    var gen=clamp(Math.round(num($('genN').value,1)),0,15);
+    var life=clamp(Math.round(num($('lifeN').value,0)),0,15);
+    var depop=chk('depop')||'no';
+    var persons=gen+life;
+    var baseTotal=persons*PER_GEN;
+    var addLifeTotal=life*ADD_LIFE;
+    var addDepopTotal=(depop==='yes')?persons*ADD_DEPOP:0;
+    var addTotal=addLifeTotal+addDepopTotal;
+    var grandTotal=baseTotal+addTotal;
+    var perGen=PER_GEN, perLife=PER_LIFE, perDepGen=PER_GEN+ADD_DEPOP, perDepLife=PER_GEN+ADD_LIFE+ADD_DEPOP;
+
+    setTxt('hl2V', won(grandTotal));
+    var hb2;
+    if(persons===0){
+      hb2='대상 인원이 0명입니다. 6세 이상 수급자·차상위 가구원을 입력하세요.';
+    } else {
+      hb2='일반 '+gen+'명 × 15만 원';
+      if(life>0) hb2+=' + 생애주기 '+life+'명 × 16만 원';
+      if(depop==='yes') hb2+=' + 인구감소지역 추가 '+persons+'명 × 5만 원';
+      hb2+=' = '+manwon(grandTotal)+' · 2027년 예산안(검토보고) 기준 예상치(미확정)';
+    }
+    setTxt('hl2B', hb2);
+
+    setTxt('card2Av', persons+'명');
+    setTxt('card2As', '일반 '+gen+'명 · 생애주기 '+life+'명');
+    var perTxt;
+    if(persons===0) perTxt='—';
+    else if(depop==='yes') perTxt=(life>0?(gen>0?'15~21만 원':'16~21만 원'):(gen>0?'15~20만 원':'—'));
+    else perTxt=(life>0&&gen>0?'15~16만 원':life>0?'16만 원':'15만 원');
+    setTxt('card2Bv', perTxt);
+    setTxt('card2Bs', '일반 15 · 생애주기 16 · 인구감소지역 20·21만 원');
+    setTxt('card2Cv', won(grandTotal));
+    setTxt('card2Cs', '기본 '+fmt(baseTotal)+'원 + 추가 '+fmt(addTotal)+'원');
+
+    var prs=[];
+    prs.push(['일반', '만 6~12세·19~59세·65세 이상', '15만 원 ('+fmt(perGen)+'원)', (gen>0)]);
+    prs.push(['생애주기', '청소년 13~18세·준고령 60~64세', '16만 원 ('+fmt(perLife)+'원)', (life>0)]);
+    prs.push(['인구감소지역 일반', '89개 인구감소지역 거주', '20만 원 ('+fmt(perDepGen)+'원)', (depop==='yes'&&gen>0)]);
+    prs.push(['인구감소지역 생애주기', '89개 인구감소지역 거주', '21만 원 ('+fmt(perDepLife)+'원)', (depop==='yes'&&life>0)]);
+    var pb='';
+    for(var pi=0; pi<prs.length; pi++){
+      pb+='<tr'+(prs[pi][3]?' class="on"':'')+'><th scope="row">'+prs[pi][0]+'</th><td>'+prs[pi][1]+'<br><b>'+prs[pi][2]+'</b></td></tr>';
+    }
+    if($('perBody')) $('perBody').innerHTML=pb;
+
+    var g2=[];
+    g2.push(['기본 지원', persons+'명 × 15만 원 = '+won(baseTotal)]);
+    g2.push(['생애주기 추가', life+'명 × 1만 원 = '+won(addLifeTotal)]);
+    g2.push(['인구감소지역 추가', (depop==='yes')?(persons+'명 × 5만 원 = '+won(addDepopTotal)):('해당 없음 (거주 시 '+persons+'명 × 5만 원)')]);
+    g2.push(['가구 예상 합계', won(grandTotal)+' — '+manwon(grandTotal)+' (예산안 기준 · 예상치)', true]);
+    var gb='';
+    for(var gi=0; gi<g2.length; gi++){ gb+='<tr'+(g2[gi][2]?' class="final"':'')+'><th scope="row">'+g2[gi][0]+'</th><td>'+g2[gi][1]+'</td></tr>'; }
+    if($('cmp2Body')) $('cmp2Body').innerHTML=gb;
+
+    var c2=[];
+    if(persons===0) c2.push('대상 인원이 0명입니다. 2027년 기준 6세 이상(2021.12.31. 이전 출생자) 기초생활수급자·차상위계층 가구원을 입력하세요.');
+    if(persons>15) c2.push('가구 대상 인원이 15명을 넘습니다 — 세대별 카드 잔액 합산은 최대 15장까지입니다.');
+    var wb2=$('warn2Box');
+    if(wb2){ if(c2.length){ wb2.hidden=false; wb2.innerHTML='<span class="wb">확인</span>'+c2.join(' '); } else { wb2.hidden=true; wb2.innerHTML=''; } }
+
+    var cc2=[];
+    cc2.push('<b>예상치(미확정)</b> 2027년 1인 기본 지원금 15만 원, 생애주기(청소년 13~18세·시니어 60~64세) 1만 원 추가, 인구감소지역(89개) 5만 원 추가는 2026년 11월 국회 예산안·기금운용계획안 검토보고(문화체육관광위원회)의 문화체육관광부 계획안 기준입니다. 2027년 1월 말~2월 초 발급 공고 전이므로 확정 금액이 아닙니다.');
+    cc2.push('<b>예산 규모</b> 통합문화이용권 3,221억 3,100만 원 · 지원 인원 286만 3,541명 · 생애주기 추가 42만 1,123명 · 인구감소지역 추가 38만 9,186명(국비 분담률 70%). 2026-12-03 문체부 2027년 예산 확정 보도자료(9조 6,307억 원)에는 통합문화이용권 1인당 금액이 따로 적혀 있지 않아 금액은 검토보고 기준입니다.');
+    cc2.push('<b>가구 계산</b> 가구 합계 = (일반 + 생애주기 대상) × 15만 원 + 생애주기 대상 × 1만 원 + (인구감소지역 거주 시) 대상 인원 × 5만 원. 1인당 금액은 일반 15만 원 · 생애주기 16만 원 · 인구감소지역 일반 20만 원 · 인구감소지역 생애주기 21만 원입니다.');
+    cc2.push('<b>6세 기준</b> 2026년 기준 대상은 6세 이상(2020.12.31. 이전 출생자)이었고, 2027년 출생연도 기준은 발급 공고에서 확인해야 합니다. 2021년 12월 31일 이후 출생(2022년생 이후)은 대상이 아닙니다.');
+    cc2.push('<b>예산 소진</b> 기본지원금 예산 소진 시 카드 발급(재충전) 불가, 추가지원금 예산 소진 시 기본지원금 15만 원만 지급될 수 있습니다.');
+    cc2.push('<b>세대별 잔액 합산</b> 주민등록표상 같은 세대원 카드는 한 카드에 국가지원금 잔액을 합산할 수 있고(최대 15장), 합산은 신청한 해에만 유효해 다음 해 다시 신청해야 합니다. 본인충전금은 합산할 수 없고, 사회복지시설 거주자·외국인 세대원은 제외됩니다.');
+    if($('cond2')) $('cond2').innerHTML=cc2.join(' ');
+
+    if($('refNote2')) $('refNote2').innerHTML='<b>예상치(미확정)</b> · 2027년 1인 기본 15만 원 + 생애주기 1만 원 + 인구감소지역 5만 원(최대 21만 원)은 국회 예산안·기금운용계획안 검토보고(2026.11) 기준 예상치이며 2027년 1월 말~2월 초 발급 공고 전입니다. 지금 입력: 일반 '+gen+'명 · 생애주기 '+life+'명 · 인구감소지역 '+(depop==='yes'?'거주':'해당 없음')+' → 1인 15·16·20·21만 원 내역, 가구 합계 '+won(grandTotal)+'.';
+
+    /* 프리셋 활성 표시 */
+    var pbs=document.querySelectorAll('.preset');
+    for(var pj=0; pj<pbs.length; pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=PRESETS[pk], onp=false;
+      if(pv){
+        onp=(usage===pv.usage && qual===pv.qual && valid===pv.valid && mail===pv.mail && exOn[0]===pv.ex[0] && exOn[1]===pv.ex[1] && exOn[2]===pv.ex[2] && exOn[3]===pv.ex[3]);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, tab:tab,
+      usage:usage, usedTxt:usedTxt, usageOk:usageOk, oldOk:oldOk,
+      shortAmt:shortAmt, shortTxt:shortTxt,
+      qual:qual, valid:valid, mail:mail,
+      exCount:exTitles.length, exList:exTitles.join(' / '),
+      verdict:verdict, verdictTxt:verdictTxt,
+      gen:gen, life:life, depop:depop, persons:persons,
+      perGenTxt:fmt(perGen), perLifeTxt:fmt(perLife), perDepGenTxt:fmt(perDepGen), perDepLifeTxt:fmt(perDepLife),
+      baseTotalTxt:fmt(baseTotal), addLifeTotalTxt:fmt(addLifeTotal), addDepopTotalTxt:fmt(addDepopTotal), addTotalTxt:fmt(addTotal), grandTxt:fmt(grandTotal)
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      if(c.tab==='2'){
+        return ['일반 '+c.gen+'명 · 생애주기 '+c.life+'명 · 인구감소지역 '+(c.depop==='yes'?'거주':'해당 없음'),
+                c.grandTxt+'원 (2027 예산안 기준 · 공고 전 예상치)',
+                '기본 '+c.baseTotalTxt+'원 + 생애주기 '+c.addLifeTotalTxt+'원 + 인구감소지역 '+c.addDepopTotalTxt+'원'];
+      }
+      var l1='2026년 사용 '+c.usedTxt+'원 · 수급자격 '+(c.qual==='yes'?'유지':'미유지')+' · 유효기간 '+(c.valid==='yes'?'2027년 1월 이후':'2027년 1월까지 만료')+' · 수령등록 '+(c.mail==='yes'?'완료':'미완료');
+      var l2=c.verdictTxt;
+      var l3=(c.verdict==='short')?('2026-12-31(목) 23:59까지 '+c.shortTxt+'원 이상 더 쓰면 5만 원 요건 충족'):(c.verdict==='eligible')?'5만 원 이상 사용 충족 — 별도 신청 없이 기존 카드에 2027년 지원금 충전':'제외 사유 확인 — 자격 유지 시 2027년 발급 일정에 신규 발급·재충전 신청 가능';
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['[2027 문화누리카드 자동재충전 판정·가구 지원금 계산기]'];
+      lines.push('① 2027 자동재충전 판정: '+c.verdictTxt);
+      lines.push(' - 2026년 지원금 사용액 '+c.usedTxt+'원 (기준 50,000원) · '+(c.usageOk?'요건 충족':'요건 미달 — '+c.shortTxt+'원 부족'));
+      lines.push(' - 2027년 수급자격 '+(c.qual==='yes'?'유지':'미유지')+' · 카드 유효기간 '+(c.valid==='yes'?'2027년 1월 이후':'2027년 1월까지 만료')+' · 우편 수령등록 '+(c.mail==='yes'?'완료':'미완료')+' · 기타 제외 사유 '+(c.exCount?c.exList:'없음'));
+      if(c.verdict==='short') lines.push(' - 2026-12-31(목) 23:59까지 '+c.shortTxt+'원 이상 더 쓰면 5만 원 요건 충족');
+      if(c.verdict==='eligible') lines.push(' - 별도 신청 없이 기존 카드에 2027년 지원금 충전 · 남은 금액은 2026-12-31 23:59 이후 소멸');
+      lines.push('② 2027년 가구 예상 지원금 (예산안 검토보고 기준 · 공고 전 예상치): '+c.grandTxt+'원');
+      lines.push(' - 기본 '+(c.gen+c.life)+'명 × 15만 원'+(c.life>0?' + 생애주기 '+c.life+'명 × 1만 원':'')+(c.depop==='yes'?' + 인구감소지역 '+(c.gen+c.life)+'명 × 5만 원':' (인구감소지역 추가 해당 없음)')+' = '+c.grandTxt+'원');
+      lines.push(' - 1인당 내역: 일반 15만 / 생애주기 16만 / 인구감소지역 일반 20만 / 인구감소지역 생애주기 21만 원 (예상치·미확정)');
+      lines.push('※ 근거: 문화누리카드 누리집·지자체 공지(2026년 12월), 국회 예산안·기금운용계획안 검토보고(2026.11)');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  function pick(name,val){ var e=document.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(e){ e.checked=true; tick(e); } }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var p=PRESETS[btn.getAttribute('data-preset')]; if(!p) return;
+        $('usage').value=p.usage;
+        pick('qual',p.qual); pick('valid',p.valid); pick('mail',p.mail);
+        for(var i=0;i<EXL.length;i++){ var ce=$(EXL[i].id); if(ce) ce.checked=!!p.ex[i]; }
+        var tr=document.querySelector('input[name="tab"][value="1"]'); if(tr){ tr.checked=true; }
+        render();
+      });
+    })(pBtns[pi]);
+  }
+
+  var chips=document.querySelectorAll('.chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var t=ch.getAttribute('data-set'), v=ch.getAttribute('data-val');
+        var el=$(t); if(!el) return; el.value=v; tick(el); render();
+      });
+    })(chips[ci]);
+  }
+
+  var ins=document.querySelectorAll('.wrap input');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['① 자동재충전', '2026년 지원금 사용액(원)', c.usedTxt]);
+    R.push(['① 자동재충전', '2027년 기준', '발급 후 5만 원 이상 사용 (기존 3만 원 이상에서 변경)']);
+    R.push(['① 자동재충전', '사용 요건', c.usageOk ? '충족' : '미달 — ' + c.shortTxt + '원 부족']);
+    R.push(['① 자동재충전', '2027년 수급자격 유지', c.qual === 'yes' ? '예' : '아니오']);
+    R.push(['① 자동재충전', '카드 유효기간 2027년 1월 이후', c.valid === 'yes' ? '예' : '아니오(2027년 1월까지 만료)']);
+    R.push(['① 자동재충전', '우편 수령등록 완료', c.mail === 'yes' ? '예' : '아니오']);
+    R.push(['① 자동재충전', '기타 제외 사유', c.exCount ? c.exList : '없음']);
+    R.push(['① 자동재충전', '판정', c.verdictTxt]);
+    R.push(['① 자동재충전', '더 써야 할 금액(원)', c.shortTxt]);
+    R.push(['① 자동재충전', '사용 마감', '2026-12-31 23:59']);
+    R.push(['② 가구 지원금', '일반 대상 인원(명)', String(c.gen)]);
+    R.push(['② 가구 지원금', '생애주기 추가지원 인원(명)', String(c.life)]);
+    R.push(['② 가구 지원금', '89개 인구감소지역 거주', c.depop === 'yes' ? '예' : '아니오']);
+    R.push(['② 가구 지원금', '1인당 금액 내역', '일반 15만 원 / 생애주기 16만 원 / 인구감소지역 일반 20만 원 / 인구감소지역 생애주기 21만 원 (예산안 기준 예상치)']);
+    R.push(['② 가구 지원금', '기본 지원금 합계(원)', c.baseTotalTxt]);
+    R.push(['② 가구 지원금', '생애주기 추가 합계(원)', c.addLifeTotalTxt]);
+    R.push(['② 가구 지원금', '인구감소지역 추가 합계(원)', c.addDepopTotalTxt]);
+    R.push(['② 가구 지원금', '가구 예상 합계(원)', c.grandTxt]);
+    R.push(['② 가구 지원금', '세대별 카드 잔액 합산', '최대 15장(같은 세대·당해 연도만)']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/';
+  var POST=m.POST||'https://lifetipslab.tistory.com/';
+  var NAME=m.NAME||'2027 문화누리카드 자동재충전 판정·가구 지원금 계산기';
+  var POSTTEXT='라이프 팁스 랩 — 복지급여·생활비 제도 해설과 계산기';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
