@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS 2FA SIM-Swapping Risk Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .box { border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; border: 1px solid #fecaca; background: #fef2f2; color: #7f1d1d; }
+  .ok { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">SMS 2FA &amp; Carrier Port-Out Risk Checker</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="mfa">Primary Login 2FA Method</label>
+      <select id="mfa">
+        <option value="sms" selected>SMS Text Codes</option>
+        <option value="app">Authenticator App (TOTP)</option>
+        <option value="key">Passkey / Hardware Security Key</option>
+      </select>
+    </div>
+    <div>
+      <label for="lock">Carrier Number-Lock / Port-Out PIN?</label>
+      <select id="lock">
+        <option value="no" selected>Not Enabled / Unsure</option>
+        <option value="yes">Enabled (Number Lock + Custom PIN)</option>
+      </select>
+    </div>
+  </div>
+  <div id="out" class="box"></div>
+</div>
+<script>
+(function(){
+  function render(){
+    const m=document.getElementById('mfa').value, l=document.getElementById('lock').value;
+    const el=document.getElementById('out');
+    if(m==='sms'){
+      el.className='box';
+      el.innerHTML='<strong>High SIM-Swap Exposure'+(l==='no'?' (Critical)':'')+':</strong> Even with a carrier lock, SMS codes can be intercepted via social engineering. Move email, banking, and crypto accounts to an Authenticator App or Passkey today, and remove SMS as a fallback.';
+    } else if(m==='app'){
+      el.className=l==='yes'?'box ok':'box';
+      el.innerHTML=(l==='yes'?'<strong>Strong Baseline:</strong> TOTP stops SIM swaps, and carrier Number Lock protects your phone line.':'<strong>Moderate Risk:</strong> TOTP protects your accounts, but turn on your carrier Number Lock / Port-Out PIN to block unauthorized line transfers.');
+    } else {
+      el.className='box ok';
+      el.innerHTML='<strong>Phishing-Resistant Protection:</strong> Passkeys / FIDO2 keys cannot be hijacked by SIM swapping. Keep carrier Number Lock active to protect SMS-only legacy accounts.';
+    }
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
