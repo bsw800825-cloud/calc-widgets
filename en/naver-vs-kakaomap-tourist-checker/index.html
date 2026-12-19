@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naver Map vs. KakaoMap Foreigner Checker</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+  .hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge { font-size: 11px; font-weight: 600; background: #dcfce7; color: #166534; padding: 4px 8px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
+  .box { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.55; }
+  .box strong { color: #0369a1; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; }
+  th { background: #f8fafc; color: #334155; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">Naver Map vs. KakaoMap Tourist Setup Checker</div>
+    <span class="badge">Last Verified: Dec 2026</span>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="mode">Primary Travel Need</label>
+      <select id="mode">
+        <option value="transit">Subway, Bus &amp; Walking Directions</option>
+        <option value="food">Restaurant Reviews, Menus &amp; Waitlists</option>
+        <option value="taxi">Calling Taxis &amp; Real-Time Bus Arrivals</option>
+      </select>
+    </div>
+    <div>
+      <label for="login">Korean Account / 010 Number?</label>
+      <select id="login">
+        <option value="no">No Korean 010 Number (Tourist)</option>
+        <option value="yes">Have Korean SIM / 010 Number</option>
+      </select>
+    </div>
+  </div>
+  <div id="out" class="box"></div>
+  <table>
+    <thead><tr><th>Feature</th><th>Naver Map</th><th>KakaoMap</th></tr></thead>
+    <tbody>
+      <tr><td>Full English UI &amp; Pins</td><td>Strongest (menu translations)</td><td>Good (English search works)</td></tr>
+      <tr><td>Walking &amp; Transit</td><td>Accurate exit numbers</td><td>Accurate + live bus tracking</td></tr>
+      <tr><td>Taxi Integration</td><td>Link to Uber / Kakao T</td><td>Direct Kakao T handoff</td></tr>
+      <tr><td>Google Maps Driving/Walking</td><td colspan="2">Restricted in Korea (military map export law)</td></tr>
+    </tbody>
+  </table>
+</div>
+<script>
+(function(){
+  function render(){
+    const m=document.getElementById('mode').value, l=document.getElementById('login').value;
+    let txt='';
+    if(m==='transit') txt='<strong>Best Pick: Naver Map</strong> — Switch app language to English, save pins via Romanized or Korean copy-paste names, and check exact subway exit numbers + first/last train times.';
+    else if(m==='food') txt='<strong>Best Pick: Naver Map</strong> — Better restaurant hours, break times, and photo menus. '+(l==='no'?'Without a 010 number, use CatchTable Global instead of Naver Booking.':'With a 010 number, you can also join Korean waitlists.');
+    else txt='<strong>Best Pick: KakaoMap + Kakao T / Uber</strong> — Use KakaoMap for live bus countdowns and one-tap Kakao T taxi handoff (choose "Pay to Driver" if using a foreign card).';
+    document.getElementById('out').innerHTML=txt;
+    sendHeight();
+  }
+  function sendHeight(){
+    const w=document.querySelector('.wrap'); if(!w)return;
+    window.parent.postMessage({type:'calc-widget-resize',height:Math.ceil(w.getBoundingClientRect().bottom+8),path:window.location.pathname},'*');
+  }
+  document.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));
+  render(); [50,250,800,1500].forEach(ms=>setTimeout(sendHeight,ms)); window.addEventListener('resize',sendHeight);
+})();
+</script>
+</body>
+</html>
