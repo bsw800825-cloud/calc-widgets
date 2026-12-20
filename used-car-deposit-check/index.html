@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중고차 계약금 반환 판정기 (가계약금·단순 변심·위약금 특약·고지 불일치 30일·90일)</title>
+<meta name="description" content="중고차 계약금 반환 판정기. 계약금 성격(가계약금·본계약 계약금), 계약 성립 여부, 위약금 특약, 상대방 이행 착수 여부, 거래 상대방(자동차매매업자·개인 간 직거래), 고지 불일치(사고·주행거리·성능·상태점검·압류·저당 / 침수 / 그 밖의 성능 상태 차이), 차량 인도일, 계약금을 입력하면 반환 검토 여지와 근거를 판정합니다. 가계약금은 이름보다 계약 성립 여부와 실제 합의 내용(민법 제563조), 본계약 단순 변심은 민법 제565조 해약금 해제(구매자는 계약금 포기·매도인은 배액 상환)와 민법 제398조 위약금 특약(과도한 손해배상 예정액은 법원 감액 가능), 매매업자의 법정 고지 위반은 자동차관리법 제58조의6에 따른 인도일부터 30일(침수 90일) 이내 법정 해제 여부로 구분합니다. 기준일 2026-12-20.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="중고차 계약금 반환 판정기 (가계약금·단순 변심·고지 불일치 30일·90일)">
+<meta property="og:description" content="가계약금·본계약 계약금, 계약 성립 여부, 위약금 특약, 매매업자 여부, 고지 불일치, 인도일을 넣으면 반환 검토 여지와 근거(민법 제563·565·398조, 자동차관리법 제58조의6)를 판정합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="중고차 계약금 반환 판정기">
+<meta name="twitter:description" content="가계약금은 계약 성립 여부·합의 내용, 단순 변심은 민법 제565조 해약금, 고지 불일치는 인도일부터 30일(침수 90일). 기준일 2026-12-20.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "중고차 계약금 반환 판정기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "중고차 계약금 반환 판정기. 계약금 성격(가계약금·본계약 계약금), 계약 성립 여부(중요 조건 합의·단순 예약), 위약금 특약, 상대방 이행 착수 여부, 거래 상대방(자동차매매업자·개인 간 직거래), 고지 불일치(사고·주행거리·성능·상태점검·압류·저당 / 침수 / 그 밖의 성능 상태 차이), 인도일, 계약금을 입력하면 반환 검토 여지와 근거를 판정합니다. 가계약금은 명칭이 아니라 계약 성립 여부와 실제 합의 내용(민법 제563조), 본계약 단순 변심은 민법 제565조 해약금 해제(구매자는 계약금 포기·매도인은 배액 상환, 이행 착수 전까지)와 민법 제398조 위약금 특약, 매매업자의 법정 고지 위반은 자동차관리법 제58조의6에 따른 인도일부터 30일(침수 90일) 이내 법정 해제로 판단합니다. 개인 간 직거래는 제58조의6 적용 대상이 아니어서 민법 제580조 하자담보책임 등 별도 검토를 안내합니다. 빠른 프리셋 5종, 결과 복사·CSV·PNG 카드·Embed 코드를 지원합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "중고차 계약금 넣고 취소하면 돌려받을 수 있을까? 가계약금·단순변심·허위고지 기준",
+        "url": "https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "모빌리티 카 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계약서를 쓰지 않고 계좌로 가계약금만 보냈는데 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계약서가 없다는 이유만으로 계약이 성립하지 않았다고 단정할 수 없습니다. 차량과 가격 등 핵심 조건에 합의했는지, 취소 조건을 어떻게 정했는지, 돈을 어떤 목적으로 보냈는지 확인해야 합니다. 합의가 성립하지 않은 단순 예약 단계라면 반환을 요구할 여지가 있습니다. 반대로 차량 번호와 매매가격을 확정하고 계약금 지급과 잔금일·인도일 등에 합의한 뒤 일부 금액을 보냈다면 본계약이 이미 성립했다고 판단될 여지가 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "딜러가 사고 이력을 다르게 설명했는데 인도 후 30일이 지났다면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차관리법 제58조의6에 따른 30일 해제 기간은 놓쳤을 수 있지만, 다른 법적 구제 가능성까지 모두 사라지는 것은 아닙니다. 계약 당시 고지 내용, 성능점검기록부, 실제 사고 이력과 보증 조건을 확보해 소비자상담이나 법률상담을 받아보는 것이 좋습니다. 매매업자의 보증 책임이나 민법상 하자담보책임 등 별도 구제 가능성도 검토할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인에게 산 중고차도 침수 사실이 다르면 90일 안에 환불받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차관리법 제58조의6은 자동차매매업자의 매매 또는 매매 알선 거래를 대상으로 하므로 개인 간 직거래에는 해당 특별 해제 규정이 적용되지 않습니다. 다만 민법상 하자담보책임이나 사기 등 별도 법률관계가 성립하는지는 구체적인 사실관계에 따라 판단해야 합니다. 민법 제580조는 매매 목적물에 하자가 있는 경우의 해제·손해배상 문제를 다루지만, 구매자가 계약 당시 하자를 알았거나 과실로 알지 못한 경우 등에는 제한이 있을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "본계약 계약금을 냈는데 단순 변심으로 취소하면 계약금을 돌려받을 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "민법 제565조는 계약 당시 계약금 등을 주고받은 경우, 당사자 사이에 다른 약정이 없다면 한쪽이 이행에 착수하기 전까지 계약금으로 해제할 수 있도록 정합니다. 돈을 지급한 구매자는 계약금을 포기하고, 돈을 받은 판매자는 그 배액을 상환하는 방식이므로 계약금의 전액 반환은 어려울 수 있습니다. 다만 상대방이 이미 이행에 착수했다면 해제가 제한되고, 판매자가 계약금의 배액을 돌려주면 언제든 계약을 취소할 수 있다는 뜻도 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계약금 일부만 지급했는데 판매자가 받은 금액의 두 배만 주면 된다고 합니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계약금 일부만 지급한 상황에서 매도인이 실제 받은 금액의 두 배만 돌려주면 된다고 단정할 수 없습니다. 대법원은 약정한 계약금 중 일부만 지급된 사안에서 해약금 기준을 실제 지급액이 아니라 약정 계약금으로 판단한 판례가 있습니다. 계약서에 적힌 계약금 총액과 지급 약속을 확인해야 하는 이유입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "위약금 특약이 있으면 무조건 계약금 전액을 잃을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계약서에 '구매자 변심 시 계약금 포기', '판매자 귀책 시 계약금 배액 배상' 등의 문구가 있다면 특약의 내용과 법적 성격을 살펴야 합니다. 민법 제398조는 당사자가 채무불이행에 따른 손해배상액을 미리 정할 수 있도록 하고, 위약금 약정은 손해배상액의 예정으로 추정합니다. 다만 손해배상 예정액이 부당하게 과도하면 법원이 감액할 수 있어, 특약이 있다고 해서 어떤 상황에서든 무조건 계약금 전액을 몰수할 수 있다는 뜻은 아닙니다. 계약 해제 사유가 구매자의 단순 변심인지, 판매자의 고지 위반이나 계약 불이행인지도 구분해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계약금을 보내기 전에 무엇을 확인해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입금 메모에 차량번호와 '예약금' 또는 '계약금'을 적고 반환 조건을 문자나 계약서로 별도 확인하세요. 가격·차량번호·인도일·지급 일정·취소 조건을 문자·메신저로 남기고, 성능·상태점검기록부 원본 또는 전자문서를 실제 차량과 대조하며, 압류·저당권은 자동차등록원부로 확인합니다. 사고·침수·주행거리·압류·저당 관련 고지 내용이 사실과 다를 경우 계약 해제와 대금 반환을 어떻게 처리할지 특약에 명시하고, 계약서·입금 내역·광고 화면·성능점검기록부·차량 사진·문자·녹음 등 분쟁 증거를 보관하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-20 (티4) 중고차 계약금 반환 판정기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .fld[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .amtrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .amtrow input{flex:1 1 140px;margin-top:0 !important}
+  .amtrow .won{flex:none;font-size:11.5px;font-weight:700;color:#475569}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:124px}
+  .cmpt.ucw tbody td b{color:#1e3a5f}
+  .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:96px}
+  .cmpt.cmp4b thead th,.cmpt.cmp4b td{font-size:10px;line-height:1.45}
+  .cmpt.cmp4b tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .step{margin-top:4px;padding-left:10px}
+  .step li{margin:2px 0}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:88px}
+    .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:64px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>중고차 계약금 반환 판정기</h1>
+    <div class="badge">기준일 2026.12.20 · 민법 제563조·제565조·제398조, 자동차관리법 제58조의6 · 본문 기준일 2026년 12월</div>
+    <p class="sub"><b>계약금 성격</b>(가계약금·본계약 계약금), <b>계약 성립 여부</b>, <b>위약금 특약</b>, <b>이행 착수 여부</b>, <b>거래 상대방</b>(자동차매매업자·개인 간 직거래), <b>고지 불일치</b>, <b>차량 인도일</b>을 넣으면 중고차 계약금을 돌려받을 수 있을지 <b>반환 검토 여지</b>와 근거를 판정합니다. 단순 변심은 <b>민법 제565조 해약금</b>과 위약금 특약으로, 매매업자의 법정 고지 위반은 <b>인도일부터 30일(침수 90일)</b> 이내 <b>자동차관리법 제58조의6</b> 법정 해제로 구분합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 사례 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>가계약금 50만 원 · 단순 예약(내일 차량 확인 후 결정) → 반환 요구 여지</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>본계약 계약금 · 이행 착수 전 단순 변심 → 계약금 포기하고 해제 가능</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>위약금 특약 있음 · 인도 후 단순 변심 → 특약 적용·감액 여지</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>매매업자 · 사고 이력 고지 불일치 · 인도 20일 경과 → 법정 해제 검토 여지</span></button>
+    <button type="button" class="preset" data-preset="p5"><span>개인 간 직거래 · 침수 고지 불일치 → 제58조의6 미적용, 민법 검토</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="depositType">계약금 성격 <span class="hint">이름보다 실제 합의 내용이 중요</span></label>
+      <select id="depositType">
+        <option value="pre">가계약금 — 정식 계약서 작성 전 보낸 금액</option>
+        <option value="main" selected>본계약 계약금 — 계약서 작성 후 지급</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="formed">계약 성립 여부 <span class="hint">차량·가격 등 중요 조건의 의사 합치</span></label>
+      <select id="formed">
+        <option value="yes">성립 — 차량·가격 등 중요 조건에 합의했다</option>
+        <option value="dispute">다툼 가능 — 단순 예약·조건부 지급(핵심 조건 미확정)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="penalty">위약금·손해배상 특약 <span class="hint">민법 제398조 · 계약서 특약</span></label>
+      <select id="penalty">
+        <option value="0">없음</option>
+        <option value="1">있음 — '구매자 변심 시 계약금 포기' 등</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="performance">상대방 이행 착수 여부 <span class="hint">민법 제565조 해약금 해제 기준</span></label>
+      <select id="performance">
+        <option value="before">이행 착수 전</option>
+        <option value="after">이행 착수 후 (차량 인도 준비 등)</option>
+        <option value="unknown">모름 — 거래 경위에 따라 판단</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="dealer">거래 상대방 <span class="hint">자동차관리법 제58조의6 적용 여부</span></label>
+      <select id="dealer">
+        <option value="dealer">자동차매매업자 — 매매 또는 매매 알선</option>
+        <option value="private">개인 간 직거래</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="misrep">고지 불일치 (사고·침수 등) <span class="hint">판매자 고지 위반·단순 변심 구분</span></label>
+      <select id="misrep">
+        <option value="none">해당 없음 — 단순 변심·기대와 다른 주행감</option>
+        <option value="general">있음 — 사고·주행거리·성능·상태점검·압류·저당 등</option>
+        <option value="flood">있음 — 침수</option>
+        <option value="other">그 밖의 성능 상태 차이 (법정 고지사항 아닐 수 있음)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld" id="fldDelivery">
+      <label class="f" for="deliveryDate">차량 인도일 <span class="hint">인도일부터 일반 고지사항 30일 · 침수 90일</span></label>
+      <input type="date" id="deliveryDate">
+    </div>
+    <div class="fld">
+      <label class="f" for="amount">계약금 <span class="hint">약정 계약금(계약서에 적힌 금액) 기준</span></label>
+      <div class="amtrow">
+        <input type="number" id="amount" inputmode="numeric" min="0" step="10000" value="500000" placeholder="예: 500000">
+        <span class="won">원</span>
+      </div>
+    </div>
+  </div>
+  <div class="chips" id="amtChips">
+    <button type="button" class="chip" data-amt="500000">본문 예시 50만 원</button>
+    <button type="button" class="chip" data-amt="1000000">100만 원</button>
+    <button type="button" class="chip" data-amt="300000">30만 원</button>
+    <button type="button" class="chip" data-amt="100000">10만 원</button>
+  </div>
+  <div class="tiernote">'가계약금'이라는 이름만으로 무조건 돌려받거나 몰수되는 것은 아닙니다. <b>자동차관리법 제58조의6</b>은 <b>자동차매매업자의 매매 또는 매매 알선</b>으로 계약한 경우에 적용되고, 개인 간 직거래에는 특별 해제권이 그대로 적용되지 않습니다. 이 판정기는 어느 경우도 <b>반환 확정</b>이 아니라 <b>검토 여지</b>를 안내합니다.</div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">중고차 계약금 반환 판정</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk" id="cardAk">반환 가능성</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk" id="cardBk">적용 기준</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk" id="cardCk">기한 · 참고 금액</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2 ucw" aria-label="중고차 계약금 반환 판정 결과">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">판정 · 안내</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>중고차 계약금 반환 여부를 가르는 네 가지 기준 — 한눈에 비교</summary>
+    <div class="ab">
+      <table class="dt cmpt cmp4b" style="width:100%">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">법적 기준</th><th scope="col">구매자 단순 변심</th><th scope="col">판매자 측 파기</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>① 가계약금</td><td>민법 제563조 등 계약 성립 여부와 합의 내용</td><td>본계약이 성립하지 않았다면 반환을 요구할 여지가 큼. 이미 계약이 성립했다면 계약금 성격에 따라 달라짐</td><td>계약 성립 여부와 약정에 따라 반환 또는 손해배상 문제 발생</td></tr>
+          <tr><td>② 본계약 계약금</td><td>민법 제565조 해약금</td><td>상대방이 이행에 착수하기 전이라면 계약금을 포기하고 해제 가능</td><td>같은 요건에서 매도인은 계약금의 배액을 상환하고 해제 가능</td></tr>
+          <tr><td>③ 위약금 특약</td><td>민법 제398조 및 계약서 특약</td><td>유효하게 정한 위약금·손해배상 예정액이 적용될 수 있음</td><td>특약에 정한 배상 기준 적용. 과도한 손해배상 예정액은 법원이 감액할 수 있음</td></tr>
+          <tr><td>④ 법정 해제</td><td>자동차관리법 제58조의6</td><td>단순 변심에는 적용되지 않음</td><td>법정 요건에 해당하면 차량 반환과 동시에 이미 지급한 매매대금 반환 의무 발생</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px">같은 '계약 취소'라도 <b>단순 변심에 따른 해약</b>과 <b>판매자의 고지 의무 위반에 따른 법정 해제</b>는 적용 법률과 반환 범위가 다릅니다. 특히 자동차관리법 제58조의6은 모든 중고차 거래에 적용되는 규정이 아니므로 거래 상대방이 매매업자인지부터 확인해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>① 가계약금은 이름보다 실제 합의가 중요하다 — 민법 제563조 계약 성립</summary>
+    <div class="ab">
+      <div>'가계약금'은 일상적으로 사용하는 표현일 뿐, 그 이름만으로 법적 효력이 결정되는 것은 아닙니다. 계약서를 아직 작성하지 않았더라도 차량과 매매대금 등 중요한 조건에 관해 당사자의 의사가 합치했다면 계약이 성립할 수 있습니다.</div>
+      <div style="margin-top:5px">예를 들어 차량 번호와 매매가격을 확정하고, 계약금 지급과 잔금일·인도일 등에 합의한 뒤 일부 금액을 보냈다면 본계약이 이미 성립했다고 판단될 여지가 있습니다. 반면 차량 상태를 확인한 뒤 정식 계약 여부를 결정하기로 했거나, 가격 등 핵심 조건이 확정되지 않은 단순 예약 단계라면 계약 성립 자체를 다툴 수 있습니다.</div>
+      <div style="margin-top:5px">가상 사례로 A씨가 딜러에게 50만 원을 보내면서 '내일 차량을 확인하고 계약 여부를 결정하겠다'고 문자로 남겼다면, 단순 예약금인지 계약금인지 조건부 지급인지 대화 내용과 실제 합의 과정을 살펴야 합니다. 반대로 판매자가 '계약금 50만 원, 구매 취소 시 포기'라는 조건을 설명했고 구매자가 동의했다면 반환이 어려워질 수 있습니다.</div>
+      <div style="margin-top:5px">따라서 가계약금이라는 이유만으로 무조건 반환된다고 단정해서도, 판매자가 몰수한다고 말한다고 무조건 포기해서도 안 됩니다. 계약 성립 여부와 반환 조건을 함께 확인해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>② 본계약 계약금과 민법 제565조 해약금 — 구매자는 계약금 포기, 매도인은 배액 상환</summary>
+    <div class="ab">
+      <div>민법 제565조는 계약 당시 계약금 등을 주고받은 경우, 당사자 사이에 다른 약정이 없다면 한쪽이 이행에 착수하기 전까지 계약금으로 해제할 수 있도록 정합니다. 돈을 지급한 구매자는 계약금을 포기하고, 돈을 받은 판매자는 그 배액을 상환하는 방식입니다.</div>
+      <div style="margin-top:5px">다만 판매자가 계약금의 배액을 돌려주면 언제든 계약을 취소할 수 있다는 뜻은 아닙니다. 상대방이 이미 이행에 착수했다면 제565조에 따른 해약금 해제는 제한됩니다. 차량 인도 준비 등 구체적인 행위가 이행 착수에 해당하는지는 거래 경위에 따라 판단해야 합니다.</div>
+      <div style="margin-top:5px">또한 계약금 일부만 지급한 상황에서 매도인이 실제 받은 금액의 두 배만 돌려주면 된다고 단정할 수 없습니다. 대법원은 약정한 계약금 중 일부만 지급된 사안에서 해약금 기준을 실제 지급액이 아니라 약정 계약금으로 판단한 판례가 있습니다. 계약서에 적힌 계약금 총액과 지급 약속을 확인해야 하는 이유입니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>③ 위약금 특약과 민법 제398조 — 과도한 손해배상 예정액은 법원이 감액할 수 있음</summary>
+    <div class="ab">
+      <div>계약서에 '구매자 변심 시 계약금 포기', '판매자 귀책 시 계약금 배액 배상' 등의 문구가 있다면 특약의 내용과 법적 성격을 살펴야 합니다. 민법 제398조는 당사자가 채무불이행에 따른 손해배상액을 미리 정할 수 있도록 하고, 위약금 약정은 손해배상액의 예정으로 추정합니다.</div>
+      <div style="margin-top:5px">다만 손해배상 예정액이 부당하게 과도하면 법원이 감액할 수 있습니다. 특약이 있다고 해서 어떤 상황에서든 무조건 계약금 전액을 몰수할 수 있다는 뜻은 아닙니다. 계약 해제 사유가 구매자의 단순 변심인지, 판매자의 고지 위반이나 계약 불이행인지도 구분해야 합니다.</div>
+      <div style="margin-top:5px">특약을 작성할 때는 '계약 취소 시 계약금 처리'처럼 모호하게 적기보다 구매자 변심, 판매자 귀책, 성능·사고·침수 고지 불일치 상황을 나누어 반환 기준을 구체적으로 적는 편이 안전합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>④ 자동차관리법 제58조의6 — 인도일부터 30일·90일, 법정 고지 불일치 시 계약 해제</summary>
+    <div class="ab">
+      <div>자동차관리법 제58조의6은 자동차매매업자의 매매 또는 매매 알선으로 계약한 경우에 적용됩니다. 개인 간 직거래에는 이 조항의 특별 해제권이 그대로 적용되지 않습니다.</div>
+      <ul class="step">
+        <li><b>인도일부터 30일 이내:</b> 주행거리나 사고 사실이 고지 내용과 다른 경우, 성능·상태점검 내용 또는 압류·저당권 등록 여부 등 법정 고지사항을 거짓으로 알리거나 알리지 않은 경우 계약 해제를 청구할 수 있습니다.</li>
+        <li><b>인도일부터 90일 이내:</b> 침수 사실이 고지 내용과 다르거나 침수 사실을 거짓으로 알리거나 알리지 않은 경우 계약 해제를 청구할 수 있습니다.</li>
+      </ul>
+      <div style="margin-top:5px">법정 해제가 인정되면 구매자는 차량을 즉시 매매업자에게 반환해야 하고, 매매업자는 차량 반환과 동시에 이미 받은 매매대금을 돌려줘야 합니다. 단순히 마음이 바뀌었거나 기대했던 주행감과 다르다는 이유만으로 이 조항을 적용할 수는 없습니다.</div>
+      <div style="margin-top:5px">또한 모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아닙니다. 법에서 정한 고지사항과 실제 상태가 어떻게 다른지, 허위 고지나 미고지가 있었는지 증거로 확인해야 합니다. 법정 해제 요건에 해당하지 않더라도 매매업자의 보증 책임이나 민법상 하자담보책임 등 별도 구제 가능성은 검토할 수 있습니다.</div>
+      <div style="margin-top:5px"><b>개인 간 직거래</b>라면 자동차관리법 제58조의6 대신 민법상 하자담보책임 등 일반 규정을 검토해야 합니다. 민법 제580조는 매매 목적물에 하자가 있는 경우의 해제·손해배상 문제를 다루지만, 구매자가 계약 당시 하자를 알았거나 과실로 알지 못한 경우 등에는 제한이 있을 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>계약금을 보내기 전 확인할 실전 체크리스트 · 분쟁 대응 순서</summary>
+    <div class="ab">
+      <ol class="step">
+        <li><b>입금 메모:</b> 계좌이체 메모에 차량번호와 '예약금' 또는 '계약금'을 적고, 반환 조건을 문자나 계약서로 별도 확인합니다. 메모만으로 계약 성격이 확정되는 것은 아닙니다.</li>
+        <li><b>대화 기록:</b> 가격, 차량번호, 인도일, 지급 일정, 취소 조건을 문자·메신저로 남깁니다. 통화 녹음은 본인이 대화 당사자인 경우 등 적법한 범위에서 보관합니다.</li>
+        <li><b>성능·상태점검기록부:</b> 계약 전에 기록부 원본 또는 전자문서를 확인하고 실제 차량과 대조합니다. 사고·교환·침수 관련 표시를 구체적으로 확인합니다.</li>
+        <li><b>등록원부 확인:</b> 압류와 저당권은 자동차등록원부로 확인합니다. 자동차365의 통합이력조회도 함께 활용하되 조회 범위와 자료의 기준일을 살펴야 합니다.</li>
+        <li><b>특약 기재:</b> 사고·침수·주행거리·압류·저당 관련 고지 내용이 사실과 다를 경우 계약 해제와 대금 반환을 어떻게 처리할지 명시합니다.</li>
+        <li><b>분쟁 증거 보관:</b> 계약서, 입금 내역, 광고 화면, 성능점검기록부, 차량 사진, 문자와 녹음 등 관련 자료를 삭제하지 말고 보관합니다.</li>
+      </ol>
+      <div style="margin-top:5px">이미 분쟁이 발생했다면 먼저 판매자에게 문제 사실과 요구 사항을 문자나 내용증명 등 기록이 남는 방법으로 전달하는 것이 좋습니다. 매매업자와 해결되지 않으면 <b>1372 소비자상담센터</b>에 상담한 뒤 <b>한국소비자원 피해구제</b>를 신청할 수 있습니다. 피해구제는 상담 후 신청하는 절차이며, 모든 사건에서 환불이 자동 확정되는 것은 아닙니다.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 자동차관리법(제58조의6)</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 — 민법(제563조·제565조·제580조·제398조)</a> · <a href="https://www.kca.go.kr" target="_blank" rel="noopener">한국소비자원 · 소비자상담 1372</a> · <a href="https://www.car365.go.kr" target="_blank" rel="noopener">자동차365 — 차량 통합이력 및 중고차 구매정보</a> · 본문 기준일 2026년 12월 — 기준일 2026-12-20
+  </div>
+
+  <div class="disc">
+    <b>참고용 판정</b> · 2026-12-20 기준 민법 제563조(계약의 성립)·제565조(해약금)·제580조·제398조(손해배상액의 예정), 자동차관리법 제58조의6과 본문(2026년 12월 기준)을 바탕으로 합니다. 실제 반환 여부는 계약 성립 여부, 약정 내용, 증거, 거래 경위와 법원·기관의 판단에 따라 달라질 수 있습니다. 이 위젯은 입력값을 브라우저 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/중고차-‘현-상태-AS-불가’-특약-성능보증과-환불-책임은-구분해야-합니다" data-post="https://mobilitycarlab.tistory.com/entry/중고차-‘현-상태-AS-불가’-특약-성능보증과-환불-책임은-구분해야-합니다" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 중고차 &#x27;현 상태·AS 불가&#x27; 특약과 성능보증·환불 책임의 차이</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/used-car-history-check-car365-flood-mileage-lien" data-post="https://mobilitycarlab.tistory.com/entry/used-car-history-check-car365-flood-mileage-lien" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 자동차365 중고차 이력 조회와 침수·주행거리·압류 확인법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/used-car-warranty-insurance-engine-transmission-claim-guide" data-post="https://mobilitycarlab.tistory.com/entry/used-car-warranty-insurance-engine-transmission-claim-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 중고차 엔진·미션 고장, 성능보증보험이 거절되는 5가지 이유</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide" data-post="https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 중고차 계약금 넣고 취소하면 돌려받을 수 있을까? 가계약금·단순변심·허위고지 기준</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide" target="_blank" rel="noopener">
+    <b>티스토리 원문 — 중고차 계약금 넣고 취소하면 돌려받을 수 있을까? 가계약금·단순변심·허위고지 기준 →</b>
+    <span>가계약금·본계약 계약금과 민법 제565조 해약금, 위약금 특약, 자동차관리법 제58조의6 법정 해제(인도일부터 30일·90일), 계약금을 보내기 전 체크리스트를 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>계약서를 쓰지 않고 계좌로 가계약금만 보냈는데 돌려받을 수 있나요?</dt>
+      <dd>계약서가 없다는 이유만으로 계약이 성립하지 않았다고 단정할 수 없습니다. 차량과 가격 등 핵심 조건에 합의했는지, 취소 조건을 어떻게 정했는지, 돈을 어떤 목적으로 보냈는지 확인해야 합니다. 합의가 성립하지 않은 단순 예약 단계라면 반환을 요구할 여지가 있습니다. 반대로 차량 번호와 매매가격을 확정하고 계약금 지급과 잔금일·인도일 등에 합의한 뒤 일부 금액을 보냈다면 본계약이 이미 성립했다고 판단될 여지가 있습니다.</dd>
+      <dt>딜러가 사고 이력을 다르게 설명했는데 인도 후 30일이 지났다면 어떻게 하나요?</dt>
+      <dd>자동차관리법 제58조의6에 따른 30일 해제 기간은 놓쳤을 수 있지만, 다른 법적 구제 가능성까지 모두 사라지는 것은 아닙니다. 계약 당시 고지 내용, 성능점검기록부, 실제 사고 이력과 보증 조건을 확보해 소비자상담이나 법률상담을 받아보는 것이 좋습니다. 매매업자의 보증 책임이나 민법상 하자담보책임 등 별도 구제 가능성도 검토할 수 있습니다.</dd>
+      <dt>개인에게 산 중고차도 침수 사실이 다르면 90일 안에 환불받을 수 있나요?</dt>
+      <dd>자동차관리법 제58조의6은 자동차매매업자의 매매 또는 매매 알선 거래를 대상으로 하므로 개인 간 직거래에는 해당 특별 해제 규정이 적용되지 않습니다. 다만 민법상 하자담보책임이나 사기 등 별도 법률관계가 성립하는지는 구체적인 사실관계에 따라 판단해야 합니다. 민법 제580조는 매매 목적물에 하자가 있는 경우의 해제·손해배상 문제를 다루지만, 구매자가 계약 당시 하자를 알았거나 과실로 알지 못한 경우 등에는 제한이 있을 수 있습니다.</dd>
+      <dt>본계약 계약금을 냈는데 단순 변심으로 취소하면 계약금을 돌려받을 수 없나요?</dt>
+      <dd>민법 제565조는 계약 당시 계약금 등을 주고받은 경우, 당사자 사이에 다른 약정이 없다면 한쪽이 이행에 착수하기 전까지 계약금으로 해제할 수 있도록 정합니다. 돈을 지급한 구매자는 계약금을 포기하고, 돈을 받은 판매자는 그 배액을 상환하는 방식이므로 계약금의 전액 반환은 어려울 수 있습니다. 다만 상대방이 이미 이행에 착수했다면 해제가 제한되고, 판매자가 계약금의 배액을 돌려주면 언제든 계약을 취소할 수 있다는 뜻도 아닙니다.</dd>
+      <dt>계약금 일부만 지급했는데 판매자가 받은 금액의 두 배만 주면 된다고 합니다.</dt>
+      <dd>계약금 일부만 지급한 상황에서 매도인이 실제 받은 금액의 두 배만 돌려주면 된다고 단정할 수 없습니다. 대법원은 약정한 계약금 중 일부만 지급된 사안에서 해약금 기준을 실제 지급액이 아니라 약정 계약금으로 판단한 판례가 있습니다. 계약서에 적힌 계약금 총액과 지급 약속을 확인해야 하는 이유입니다.</dd>
+      <dt>위약금 특약이 있으면 무조건 계약금 전액을 잃을까요?</dt>
+      <dd>계약서에 &#x27;구매자 변심 시 계약금 포기&#x27;, &#x27;판매자 귀책 시 계약금 배액 배상&#x27; 등의 문구가 있다면 특약의 내용과 법적 성격을 살펴야 합니다. 민법 제398조는 당사자가 채무불이행에 따른 손해배상액을 미리 정할 수 있도록 하고, 위약금 약정은 손해배상액의 예정으로 추정합니다. 다만 손해배상 예정액이 부당하게 과도하면 법원이 감액할 수 있어, 특약이 있다고 해서 어떤 상황에서든 무조건 계약금 전액을 몰수할 수 있다는 뜻은 아닙니다. 계약 해제 사유가 구매자의 단순 변심인지, 판매자의 고지 위반이나 계약 불이행인지도 구분해야 합니다.</dd>
+      <dt>계약금을 보내기 전에 무엇을 확인해야 하나요?</dt>
+      <dd>입금 메모에 차량번호와 &#x27;예약금&#x27; 또는 &#x27;계약금&#x27;을 적고 반환 조건을 문자나 계약서로 별도 확인하세요. 가격·차량번호·인도일·지급 일정·취소 조건을 문자·메신저로 남기고, 성능·상태점검기록부 원본 또는 전자문서를 실제 차량과 대조하며, 압류·저당권은 자동차등록원부로 확인합니다. 사고·침수·주행거리·압류·저당 관련 고지 내용이 사실과 다를 경우 계약 해제와 대금 반환을 어떻게 처리할지 특약에 명시하고, 계약서·입금 내역·광고 화면·성능점검기록부·차량 사진·문자·녹음 등 분쟁 증거를 보관하세요.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 자동차관리법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95" target="_blank" rel="noopener">국가법령정보센터 민법</a> · <a href="https://www.kca.go.kr" target="_blank" rel="noopener">한국소비자원 · 소비자상담 1372</a> · <a href="https://www.car365.go.kr" target="_blank" rel="noopener">자동차365</a> — 민법 제563조·제565조·제580조, 자동차관리법 제58조의6, 본문 기준일 2026년 12월 · 기준일 2026-12-20</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"used-car-deposit-check",site:"https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/",cardNote:"참고용 판정 결과입니다. 2026-12-20 기준 민법 제563조·제565조·제398조, 자동차관리법 제58조의6과 본문(2026년 12월 기준) 기준 · 실제 반환 여부는 계약 성립·합의 내용·증거와 법원·기관의 판단에 따라 달라집니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-20: 중고차 계약금 반환 판정기 (민법 제563·565·398조, 자동차관리법 제58조의6, 본문 기준일 2026년 12월) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/';
+  var POST_URL='https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide';
+  var NAME='중고차 계약금 반환 판정기';
+
+/*PURE_START*/
+  var DAY=86400000;
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function parseD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(mo<1||mo>12||d<1||d>31) return null;
+    var dt=new Date(Date.UTC(y,mo-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return null;
+    return {y:y,m:mo,d:d};
+  }
+  function isoD(p){ return p.y+'-'+pad2(p.m)+'-'+pad2(p.d); }
+  function daysInMonth(y,m){ return new Date(Date.UTC(y,m,0)).getUTCDate(); }
+  function addDays(s,n){
+    var p=parseD(s); if(!p) return '';
+    var dt=new Date(Date.UTC(p.y,p.m-1,p.d)+n*DAY);
+    return dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate());
+  }
+  function toMs(s){ var p=parseD(s); if(!p) return null; return Date.UTC(p.y,p.m-1,p.d); }
+  function diffDays(a,b){ return Math.round((a-b)/DAY); }
+  function fmtWon(n){ return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function computeCore(inp){
+    var today=inp.today||'2026-12-20';
+    var todayMs=toMs(today); if(todayMs==null) todayMs=Date.UTC(2026,11,20);
+    var amount=Math.max(0, Math.round(+inp.amount||0));
+    var depositType=(inp.depositType==='pre')?'pre':'main';
+    var formed=(inp.formed==='dispute')?'dispute':'yes';
+    var penalty=!!inp.penalty;
+    var perf=(inp.performance==='after')?'after':((inp.performance==='unknown')?'unknown':'before');
+    var dealer=(inp.dealer==='private')?'private':'dealer';
+    var misrep=(inp.misrep==='general'||inp.misrep==='flood'||inp.misrep==='other')?inp.misrep:'none';
+    var delivery=parseD(inp.delivery)?inp.delivery:'';
+    var dMs=delivery?toMs(delivery):null;
+    var futureDelivery=(dMs!=null && dMs>todayMs);
+    var isRep=(misrep==='general'||misrep==='flood');
+    var limit=(misrep==='flood')?90:30;
+    var deadline=(delivery && isRep)?addDays(delivery,limit):'';
+    var dleft=(delivery && deadline)?diffDays(toMs(deadline),todayMs):null;
+    var passed=(dleft!=null && dleft<0);
+    var doubleAmt=amount*2;
+    var amountOk=amount>0;
+
+    var kind;
+    if(dealer==='dealer' && isRep){
+      if(!delivery) kind='legal_date';
+      else if(passed) kind='legal_passed';
+      else kind='legal_ok';
+    } else if(dealer==='dealer' && misrep==='other'){
+      kind='other';
+    } else if(dealer==='private' && misrep!=='none'){
+      kind='private_misrep';
+    } else if(formed==='dispute'){
+      kind='dispute';
+    } else if(penalty){
+      kind='penalty';
+    } else if(perf==='before'){
+      kind='before';
+    } else if(perf==='after'){
+      kind='after';
+    } else {
+      kind='unknown';
+    }
+
+    var misrepShort=(misrep==='flood')?'침수':((misrep==='general')?'사고·주행거리 등':'');
+    var misrepFull=(misrep==='general')?'사고·주행거리·성능·상태점검·압류·저당 등 고지 불일치':((misrep==='flood')?'침수 고지 불일치':((misrep==='other')?'그 밖의 성능 상태 차이':'해당 없음(단순 변심)'));
+
+    var hlV='', hlB='', cardAv='', cardAs='', cardBv='', cardBs='', cardCk='', cardCv='', cardCs='';
+    var warns=[];
+
+    /* --- 계약금 성격이 '가계약금'이면서 본계약 성립 여지가 있는 경우의 안내 머리말 --- */
+    var preFormedNote=(depositType==='pre' && formed==='yes' && !(dealer==='dealer' && isRep) && !(dealer==='dealer' && misrep==='other') && !(dealer==='private' && misrep!=='none'))
+      ? '가계약금이라는 이름만으로 법적 효력이 정해지지 않습니다. 차량과 매매대금 등 중요한 조건에 관해 당사자의 의사가 합치했다면 계약서를 아직 작성하지 않았더라도 계약이 성립할 수 있으므로, 이 경우 본계약 계약금과 같이 판단합니다. '
+      : '';
+    var prePrefix=(depositType==='pre' && formed==='yes' && preFormedNote)?'가계약금도 본계약 성립 여지 있음: ':'';
+
+    if(kind==='dispute'){
+      var isPre=(depositType==='pre');
+      hlV=(isPre?'반환 요구 여지 있음 — 가계약금 · 단순 예약 단계(계약 성립 다툼 가능)':'반환 요구 여지 있음 — 계약 성립 다툼 가능(단순 예약·조건부 지급)');
+      cardAv='반환 요구 여지 있음(검토)';
+      cardAs=(isPre?'가계약금':'계약금')+' · 단순 예약 단계(계약 성립 다툼 가능)'+(amountOk?' · '+fmtWon(amount)+'원':'');
+      cardBv='민법 제563조 등 계약 성립';
+      cardBs='차량·매매대금 등 중요한 조건에 의사가 합치했는지 확인';
+      cardCk='판매자 측 파기 시 배액 상환(참고)';
+      cardCv=amountOk?fmtWon(doubleAmt)+'원':'-';
+      cardCs='같은 요건에서 매도인은 계약금의 배액 상환 — 계약금 일부 지급 시 약정 계약금 기준 판례 확인';
+      hlB='계약서를 아직 작성하지 않았고 가격 등 핵심 조건이 확정되지 않은 단순 예약 단계라면 계약 성립 자체를 다툴 수 있어 반환을 요구할 여지가 있습니다. 다만 \'가계약금\'이라는 이름만으로 무조건 반환된다고 단정할 수 없고, 차량과 매매대금 등 중요한 조건에 관해 당사자의 의사가 합치했다면 계약서 없이도 계약이 성립할 수 있으므로 실제 대화 내용과 합의 과정을 확인해야 합니다.';
+      if(amountOk) hlB+=' 입력한 계약금은 '+fmtWon(amount)+'원입니다.';
+    } else if(kind==='penalty'){
+      hlV=prePrefix+'위약금 특약 적용 가능 — 계약금 처리·감액 여지 확인 (민법 제398조)';
+      cardAv='특약·약정에 따라 다름';
+      cardAs='위약금·손해배상 예정액 특약이 적용될 수 있음 — 과도하면 법원 감액 여지'+(amountOk?' · 계약금 '+fmtWon(amount)+'원':'');
+      cardBv='민법 제398조 · 계약서 특약';
+      cardBs='위약금 약정은 손해배상액의 예정으로 추정 · 부당하게 과도하면 법원 감액 가능';
+      cardCk='판매자 측 파기 시 배액 상환(참고)';
+      cardCv=amountOk?fmtWon(doubleAmt)+'원':'-';
+      cardCs='계약금 배액 — 이행 착수 전 민법 제565조 해제 · 계약금 일부 지급 시 약정 계약금 기준 판례 확인';
+      hlB=preFormedNote+'계약서에 \'구매자 변심 시 계약금 포기\', \'판매자 귀책 시 계약금 배액 배상\' 등의 문구가 있다면 특약의 내용과 법적 성격을 살펴야 합니다. 민법 제398조는 당사자가 채무불이행에 따른 손해배상액을 미리 정할 수 있도록 하고, 위약금 약정은 손해배상액의 예정으로 추정합니다. 다만 손해배상 예정액이 부당하게 과도하면 법원이 감액할 수 있어, 특약이 있다고 해서 어떤 상황에서든 무조건 계약금 전액을 몰수할 수 있다는 뜻은 아닙니다. 계약 해제 사유가 구매자의 단순 변심인지, 판매자의 고지 위반이나 계약 불이행인지도 구분해야 합니다.'+(perf==='after'?' 이행에 착수한 뒤라면 민법 제565조의 해약금 해제는 제한되므로 특약 내용을 더 꼼꼼히 확인하세요.':'');
+    } else if(kind==='before'){
+      hlV=prePrefix+'계약금 포기하고 해제 가능 — 계약금 전액 반환은 어려움 (민법 제565조)';
+      cardAv='계약금 포기로 해제 가능';
+      cardAs=(amountOk?'계약금 '+fmtWon(amount)+'원 포기 시 해제 — ':'')+'계약금 전액 반환은 어려움';
+      cardBv='민법 제565조 (해약금)';
+      cardBs='이행 착수 전까지 · 구매자는 계약금 포기, 매도인은 배액 상환';
+      cardCk='판매자 측 파기 시 배액 상환';
+      cardCv=amountOk?fmtWon(doubleAmt)+'원':'-';
+      cardCs='같은 요건에서 매도인은 계약금의 배액 상환 · 계약금 일부 지급 시 약정 계약금 기준 판례 확인';
+      hlB=preFormedNote+'민법 제565조는 계약 당시 계약금 등을 주고받은 경우, 당사자 사이에 다른 약정이 없다면 한쪽이 이행에 착수하기 전까지 계약금으로 해제할 수 있도록 정합니다. 돈을 지급한 구매자는 계약금을 포기하고 해제할 수 있으므로 계약금의 전액 반환은 어려울 수 있습니다. 다만 판매자가 계약금의 배액을 돌려주면 언제든 계약을 취소할 수 있다는 뜻은 아니고, 상대방이 이미 이행에 착수했다면 해제가 제한됩니다. 계약금 일부만 지급한 상황에서 실제 받은 금액의 두 배만 돌려주면 된다고 단정할 수 없습니다 — 대법원은 약정한 계약금 중 일부만 지급된 사안에서 해약금 기준을 실제 지급액이 아니라 약정 계약금으로 판단한 판례가 있으므로 계약서에 적힌 계약금 총액과 지급 약속을 확인해야 합니다.';
+    } else if(kind==='after'){
+      hlV=prePrefix+'이행 착수 후 — 민법 제565조 해약금 해제 제한';
+      cardAv='해약금 해제 제한 — 특약·귀책 확인';
+      cardAs='이행 착수 후 — 민법 제565조 해약금 해제 제한';
+      cardBv='민법 제565조 · 위약금 특약';
+      cardBs='차량 인도 준비 등 구체적 행위가 이행 착수 해당 여부는 거래 경위에 따라 판단';
+      cardCk='판매자 측 파기 시 배액 상환(참고)';
+      cardCv=amountOk?fmtWon(doubleAmt)+'원':'-';
+      cardCs='이행 착수 전에만 민법 제565조 해제 가능 — 계약금 배액 기준은 약정 계약금 확인';
+      hlB=preFormedNote+'민법 제565조에 따른 해약금 해제는 상대방이 이미 이행에 착수하기 전까지 가능합니다. 차량 인도 준비 등 구체적인 행위가 이행 착수에 해당하는지는 거래 경위에 따라 판단해야 합니다. 이행에 착수한 뒤라면 구매자 단순 변심에 따른 해약금 해제는 제한되므로, 계약서의 위약금·손해배상 특약 내용이나 판매자 귀책(고지 불일치·계약 불이행) 여부를 함께 확인해야 합니다.';
+    } else if(kind==='unknown'){
+      hlV=prePrefix+'이행 착수 여부 확인 필요 — 인도 준비 등 구체적 행위가 기준';
+      cardAv='이행 착수 여부 확인 필요';
+      cardAs='인도 준비 등 구체적 행위가 이행 착수에 해당하는지 확인';
+      cardBv='민법 제565조 (해약금)';
+      cardBs='당사자 사이에 다른 약정이 없고 한쪽이 이행에 착수하기 전까지 해제 가능';
+      cardCk='판매자 측 파기 시 배액 상환(참고)';
+      cardCv=amountOk?fmtWon(doubleAmt)+'원':'-';
+      cardCs='계약금 배액 — 이행 착수 전 민법 제565조 해제 · 계약금 일부 지급 시 약정 계약금 기준 판례 확인';
+      hlB=preFormedNote+'민법 제565조에 따른 해약금 해제는 당사자 사이에 다른 약정이 없고, 한쪽이 이행에 착수하기 전까지 가능합니다. 차량 인도 준비 등 구체적인 행위가 이행 착수에 해당하는지는 거래 경위에 따라 판단해야 하므로, 판매자가 계약금 배액 상환 외에 인도 준비 등 이행에 착수했는지 확인하세요.';
+    } else if(kind==='legal_date'){
+      hlV='법정 해제 검토 여지 — '+misrepShort+' 고지 불일치 · 인도일부터 '+limit+'일 이내 확인 필요';
+      cardAv='인도일 입력 필요';
+      cardAs='인도일부터 '+limit+'일 이내인지 확인 — 인도일을 입력하면 기한을 계산합니다';
+      cardBv='자동차관리법 제58조의6';
+      cardBs=limit+'일 이내 ('+(misrep==='flood'?'침수':'주행거리·사고·성능·상태점검·압류·저당 등')+')';
+      cardCk='해제 청구 기한 (인도일+'+limit+'일)';
+      cardCv='인도일 입력 필요';
+      cardCs='인도일을 입력하면 기한과 남은 일수(D-day)를 계산합니다';
+      hlB='자동차매매업자의 매매 또는 매매 알선 계약에서 '+(misrep==='flood'?'침수 사실이 고지 내용과 다르거나 침수 사실을 거짓으로 알리거나 알리지 않은 경우 인도일부터 90일 이내':'주행거리·사고 사실이 고지 내용과 다른 경우, 성능·상태점검 내용 또는 압류·저당권 등록 여부 등 법정 고지사항을 거짓으로 알리거나 알리지 않은 경우 인도일부터 30일 이내')+' 계약 해제를 청구할 수 있습니다. 차량 인도일을 입력하면 해제 청구 기한을 계산합니다. 법정 해제가 인정되면 차량을 즉시 매매업자에게 반환하고, 매매업자는 차량 반환과 동시에 이미 받은 매매대금을 돌려줘야 합니다.';
+    } else if(kind==='legal_ok'){
+      hlV='법정 해제 검토 여지 — '+misrepShort+' 고지 불일치 · 인도일부터 '+limit+'일 이내 ('+(dleft===0?'오늘까지':'D-'+dleft)+')';
+      cardAv='법정 해제 검토 여지';
+      cardAs='인도일부터 '+limit+'일 이내 — 기한 '+deadline+' ('+(dleft===0?'오늘까지':'D-'+dleft+' 남음')+')';
+      cardBv='자동차관리법 제58조의6';
+      cardBs='인도일 '+delivery+' + '+limit+'일 = '+deadline+' · 차량 반환과 동시에 매매대금 반환 청구';
+      cardCk='해제 청구 기한 (인도일+'+limit+'일)';
+      cardCv=deadline;
+      cardCs=(dleft===0?'오늘까지 — 해제 청구 검토':'D-'+dleft+' 남음 · 인도일 '+delivery+' 기준');
+      hlB='자동차매매업자의 매매 또는 매매 알선 계약에서 '+(misrep==='flood'?'침수 사실이 고지 내용과 다르거나 침수 사실을 거짓으로 알리거나 알리지 않은 경우 인도일부터 90일 이내':'주행거리·사고 사실이 고지 내용과 다른 경우, 성능·상태점검 내용 또는 압류·저당권 등록 여부 등 법정 고지사항을 거짓으로 알리거나 알리지 않은 경우 인도일부터 30일 이내')+' 계약 해제를 청구할 수 있습니다. 인도일 '+delivery+' 기준 기한은 '+deadline+'이며 '+(dleft===0?'오늘이 기한입니다.':'아직 '+dleft+'일 남았습니다.')+' 법정 해제가 인정되면 구매자는 차량을 즉시 매매업자에게 반환하고, 매매업자는 차량 반환과 동시에 이미 받은 매매대금을 돌려줘야 합니다. 다만 허위 고지·미고지 여부는 성능·상태점검기록부 등 증거로 확인해야 하고, 모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아닙니다.';
+    } else if(kind==='legal_passed'){
+      hlV='법정 해제 기한 경과 — 다른 구제 가능성 검토 ('+(misrep==='flood'?'침수 90일':'30일')+' 경과)';
+      cardAv='기한 경과 — 다른 구제 검토';
+      cardAs='인도일 '+delivery+' + '+limit+'일 = '+deadline+' — 기한이 지났습니다';
+      cardBv='자동차관리법 제58조의6';
+      cardBs='기한 경과 — 보증 책임·민법상 하자담보책임 등 별도 구제 검토';
+      cardCk='해제 청구 기한 (인도일+'+limit+'일)';
+      cardCv=deadline;
+      cardCs='기한 경과 — '+Math.abs(dleft)+'일 지남 (인도일 '+delivery+' 기준)';
+      hlB='자동차관리법 제58조의6에 따른 '+(misrep==='flood'?'90일':'30일')+' 해제 기간은 놓쳤을 수 있지만, 다른 법적 구제 가능성까지 모두 사라지는 것은 아닙니다. 인도일 '+delivery+' 기준 기한은 '+deadline+'로 '+Math.abs(dleft)+'일 지났습니다. 계약 당시 고지 내용, 성능점검기록부, 실제 사고 이력과 보증 조건을 확보해 소비자상담이나 법률상담을 받아보는 것이 좋습니다. 매매업자의 보증 책임이나 민법상 하자담보책임 등 별도 구제 가능성도 검토할 수 있습니다.';
+    } else if(kind==='other'){
+      hlV='법정 해제 사유 해당 여부 확인 필요 — 모든 성능상태 차이가 자동 해제 사유는 아님';
+      cardAv='확인 필요 — 법정 고지사항 해당 여부';
+      cardAs='모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아닙니다';
+      cardBv='자동차관리법 제58조의6 · 보증 책임';
+      cardBs='법정 고지사항 여부·매매업자 보증 책임·민법상 하자담보책임 검토';
+      cardCk='해제 청구 기한 (참고)';
+      cardCv='30일 / 90일';
+      cardCs='주행거리·사고·성능·상태점검·압류·저당 30일 · 침수 90일 (인도일부터)';
+      hlB='자동차관리법 제58조의6은 주행거리·사고 사실이 고지 내용과 다른 경우, 성능·상태점검 내용 또는 압류·저당권 등록 여부 등 법정 고지사항을 거짓으로 알리거나 알리지 않은 경우(인도일부터 30일 이내), 침수 사실이 다른 경우(인도일부터 90일 이내)에 계약 해제를 청구할 수 있습니다. 법에서 정한 고지사항과 실제 상태가 어떻게 다른지, 허위 고지나 미고지가 있었는지 증거로 확인해야 하며, 모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아닙니다. 법정 해제 요건에 해당하지 않더라도 매매업자의 보증 책임이나 민법상 하자담보책임 등 별도 구제 가능성은 검토할 수 있습니다.';
+    } else if(kind==='private_misrep'){
+      hlV='자동차관리법 제58조의6 적용 대상 아님 — 개인 간 직거래는 민법상 하자담보책임 등 별도 검토';
+      cardAv='별도 구제 검토 — 제58조의6 미적용';
+      cardAs='개인 간 직거래 — 민법 제580조 하자담보책임 등 검토';
+      cardBv='민법 제580조 (하자담보책임)';
+      cardBs='자동차관리법 제58조의6은 자동차매매업자의 매매·알선 계약에 적용';
+      cardCk='해제 청구 기한 (해당 없음)';
+      cardCv='적용 대상 아님';
+      cardCs='개인 간 직거래에는 인도일부터 30일·90일 특별 해제권이 그대로 적용되지 않음';
+      hlB='자동차관리법 제58조의6은 자동차매매업자의 매매 또는 매매 알선으로 계약한 경우에 적용되므로 개인 간 직거래에는 이 특별 해제 규정이 적용되지 않습니다.'+(misrep==='other'?' 그 밖의 성능 상태 차이가 법정 고지사항에 해당하는지도 확인이 필요합니다.':'')+' 다만 민법상 하자담보책임(제580조)이나 사기 등 별도 법률관계가 성립하는지는 구체적인 사실관계에 따라 판단해야 합니다. 민법 제580조는 매매 목적물에 하자가 있는 경우의 해제·손해배상 문제를 다루지만, 구매자가 계약 당시 하자를 알았거나 과실로 알지 못한 경우 등에는 제한이 있을 수 있습니다.';
+    }
+
+    /* ---- 경고 ---- */
+    if(kind==='legal_passed'){
+      warns.push('<span class="wb">'+limit+'일 경과</span>인도일 '+delivery+' 기준 해제 청구 기한('+deadline+')이 '+Math.abs(dleft)+'일 지났습니다. 자동차관리법 제58조의6의 '+(misrep==='flood'?'90일':'30일')+' 해제 기간은 놓쳤을 수 있지만 다른 법적 구제 가능성까지 모두 사라지는 것은 아닙니다 — 보증 책임·하자담보책임·소비자상담·법률상담을 검토하세요.');
+    }
+    if(kind==='legal_date'){
+      warns.push('<span class="wb">인도일 미입력</span>인도일부터 '+(misrep==='flood'?'90일':'30일')+' 이내인지 확인해야 합니다. 차량 인도일을 입력하면 해제 청구 기한과 남은 일수를 계산합니다.');
+    }
+    if(futureDelivery){
+      warns.push('<span class="wb">인도일 확인</span>인도일이 오늘 이후입니다. 날짜를 확인하세요.');
+    }
+    if(kind==='private_misrep'){
+      warns.push('<span class="wb">개인 간 직거래</span>자동차관리법 제58조의6은 자동차매매업자의 매매 또는 매매 알선 계약에 적용되므로 개인 간 직거래에는 그대로 적용되지 않습니다. 민법상 하자담보책임이나 사기 등 별도 법률관계를 검토하세요.');
+    }
+    if(kind==='other'){
+      warns.push('<span class="wb">법정 고지사항 확인</span>모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아닙니다. 법에서 정한 고지사항과 실제 상태가 어떻게 다른지, 허위 고지나 미고지가 있었는지 증거로 확인하세요.');
+    }
+    if(kind==='dispute'){
+      warns.push('<span class="wb">가계약금</span>\'가계약금\'이라는 이름만으로 무조건 반환된다고 단정할 수 없습니다. 차량과 매매대금 등 중요한 조건에 대해 의사가 합치했다면 계약서가 없어도 계약이 성립할 수 있습니다.');
+    }
+    if(kind==='penalty'){
+      warns.push('<span class="wb">위약금 특약</span>위약금 약정은 손해배상액의 예정으로 추정됩니다. 다만 손해배상 예정액이 부당하게 과도하면 법원이 감액할 수 있고, 구매자 단순 변심인지 판매자 고지 위반·계약 불이행인지도 구분해야 합니다.');
+    }
+    if(kind==='after' || (kind==='penalty' && perf==='after')){
+      warns.push('<span class="wb">이행 착수 후</span>상대방이 이미 이행에 착수했다면 민법 제565조에 따른 해약금 해제는 제한됩니다. 차량 인도 준비 등 구체적인 행위가 이행 착수에 해당하는지는 거래 경위에 따라 판단합니다.');
+    }
+    if(!amountOk){
+      warns.push('<span class="wb">계약금 미입력</span>계약금을 입력하면 판매자 측 파기 시 배액(2배) 참고 금액을 계산합니다.');
+    }
+    if(formed==='yes' && !(kind==='legal_ok'||kind==='legal_passed'||kind==='legal_date') && depositType==='main'){
+      /* no-op: 계약금 특약 안내는 본문에서 */
+    }
+    warns.push('<span class="wb">검토 여지</span>반환 가능성은 계약 성립 여부·약정 내용·증거·구체적 사정에 따라 달라질 수 있습니다. 이 판정기는 검토 여지를 알려 주는 참고용입니다.');
+
+    /* ---- 표 ---- */
+    var rows=[];
+    rows.push(['계약금 성격', depositType==='pre'?'가계약금 (정식 계약서 작성 전) — 이름만으로 무조건 반환·몰수가 정해지지 않음':'본계약 계약금 — 민법 제565조 해약금']);
+    rows.push(['계약 성립', formed==='dispute'?'<b>다툼 가능</b> — 단순 예약·조건부 지급(핵심 조건 미확정)':'<b>성립</b> — 차량·가격 등 중요 조건에 합의 (계약서가 없어도 의사가 합치하면 성립 가능)']);
+    rows.push(['계약금', amountOk?'<b>'+fmtWon(amount)+'원</b> — 계약서에 적힌 약정 계약금 총액·지급 약속 확인':'미입력 — 금액을 입력하면 판매자 측 배액 참고 금액을 계산합니다']);
+    rows.push(['위약금 특약', penalty?'<b>있음</b> — 민법 제398조 손해배상액의 예정으로 추정 · 부당하게 과도하면 법원이 감액할 수 있음':'없음 — 계약서에 \'구매자 변심 시 계약금 포기\' 등 특약이 있는지 확인']);
+    rows.push(['이행 착수', perf==='before'?'전 — 민법 제565조 해약금 해제가 가능한 시기':(perf==='after'?'<b>후</b> — 해약금 해제 제한 · 차량 인도 준비 등 구체적 행위가 이행 착수 해당 여부는 거래 경위에 따라 판단':'<b>모름</b> — 인도 준비 등 구체적 행위가 이행 착수에 해당하는지 거래 경위로 판단')]);
+    rows.push(['거래 상대방', dealer==='dealer'?'자동차매매업자 (매매 또는 매매 알선) — 자동차관리법 제58조의6 적용 대상':'개인 간 직거래 — 자동차관리법 제58조의6 특별 해제권 미적용 · 민법 제580조 하자담보책임 등 별도 검토']);
+    rows.push(['고지 불일치', misrep==='none'?'해당 없음 — 단순 변심·기대와 다른 주행감은 제58조의6 대상 아님':(misrep==='general'?'<b>사고·주행거리·성능·상태점검·압류·저당 등</b> — 허위 고지·미고지 여부를 증거로 확인':(misrep==='flood'?'<b>침수</b> — 침수 사실이 고지 내용과 다르거나 거짓·미고지 여부 확인':'<b>그 밖의 성능 상태 차이</b> — 모든 성능상태 차이가 자동으로 계약 해제 사유가 되는 것은 아님'))]);
+    if(dealer==='dealer' && isRep){
+      rows.push(['법정 해제 기한', delivery?('인도일 '+delivery+' + '+limit+'일 = <b>'+deadline+'</b> — '+(dleft===0?'오늘까지':(dleft>0?'D-'+dleft+' 남음':Math.abs(dleft)+'일 경과 (기한 경과)'))):'인도일 미입력 — 인도일부터 '+limit+'일('+(misrep==='flood'?'침수':'사고·주행거리 등 일반 고지사항')+') 이내인지 확인']);
+    }
+    rows.push(['판정', '<b>'+hlV+'</b>']);
+    rows.push(['판매자 측 파기 시', '같은 요건에서 매도인은 계약금의 배액을 상환하고 해제 가능 (민법 제565조)'+(amountOk?' — 참고 '+fmtWon(doubleAmt)+'원':'')]);
+    rows.push(['계약금 일부 지급 시', '실제 받은 금액의 두 배만 돌려주면 된다고 단정할 수 없음 — 대법원은 약정한 계약금 중 일부만 지급된 사안에서 해약금 기준을 실제 지급액이 아니라 약정 계약금으로 판단한 판례가 있음 → 계약서에 적힌 계약금 총액과 지급 약속 확인']);
+    rows.push(['분쟁 대응', '먼저 판매자에게 문제 사실과 요구 사항을 문자·내용증명 등 기록이 남는 방법으로 전달 → 매매업자와 해결되지 않으면 1372 소비자상담센터 상담 후 한국소비자원 피해구제 신청 (상담 후 신청 절차, 모든 사건에서 환불이 자동 확정되는 것은 아님)']);
+    rows.push(['증거 보관', '계약서·입금 내역·광고 화면·성능점검기록부·차량 사진·문자·녹음 등 분쟁 증거를 삭제하지 말고 보관']);
+    rows.push(['주의', '반환 가능성은 계약 성립 여부·약정 내용·증거·구체적 사정에 따라 달라질 수 있습니다 — 이 판정기는 참고용입니다.']);
+
+    var tip='<b>가계약금</b>은 이름이 아니라 <b>계약 성립 여부·실제 합의</b>로, <b>단순 변심</b>은 <b>민법 제565조 해약금</b>과 <b>위약금 특약</b>으로, 매매업자의 <b>법정 고지 불일치</b>는 인도일부터 <b>30일(침수 90일)</b> 이내 <b>자동차관리법 제58조의6</b> 법정 해제로 판단합니다. 어느 경우도 \'반환 확정\'이 아니라 <b>검토 여지</b>입니다.';
+    var cond='<b>판정 기준</b> 계약금 '+(depositType==='pre'?'가계약금':'본계약 계약금')+' · 계약 성립 '+(formed==='dispute'?'다툼 가능(단순 예약·조건부)':'성립')+' · 위약금 특약 '+(penalty?'있음':'없음')+' · 이행 착수 '+(perf==='before'?'전':(perf==='after'?'후':'모름'))+' · '+(dealer==='dealer'?'자동차매매업자':'개인 간 직거래')+' · 고지 불일치 '+misrepFull+' · 인도일 '+(delivery||'미입력')+' · 계약금 '+(amountOk?fmtWon(amount)+'원':'미입력')+'. 민법 제563조·제565조·제398조, 자동차관리법 제58조의6과 본문(2026년 12월 기준) 기준이며 실제 반환 여부는 구체적인 사정에 따라 달라집니다.';
+    var ref='<b>기준일 2026-12-20 · 민법 제563조·제565조·제580조·제398조, 자동차관리법 제58조의6 · 본문(2026년 12월 기준)</b> · 가계약금은 이름보다 계약 성립 여부·실제 합의, 본계약 단순 변심은 민법 제565조 해약금·위약금 특약, 매매업자의 법정 고지 불일치는 인도일부터 일반 30일·침수 90일 — 모두 \'검토 여지\' 판단입니다.';
+
+    return {
+      amount:amount, depositType:depositType, formed:formed, penalty:penalty, performance:perf, dealer:dealer, misrep:misrep,
+      delivery:delivery, deadline:deadline, dleft:dleft, passed:passed, limit:limit, futureDelivery:futureDelivery,
+      kind:kind, hlV:hlV, hlB:hlB, tip:tip, warns:warns,
+      cardAv:cardAv, cardAs:cardAs, cardBv:cardBv, cardBs:cardBs, cardCk:cardCk, cardCv:cardCv, cardCs:cardCs,
+      rows:rows, cond:cond, ref:ref
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function kstToday(){
+    var d=new Date();
+    var k=new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);
+    return k.getFullYear()+'-'+pad2(k.getMonth()+1)+'-'+pad2(k.getDate());
+  }
+
+  function presetSpec(){
+    var t=kstToday();
+    return {
+      p1:{depositType:'pre', formed:'dispute', penalty:false, performance:'before', dealer:'dealer', misrep:'none', deliveryDate:'', amount:500000},
+      p2:{depositType:'main', formed:'yes', penalty:false, performance:'before', dealer:'dealer', misrep:'none', deliveryDate:'', amount:500000},
+      p3:{depositType:'main', formed:'yes', penalty:true, performance:'after', dealer:'dealer', misrep:'none', deliveryDate:'', amount:500000},
+      p4:{depositType:'main', formed:'yes', penalty:false, performance:'before', dealer:'dealer', misrep:'general', deliveryDate:addDays(t,-20), amount:500000},
+      p5:{depositType:'main', formed:'yes', penalty:false, performance:'before', dealer:'private', misrep:'flood', deliveryDate:'', amount:500000}
+    };
+  }
+
+  function readState(){
+    return {
+      depositType:($('depositType')||{}).value||'main',
+      formed:($('formed')||{}).value||'yes',
+      penalty:(($('penalty')||{}).value==='1'),
+      performance:($('performance')||{}).value||'before',
+      dealer:($('dealer')||{}).value||'dealer',
+      misrep:($('misrep')||{}).value||'none',
+      delivery:($('deliveryDate')||{}).value||'',
+      amount:($('amount')||{}).value||''
+    };
+  }
+
+  function syncVisibility(){
+    var st=readState();
+    var showDelivery=(st.dealer==='dealer' && (st.misrep==='general'||st.misrep==='flood'));
+    var fd=$('fldDelivery');
+    if(fd){ if(showDelivery) fd.removeAttribute('hidden'); else fd.setAttribute('hidden','hidden'); }
+  }
+
+  function render(){
+    var _t=kstToday();
+    syncVisibility();
+    var st=readState();
+    var r=computeCore({depositType:st.depositType, formed:st.formed, penalty:st.penalty, performance:st.performance, dealer:st.dealer, misrep:st.misrep, delivery:st.delivery, amount:+st.amount, today:kstToday()});
+
+    setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAv); setTxt('cardAs', r.cardAs);
+    setTxt('cardBv', r.cardBv); setTxt('cardBs', r.cardBs);
+    setTxt('cardCk', r.cardCk); setTxt('cardCv', r.cardCv); setTxt('cardCs', r.cardCs);
+    setHtml('tipLine', r.tip);
+
+    var wb=$('warnBox');
+    if(wb){ if(r.warns.length){ wb.hidden=false; wb.innerHTML=r.warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    var tb='', i;
+    for(i=0;i<r.rows.length;i++) tb+='<tr><th scope="row">'+r.rows[i][0]+'</th><td>'+r.rows[i][1]+'</td></tr>';
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+    setHtml('cond', r.cond);
+    setHtml('refNote', r.ref);
+
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(st.depositType===pv.depositType && st.formed===pv.formed && st.penalty===pv.penalty && st.performance===pv.performance && st.dealer===pv.dealer && st.misrep===pv.misrep && st.delivery===pv.deliveryDate && (+st.amount===pv.amount));
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, amount:r.amount, amountFmt:fmtWon(r.amount), doubleFmt:fmtWon(r.amount*2),
+      depositType:r.depositType, formed:r.formed, penalty:r.penalty, performance:r.performance, dealer:r.dealer, misrep:r.misrep,
+      delivery:r.delivery, deadline:r.deadline, dleft:r.dleft, passed:r.passed, limit:r.limit, futureDelivery:r.futureDelivery,
+      kind:r.kind, hlV:r.hlV, hlB:r.hlB,
+      cardAv:r.cardAv, cardAs:r.cardAs, cardBv:r.cardBv, cardBs:r.cardBs, cardCk:r.cardCk, cardCv:r.cardCv, cardCs:r.cardCs
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='계약금 '+(c.depositType==='pre'?'가계약금':'본계약 계약금')+' '+(c.amount>0?c.amountFmt+'원':'')+' · '+(c.dealer==='dealer'?'자동차매매업자':'개인 간 직거래')+' · '+(c.misrep==='none'?'단순 변심':(c.misrep==='flood'?'침수 고지 불일치':(c.misrep==='general'?'사고·주행거리 등 고지 불일치':'그 밖의 성능 상태 차이')));
+      var l2=c.hlV;
+      var l3=(c.kind==='legal_ok')?'해제 청구 기한 '+c.deadline+' ('+(c.dleft===0?'오늘까지':'D-'+c.dleft)+') · 자동차관리법 제58조의6':((c.kind==='legal_passed')?'해제 청구 기한 '+c.deadline+' 기한 경과 · 다른 구제 검토':((c.dealer==='private'&&c.misrep!=='none')?'자동차관리법 제58조의6 미적용 · 민법 제580조 하자담보책임 등 별도 검토':'판매자 측 파기 시 배액 상환'+(c.amount>0?' '+c.doubleFmt+'원':'')+' · 민법 제565조'));
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  function applyPreset(p){
+    $('depositType').value=p.depositType; $('formed').value=p.formed;
+    $('penalty').value=p.penalty?'1':'0'; $('performance').value=p.performance;
+    $('dealer').value=p.dealer; $('misrep').value=p.misrep;
+    $('deliveryDate').value=p.deliveryDate; $('amount').value=p.amount;
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  var chips=document.querySelectorAll('#amtChips .chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){ $('amount').value=ch.getAttribute('data-amt'); render(); });
+    })(chips[ci]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-20 기준 · 민법 제563·565·398조, 자동차관리법 제58조의6 · 본문 기준일 2026년 12월]'];
+      lines.push('내 조건: 계약금 '+(c.depositType==='pre'?'가계약금':'본계약 계약금')+' '+(c.amount>0?c.amountFmt+'원 ':'')+'· 계약 성립 '+(c.formed==='dispute'?'다툼 가능(단순 예약·조건부 지급)':'성립')+' · 위약금 특약 '+(c.penalty?'있음':'없음')+' · 이행 착수 '+(c.performance==='before'?'전':(c.performance==='after'?'후':'모름'))+' · '+(c.dealer==='dealer'?'자동차매매업자':'개인 간 직거래')+' · 고지 불일치 '+(c.misrep==='none'?'해당 없음':(c.misrep==='flood'?'침수':(c.misrep==='general'?'사고·주행거리·성능·상태점검·압류·저당 등':'그 밖의 성능 상태 차이')))+(c.delivery?' · 인도일 '+c.delivery:''));
+      lines.push('판정: '+c.hlV);
+      lines.push(c.hlB);
+      lines.push('적용 기준: '+c.cardBv+' — '+c.cardBs);
+      lines.push(c.cardCk+': '+c.cardCv+(c.cardCs?' — '+c.cardCs:''));
+      lines.push('※ 반환 가능성은 계약 성립 여부·약정 내용·증거·구체적 사정에 따라 달라질 수 있습니다 — 이 판정기는 참고용입니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '계약금 성격', c.depositType==='pre'?'가계약금':'본계약 계약금']);
+    R.push(['내 조건', '계약 성립', c.formed==='dispute'?'다툼 가능(단순 예약·조건부 지급)':'성립(중요 조건 합의)']);
+    R.push(['내 조건', '계약금', c.amount>0?c.amountFmt+'원':'미입력']);
+    R.push(['내 조건', '위약금 특약', c.penalty?'있음':'없음']);
+    R.push(['내 조건', '이행 착수', c.performance==='before'?'전':(c.performance==='after'?'후':'모름')]);
+    R.push(['내 조건', '거래 상대방', c.dealer==='dealer'?'자동차매매업자':'개인 간 직거래']);
+    R.push(['내 조건', '고지 불일치', c.misrep==='none'?'해당 없음(단순 변심)':(c.misrep==='general'?'사고·주행거리·성능·상태점검·압류·저당 등':(c.misrep==='flood'?'침수':'그 밖의 성능 상태 차이'))]);
+    R.push(['내 조건', '인도일', c.delivery||'미입력']);
+    R.push(['결과', '판정', c.hlV]);
+    R.push(['결과', '반환 가능성', c.cardAv]);
+    R.push(['안내', '적용 기준', c.cardBv+' — '+c.cardBs]);
+    R.push(['안내', '기한·참고', c.cardCk+': '+c.cardCv+(c.cardCs?' — '+c.cardCs:'')]);
+    R.push(['참고', '공식 기관', '국가법령정보센터(자동차관리법·민법) · 1372 소비자상담센터 · 한국소비자원 · 자동차365']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide';
+  var NAME=m.NAME||'중고차 계약금 반환 판정기';
+  var POSTTEXT='중고차 계약금 넣고 취소하면 돌려받을 수 있을까? 가계약금·단순변심·허위고지 기준';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
