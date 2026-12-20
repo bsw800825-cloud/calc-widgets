@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해고예고수당·부당해고 구제신청 기한 계산기 (30일 전 예고·30일분 이상 통상임금·해고일+3개월)</title>
+<meta name="description" content="해고예고수당·부당해고 구제신청 기한 계산기. 해고 통보일과 해고일(해고 효력 발생일·퇴직일), 통상임금 1일분, 사업장 규모(상시근로자 5인 이상 여부), 입사일을 입력하면 30일 전 예고 충족 여부와 해고예고수당(30일 전 예고를 못 채우면 부족 일수 공제 없이 30일분 이상의 통상임금), 부당해고 구제신청 기한(해고일부터 3개월, D-day)을 계산합니다. 계속 근로기간 3개월 미만·천재·사변·근로자의 중대한 귀책행위 예외, 5인 미만 사업장 적용 차이, 권고사직 사직서 주의사항을 안내합니다. 기준일 2026-12-20.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="해고예고수당·부당해고 구제신청 기한 계산기 (30일 전 예고·30일분 이상·해고일+3개월)">
+<meta property="og:description" content="해고 통보일·해고일·통상임금 1일분·사업장 규모·입사일을 넣으면 30일 전 예고 충족 여부, 해고예고수당(30일분 이상의 통상임금), 부당해고 구제신청 기한(해고일+3개월 D-day)을 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="해고예고수당·부당해고 구제신청 기한 계산기">
+<meta name="twitter:description" content="30일 전 예고 못 채우면 30일분 이상 통상임금(부족 일수 공제 아님), 구제신청은 해고일부터 3개월·5인 이상 사업장. 기준일 2026-12-20.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "해고예고수당·부당해고 구제신청 기한 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "근로기준법 제26조 해고예고수당·제28조 부당해고 구제신청 기한 계산기. 해고 통보일과 해고일(해고 효력 발생일), 통상임금 1일분, 사업장 규모(상시근로자 5인 이상 여부), 입사일, 예외 사유(계속 근로기간 3개월 미만, 천재·사변 등 부득이한 사유, 근로자의 중대한 귀책행위, 권고사직 사직서 서명)를 입력하면 30일 전 예고 충족 여부와 해고예고수당(30일 전 예고를 못 채우면 부족한 일수만 공제하는 것이 아니라 30일분 이상의 통상임금), 부당해고 구제신청 기한(해고일부터 3개월 이내, 법정 제척기간 D-day)을 계산합니다. 5인 미만 사업장 적용 차이(해고예고수당 의무는 원칙적으로 적용, 부당해고 구제신청·서면통지 의무는 5인 이상), 통상임금 판단, 지방노동위원회 재심(10일 이내) 절차를 안내합니다. 빠른 프리셋 5종, 결과 복사·CSV·PNG 카드·Embed 코드를 지원합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "해고예고수당 30일분 지급 기준과 부당해고 구제신청 절차",
+        "url": "https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "로앤프롭 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "20일 전에 해고를 통보받았는데 부족한 10일분만 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 30일 전에 예고하지 않았다면 법정 예외에 해당하지 않는 한 부족한 일수만 공제하는 방식이 아니라 30일분 이상의 통상임금을 해고예고수당으로 지급해야 합니다. 예를 들어 통상임금으로 산정한 1일 임금이 10만 원이라면 원칙적으로 300만 원 이상입니다. 통상임금은 정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준에 따라 판단하므로 각종 수당의 포함 여부도 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수습기간 중 해고해도 30일 전 예고가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수습근로자라는 이유만으로 해고예고 의무가 면제되지는 않습니다. 계속 근로기간(입사일부터 퇴직일까지)이 3개월 미만인 경우에는 예외가 적용될 수 있지만, 수습기간이 3개월 이상이라면 원칙적으로 해고예고 의무를 확인해야 합니다. 계약 갱신 등으로 근로관계의 연속성이 문제 되는 경우에는 마지막 계약서의 입사일만으로 판단해서는 안 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장에서도 해고예고수당을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해고예고수당 의무는 원칙적으로 5인 미만 사업장에도 적용됩니다. 반면 부당해고 구제신청과 해고사유·해고시기의 서면통지 의무(근로기준법 제27조)는 상시근로자 5인 이상 사업장에 적용됩니다. 5인 이상 여부는 특정 날짜에 출근한 인원만 세는 것이 아니라 법령에 따른 상시근로자 산정 기준으로 판단합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부당해고 구제신청 기한은 언제부터 3개월인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부당해고가 있었던 날부터 3개월 이내에 관할 지방노동위원회에 신청해야 합니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 구체적인 해고일을 확인해야 합니다. 이 기간은 단순한 권장 신청기간이 아니라 법정 제척기간이며, 회사와 협의하거나 고용노동부에 진정을 제기해도 노동위원회 신청기한이 자동으로 연장되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해고예고수당과 부당해고 구제신청을 동시에 진행할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 해고예고수당은 30일 전 예고 의무 위반에 대한 문제이고, 부당해고 구제신청은 해고에 정당한 이유가 있는지를 다투는 절차입니다. 각각 요건이 충족된다면 고용노동부에 해고예고수당 관련 진정을 제기하면서 노동위원회에 부당해고 구제신청을 진행할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해고예고수당을 받으면 실업급여도 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해고예고수당 수령 여부와 실업급여 수급자격은 별개의 문제입니다. 실업급여는 고용보험 가입기간, 비자발적 이직 여부, 근로 의사와 능력 등 법정 요건을 충족해야 하며, 해고예고수당을 받았다는 사실만으로 실업급여가 자동 지급되지는 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "권고사직서에 서명하면 해고예고수당을 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "권고사직에 동의해 사직서를 제출하면 원칙적으로 합의퇴직으로 판단되므로 해고예고수당이나 부당해고 구제신청을 주장하기 어려워질 수 있습니다. 회사가 퇴직을 권유했다는 이유만으로 사직서에 바로 서명하지 말고, 실제 퇴직 원인이 회사의 일방적인 해고 통보라면 사실과 다른 자발적 사직서를 작성하지 않는 것이 중요합니다. 이미 서명했더라도 강요나 기망 등 구체적인 사정에 따라 법적 판단이 달라질 수 있으므로 당시 대화와 메시지 등 증거를 확보해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-20 (티3) 해고예고수당·부당해고 구제신청 기한 계산기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .fld[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .amtrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .amtrow input{flex:1 1 140px;margin-top:0 !important}
+  .amtrow .won{flex:none;font-size:11.5px;font-weight:700;color:#475569}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.hpw thead th:first-child,.cmpt.hpw tbody th{width:118px}
+  .cmpt.hpw tbody td b{color:#1e3a5f}
+  .st{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;margin-right:4px;border:1px solid #dbe4ee;background:#f1f5f9;color:#475569;white-space:nowrap}
+  .st.on{background:#eaf5ee;color:#1c6b3c;border-color:#b8dcc6}
+  .st.chk{background:#fff7e6;color:#8a5a12;border-color:#f0dfb8}
+  .st.no{background:#f1f5f9;color:#64748b}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.hpw thead th:first-child,.cmpt.hpw tbody th{width:92px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>해고예고수당·부당해고 구제신청 기한 계산기</h1>
+    <div class="badge">기준일 2026.12.20 · 근로기준법 제26조·제23조·제28조 · 고용노동부·중앙노동위원회·찾기쉬운 생활법령정보 · 본문 기준일 2026년 12월</div>
+    <p class="sub"><b>해고 통보일</b>과 <b>해고일</b>(해고 효력 발생일), <b>통상임금 1일분</b>, <b>사업장 규모</b>, <b>입사일</b>을 넣으면 <b>해고예고수당</b>과 <b>부당해고 구제신청 기한</b>을 계산합니다. 30일 전에 예고하지 않았다면 부족한 일수만 공제하는 것이 아니라 <b>30일분 이상의 통상임금</b>을 지급해야 하고, 부당해고 구제신청은 <b>해고일부터 3개월 이내</b> 관할 지방노동위원회에 해야 합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 사례 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>40일 전 통보 · 10일 전 해고 → 30일 예고 충족</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>25일 전 통보 · 5일 전 해고 → 20일(10일 부족) · 300만 원 이상</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>즉시 해고(0일 전) → 30일분 이상 통상임금</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>입사 2개월 · 3개월 미만 예외 → 지급 의무 예외 가능</span></button>
+    <button type="button" class="preset" data-preset="p5"><span>5인 미만 · 해고 100일 경과 → 구제신청 대상 아님·기한 경과</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="noticeDate">해고 통보일 <span class="hint">해고를 통보받은 날</span></label>
+      <input type="date" id="noticeDate">
+    </div>
+    <div class="fld">
+      <label class="f" for="dismissalDate">해고일 (효력 발생일) <span class="hint">해고 예고일·퇴직일 — 통보일과 다를 수 있음</span></label>
+      <input type="date" id="dismissalDate">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="dailyWage">통상임금 1일분 <span class="hint">각종 수당 포함 여부는 법적 기준에 따라 판단</span></label>
+      <div class="amtrow">
+        <input type="number" id="dailyWage" inputmode="numeric" min="0" step="1000" value="100000" placeholder="예: 100000">
+        <span class="won">원</span>
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="workplace">사업장 규모 <span class="hint">상시근로자 5인 이상 여부</span></label>
+      <select id="workplace">
+        <option value="five_plus">상시근로자 5인 이상 — 부당해고 구제신청·서면통지 적용</option>
+        <option value="five_minus">상시근로자 5인 미만 — 구제신청은 원칙적으로 대상 아님</option>
+      </select>
+    </div>
+  </div>
+  <div class="chips" id="amtChips">
+    <button type="button" class="chip" data-wage="100000">본문 예시 10만 원 (30일분 300만 원)</button>
+    <button type="button" class="chip" data-wage="80000">8만 원</button>
+    <button type="button" class="chip" data-wage="150000">15만 원</button>
+    <button type="button" class="chip" data-wage="200000">20만 원</button>
+  </div>
+  <div class="tiernote">통보일부터 해고일까지 <b>30일 이상</b>이면 30일 전 예고를 한 것입니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 <b>구제신청 기한은 해고일 기준</b>으로 계산합니다.</div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="hireDate">입사일 <span class="hint">계속 근로기간 3개월 미만 예외 판단 (입사일~퇴직일)</span></label>
+      <input type="date" id="hireDate">
+    </div>
+  </div>
+
+  <div class="exbox">
+    <div class="lbl">예외 사유 · 주의 사항 <span class="hint">해당하는 항목만 체크하세요</span></div>
+    <label class="exi"><input type="checkbox" id="forceMajeure"><span><b>천재·사변 등 부득이한 사유</b> — 천재지변 등으로 사업을 계속하는 것이 불가능한 경우입니다. 단순한 경영상 어려움이나 매출 감소만으로는 인정되지 않습니다.</span></label>
+    <label class="exi"><input type="checkbox" id="employeeFault"><span><b>근로자의 중대한 귀책행위</b> — 고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우로서 근로기준법 시행규칙에서 정한 구체적인 사유에 해당해야 합니다.</span></label>
+    <label class="exi"><input type="checkbox" id="resignation"><span><b>권고사직 사직서에 서명했다</b> — 합의퇴직으로 판단되어 해고예고수당·부당해고 구제신청을 주장하기 어려워질 수 있습니다.</span></label>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">해고예고수당 · 구제신청 판정</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk" id="cardAk">해고예고수당</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk" id="cardBk">30일 전 예고</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk" id="cardCk">구제신청 기한 (해고일+3개월)</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2 hpw" aria-label="해고예고수당·부당해고 구제신청 기한 계산 결과">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">판정 · 안내</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>해고예고수당 지급 기준과 3가지 예외 — 30일 전 예고 · 30일분 이상 통상임금</summary>
+    <div class="ab">
+      <table class="dt">
+        <tr><th>구분</th><th>해고예고수당</th><th>부당해고 구제신청</th></tr>
+        <tr><td>법적 근거</td><td>근로기준법 제26조</td><td>근로기준법 제23조·제28조</td></tr>
+        <tr><td>적용 사업장</td><td>원칙적으로 모든 사업장</td><td>상시근로자 5인 이상</td></tr>
+        <tr><td>핵심 요건</td><td>30일 전 해고예고 또는 수당 지급</td><td>정당한 이유 없는 해고 등</td></tr>
+        <tr><td>금전 기준</td><td>30일분 이상의 통상임금</td><td>복직 또는 금전보상명령</td></tr>
+        <tr><td>신청 기한</td><td>법정 제척기간 3개월과 같은 별도 신청기한은 없음</td><td>해고일부터 3개월 이내</td></tr>
+        <tr><td>담당 기관</td><td>고용노동부 지방고용노동관서</td><td>관할 지방노동위원회</td></tr>
+      </table>
+      <div style="margin-top:5px"><b>30일 전 예고 또는 30일분 통상임금 지급</b> — 근로기준법 제26조에 따라 사용자는 근로자를 해고하려면 적어도 30일 전에 해고를 예고해야 합니다. 30일 전에 예고하지 않았다면 30일분 이상의 통상임금을 지급해야 합니다. 통상임금은 정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준에 따라 판단하므로 각종 수당의 포함 여부를 확인해야 하고, 1일 임금이 10만 원이라면 원칙적으로 300만 원 이상입니다. 20일 전에 통보했더라도 부족한 10일분만 지급하는 것이 아닙니다.</div>
+      <div style="margin-top:5px"><b>지급하지 않아도 되는 예외 3가지</b> — ① 계속 근로기간 3개월 미만(입사일부터 퇴직일까지, 단순히 수습기간이라는 이유만으로 예외가 되는 것은 아님) ② 천재·사변 등 부득이한 사유(단순한 경영상 어려움이나 매출 감소만으로는 인정되지 않음) ③ 근로자의 중대한 귀책행위(고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우로서 근로기준법 시행규칙에서 정한 구체적인 사유).</div>
+      <div style="margin-top:5px">해고예고수당은 해고 자체가 정당한지를 판단하는 기준과 별개입니다. 정당한 해고라도 예고 의무를 지키지 않았다면 수당 지급 문제가 발생할 수 있고, 30일분을 지급했다고 해서 부당해고가 정당한 해고로 바뀌는 것도 아닙니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>부당해고 구제신청 대상과 절차 — 상시근로자 5인 이상 · 해고일부터 3개월 이내</summary>
+    <div class="ab">
+      <div>근로기준법 제23조는 사용자가 정당한 이유 없이 근로자를 해고하지 못하도록 규정하고, 정당한 이유가 없는 해고뿐 아니라 정당한 이유 없는 정직·감봉·전직 등 징계와 인사상 불이익도 구제신청 대상이 될 수 있습니다. 부당해고 구제신청 제도는 원칙적으로 상시근로자 5인 이상 사업장에 적용됩니다.</div>
+      <table class="dt" style="margin-top:6px">
+        <tr><th>순서</th><th>내용</th></tr>
+        <tr><td>1) 해고 사실과 증거 확보</td><td>해고통보서, 문자메시지, 이메일, 근로계약서, 급여명세서, 출퇴근 기록, 인사평가 자료 등</td></tr>
+        <tr><td>2) 관할 지방노동위원회 확인</td><td>사업장 소재지 기준 · 중앙노동위원회 홈페이지에서 안내와 온라인 사건신청 확인</td></tr>
+        <tr><td>3) 구제신청서 제출</td><td>신청인·사용자 정보, 해고 경위, 부당하다고 판단하는 이유, 원하는 구제 내용</td></tr>
+        <tr><td>4) 조사와 이유서·답변서 제출</td><td>당사자 주장과 증거 제출 — 해고 사유의 정당성과 절차의 적법성 다툼</td></tr>
+        <tr><td>5) 심문회의와 판정</td><td>부당해고가 인정되면 복직이나 금전보상 등 구제명령</td></tr>
+        <tr><td>6) 판정에 불복하면</td><td>판정서를 통지받은 날부터 10일 이내 중앙노동위원회에 재심 신청 · 이후 법정 기간 내 행정소송</td></tr>
+      </table>
+      <div style="margin-top:5px"><b>3개월 제척기간</b> — 근로기준법 제28조에 따른 구제신청은 부당해고가 있었던 날부터 3개월 이내에 해야 합니다. 단순한 권장 신청기간이 아니라 법정 제척기간이므로 넘기면 원칙적으로 노동위원회 구제신청을 할 수 없습니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 구체적인 해고일을 확인해야 하며, 회사와 협의하거나 고용노동부에 진정을 제기해도 신청기한이 자동으로 연장되지 않습니다.</div>
+      <div style="margin-top:5px"><b>금전보상명령</b> — 부당해고가 인정되더라도 반드시 원래 직장으로 돌아가야 하는 것은 아닙니다. 근로자가 원직복직을 원하지 않는 경우 노동위원회는 복직명령 대신 해고기간 동안 정상적으로 근무했다면 받을 수 있었던 임금 상당액 이상의 금품을 지급하도록 명령할 수 있습니다. 다만 근로자가 원하는 금액을 임의로 정해 지급하는 제도는 아니며 노동위원회의 심리와 법적 기준에 따라 결정됩니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>권고사직과 해고의 차이 · 서면통지 의무 · 통상임금 판단</summary>
+    <div class="ab">
+      <div><b>권고사직서에 서명하기 전 확인</b> — 해고는 사용자가 일방적으로 근로관계를 종료하는 것이고, 권고사직은 사용자가 퇴직을 권유하고 근로자가 이를 받아들여 합의로 근로관계를 종료하는 것입니다. 권고사직에 동의해 사직서를 제출하면 원칙적으로 합의퇴직으로 판단되므로 해고예고수당이나 부당해고 구제신청을 주장하기 어려워질 수 있습니다. 특히 "개인 사정으로 퇴사한다", "일신상의 사유로 사직한다", "본인의 자발적인 의사로 퇴직한다" 같은 표현에 주의해야 합니다. 실제 퇴직 원인이 회사의 일방적인 해고 통보라면 사실과 다른 자발적 사직서를 작성하지 말고, 이미 서명했더라도 당시 대화와 메시지 등 증거를 확보하세요.</div>
+      <div style="margin-top:5px"><b>해고사유와 해고시기의 서면통지 의무(제27조)</b> — 사용자는 근로자를 해고할 때 해고사유와 해고시기를 서면으로 통지해야 하며, 서면통지가 없으면 법적으로 해고의 효력이 인정되지 않을 수 있습니다. 이 의무는 상시근로자 5인 이상 사업장에 적용되는 규정이고, 해고예고수당과 달리 5인 미만 사업장에는 원칙적으로 적용되지 않습니다. 30일 전 해고예고를 서면으로 하면서 해고사유와 해고시기를 명시했다면 제27조의 서면통지를 한 것으로 인정될 수 있습니다.</div>
+      <div style="margin-top:5px"><b>통상임금</b> — 통상임금은 정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준에 따라 판단하므로 기본급뿐 아니라 각종 수당의 포함 여부를 확인해야 합니다. 이 계산기는 입력한 통상임금 1일분에 30일을 곱한 참고 금액을 보여 주며, 실제 통상임금 산정은 개별 임금 항목과 법적 기준에 따라 달라질 수 있습니다.</div>
+      <div style="margin-top:5px"><b>해고예고수당과 구제신청 병행</b> — 해고예고수당은 30일 전 예고 의무 위반에 대한 문제이고, 부당해고 구제신청은 해고에 정당한 이유가 있는지를 다투는 절차입니다. 각각 요건이 충족된다면 고용노동부에 해고예고수당 관련 진정을 제기하면서 노동위원회에 부당해고 구제신청을 진행할 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>실업급여와의 관계 · 자주 나오는 오해</summary>
+    <div class="ab">
+      <div><b>실업급여</b> — 해고예고수당 수령 여부와 실업급여 수급자격은 별개의 문제입니다. 실업급여는 고용보험 가입기간, 비자발적 이직 여부, 근로 의사와 능력 등 법정 요건을 충족해야 하며, 해고예고수당을 받았다는 사실만으로 실업급여가 자동 지급되지는 않습니다.</div>
+      <div style="margin-top:5px"><b>수습기간</b> — 수습근로자라는 이유만으로 해고예고 의무가 면제되지는 않습니다. 계속 근로기간이 3개월 미만인 경우에만 예외가 적용될 수 있고, 수습기간이 3개월 이상이라면 원칙적으로 해고예고 의무를 확인해야 합니다.</div>
+      <div style="margin-top:5px"><b>30일분을 지급했다고 정당해지지 않음</b> — 해고예고수당을 지급했다고 해서 부당해고가 정당한 해고로 바뀌는 것은 아니고, 정당한 해고라도 예고 의무를 지키지 않았다면 수당 지급 문제가 발생할 수 있습니다.</div>
+      <div style="margin-top:5px"><b>상담·확인</b> — 해고예고수당·임금체불은 고용노동부 지방고용노동관서, 부당해고 구제신청은 사업장 소재지를 기준으로 한 관할 지방노동위원회에서 확인하세요. 중앙노동위원회 홈페이지에서 부당해고 구제신청 안내와 온라인 사건신청 서비스를 이용할 수 있습니다.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.moel.go.kr/index.do" target="_blank" rel="noopener">고용노동부 — 해고예고수당·근로기준법·임금체불 및 진정 상담</a> · <a href="https://www.nlrc.go.kr/" target="_blank" rel="noopener">중앙노동위원회 — 부당해고 구제신청·온라인 사건신청·재심 절차</a> · <a href="https://www.easylaw.go.kr/CSP/Main.laf" target="_blank" rel="noopener">찾기쉬운 생활법령정보 — 해고예고·해고 절차·부당해고 구제제도</a> · 본문 기준일 2026년 12월 — 기준일 2026-12-20
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산</b> · 2026-12-20 기준 근로기준법 제26조(해고의 예고)·제23조·제27조·제28조와 본문(2026년 12월 기준)을 바탕으로 합니다. 실제 해고예고수당 지급, 예외 해당 여부, 부당해고 구제신청 가능 여부는 구체적인 사정과 고용노동부·노동위원회의 판단에 따라 달라질 수 있습니다. 이 위젯은 입력값을 브라우저 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../severance-delay-interest-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">⚖️ 퇴직금 지연이자 계산기 (연 20%·14일 기산일)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/same-day-resignation-handover-damages-wage-deduction-law" data-post="https://lawproplab.tistory.com/entry/same-day-resignation-handover-damages-wage-deduction-law" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 당일 퇴사와 사표 수리 거부 — 인수인계 미이행 시 손해배상·임금 공제 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/workplace-harassment-no-investigation-retaliation-remedy" data-post="https://lawproplab.tistory.com/entry/workplace-harassment-no-investigation-retaliation-remedy" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 직장 내 괴롭힘 신고 후 보복성 전보·해고 — 노동청 진정과 구제신청 대응법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/unemployment-benefits-180-days-voluntary-resignation-guide" data-post="https://lawproplab.tistory.com/entry/unemployment-benefits-180-days-voluntary-resignation-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 실업급여, 퇴사 사유보다 먼저 확인할 것: 180일·자진퇴사 예외·조기재취업수당</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide" data-post="https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 해고예고수당 30일분 지급 기준과 부당해고 구제신청 절차</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide" target="_blank" rel="noopener">
+    <b>티스토리 원문 — 해고예고수당 30일분 지급 기준과 부당해고 구제신청 절차 →</b>
+    <span>해고예고수당 지급 기준과 3가지 예외, 부당해고 구제신청 대상(5인 이상)과 노동위원회 절차, 권고사직과 해고의 차이, 3개월 제척기간·금전보상명령·서면통지 의무를 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>20일 전에 해고를 통보받았는데 부족한 10일분만 받나요?</dt>
+      <dd>아닙니다. 30일 전에 예고하지 않았다면 법정 예외에 해당하지 않는 한 부족한 일수만 공제하는 방식이 아니라 30일분 이상의 통상임금을 해고예고수당으로 지급해야 합니다. 예를 들어 통상임금으로 산정한 1일 임금이 10만 원이라면 원칙적으로 300만 원 이상입니다. 통상임금은 정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준에 따라 판단하므로 각종 수당의 포함 여부도 확인해야 합니다.</dd>
+      <dt>수습기간 중 해고해도 30일 전 예고가 필요한가요?</dt>
+      <dd>수습근로자라는 이유만으로 해고예고 의무가 면제되지는 않습니다. 계속 근로기간(입사일부터 퇴직일까지)이 3개월 미만인 경우에는 예외가 적용될 수 있지만, 수습기간이 3개월 이상이라면 원칙적으로 해고예고 의무를 확인해야 합니다. 계약 갱신 등으로 근로관계의 연속성이 문제 되는 경우에는 마지막 계약서의 입사일만으로 판단해서는 안 됩니다.</dd>
+      <dt>5인 미만 사업장에서도 해고예고수당을 받을 수 있나요?</dt>
+      <dd>해고예고수당 의무는 원칙적으로 5인 미만 사업장에도 적용됩니다. 반면 부당해고 구제신청과 해고사유·해고시기의 서면통지 의무(근로기준법 제27조)는 상시근로자 5인 이상 사업장에 적용됩니다. 5인 이상 여부는 특정 날짜에 출근한 인원만 세는 것이 아니라 법령에 따른 상시근로자 산정 기준으로 판단합니다.</dd>
+      <dt>부당해고 구제신청 기한은 언제부터 3개월인가요?</dt>
+      <dd>부당해고가 있었던 날부터 3개월 이내에 관할 지방노동위원회에 신청해야 합니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 구체적인 해고일을 확인해야 합니다. 이 기간은 단순한 권장 신청기간이 아니라 법정 제척기간이며, 회사와 협의하거나 고용노동부에 진정을 제기해도 노동위원회 신청기한이 자동으로 연장되지 않습니다.</dd>
+      <dt>해고예고수당과 부당해고 구제신청을 동시에 진행할 수 있나요?</dt>
+      <dd>가능합니다. 해고예고수당은 30일 전 예고 의무 위반에 대한 문제이고, 부당해고 구제신청은 해고에 정당한 이유가 있는지를 다투는 절차입니다. 각각 요건이 충족된다면 고용노동부에 해고예고수당 관련 진정을 제기하면서 노동위원회에 부당해고 구제신청을 진행할 수 있습니다.</dd>
+      <dt>해고예고수당을 받으면 실업급여도 받을 수 있나요?</dt>
+      <dd>해고예고수당 수령 여부와 실업급여 수급자격은 별개의 문제입니다. 실업급여는 고용보험 가입기간, 비자발적 이직 여부, 근로 의사와 능력 등 법정 요건을 충족해야 하며, 해고예고수당을 받았다는 사실만으로 실업급여가 자동 지급되지는 않습니다.</dd>
+      <dt>권고사직서에 서명하면 해고예고수당을 못 받나요?</dt>
+      <dd>권고사직에 동의해 사직서를 제출하면 원칙적으로 합의퇴직으로 판단되므로 해고예고수당이나 부당해고 구제신청을 주장하기 어려워질 수 있습니다. 회사가 퇴직을 권유했다는 이유만으로 사직서에 바로 서명하지 말고, 실제 퇴직 원인이 회사의 일방적인 해고 통보라면 사실과 다른 자발적 사직서를 작성하지 않는 것이 중요합니다. 이미 서명했더라도 강요나 기망 등 구체적인 사정에 따라 법적 판단이 달라질 수 있으므로 당시 대화와 메시지 등 증거를 확보해야 합니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.moel.go.kr/index.do" target="_blank" rel="noopener">고용노동부</a> · <a href="https://www.nlrc.go.kr/" target="_blank" rel="noopener">중앙노동위원회</a> · <a href="https://www.easylaw.go.kr/CSP/Main.laf" target="_blank" rel="noopener">찾기쉬운 생활법령정보</a> — 근로기준법 제26조·제23조·제27조·제28조, 본문 기준일 2026년 12월 · 기준일 2026-12-20</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"dismissal-notice-pay-check",site:"https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/",cardNote:"참고용 계산 결과입니다. 2026-12-20 기준 근로기준법 제26조·제23조·제28조와 본문(2026년 12월 기준) 기준 · 실제 수당 지급·구제신청 가능 여부는 구체적인 사정과 기관 판단에 따라 달라집니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-20: 해고예고수당·부당해고 구제신청 기한 계산기 (근로기준법 제26조·제28조, 본문 기준일 2026년 12월) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/';
+  var POST_URL='https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide';
+  var NAME='해고예고수당·부당해고 구제신청 기한 계산기';
+
+/*PURE_START*/
+  var DAY=86400000;
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function parseD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(mo<1||mo>12||d<1||d>31) return null;
+    var dt=new Date(Date.UTC(y,mo-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return null;
+    return {y:y,m:mo,d:d};
+  }
+  function isoD(p){ return p.y+'-'+pad2(p.m)+'-'+pad2(p.d); }
+  function daysInMonth(y,m){ return new Date(Date.UTC(y,m,0)).getUTCDate(); }
+  function addMonths(s,n){
+    var p=parseD(s); if(!p) return '';
+    var t=(p.y*12+(p.m-1))+n, y=Math.floor(t/12), m=(t%12)+1;
+    var d=Math.min(p.d, daysInMonth(y,m));
+    return isoD({y:y,m:m,d:d});
+  }
+  function addDays(s,n){
+    var p=parseD(s); if(!p) return '';
+    var dt=new Date(Date.UTC(p.y,p.m-1,p.d)+n*DAY);
+    return dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate());
+  }
+  function toMs(s){ var p=parseD(s); if(!p) return null; return Date.UTC(p.y,p.m-1,p.d); }
+  function diffDays(a,b){ return Math.round((a-b)/DAY); }
+  function fmtWon(n){ return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function computeCore(inp){
+    var today=inp.today||'2026-12-20';
+    var todayMs=toMs(today); if(todayMs==null) todayMs=Date.UTC(2026,11,20);
+    var notice=parseD(inp.notice)?inp.notice:'';
+    var dismissal=parseD(inp.dismissal)?inp.dismissal:'';
+    if(!notice) notice=today;
+    if(!dismissal) dismissal=today;
+    var wage=Math.max(0, Math.round(+inp.wage||0));
+    var size=(inp.size==='five_minus')?'five_minus':'five_plus';
+    var hire=parseD(inp.hire)?inp.hire:'';
+    var forceMajeure=!!inp.forceMajeure, employeeFault=!!inp.employeeFault, resignation=!!inp.resignation;
+
+    var rawNoticeDays=diffDays(toMs(dismissal), toMs(notice));
+    var badOrder=rawNoticeDays<0;
+    var noticeDays=badOrder?0:rawNoticeDays;
+    var noticed=(!badOrder && noticeDays>=30);
+    var shortDays=noticed?0:(30-noticeDays);
+    var deadline=addMonths(dismissal,3);
+    var dleft=diffDays(toMs(deadline), todayMs);
+    var passed=dleft<0;
+
+    var hireValid=false, under3=false, workDays=null;
+    if(hire && !badOrder){
+      var wdz=diffDays(toMs(dismissal), toMs(hire));
+      if(wdz>=0){
+        hireValid=true; workDays=wdz;
+        var threeM=addMonths(hire,3);
+        under3=(diffDays(toMs(dismissal), toMs(threeM))<0);
+      }
+    }
+    var excLabels=[];
+    if(under3) excLabels.push('계속 근로기간 3개월 미만');
+    if(forceMajeure) excLabels.push('천재·사변 등 부득이한 사유');
+    if(employeeFault) excLabels.push('근로자의 중대한 귀책행위');
+    var anyException=excLabels.length>0;
+    var baseAmount=wage*30;
+    var wageOk=wage>0;
+
+    var warns=[], rows=[];
+    var hlV, hlB, cardAv, cardAs, cardBv, cardBs, cardCv, cardCs;
+    var allowanceStatus; // 'wage_missing' | 'order' | 'noticed' | 'exception' | 'payable'
+
+    if(!wageOk){ allowanceStatus='wage_missing'; }
+    else if(badOrder){ allowanceStatus='order'; }
+    else if(anyException){ allowanceStatus='exception'; }
+    else if(noticed){ allowanceStatus='noticed'; }
+    else { allowanceStatus='payable'; }
+
+    if(allowanceStatus==='wage_missing'){
+      cardAv='통상임금 입력 필요'; cardAs='통상임금 1일분을 입력하면 30일분 이상 금액을 계산합니다';
+      hlV='통상임금 1일분을 입력하세요';
+      hlB='통상임금으로 산정한 1일 임금을 입력하면 해고예고수당(30일분 이상의 통상임금)과 부당해고 구제신청 기한을 계산합니다.';
+    } else if(allowanceStatus==='order'){
+      cardAv='날짜 확인 필요'; cardAs='해고일이 해고 통보일보다 앞섭니다';
+      hlV='날짜를 확인하세요 — 해고일이 통보일보다 앞섭니다';
+      hlB='해고일(효력 발생일)은 해고 통보일과 같거나 그 이후여야 합니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 날짜를 확인하세요.';
+    } else if(allowanceStatus==='exception'){
+      cardAv='예외 적용 가능'; cardAs=excLabels.join(' · ')+' — 30일분 참고 '+fmtWon(baseAmount)+'원';
+      hlV='해고예고수당 — 예외 적용 가능 ('+excLabels.join(' · ')+')';
+      hlB='계속 근로기간 3개월 미만·천재·사변·근로자의 중대한 귀책행위 등 법정 예외에 해당하면 해고예고 의무와 해고예고수당 지급 의무가 적용되지 않을 수 있습니다(참고: 30일분 '+fmtWon(baseAmount)+'원). 예외 해당 여부는 구체적인 사정에 따라 판단이 달라질 수 있습니다.';
+    } else if(allowanceStatus==='noticed'){
+      cardAv='지급 의무 없음(원칙)'; cardAs='30일 전 예고 충족 — '+noticeDays+'일 전 통보';
+      hlV='해고예고수당 지급 의무 없음 — '+noticeDays+'일 전 예고로 30일 충족';
+      hlB='해고 통보일로부터 해고일까지 '+noticeDays+'일로 30일 전 예고를 충족했습니다. 원칙적으로 해고예고수당 지급 의무가 없습니다.';
+    } else {
+      cardAv=fmtWon(baseAmount)+'원 이상'; cardAs='30일분 이상 통상임금 — '+shortDays+'일 부족해도 부족 일수만 공제하지 않음';
+      hlV='해고예고수당 '+fmtWon(baseAmount)+'원 이상 — '+noticeDays+'일 전 통보('+shortDays+'일 부족)';
+      hlB='통상임금 1일분 '+fmtWon(wage)+'원 × 30일 = '+fmtWon(baseAmount)+'원 이상. '+noticeDays+'일 전에 통보했어도 부족한 '+shortDays+'일분만 지급하는 것이 아닙니다. 통상임금은 각종 수당 포함 여부 등 법적 기준에 따라 판단해야 합니다.';
+    }
+
+    if(wageOk && !badOrder){
+      if(size==='five_plus'){
+        if(passed) hlB+=' 부당해고 구제신청 기한은 해고일 '+dismissal+'부터 3개월인 '+deadline+'로 이미 지났습니다(법정 제척기간).';
+        else if(dleft===0) hlB+=' 부당해고 구제신청 기한은 오늘('+deadline+')까지입니다.';
+        else hlB+=' 부당해고 구제신청 기한은 해고일 '+dismissal+'부터 3개월인 '+deadline+' (D-'+dleft+')입니다.';
+      } else {
+        hlB+=' 다만 상시근로자 5인 미만 사업장은 부당해고 구제신청 제도가 원칙적으로 적용되지 않습니다.';
+      }
+      if(resignation) hlB+=' 권고사직 사직서에 서명했다면 합의퇴직으로 판단되어 주장하기 어려워질 수 있습니다.';
+    }
+
+    if(badOrder){
+      warns.push('<span class="wb">날짜 확인</span>해고일이 해고 통보일보다 앞섭니다. 해고일(효력 발생일)은 통보일과 같거나 그 이후여야 합니다.');
+    }
+    if(under3){
+      warns.push('<span class="wb">3개월 미만</span>계속 근로기간이 3개월 미만이면 해고예고 의무·수당 지급 의무가 적용되지 않을 수 있습니다. 입사일부터 퇴직일까지 계속 근로한 기간으로 계산하며, 단순히 수습기간이라는 이유만으로 예외가 되는 것은 아닙니다. 계약 갱신 등으로 근로관계 연속성이 문제 된다면 마지막 계약서의 입사일만으로 판단하지 마세요.');
+    }
+    if(forceMajeure){
+      warns.push('<span class="wb">천재·사변 등</span>천재지변 등으로 사업을 계속하는 것이 불가능한 경우입니다. 단순한 경영상 어려움이나 매출 감소만으로 인정되는 것은 아닙니다.');
+    }
+    if(employeeFault){
+      warns.push('<span class="wb">중대한 귀책행위</span>근로자가 고의로 사업에 막대한 지장을 초래하거나 재산상 손해를 끼친 경우로서 근로기준법 시행규칙에서 정한 구체적인 사유에 해당해야 합니다.');
+    }
+    if(resignation){
+      warns.push('<span class="wb">권고사직 사직서</span>권고사직에 동의해 사직서를 제출하면 원칙적으로 합의퇴직으로 판단되어 해고예고수당·부당해고 구제신청을 주장하기 어려워질 수 있습니다. 회사가 퇴직을 권유했다는 이유만으로 사직서에 바로 서명하지 마세요.');
+    }
+    if(size==='five_minus'){
+      warns.push('<span class="wb">5인 미만</span>부당해고 구제신청은 원칙적으로 상시근로자 5인 이상 사업장에 적용됩니다. 5인 이상 여부는 특정 날짜에 출근한 인원만 세는 것이 아니라 법령에 따른 상시근로자 산정 기준으로 판단합니다. 해고예고수당 의무는 원칙적으로 5인 미만 사업장에도 적용됩니다.');
+    }
+    if(size==='five_plus' && passed){
+      warns.push('<span class="wb">3개월 경과</span>부당해고 구제신청은 해고일부터 3개월 이내 법정 제척기간입니다. 기간을 넘기면 원칙적으로 노동위원회 구제신청을 할 수 없습니다. 회사와 협의했거나 고용노동부에 진정을 제기해도 기한이 자동 연장되지 않습니다.');
+    } else if(size==='five_plus' && !passed && dleft<=30){
+      warns.push('<span class="wb">기한 임박</span>부당해고 구제신청 기한이 '+(dleft===0?'오늘까지':'D-'+dleft)+' 남았습니다. 해고 통보를 받은 날과 실제 해고 효력이 발생하는 날이 다를 수 있으므로 구체적인 해고일을 확인하세요.');
+    }
+    if(anyException){
+      warns.push('<span class="wb">예외 판단</span>법정 예외에 해당하는지, 계속 근로기간 3개월 미만인지는 계약 갱신·근로관계의 연속성 등 구체적인 사정에 따라 판단이 달라질 수 있습니다.');
+    }
+
+    cardBv=badOrder?'날짜 확인 필요':(noticed?'충족 — '+noticeDays+'일 전 통보':shortDays+'일 부족 — '+noticeDays+'일 전 통보');
+    cardBs=badOrder?'해고일은 통보일과 같거나 그 이후여야 합니다':(noticed?'30일 전 예고를 했으므로 해고예고수당 지급 의무 없음(원칙)':'30일분 이상의 통상임금 지급 — 부족한 일수만 공제하는 방식 아님');
+
+    if(size==='five_minus'){
+      cardCv='대상 아님(원칙)';
+      cardCs='상시근로자 5인 이상 사업장 대상 · 해고일+3개월 '+deadline+' ('+(passed?'경과':'D-'+dleft)+')';
+    } else {
+      cardCv=deadline;
+      cardCs=(passed?'기한 경과 — 법정 제척기간':(dleft===0?'오늘까지 — 법정 제척기간':'D-'+dleft+' · 해고일부터 3개월 이내 법정 제척기간'));
+    }
+
+    rows.push(['해고 통보일', notice+' — 해고를 통보받은 날']);
+    rows.push(['해고일 (효력 발생일)', dismissal+' — 구제신청 기한 기준일 (통보일과 다를 수 있음)']);
+    rows.push(['30일 전 예고', badOrder?'날짜 확인 필요 — 해고일이 통보일보다 앞섬':(noticed?noticeDays+'일 전 통보 — <b>30일 충족</b>':'<b>'+noticeDays+'일 전 통보 — '+shortDays+'일 부족</b> (30일 전 예고 미충족)')]);
+    rows.push(['통상임금 1일분', (wageOk?fmtWon(wage)+'원 → 30일분 <b>'+fmtWon(baseAmount)+'원 이상</b>':'미입력')+' — 통상임금은 정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준으로 판단(각종 수당 포함 여부 확인)']);
+    if(allowanceStatus==='wage_missing') rows.push(['해고예고수당', '통상임금 1일분을 입력하세요']);
+    else if(allowanceStatus==='order') rows.push(['해고예고수당', '날짜 확인 필요 — 해고일이 통보일보다 앞섭니다']);
+    else if(allowanceStatus==='exception') rows.push(['해고예고수당', '<b>예외 적용 가능</b> — '+excLabels.join(' · ')+' (30일분 참고 '+fmtWon(baseAmount)+'원) — 예외 해당 여부는 구체적인 사정에 따라 달라질 수 있음']);
+    else if(allowanceStatus==='noticed') rows.push(['해고예고수당', '<b>지급 의무 없음(원칙)</b> — 30일 전 예고 충족 ('+noticeDays+'일 전 통보)']);
+    else rows.push(['해고예고수당', '<b>'+fmtWon(baseAmount)+'원 이상</b> — 30일분 이상의 통상임금, 부족한 '+shortDays+'일분만 공제하는 방식 아님']);
+    rows.push(['계속 근로기간', hireValid?(hire+' ~ '+dismissal+' ('+workDays+'일) — '+(under3?'<b>3개월 미만</b> (예외 적용 가능)':'3개월 이상 (3개월 미만 예외 아님 — 수습기간이라는 이유만으로 예외 아님)')):'입사일을 입력하면 3개월 미만 여부를 계산합니다']);
+    rows.push(['사업장 규모', size==='five_plus'?'상시근로자 <b>5인 이상</b> — 부당해고 구제신청·서면통지(제27조) 적용':'상시근로자 <b>5인 미만</b> — 부당해고 구제신청·서면통지(제27조)는 원칙적으로 적용되지 않음 (해고예고수당 의무는 원칙적으로 적용)']);
+    rows.push(['신청 기한', deadline+' — 해고일 '+dismissal+' + 3개월 (법정 제척기간, '+(passed?'기한 경과':(dleft===0?'오늘까지':'D-'+dleft))+') — 회사와 협의·고용노동부 진정으로 자동 연장되지 않음']);
+    if(size==='five_plus') rows.push(['부당해고 구제신청', passed?'<b>기한 경과</b> — 해고일부터 3개월 경과. 해고에 정당한 이유가 있는지 다투는 절차':'<b>신청 대상</b> — 해고일부터 3개월 이내 관할 지방노동위원회(사업장 소재지 기준) · 신청서·증거 제출 후 심문회의·판정']);
+    else rows.push(['부당해고 구제신청', '<b>대상 아님(원칙)</b> — 상시근로자 5인 이상 사업장에 적용되는 제도입니다 (해고일+3개월: '+deadline+' '+(passed?'경과':'D-'+dleft)+')']);
+    rows.push(['재심', '지방노동위원회 판정에 불복하면 판정서를 통지받은 날부터 <b>10일 이내</b> 중앙노동위원회에 재심 신청 — 재심판정에도 불복하면 법정 기간 내 행정소송']);
+    rows.push(['병행 가능', '해고예고수당(고용노동부 지방고용노동관서 진정)과 부당해고 구제신청(관할 지방노동위원회)은 별개 절차 — 요건이 충족되면 동시에 진행 가능']);
+    rows.push(['권고사직 주의', resignation?'<b>사직서 서명 체크됨</b> — 권고사직에 동의해 사직서를 제출하면 원칙적으로 합의퇴직으로 판단되어 해고예고수당·부당해고 구제신청을 주장하기 어려워질 수 있음':'권고사직서에 서명하기 전 확인 — 합의퇴직으로 판단되면 주장이 어려워질 수 있음. 실제 일방적 해고라면 자발적 사직서를 쓰지 말고 대화·메시지 증거 확보']);
+    rows.push(['공식 기관', '해고예고수당·임금체불: 고용노동부 지방고용노동관서 · 부당해고 구제신청: 관할 지방노동위원회(중앙노동위원회 nlrc.go.kr 온라인 사건신청)']);
+    rows.push(['주의', '실제 수당 지급·구제신청 가능 여부는 구체적인 사정과 기관 판단에 따라 달라질 수 있습니다 — 이 계산기는 참고용입니다.']);
+
+    var tip='<b>해고예고수당</b>은 30일 전 예고를 하지 않은 경우 지급하는 30일분 이상의 통상임금이고, <b>부당해고 구제신청</b>은 상시근로자 5인 이상 사업장에서 해고일부터 3개월 이내 관할 지방노동위원회에 신청하는 절차입니다. 두 제도는 별개이므로 각각 요건이 맞으면 동시에 진행할 수 있습니다.';
+    var cond='<b>판정 기준</b> 해고 통보일 '+notice+' · 해고일 '+dismissal+' · 예고 '+(badOrder?'날짜 확인 필요':noticeDays+'일')+' · 통상임금 1일분 '+fmtWon(wage)+'원 · '+(size==='five_plus'?'상시근로자 5인 이상':'상시근로자 5인 미만')+' · 입사일 '+(hireValid?hire+' (계속 근로 '+workDays+'일)':'미입력')+' · 예외 '+(anyException?excLabels.join(' · '):'없음')+'. 근로기준법 제26조·제23조·제28조와 본문(2026년 12월 기준) 기준이며 실제 수당·구제신청 가능 여부는 구체적인 사정에 따라 달라집니다.';
+    var ref='<b>기준일 2026-12-20 · 근로기준법 제26조·제28조·본문(2026년 12월 기준)</b> · 30일 전 예고를 못 채우면 30일분 이상의 통상임금(부족 일수만 공제 아님) · 부당해고 구제신청은 해고일부터 3개월 이내(법정 제척기간, 상시근로자 5인 이상).';
+
+    return {
+      notice:notice, dismissal:dismissal, wage:wage, size:size, hire:hireValid?hire:'',
+      noticeDays:noticeDays, rawNoticeDays:rawNoticeDays, badOrder:badOrder, noticed:noticed, shortDays:shortDays,
+      workDays:workDays, hireValid:hireValid, under3:under3,
+      forceMajeure:forceMajeure, employeeFault:employeeFault, resignation:resignation,
+      anyException:anyException, excLabels:excLabels, baseAmount:baseAmount,
+      allowanceStatus:allowanceStatus, deadline:deadline, dleft:dleft, passed:passed,
+      hlV:hlV, hlB:hlB, tip:tip, warns:warns,
+      cardAv:cardAv, cardAs:cardAs, cardBv:cardBv, cardBs:cardBs, cardCv:cardCv, cardCs:cardCs,
+      rows:rows, cond:cond, ref:ref
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function kstToday(){
+    var d=new Date();
+    var k=new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);
+    return k.getFullYear()+'-'+pad2(k.getMonth()+1)+'-'+pad2(k.getDate());
+  }
+
+  function presetSpec(){
+    var t=kstToday();
+    return {
+      p1:{noticeDate:addDays(t,-40), dismissalDate:addDays(t,-10), dailyWage:100000, workplace:'five_plus', hireDate:addDays(t,-400), forceMajeure:false, employeeFault:false, resignation:false},
+      p2:{noticeDate:addDays(t,-25), dismissalDate:addDays(t,-5), dailyWage:100000, workplace:'five_plus', hireDate:addDays(t,-400), forceMajeure:false, employeeFault:false, resignation:false},
+      p3:{noticeDate:addDays(t,-3), dismissalDate:addDays(t,-3), dailyWage:100000, workplace:'five_plus', hireDate:addDays(t,-200), forceMajeure:false, employeeFault:false, resignation:false},
+      p4:{noticeDate:addDays(t,-15), dismissalDate:addDays(t,-5), dailyWage:100000, workplace:'five_plus', hireDate:addDays(t,-70), forceMajeure:false, employeeFault:false, resignation:false},
+      p5:{noticeDate:addDays(t,-110), dismissalDate:addDays(t,-100), dailyWage:100000, workplace:'five_minus', hireDate:addDays(t,-500), forceMajeure:false, employeeFault:false, resignation:false}
+    };
+  }
+
+  function readState(){
+    return {
+      notice:($('noticeDate')||{}).value||'',
+      dismissal:($('dismissalDate')||{}).value||'',
+      wage:($('dailyWage')||{}).value||'',
+      size:($('workplace')||{}).value||'five_plus',
+      hire:($('hireDate')||{}).value||'',
+      forceMajeure:!!(($('forceMajeure')||{}).checked),
+      employeeFault:!!(($('employeeFault')||{}).checked),
+      resignation:!!(($('resignation')||{}).checked)
+    };
+  }
+
+  function render(){
+    var _t=kstToday();
+    if($('noticeDate') && !$('noticeDate').value) $('noticeDate').value=addDays(_t,-25);
+    if($('dismissalDate') && !$('dismissalDate').value) $('dismissalDate').value=addDays(_t,-5);
+    if($('hireDate') && !$('hireDate').value) $('hireDate').value=addDays(_t,-300);
+    var st=readState();
+    var r=computeCore({notice:st.notice, dismissal:st.dismissal, wage:+st.wage, size:st.size, hire:st.hire,
+      forceMajeure:st.forceMajeure, employeeFault:st.employeeFault, resignation:st.resignation, today:kstToday()});
+
+    setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAv); setTxt('cardAs', r.cardAs);
+    setTxt('cardBv', r.cardBv); setTxt('cardBs', r.cardBs);
+    setTxt('cardCv', r.cardCv); setTxt('cardCs', r.cardCs);
+    setHtml('tipLine', r.tip);
+
+    var wb=$('warnBox');
+    if(wb){ if(r.warns.length){ wb.hidden=false; wb.innerHTML=r.warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    var tb='', i;
+    for(i=0;i<r.rows.length;i++) tb+='<tr><th scope="row">'+r.rows[i][0]+'</th><td>'+r.rows[i][1]+'</td></tr>';
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+    setHtml('cond', r.cond);
+    setHtml('refNote', r.ref);
+
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(st.notice===pv.noticeDate && st.dismissal===pv.dismissalDate && (+st.wage===pv.dailyWage) && st.size===pv.workplace && st.hire===pv.hireDate && st.forceMajeure===pv.forceMajeure && st.employeeFault===pv.employeeFault && st.resignation===pv.resignation);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, notice:r.notice, dismissal:r.dismissal, wage:r.wage, size:r.size, hire:r.hire,
+      noticeDays:r.noticeDays, rawNoticeDays:r.rawNoticeDays, badOrder:r.badOrder, noticed:r.noticed, shortDays:r.shortDays,
+      workDays:r.workDays, hireValid:r.hireValid, under3:r.under3,
+      forceMajeure:r.forceMajeure, employeeFault:r.employeeFault, resignation:r.resignation,
+      anyException:r.anyException, excLabels:r.excLabels, baseAmount:r.baseAmount,
+      wageFmt:fmtWon(r.wage), baseAmountFmt:fmtWon(r.baseAmount),
+      allowanceStatus:r.allowanceStatus, deadline:r.deadline, dleft:r.dleft, passed:r.passed,
+      hlV:r.hlV, hlB:r.hlB, cardAv:r.cardAv, cardAs:r.cardAs, cardBv:r.cardBv, cardBs:r.cardBs, cardCv:r.cardCv, cardCs:r.cardCs
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='해고 통보일 '+c.notice+' → 해고일 '+c.dismissal+' ('+c.noticeDays+'일 전 통보 · '+(c.size==='five_plus'?'5인 이상':'5인 미만')+')';
+      var l2=c.hlV;
+      var l3=(c.size==='five_minus'?'구제신청: 5인 미만 — 원칙적으로 대상 아님 (해고일+3개월 '+c.deadline+')':'구제신청 기한 '+c.deadline+' ('+(c.passed?'기한 경과':(c.dleft===0?'오늘까지':'D-'+c.dleft))+') · 관할 지방노동위원회');
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  function applyPreset(p){
+    $('noticeDate').value=p.noticeDate; $('dismissalDate').value=p.dismissalDate;
+    $('dailyWage').value=p.dailyWage; $('workplace').value=p.workplace; $('hireDate').value=p.hireDate;
+    $('forceMajeure').checked=!!p.forceMajeure; $('employeeFault').checked=!!p.employeeFault; $('resignation').checked=!!p.resignation;
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  var chips=document.querySelectorAll('#amtChips .chip');
+  for(var ci=0;ci<chips.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){ $('dailyWage').value=ch.getAttribute('data-wage'); render(); });
+    })(chips[ci]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-20 기준 · 근로기준법 제26조·제28조 · 본문 기준일 2026년 12월]'];
+      lines.push('내 조건: 해고 통보일 '+c.notice+' · 해고일 '+c.dismissal+' ('+c.noticeDays+'일 전 통보) · 통상임금 1일분 '+fmtWon(c.wage)+'원 · '+(c.size==='five_plus'?'상시근로자 5인 이상':'상시근로자 5인 미만')+' · 입사일 '+(c.hire||'미입력')+' · 예외 '+(c.anyException?c.excLabels.join(' · '):'없음'));
+      lines.push('판정: '+c.hlV);
+      lines.push(c.hlB);
+      lines.push('30일 전 예고: '+(c.badOrder?'날짜 확인 필요':(c.noticed?'충족 ('+c.noticeDays+'일 전 통보)':c.shortDays+'일 부족 ('+c.noticeDays+'일 전 통보) — 30일분 이상의 통상임금, 부족 일수만 공제 아님')));
+      if(c.size==='five_plus') lines.push('부당해고 구제신청 기한: '+c.deadline+' ('+(c.passed?'기한 경과':(c.dleft===0?'오늘까지':'D-'+c.dleft))+') — 해고일부터 3개월 이내 법정 제척기간 · 관할 지방노동위원회');
+      else lines.push('부당해고 구제신청: 상시근로자 5인 미만 — 원칙적으로 대상 아님 (해고일+3개월 '+c.deadline+')');
+      lines.push('※ 실제 해고예고수당 지급·부당해고 구제신청 가능 여부는 구체적인 사정과 기관 판단에 따라 달라집니다 — 고용노동부·관할 지방노동위원회 확인');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '해고 통보일', c.notice]);
+    R.push(['내 조건', '해고일 (효력 발생일)', c.dismissal]);
+    R.push(['내 조건', '30일 전 예고', c.badOrder?'날짜 확인 필요':(c.noticeDays+'일 전 통보 — '+(c.noticed?'30일 충족':c.shortDays+'일 부족'))]);
+    R.push(['내 조건', '통상임금 1일분', c.wageFmt+'원']);
+    R.push(['내 조건', '사업장 규모', c.size==='five_plus'?'상시근로자 5인 이상':'상시근로자 5인 미만']);
+    R.push(['내 조건', '입사일', c.hire||'미입력']);
+    R.push(['결과', '해고예고수당', c.allowanceStatus==='exception'?'예외 적용 가능 ('+c.excLabels.join(' · ')+') — 30일분 참고 '+c.baseAmountFmt+'원':(c.allowanceStatus==='noticed'?'지급 의무 없음(원칙) — 30일 전 예고 충족':(c.allowanceStatus==='payable'?c.baseAmountFmt+'원 이상':(c.allowanceStatus==='order'?'날짜 확인 필요':'통상임금 입력 필요')))]);
+    R.push(['결과', '부당해고 구제신청 기한', c.deadline+' ('+(c.passed?'기한 경과':(c.dleft===0?'오늘까지':'D-'+c.dleft))+')']);
+    R.push(['안내', '적용 사업장', c.size==='five_plus'?'5인 이상 — 구제신청·서면통지(제27조) 적용':'5인 미만 — 구제신청·서면통지(제27조) 원칙적으로 대상 아님 (해고예고수당 의무는 원칙 적용)']);
+    R.push(['안내', '재심', '지방노동위원회 판정서를 통지받은 날부터 10일 이내 중앙노동위원회에 재심 신청']);
+    R.push(['안내', '통상임금', '정기적·일률적·고정적으로 지급되는 임금 등을 법적 기준에 따라 판단 — 각종 수당 포함 여부 확인']);
+    R.push(['참고', '공식 기관', '고용노동부 지방고용노동관서 · 관할 지방노동위원회 (중앙노동위원회 nlrc.go.kr)']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/';
+  var POST=m.POST||'https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide';
+  var NAME=m.NAME||'해고예고수당·부당해고 구제신청 기한 계산기';
+  var POSTTEXT='해고예고수당 30일분 지급 기준과 부당해고 구제신청 절차';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
