@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T17:10:00+09:00",
+  "updated_at": "2026-12-20T17:20:00+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -656,6 +656,40 @@
         "채무조정 실효·효력부활(실효일+2개월·1회)·재신청(합의 해제 후 3개월) 기한 계산"
       ],
       "primary_source_url": "https://www.credit.or.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "dismissal-notice-pay-check",
+      "title": "해고예고수당·부당해고 구제신청 기한 계산기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/",
+      "article_url": "https://lawproplab.tistory.com/entry/dismissal-notice-pay-and-unfair-dismissal-relief-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "근로기준법 제26조·제23조·제27조·제28조(해고예고 30일 전·30일분 이상 통상임금, 상시근로자 5인 이상 부당해고 구제신청·서면통지), 고용노동부·중앙노동위원회 안내",
+      "key_changes": [
+        "해고예고수당 30일분 이상 통상임금(부족 일수 공제 아님)·부당해고 구제신청 해고일+3개월 기한"
+      ],
+      "primary_source_url": "https://www.moel.go.kr/index.do",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "floor-noise-db-check",
+      "title": "층간소음 법적 기준 초과 판정기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/floor-noise-db-check/",
+      "article_url": "https://lawproplab.tistory.com/entry/floor-noise-legal-decibel-dispute-guide",
+      "effective_date": "2025-01-01 (2005년 이전 단지 직접충격 소음 기준 +2dB(A) 적용)",
+      "status": "ongoing",
+      "legal_basis": "공동주택 층간소음의 범위와 기준에 관한 규칙 제3조·별표(직접충격 1분 Leq 주간 39·야간 34dB(A), 최고소음도 57·52dB(A), 공기전달 5분 Leq 45·40dB(A), 2005년 이전 단지 직접충격 +2dB(A))",
+      "key_changes": [
+        "층간소음 법적 기준(39/34·57/52·45/40dB(A), 이전 단지 직접충격 +2dB) 초과 판정"
+      ],
+      "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EB%8F%99%EC%A3%BC%ED%83%9D%EC%B8%B5%EA%B0%84%EC%86%8C%EC%9D%8C%EC%9D%98%EB%B2%94%EC%9C%84%EC%99%80%EA%B8%B0%EC%A4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%B9%99",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
