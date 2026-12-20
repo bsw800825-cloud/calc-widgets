@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T20:29:56+09:00",
+  "updated_at": "2026-12-20T21:01:34+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -894,6 +894,40 @@
         "국제운전면허증 9,000원 — 온라인 하루 500건·14일, 미납 과태료 제한(제98조의2), 정지 종료일 다음 날부터 1년"
       ],
       "primary_source_url": "https://www.safedriving.or.kr/diGuide/selectDiGuide10.do",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "medical-record-copy-fee-2026",
+      "title": "진료기록부 사본 발급 수수료·가족/대리인 서류 판정기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/medical-record-copy-fee-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/medical-record-copy-fee-proxy-documents-guide-2027",
+      "effective_date": "2021-02-05 / 2021-06-30",
+      "status": "ongoing",
+      "legal_basis": "보건복지부고시 제2021-34호 「의료기관의 제증명수수료 항목 및 금액에 관한 기준」 별표(진료기록 사본 1~5매 매당 1,000원·6매째부터 매당 100원, 필름 5,000원·CD 10,000원·DVD 20,000원), 의료법 제21조·제21조의3, 의료법 시행규칙 제13조의3·제13조의5·별표 2의2",
+      "key_changes": [
+        "진료기록 사본 1~5매 1,000원·6매부터 100원 — CD 10,000원·DVD 20,000원·필름 5,000원 상한, 법정 친족·지정 대리인·별표 2의2 서류"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000197953",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "account-info-inactive-check-2026",
+      "title": "어카운트인포 비활동성 계좌 해지·잔고이전 판정기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/account-info-inactive-check-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/account-info-inactive-account-close-transfer-limit-2027",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "금융결제원 어카운트인포(payinfo.or.kr) 계좌통합관리서비스 FAQ·계좌해지·잔고이전 이용안내 — 일반 계좌 잔고 100만 원 이하·1년 이상 미거래, 정기예금·적금 만기일부터 1년, 상호금융 미지급 출자금·배당금 1,000만 원 이하, 은행권 구 개인연금저축 납입금액 120만 원 미만·납입만기일부터 1년, 조회 00:30~23:30, 해지·잔고이전 은행·제2금융권 영업일 09:00~22:00 / 증권사·구 개인연금저축 영업일 09:00~16:00",
+      "key_changes": [
+        "어카운트인포 비활동성 계좌 — 잔고 100만 원 이하·1년 이상 미거래(정기예금은 만기일부터), 조회 00:30~23:30·해지 영업일 09:00~22:00/16:00"
+      ],
+      "primary_source_url": "https://www.payinfo.or.kr/",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
