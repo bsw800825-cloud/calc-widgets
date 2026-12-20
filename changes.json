@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T18:08:03+09:00",
+  "updated_at": "2026-12-20T18:30:40+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -758,6 +758,40 @@
         "자동차검사 기간·지연 과태료 — 만료 전 90일~후 31일(122일), 30일 4만·115일 이상 60만 원"
       ],
       "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95%20%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "welfare-denial-appeal-check",
+      "title": "복지급여 탈락 이의신청 체크리스트",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/",
+      "article_url": "https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "국민기초생활 보장법 제38조(결정 통지를 받은 날부터 90일 이내 이의신청)·제40조(후속 이의신청 절차), 보건복지부 기초생활보장 조사 안내(소득평가액·재산의 소득환산액·부채 차감·자동차 특례)",
+      "key_changes": [
+        "복지급여 탈락 이의신청 — 통지서 수령일부터 90일 기한(제38조), 이의신청 vs 신규 재신청 구분"
+      ],
+      "primary_source_url": "https://www.law.go.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "illegal-loan-prevention-check",
+      "title": "불법사금융예방대출 부결 사유·한도 자가점검",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/illegal-loan-prevention-check/",
+      "article_url": "https://financemoneylab.tistory.com/entry/illegal-private-loan-prevention-rejection-reasons-alternatives",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "서민금융진흥원 불법사금융예방대출 2026년 개편 상품(연소득 3,500만 원 이하·신용평점 하위 20%, 금융교육·복지멤버십 필수, 기본 한도 최대 100만 원, 일반 연체자 50만 원, 특정 목적 증빙 연체자 최대 100만 원, 구 상품 추가대출 최대 50만 원), 부결 사유 5가지(조세 체납·금융질서 문란·기존 잔액·비정상 채무 정리·요건 미충족)",
+      "key_changes": [
+        "불법사금융예방대출 부결 사유 5가지·한도 — 연체 50만, 용도 증빙 100만 원(2026년 개편)"
+      ],
+      "primary_source_url": "https://www.kinfa.or.kr",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
