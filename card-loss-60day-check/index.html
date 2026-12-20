@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드 분실 부정결제 60일 보상 판정기 (분실신고일−60일 소급 범위 · 거절 사유 4가지 · 일괄신고·DCC 차단)</title>
+<meta name="description" content="카드 분실 부정결제 보상 판정기. 분실신고일과 문제 거래일을 넣으면 소급 보상 검토 시작일(신고일 − 60일, 여신전문금융업법 제16조·시행령 제6조의9)과 거래일의 해당 여부(소급 보상 검토 범위 / 카드사 책임 원칙 / 소급 검토 범위 밖)를 판정하고, 카드 뒷면 미서명·비밀번호 누설·가족 사용 허락·신고 지연 4가지 거절 사유 체크별 회원 부담 가능성과 카드사에 요구할 서면 근거, 분실 일괄신고·DCC 차단 체크리스트가 나옵니다. 단정하지 않고 검토 가능성으로 안내합니다. 기준일 2026-12-20.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="카드 분실 부정결제 60일 보상 판정기 (신고일−60일 소급 범위 · 거절 사유 4가지)">
+<meta property="og:description" content="분실신고일과 거래일을 넣으면 소급 보상 검토 시작일(신고일−60일)과 거래일 해당 여부를 판정합니다. 미서명·비밀번호 누설·가족 사용 허락·신고 지연 체크별 회원 부담 가능성과 서면 요구 근거, 분실 일괄신고·DCC 차단 체크리스트.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="카드 분실 부정결제 60일 보상 판정기 (신고일−60일)">
+<meta name="twitter:description" content="분실신고일−60일 소급 범위 판정, 거절 사유 4가지 체크, 일괄신고·DCC 차단 체크리스트. 기준일 2026-12-20.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "카드 분실 부정결제 60일 보상 판정기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "여신전문금융업법 제16조·시행령 제6조의9와 신용카드 개인회원 표준약관에 따라 분실신고일과 문제 거래일을 입력하면 소급 보상 검토 시작일(신고일 − 60일)을 계산하고, 거래일이 소급 보상 검토 범위(시작일 이상·신고일 전) / 카드사 책임 원칙(신고일 당일·이후) / 소급 검토 범위 밖(시작일 전) 중 어디에 해당하는지 판정합니다. 카드 뒷면 미서명, 비밀번호 누설, 가족·동거인 사용 허락, 신고 지연 4가지 보상 거절 사유 체크에 따른 회원 부담 가능성과 카드사에 요구할 서면 근거를 안내하고, 분실 일괄신고(카드사 한 곳·어카운트인포)·해외원화결제(DCC) 차단·재발급 후 자동납부 점검 체크리스트를 제공합니다. 60일은 신고 후 60일의 신청 마감일이 아니라 신고 이전 거래의 소급 검토 범위입니다. 빠른 프리셋 4종, 결과 복사·CSV·PNG 카드·Embed 코드를 지원합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "카드를 잃어버렸을 때 60일 전 부정결제 보상, 카드 일괄신고와 DCC 차단 3단계",
+        "url": "https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block",
+        "publisher": {
+          "@type": "Organization",
+          "name": "라이프 팁스 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "분실신고 후 60일은 신고하고 60일 안에 보상 신청하라는 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 60일은 분실·도난 신고 접수일을 기준으로 그 이전 60일까지 발생한 제3자의 부정사용 금액을 소급해 보상 대상으로 검토할 수 있는 범위입니다. 예를 들어 11월 29일 분실신고를 접수했다면 원칙적으로 9월 30일 이후 발생한 거래가 소급 보상 검토 범위에 들어갑니다. 60일은 신고 후 60일의 신청 마감일이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신고일 기준 60일 안의 거래라면 무조건 보상받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 약관상 예외에 해당하지 않는 제3자의 부정사용이면 보상을 신청할 수 있지만, 회원의 고의나 중대한 과실 등 책임 사유가 인정되면 전액 또는 일부 본인 부담 판정을 받을 수 있습니다. 실제 보상 여부는 법령·약관·사고 경위·회원 과실 여부를 종합해 판단합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 뒷면에 서명이 없으면 보상을 전혀 받을 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무조건 보상에서 제외되는 것은 아닙니다. 개인회원 표준약관은 카드 수령 즉시 본인이 직접 서명하도록 정하고 있지만, 미서명 사실만으로 모든 부정사용 금액을 무조건 회원에게 부담시키는 것은 적절하지 않습니다. 실제 거래가 서명 확인을 거치는 방식이었는지, 미서명이 부정사용에 어떤 영향을 미쳤는지 확인하고, 카드사에 미서명과 거래의 관련성·적용 약관 조항·판단 근거를 서면으로 요구하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비밀번호를 가족에게 알려줬다면 회원 책임인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여신전문금융업법 시행령은 고의 또는 중대한 과실에 의한 비밀번호 누설을 책임 부담 사유로 규정합니다. 다만 비밀번호가 입력됐다는 결과만으로 회원이 직접 알려줬다고 단정할 수는 없습니다. 해킹이나 정보유출 가능성, 거래 인증 방식, 노출 경위를 확인해야 하고, 저항할 수 없는 폭력이나 본인·친족의 생명·신체에 대한 위해 때문에 누설한 경우에는 법에서 정한 예외가 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "해외 결제에서 원화로 결제하면 어떤 불이익이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해외 가맹점에서 원화로 결제하는 해외원화결제(DCC)에는 약 3~8%의 추가 수수료가 발생할 수 있습니다. 예를 들어 100달러(1달러 1,400원 기준 140,000원)를 원화로 결제하면 단순 계산으로 4,200~11,200원이 더 붙을 수 있습니다. 해외 결제 전 카드사 앱에서 '해외원화결제 차단'·'해외 DCC 차단'·'해외 원화승인 차단' 메뉴로 미리 신청하고 USD·JPY·EUR 등 현지통화로 결제하세요. DCC 차단이 해외 결제를 모두 막는 것은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "분실 신고 후 카드를 다시 찾으면 바로 사용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 분실 신고가 접수된 카드는 다시 찾았더라도 자동으로 사용이 재개되지 않습니다. 일괄 신고는 한 번에 취소할 수 있는 방식이 아니므로 각 카드사 분실신고센터에 개별로 연락해 해제 가능 여부를 확인해야 합니다. 이미 재발급이 진행됐다면 새 카드 사용 절차를 따릅니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-20 카드 분실 부정결제 60일 보상 판정기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .exi.off{opacity:.4}
+  .exi[hidden]{display:none !important}
+  .fld[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.rsw thead th:first-child,.cmpt.rsw tbody th{width:146px}
+  .cmpt.rsw tbody tr.hit th{color:#8a5a12;background:#fff7e6}
+  .cmpt.rsw tbody tr.hit td{background:#fffdf7}
+  .cmpt.rsw tbody tr.dim th,.cmpt.rsw tbody tr.dim td{color:#94a3b8}
+  .cmpt.rsw tbody th{font-size:10.5px;line-height:1.45}
+  .cmpt.rsw tbody td b{color:#1e3a5f}
+  .cmpt.rsw tbody td .pp{display:block;font-weight:700;color:#8a5a12;margin-bottom:2px}
+  .cmpt.rsw tbody tr.dim td .pp{color:#94a3b8;font-weight:600}
+  .exb2{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exb2 .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exb2 .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  @media (min-width:561px){ .exb2 .exi{display:inline-flex;width:calc(50% - 8px);vertical-align:top;padding-right:6px} }
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.rsw thead th:first-child,.cmpt.rsw tbody th{width:100px}
+    .cmpt.rsw tbody th{font-size:9.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>카드 분실 부정결제 60일 보상 판정기 (신고일 − 60일 소급 범위)</h1>
+    <div class="badge">기준일 2026.12.20 · 여신전문금융업법 제16조·시행령 제6조의9 · 신용카드 개인회원 표준약관 기준</div>
+    <p class="sub"><b>분실신고일</b>과 <b>문제 거래일</b>을 넣으면 <b>소급 보상 검토 시작일(신고일 − 60일)</b>과 거래일의 해당 여부를 판정하고, <b>보상 거절 사유 4가지</b> 체크에 따른 회원 부담 가능성·카드사에 요구할 서면 근거, <b>분실 일괄신고·DCC 차단 체크리스트</b>를 안내합니다. 60일은 신고 후 60일의 신청 마감일이 아닙니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>본문 예시 · 11/29 신고 → 9/30부터 소급</span></button>
+    <button type="button" class="preset" data-preset="p2"><span id="p2Label">경계 · 신고일−60일 결제 (포함)</span></button>
+    <button type="button" class="preset" data-preset="p3"><span id="p3Label">범위 밖 · 신고일−61일 결제</span></button>
+    <button type="button" class="preset" data-preset="p4"><span id="p4Label">신고 후 결제 · 미서명·신고 지연 체크</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="report">분실신고일 <span class="hint">카드사 분실신고 접수일</span></label>
+      <input type="date" id="report">
+    </div>
+    <div class="fld">
+      <label class="f" for="txn">문제 거래일 <span class="hint">부정결제 승인일</span></label>
+      <input type="date" id="txn">
+    </div>
+  </div>
+
+  <div class="exb2">
+    <div class="lbl">보상 거절 사유 — 해당되는 것만 체크 <span class="hint">체크한 사유는 부담 가능성·서면 요구 근거를 표시</span></div>
+    <label class="exi"><input type="checkbox" id="r_sign"><span><b>카드 뒷면에 서명하지 않음</b> — 수령 즉시 본인 서명 미이행</span></label>
+    <label class="exi"><input type="checkbox" id="r_pw"><span><b>비밀번호를 다른 사람에게 알려줌</b> — 가족·지인 누설, 쉽게 추측 가능한 비밀번호</span></label>
+    <label class="exi"><input type="checkbox" id="r_family"><span><b>가족·동거인에게 카드 사용을 허락함</b> — 대여·이용위임</span></label>
+    <label class="exi"><input type="checkbox" id="r_late"><span><b>분실 사실을 알고도 신고를 늦게 함</b> — 인지 후 정당한 사유 없는 신고 지연</span></label>
+  </div>
+
+  <div class="exb2">
+    <div class="lbl">분실 직후 체크리스트 — 한 일만 체크 <span class="hint">일괄신고 · DCC 차단 · 재발급 후 점검</span></div>
+    <label class="exi"><input type="checkbox" id="c_report"><span><b>분실 즉시 일괄 분실신고</b> — 카드사 고객센터 한 곳 또는 어카운트인포 앱</span></label>
+    <label class="exi"><input type="checkbox" id="c_check"><span><b>카드사별 접수 완료 문자·접수번호·신고 시각 확인</b> — 법인카드 제외 · 가족카드는 명의자 본인 · 일부 체크카드는 개별 신고</span></label>
+    <label class="exi"><input type="checkbox" id="c_dcc"><span><b>해외원화결제(DCC) 차단 신청</b> — 카드사 앱에서 차단(원화 결제 시 약 3~8% 추가 수수료)</span></label>
+    <label class="exi"><input type="checkbox" id="c_after"><span><b>재발급 후 자동납부·간편결제·교통카드 재확인</b> — 통신비·보험료·구독료 자동납부, 모바일페이, 교통카드</span></label>
+    <label class="exi"><input type="checkbox" id="c_found"><span><b>카드를 다시 찾으면 개별 연락</b> — 일괄신고는 한 번에 취소 불가, 각 카드사 분실신고센터에 해제 가능 여부 확인</span></label>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">소급 보상 검토 판정</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk">소급 보상 검토 시작일</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">문제 거래일의 위치</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk">보상 거절 사유 체크</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="카드 분실 부정결제 60일 보상 판정 결과">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">판정 · 안내</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tblwrap" style="border-top:1px solid #dbe4ee">
+      <table class="cmpt rsw" aria-label="보상 거절 사유 4가지별 회원 부담 가능성과 요구할 서면 근거">
+        <thead>
+          <tr><th scope="col">보상 거절 사유 4가지</th><th scope="col">회원 부담 가능성 · 카드사에 요구할 서면 근거</th></tr>
+        </thead>
+        <tbody id="reasonBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>60일 소급 기준 — 여신전문금융업법 제16조·시행령 제6조의9, 신고 후 마감일이 아닙니다</summary>
+    <div class="ab">
+      <div><b>여신전문금융업법 제16조</b> — 카드사는 회원으로부터 카드 분실·도난 통지를 받은 시점부터 카드 사용에 따른 책임을 지며, 통지 전에 발생한 사용에 대해서도 시행령에서 정한 기간인 <b>신고일 기준 60일 전까지</b> 카드사의 책임 범위를 규정합니다. 신고 접수일을 기준으로 그 이전 60일까지 발생한 제3자의 부정사용 금액에 대해서도 약관상 예외에 해당하지 않으면 보상 신청을 검토할 수 있습니다.</div>
+      <div style="margin-top:5px"><b>60일의 의미</b> — 신고 후 60일 안에만 보상을 신청해야 한다는 마감일이 아니라, 신고 이전 거래를 어느 범위까지 소급해 보상 대상으로 검토할 수 있는지 정한 기준입니다. 예를 들어 <b>11월 29일</b> 분실신고를 접수했다면 원칙적으로 <b>9월 30일 이후</b> 발생한 제3자의 부정사용 거래가 소급 보상 검토 범위에 들어갑니다.</div>
+      <div style="margin-top:5px"><b>별도 확인</b> — 현금서비스, 카드론, 비밀번호를 본인확인 수단으로 이용한 전자상거래 등은 별도 약관 조항을 함께 확인해야 합니다. 신고 이전 부정사용에 대해서는 카드사 약관에 따른 보상처리수수료가 발생할 수 있습니다. 실제 보상 여부와 부담 비율은 카드 종류·거래 방식·적용 약관·사고 경위에 따라 달라집니다.</div>
+      <div style="margin-top:5px"><b>보상 신청 시 준비할 자료</b> — 분실·도난 신고 접수번호와 신고 시각 · 문제가 된 결제 내역, 승인 문자 또는 카드 이용 명세 · 본인 확인 자료와 카드사가 요청하는 이의제기 신청서 · 도난·절도 등 범죄 피해가 의심되면 경찰 신고 및 사건사고사실확인원 등 관련 자료.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>보상 거절 사유 4가지와 대응 — 단정하지 말고 서면 근거를 요구하세요</summary>
+    <div class="ab">
+      <div><b>① 카드 뒷면에 서명하지 않은 경우</b> — 카드 발급 후 서명란을 비워둔 채 분실하면 보상 심사에서 불리하게 작용할 수 있습니다. 다만 서명이 없다는 사실만으로 모든 부정사용 금액을 무조건 회원에게 부담시키는 것은 적절하지 않습니다. 실제 거래가 서명 확인을 거치는 방식이었는지, 미서명 상태가 부정사용에 어떤 영향을 미쳤는지 살펴야 합니다. 카드사에 미서명과 해당 거래 사이의 관련성, 적용 약관 조항, 판단 근거를 서면으로 요구하세요.</div>
+      <div style="margin-top:5px"><b>② 비밀번호를 다른 사람에게 알려준 경우</b> — 여신전문금융업법 시행령은 고의 또는 중대한 과실에 의한 비밀번호 누설을 책임 부담 사유로 규정합니다. 특히 비밀번호 입력이 필요한 현금서비스·카드론·전자상거래는 일반적인 실물카드 분실 거래와 다른 기준이 적용될 수 있습니다. 다만 비밀번호가 입력됐다는 결과만으로 회원이 직접 알려줬다고 단정할 수는 없습니다 — 해킹·정보유출 가능성, 거래 인증 방식, 비밀번호 노출 경위를 확인해야 하고, 저항할 수 없는 폭력이나 본인·친족의 생명·신체에 대한 위해 때문에 누설한 경우에는 법에서 정한 예외가 있습니다.</div>
+      <div style="margin-top:5px"><b>③ 가족이나 동거인이 카드를 사용한 경우</b> — 카드를 배우자나 가족에게 빌려주거나 사용을 허락했다면 약관상 대여·이용위임 문제가 발생합니다. 개인회원 표준약관은 가족이나 동거인의 부정사용도 회원 책임의 전부 또는 일부를 부담할 수 있는 사유로 규정합니다. 다만 정식으로 발급된 가족카드와 본인 명의 카드를 가족에게 빌려준 경우는 구분해야 합니다 — 가족이라는 이유만으로 모든 거래를 동일하게 판단하지 않습니다.</div>
+      <div style="margin-top:5px"><b>④ 분실 사실을 알고도 신고를 늦게 한 경우</b> — 카드가 사라진 사실을 알면서도 며칠 동안 신고하지 않았다면 그 사이 발생한 부정사용에 대해 회원 책임이 인정될 가능성이 있습니다. 다만 카드가 없어진 정확한 시점을 알기 어려웠거나 도난 사실을 뒤늦게 확인한 경우라면 단순히 신고가 늦었다는 이유만으로 책임을 전부 부담시켜서는 안 됩니다. 마지막 정상 사용 시각, 분실 사실을 인지한 시점, 신고 접수 시각을 구분해 설명하세요.</div>
+      <div style="margin-top:5px"><b>금융감독원 분쟁조정</b> — 카드사에 이의신청을 접수하고 답변을 받았는데도 해결되지 않으면 금융감독원 민원·분쟁조정 절차를 검토할 수 있습니다. 카드사 답변서, 분실신고 접수 기록, 부정사용 내역, 본인 사용이 아니라는 설명 자료, 관련 약관을 함께 준비하세요. 분쟁조정을 신청했다고 무조건 보상받는 것은 아니지만 카드사 판단 근거와 소비자 반박 자료를 공식적으로 검토받을 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>카드 분실 직후 3단계 — 일괄신고 · DCC 차단 · 재발급 후 점검</summary>
+    <div class="ab">
+      <div><b>① 카드 분실 일괄신고</b> — 분실한 카드 중 한 장을 발급한 카드사 고객센터에 연락해 분실 신고를 접수하면서 다른 카드사 카드도 함께 정지해 달라고 요청하거나, 어카운트인포 앱에서 본인인증 후 일괄 신고를 신청합니다. 본인 명의의 신용·체크카드가 대상이며 가족카드는 해당 카드 명의자 본인이 신고할 수 있고, 법인카드는 대상에서 제외됩니다. 일부 금융회사에서 발급한 체크카드는 해당 금융회사에 별도로 신고해야 할 수 있습니다. 일괄 신고는 접수 이후 한 번에 취소할 수 있는 방식이 아니므로 카드를 다시 찾았더라도 각 카드사 분실신고센터에 개별로 연락해 해제 가능 여부를 확인하고, 신고가 정상 접수되지 않은 카드가 없는지 문자로 확인하세요.</div>
+      <div style="margin-top:5px"><b>② 해외원화결제(DCC) 차단</b> — 해외 가맹점에서 원화로 결제하는 DCC는 추가 수수료가 붙을 수 있습니다. 해외 직구에서 100달러 상품을 1달러 1,400원으로 가정하면 현지통화 기준 140,000원인데, DCC 수수료가 3~8% 가산되면 단순 계산으로 4,200~11,200원이 더해집니다. 카드사 앱에서 '해외원화결제 차단', '해외 DCC 차단', '해외 원화승인 차단' 등의 메뉴를 찾아 미리 신청하고, 신청 후에는 USD·JPY·EUR 등 현지통화로 결제하세요. 차단 서비스는 카드사와 카드별로 신청 방식이 다를 수 있으므로 등록 상태를 확인해야 하며, DCC 차단이 해외 결제를 모두 막는 것은 아닙니다.</div>
+      <div style="margin-top:5px"><b>③ 재발급 후 점검</b> — 카드가 정지됐더라도 모바일페이와 교통카드 기능, 자동납부가 모두 동일한 방식으로 처리되는 것은 아닙니다. 재발급 후 통신비·보험료·구독료 등 자동납부 정보, 모바일페이 등록, 교통카드 기능을 다시 확인하세요.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/lsInfoP.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20251001&amp;lsiSeq=277267&amp;urlMode=lsInfoP" target="_blank" rel="noopener">국가법령정보센터 — 여신전문금융업법 제16조</a> · <a href="https://www.law.go.kr/lsInfoP.do?efYd=20260506&amp;lsiSeq=285799" target="_blank" rel="noopener">여신전문금융업법 시행령 제6조의9</a> · <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a> · <a href="https://www.payinfo.or.kr/" target="_blank" rel="noopener">금융결제원 어카운트인포</a> · <a href="https://www.kca.go.kr/" target="_blank" rel="noopener">한국소비자원</a> · <a href="https://www.gov.kr/portal/main" target="_blank" rel="noopener">정부24</a> — 기준일 2026-12-20
+  </div>
+
+  <div class="disc">
+    <b>참고용 판정기</b> · 2026-12-20 기준 여신전문금융업법 제16조·시행령 제6조의9, 신용카드 개인회원 표준약관, 금융감독원·금융결제원 어카운트인포 안내(본문 기준일 2026-11-22·2026-11-30) 기준입니다. 이 판정기는 소급 보상 검토 범위와 회원 부담 가능성을 안내하는 참고 도구로, 보상 여부를 단정하지 않습니다. 실제 보상 여부와 부담 비율은 카드 종류, 거래 방식, 적용 약관, 사고 경위, 회원 과실 여부를 종합해 카드사가 판단하며, 카드사마다 약관과 보상처리수수료가 다를 수 있습니다. 해외원화결제(DCC) 추가 수수료율은 가맹점·카드사 사정에 따라 달라질 수 있는 범위(약 3~8%)로 표시했습니다. 이 위젯은 입력값을 브라우저 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../card-annual-fee-refund-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">💳 신용카드 중도해지 연회비 일할 환불 계산기 (10영업일·3개월 반환 기한)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../identity-theft-lock-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🛡️ 명의도용 안심차단 3종 자가점검 (여신거래·비대면 계좌개설·오픈뱅킹)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/%EC%B9%B4%EB%93%9C-%EB%B6%84%EC%8B%A4-%EB%B6%80%EC%A0%95%EA%B2%B0%EC%A0%9C-60%EC%9D%BC-%EC%95%88%EC%97%90-%EC%8B%A0%EA%B3%A0%ED%96%88%EB%8A%94%EB%8D%B0%EB%8F%84-%EB%B3%B4%EC%83%81-%EA%B1%B0%EC%A0%88%EB%90%98%EB%8A%94-4%EA%B0%80%EC%A7%80-%EC%9D%B4%EC%9C%A0" data-post="https://lifetipslab.tistory.com/entry/%EC%B9%B4%EB%93%9C-%EB%B6%84%EC%8B%A4-%EB%B6%80%EC%A0%95%EA%B2%B0%EC%A0%9C-60%EC%9D%BC-%EC%95%88%EC%97%90-%EC%8B%A0%EA%B3%A0%ED%96%88%EB%8A%94%EB%8D%B0%EB%8F%84-%EB%B3%B4%EC%83%81-%EA%B1%B0%EC%A0%88%EB%90%98%EB%8A%94-4%EA%B0%80%EC%A7%80-%EC%9D%B4%EC%9C%A0" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">💳 카드 분실 부정결제, 60일 안에 신고했는데도 보상 거절되는 4가지 이유</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block" data-post="https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">💳 카드를 잃어버렸을 때 60일 전 부정결제 보상, 카드 일괄신고와 DCC 차단 3단계</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block" target="_blank" rel="noopener">
+    <b>티스토리 원문 — 카드를 잃어버렸을 때 60일 전 부정결제 보상, 카드 일괄신고와 DCC 차단 3단계 →</b>
+    <span>여신전문금융업법 제16조·시행령 제6조의9의 60일 소급 보상 기준, 카드 분실 일괄신고 방법, 해외원화결제(DCC) 차단, 보상 신청 자료를 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>분실신고 후 60일은 신고하고 60일 안에 보상 신청하라는 뜻인가요?</dt>
+      <dd>아닙니다. 60일은 분실·도난 신고 접수일을 기준으로 그 이전 60일까지 발생한 제3자의 부정사용 금액을 소급해 보상 대상으로 검토할 수 있는 범위입니다. 예를 들어 11월 29일 분실신고를 접수했다면 원칙적으로 9월 30일 이후 발생한 거래가 소급 보상 검토 범위에 들어갑니다. 60일은 신고 후 60일의 신청 마감일이 아닙니다.</dd>
+      <dt>신고일 기준 60일 안의 거래라면 무조건 보상받을 수 있나요?</dt>
+      <dd>아닙니다. 약관상 예외에 해당하지 않는 제3자의 부정사용이면 보상을 신청할 수 있지만, 회원의 고의나 중대한 과실 등 책임 사유가 인정되면 전액 또는 일부 본인 부담 판정을 받을 수 있습니다. 실제 보상 여부는 법령·약관·사고 경위·회원 과실 여부를 종합해 판단합니다.</dd>
+      <dt>카드 뒷면에 서명이 없으면 보상을 전혀 받을 수 없나요?</dt>
+      <dd>무조건 보상에서 제외되는 것은 아닙니다. 개인회원 표준약관은 카드 수령 즉시 본인이 직접 서명하도록 정하고 있지만, 미서명 사실만으로 모든 부정사용 금액을 무조건 회원에게 부담시키는 것은 적절하지 않습니다. 실제 거래가 서명 확인을 거치는 방식이었는지, 미서명이 부정사용에 어떤 영향을 미쳤는지 확인하고, 카드사에 미서명과 거래의 관련성·적용 약관 조항·판단 근거를 서면으로 요구하세요.</dd>
+      <dt>비밀번호를 가족에게 알려줬다면 회원 책임인가요?</dt>
+      <dd>여신전문금융업법 시행령은 고의 또는 중대한 과실에 의한 비밀번호 누설을 책임 부담 사유로 규정합니다. 다만 비밀번호가 입력됐다는 결과만으로 회원이 직접 알려줬다고 단정할 수는 없습니다. 해킹이나 정보유출 가능성, 거래 인증 방식, 노출 경위를 확인해야 하고, 저항할 수 없는 폭력이나 본인·친족의 생명·신체에 대한 위해 때문에 누설한 경우에는 법에서 정한 예외가 있습니다.</dd>
+      <dt>해외 결제에서 원화로 결제하면 어떤 불이익이 있나요?</dt>
+      <dd>해외 가맹점에서 원화로 결제하는 해외원화결제(DCC)에는 약 3~8%의 추가 수수료가 발생할 수 있습니다. 예를 들어 100달러(1달러 1,400원 기준 140,000원)를 원화로 결제하면 단순 계산으로 4,200~11,200원이 더 붙을 수 있습니다. 해외 결제 전 카드사 앱에서 &#x27;해외원화결제 차단&#x27;·&#x27;해외 DCC 차단&#x27;·&#x27;해외 원화승인 차단&#x27; 메뉴로 미리 신청하고 USD·JPY·EUR 등 현지통화로 결제하세요. DCC 차단이 해외 결제를 모두 막는 것은 아닙니다.</dd>
+      <dt>분실 신고 후 카드를 다시 찾으면 바로 사용할 수 있나요?</dt>
+      <dd>아닙니다. 분실 신고가 접수된 카드는 다시 찾았더라도 자동으로 사용이 재개되지 않습니다. 일괄 신고는 한 번에 취소할 수 있는 방식이 아니므로 각 카드사 분실신고센터에 개별로 연락해 해제 가능 여부를 확인해야 합니다. 이미 재발급이 진행됐다면 새 카드 사용 절차를 따릅니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/lsInfoP.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20251001&amp;lsiSeq=277267&amp;urlMode=lsInfoP" target="_blank" rel="noopener">여신전문금융업법 제16조</a> · <a href="https://www.law.go.kr/lsInfoP.do?efYd=20260506&amp;lsiSeq=285799" target="_blank" rel="noopener">여신전문금융업법 시행령 제6조의9</a> · <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a> · <a href="https://www.payinfo.or.kr/" target="_blank" rel="noopener">금융결제원 어카운트인포</a> · 신용카드 개인회원 표준약관 — 기준일 2026-12-20</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"card-loss-60day-check",site:"https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/",cardNote:"참고용 판정 결과입니다. 2026-12-20 기준 여신전문금융업법 제16조·시행령 제6조의9·신용카드 개인회원 표준약관 기준 · 실제 보상 여부는 카드사 약관·사고 경위에 따라 달라집니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-20: 카드 분실 부정결제 60일 보상 판정기 (여신전문금융업법 제16조·시행령 제6조의9·표준약관 기준) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/';
+  var POST_URL='https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block';
+  var NAME='카드 분실 부정결제 60일 보상 판정기';
+
+/*PURE_START*/
+  var DAY=86400000;
+  var REASONS=[
+    {key:'sign', name:'카드 뒷면에 서명하지 않음', prob:'회원 부담 가능성 있음 (검토 여지)',
+     detail:'개인회원 표준약관은 카드 수령 즉시 본인이 직접 서명하도록 정하고 있습니다. 다만 미서명 사실만으로 모든 부정사용을 무조건 부담시키는 것은 적절하지 않습니다 — 실제 거래가 서명 확인을 거치는 방식이었는지, 미서명이 부정사용에 어떤 영향을 미쳤는지 확인해야 합니다.',
+     demand:'카드사에 미서명과 해당 거래의 관련성, 적용 약관 조항, 판단 근거를 서면으로 요구하세요.'},
+    {key:'pw', name:'비밀번호를 다른 사람에게 알려준 경우', prob:'회원 책임 가능 (고의·중과실)',
+     detail:'여신전문금융업법 시행령은 고의 또는 중대한 과실에 의한 비밀번호 누설을 책임 부담 사유로 규정합니다. 특히 비밀번호 입력이 필요한 현금서비스·카드론·전자상거래는 일반적인 실물카드 분실 거래와 다른 기준이 적용될 수 있습니다. 다만 비밀번호가 입력됐다는 결과만으로 회원이 직접 알려줬다고 단정할 수는 없습니다 — 해킹·정보유출 가능성, 거래 인증 방식, 비밀번호가 노출된 경위를 확인해야 하고, 저항할 수 없는 폭력이나 본인·친족의 생명·신체에 대한 위해 때문에 누설한 경우에는 법에서 정한 예외가 있습니다.',
+     demand:'누설 경위, 거래 인증 방식, 비밀번호 노출 경로와 적용 약관 조항을 서면으로 요구하세요.'},
+    {key:'family', name:'가족·동거인에게 카드 사용을 허락한 경우', prob:'회원 책임 가능 (대여·이용위임)',
+     detail:'카드를 배우자나 가족에게 빌려주거나 사용을 허락했다면 약관상 대여·이용위임 문제가 발생합니다. 개인회원 표준약관은 가족이나 동거인의 부정사용도 회원 책임의 전부 또는 일부를 부담할 수 있는 사유로 규정합니다. 다만 정식으로 발급된 가족카드와 본인 명의 카드를 가족에게 빌려준 경우는 구분해야 합니다 — 가족이라는 이유만으로 모든 거래를 동일하게 판단하지 않습니다.',
+     demand:'사용 허락 여부, 실제 사용자, 분실 사실을 안 시점, 가족카드 여부를 구분해 카드사에 서면으로 확인하세요.'},
+    {key:'late', name:'분실 사실을 알고도 신고를 늦게 한 경우', prob:'회원 책임 가능 (신고 지연)',
+     detail:'약관은 분실·도난 사실을 인지하고도 정당한 사유 없이 신고를 지연한 경우를 책임 부담 사유로 정하고 있습니다. 다만 카드가 없어진 정확한 시점을 알기 어려웠거나 도난 사실을 뒤늦게 확인한 경우라면 단순히 신고가 늦었다는 이유만으로 책임을 전부 부담시켜서는 안 됩니다.',
+     demand:'마지막 정상 사용 시각, 분실 사실을 인지한 시점, 신고 접수 시각을 구분해 설명하고 판단 근거를 서면으로 요구하세요.'}
+  ];
+  var CHECKS=[
+    {key:'c_report', short:'일괄 분실신고'},
+    {key:'c_check', short:'접수 완료·접수번호 확인'},
+    {key:'c_dcc', short:'DCC 차단 신청'},
+    {key:'c_after', short:'자동납부·간편결제 재확인'},
+    {key:'c_found', short:'재발견 시 개별 해제 확인'}
+  ];
+
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function toDay(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    var ms=Date.UTC(y,mo-1,d), dt=new Date(ms);
+    if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+    return ms;
+  }
+  function isoFromMs(ms){ var dt=new Date(ms); return dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate()); }
+  function addDays(ms,n){ return ms+n*DAY; }
+  function diffDays(a,b){ return Math.round((a-b)/DAY); }
+
+  function computeCore(inp){
+    var todayMs=toDay(inp.today);
+    if(todayMs==null) todayMs=Date.UTC(2026,11,20);
+    var repMs=toDay(inp.report);
+    if(repMs==null) repMs=todayMs;
+    var txnMs=toDay(inp.txn);
+    if(txnMs==null) txnMs=addDays(repMs,-45);
+    var startMs=addDays(repMs,-60);
+    var report=isoFromMs(repMs), txn=isoFromMs(txnMs), start=isoFromMs(startMs);
+    var diffStart=diffDays(txnMs,startMs);          /* 거래일 − 시작일 */
+    var beforeRep=diffDays(repMs,txnMs);            /* 신고일 − 거래일 */
+    var sameDay=(txnMs===repMs);
+    var status;
+    if(txnMs>repMs) status='after';
+    else if(txnMs===repMs) status='after';
+    else if(txnMs>=startMs) status='retro';
+    else status='out';
+
+    var verdictShort, verdictDetail, cardBv, cardBs, hlB, tip, basis, limits, legalShort;
+    if(status==='retro'){
+      verdictShort='소급 보상 검토 범위';
+      verdictDetail='신고일 기준 60일 전(시작일) 이후·신고일 전 거래 — 제3자 부정사용이면 약관상 예외가 없는 한 보상 신청을 검토할 수 있습니다.';
+      cardBv='검토 범위 안';
+      cardBs='시작일보다 '+diffStart+'일 뒤 · 신고일보다 '+beforeRep+'일 전';
+      hlB='신고일 '+report+' − 60일 = '+start+' · 문제 거래일 '+txn+'은 시작일 이후·신고일 전 → 소급 보상 검토 범위. 약관상 예외가 없는 제3자 부정사용이면 보상 신청을 검토할 수 있습니다.';
+      tip='<b>60일은 보상신청 마감일이 아닙니다.</b> 신고 접수일 이전 60일까지의 제3자 부정사용을 소급해 보상 대상으로 검토하는 범위입니다(여신전문금융업법 제16조·시행령 제6조의9). 실제 보상은 약관·사고 경위·회원 과실 여부를 종합해 판단합니다.';
+      basis='여신전문금융업법 제16조는 분실·도난 통지를 받은 시점부터의 카드 사용 책임을 카드사에 두고, 시행령 제6조의9는 신고일 기준 60일 전까지 발생한 제3자 부정사용을 약관상 예외가 없으면 보상 범위로 규정합니다. 60일은 신고 후 60일의 신청 마감일이 아니라 신고 이전 거래의 소급 검토 범위입니다.';
+    } else if(status==='after'){
+      verdictShort='카드사 책임 원칙';
+      verdictDetail='분실·도난 통지를 받은 시점부터의 카드 사용은 원칙적으로 카드사 책임입니다.'+(sameDay?' 신고일과 같은 날 결제는 통지 시점(시각)에 따라 달라질 수 있습니다.':'')+' 회원의 고의·중대한 과실이 인정되면 일부·전부 부담할 수 있습니다.';
+      cardBv=sameDay?'신고일 당일':'신고일 이후';
+      cardBs=sameDay?'통지 시점(시각) 기준으로 확인':'거래일이 신고일보다 '+diffDays(txnMs,repMs)+'일 뒤';
+      hlB='신고일 '+report+' · 문제 거래일 '+txn+'은 신고일 '+(sameDay?'당일':'이후')+' → 카드사 책임 원칙. '+(sameDay?'같은 날 결제는 통지 시점(시각)에 따라 달라질 수 있습니다. ':'')+'회원의 고의·중대한 과실이 인정되면 일부·전부 부담할 수 있습니다.';
+      tip='<b>분실·도난 통지를 받은 시점부터의 카드 사용은 원칙적으로 카드사 책임입니다.</b> 통지 전 거래라도 60일 소급 범위 안이면 보상 신청을 검토할 수 있고, 회원의 고의·중대한 과실이 인정되면 일부 또는 전부를 부담할 수 있습니다.';
+      basis='여신전문금융업법 제16조는 분실·도난 통지를 받은 시점부터 발생한 카드 사용에 대한 책임을 카드사에 두고 있습니다. 신고일 당일 결제는 통지 시점(시각)을 기준으로 확인하고, 회원의 고의·중대한 과실 등 책임 사유가 있으면 보상이 제한될 수 있습니다.';
+    } else {
+      verdictShort='소급 검토 범위 밖';
+      verdictDetail='신고일 기준 60일 전 이전의 거래입니다. 원칙적으로 시행령상 소급 보상 검토 범위 밖이지만, 카드사 약관·거래 경위에 따라 달라질 수 있으니 카드사에 기준을 확인하세요.';
+      cardBv='범위 밖';
+      cardBs='시작일보다 '+(-diffStart)+'일 이전 · 신고일보다 '+beforeRep+'일 전';
+      hlB='신고일 '+report+' − 60일 = '+start+' · 문제 거래일 '+txn+'은 시작일보다 '+(-diffStart)+'일 이전 → 소급 검토 범위 밖. 원칙적으로 시행령상 소급 보상 검토 범위 밖이지만 카드사 약관·거래 경위에 따라 달라질 수 있습니다.';
+      tip='<b>신고일 기준 60일 이전 거래입니다.</b> 원칙적으로 소급 보상 검토 범위 밖이지만, 카드사 약관과 실제 분실·도난 경위에 따라 결론이 달라질 수 있으니 카드사에 적용 기준을 문의하세요.';
+      basis='여신전문금융업법 시행령 제6조의9의 소급 범위(신고일 기준 60일 전까지)를 벗어난 거래입니다. 법령상 원칙은 시행령에서 정한 기간(신고일 기준 60일 전)까지이므로, 그 이전 거래는 카드사 약관·거래 경위에 따라 별도로 확인해야 합니다.';
+    }
+    limits='현금서비스·카드론·비밀번호를 본인확인 수단으로 이용한 전자상거래 등은 별도 약관 조항을 함께 확인해야 합니다. 신고 이전 부정사용에 대해서는 카드사 약관에 따른 보상처리수수료가 발생할 수 있습니다. 실제 보상 여부는 법령·약관·사고 경위·회원 과실 여부를 종합해 판단합니다.';
+
+    /* 거절 사유 4가지 */
+    var reasons=[], reasonNames=[], i;
+    for(i=0;i<REASONS.length;i++){
+      var R=REASONS[i], on=!!inp['r_'+R.key];
+      reasons.push({key:R.key, name:R.name, on:on, prob:R.prob, detail:R.detail, demand:R.demand});
+      if(on) reasonNames.push(R.name);
+    }
+    var reasonCount=reasonNames.length;
+
+    /* 체크리스트 */
+    var checksDone=0, remaining=[], j;
+    for(j=0;j<CHECKS.length;j++){
+      var CK=CHECKS[j];
+      if(inp[CK.key]) checksDone++; else remaining.push(CK.short);
+    }
+    var checksTotal=CHECKS.length;
+    var checklistTxt=checksDone+'/'+checksTotal+' 완료'+(remaining.length?' · 남은 항목: '+remaining.join(', '):' · 모두 완료');
+    var reasonTxt=reasonCount?(reasonCount+'건 해당 — '+reasonNames.join(' · ')):'0건 — 체크된 거절 사유 없음';
+
+    /* 경고 */
+    var warns=[];
+    if(status==='out') warns.push('<span class="wb">소급 검토 범위 밖</span>문제 거래일('+txn+')이 소급 보상 검토 시작일('+start+')보다 앞섭니다 — 원칙적으로 시행령상 소급 보상 검토 범위 밖입니다. 카드사 약관·거래 경위에 따라 다를 수 있으니 카드사에 기준을 확인하세요.');
+    if(sameDay) warns.push('<span class="wb">신고일 당일 결제</span>신고일과 같은 날 결제는 분실·도난 통지 시점(시각)에 따라 책임이 달라질 수 있습니다 — 승인 시각과 신고 접수 시각을 함께 확인하세요.');
+    if(reasonCount>0) warns.push('<span class="wb">회원 부담 사유 '+reasonCount+'건</span>체크한 사유는 보상이 거절되거나 일부 본인 부담 판정이 나올 수 있는 사유입니다. 단정할 수 없으므로 카드사에 적용 약관 조항과 판단 근거를 서면으로 요구하세요.');
+    if(checksDone<checksTotal) warns.push('<span class="wb">분실 대응 체크리스트 '+checksDone+'/'+checksTotal+'</span>남은 항목: '+remaining.join(', ')+'.');
+    else warns.push('<span class="wb">체크리스트 완료</span>분실 일괄신고·접수 확인·DCC 차단·재발급 후 점검·재발견 시 개별 해제 확인을 모두 체크했습니다.');
+
+    var rows=[];
+    rows.push(['분실신고일', report]);
+    rows.push(['문제 거래일', txn]);
+    rows.push(['소급 보상 검토 시작일', start+' (분실신고일 − 60일)']);
+    rows.push(['판정', verdictShort+' — '+verdictDetail]);
+    rows.push(['판정 근거', basis]);
+    rows.push(['적용 한계', limits]);
+    rows.push(['회원 부담 가능 사유', reasonTxt]);
+    rows.push(['분실 직후 체크리스트', checklistTxt]);
+
+    var cardCv=reasonCount?(reasonCount+'건 해당'):'0건';
+    var cardCs=reasonCount?reasonNames.join(' · '):'체크된 거절 사유 없음 — 아래 4가지 표 참고';
+
+    var cond='<b>계산식</b> 소급 보상 검토 시작일 = 분실신고일 '+report+' − 60일 = '+start+' (여신전문금융업법 제16조·시행령 제6조의9). '
+      +'판정: 거래일이 시작일 이상·신고일 전이면 소급 보상 검토 범위 / 신고일 당일·이후면 카드사 책임 원칙(통지 시점 기준) / 시작일 전이면 소급 검토 범위 밖. '
+      +'예: 11월 29일 분실신고 → 9월 30일 이후 거래가 검토 범위. ※ 단정 아님 — 실제 보상 여부는 법령·약관·사고 경위·회원 과실 여부를 종합해 판단합니다.';
+    var ref='<b>기준일 2026-12-20 · 여신전문금융업법 제16조·시행령 제6조의9 · 신용카드 개인회원 표준약관 기준</b> · 지금 입력: 분실신고일 '+report+' · 문제 거래일 '+txn+' → 시작일 '+start+' · '+verdictShort+' · 거절 사유 '+reasonCount+'건 · 체크리스트 '+checksDone+'/'+checksTotal+'.';
+
+    return {
+      report:report, txn:txn, start:start, status:status, sameDay:sameDay,
+      diffStart:diffStart, beforeRep:beforeRep,
+      verdictShort:verdictShort, verdictDetail:verdictDetail, hlB:hlB, tip:tip, basis:basis, limits:limits,
+      cardBv:cardBv, cardBs:cardBs, cardCv:cardCv, cardCs:cardCs,
+      reasons:reasons, reasonCount:reasonCount, reasonNames:reasonNames.join(' · '),
+      checksDone:checksDone, checksTotal:checksTotal, remaining:remaining, checklistTxt:checklistTxt, reasonTxt:reasonTxt,
+      warns:warns, rows:rows, cond:cond, ref:ref
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function tick(el){ if(!el) return; try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+
+  function kstToday(){
+    var d=new Date();
+    var k=new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);
+    return k.getFullYear()+'-'+pad2(k.getMonth()+1)+'-'+pad2(k.getDate());
+  }
+
+  function presetSpec(){
+    var today=kstToday(), t=toDay(today);
+    return {
+      p1:{report:'2026-11-29', txn:'2026-10-01', reasons:[], checks:[]},
+      p2:{report:today, txn:isoFromMs(addDays(t,-60)), reasons:[], checks:[]},
+      p3:{report:today, txn:isoFromMs(addDays(t,-61)), reasons:[], checks:[]},
+      p4:{report:isoFromMs(addDays(t,-5)), txn:isoFromMs(addDays(t,-2)), reasons:['r_sign','r_late'], checks:['c_report','c_check']}
+    };
+  }
+
+  function checkboxVals(){
+    var out={};
+    for(var i=0;i<REASONS.length;i++){ var el=$( 'r_'+REASONS[i].key ); out['r_'+REASONS[i].key]=el?!!el.checked:false; }
+    for(var j=0;j<CHECKS.length;j++){ var e2=$(CHECKS[j].key); out[CHECKS[j].key]=e2?!!e2.checked:false; }
+    return out;
+  }
+
+  function render(){
+    var report=$('report')?$('report').value:'';
+    var txn=$('txn')?$('txn').value:'';
+    var cv=checkboxVals();
+    var inp={report:report, txn:txn, today:kstToday()};
+    for(var k in cv){ inp[k]=cv[k]; }
+    var r=computeCore(inp);
+
+    setTxt('hlV', r.verdictShort);
+    setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.start);
+    setTxt('cardAs', '분실신고일 '+r.report+' − 60일 · 여신전문금융업법 제16조·시행령 제6조의9');
+    setTxt('cardBv', r.cardBv);
+    setTxt('cardBs', r.cardBs);
+    setTxt('cardCv', r.cardCv);
+    setTxt('cardCs', r.cardCs);
+
+    setHtml('tipLine', r.tip);
+    var wb=$('warnBox');
+    if(wb){ if(r.warns.length){ wb.hidden=false; wb.innerHTML=r.warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    var tb='', i;
+    for(i=0;i<r.rows.length;i++){ tb+='<tr><th scope="row">'+r.rows[i][0]+'</th><td>'+r.rows[i][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    var rb='';
+    for(i=0;i<r.reasons.length;i++){
+      var x=r.reasons[i];
+      if(x.on){
+        rb+='<tr class="hit"><th scope="row">✓ '+x.name+'</th><td><span class="pp">'+x.prob+'</span>'+x.detail+' <b>요구할 서면 근거:</b> '+x.demand+'</td></tr>';
+      } else {
+        rb+='<tr class="dim"><th scope="row">– '+x.name+'</th><td>체크되지 않음 — 실제 사고 경위가 이 사유에 해당하면 체크해 부담 가능성과 요구할 서면 근거를 확인하세요.</td></tr>';
+      }
+    }
+    if($('reasonBody')) $('reasonBody').innerHTML=rb;
+
+    setHtml('cond', r.cond);
+    setHtml('refNote', r.ref);
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(report===pv.report && txn===pv.txn);
+        if(onp){
+          var wantR={}, wantC={}, q;
+          for(q=0;q<REASONS.length;q++) wantR['r_'+REASONS[q].key]=-1;
+          for(q=0;q<pv.reasons.length;q++) wantR[pv.reasons[q]]=1;
+          for(q=0;q<CHECKS.length;q++) wantC[CHECKS[q].key]=-1;
+          for(q=0;q<pv.checks.length;q++) wantC[pv.checks[q]]=1;
+          for(var kk in wantR){ if(wantR[kk]===-1 && cv[kk]) onp=false; }
+          for(var kk2 in wantC){ if(wantC[kk2]===-1 && cv[kk2]) onp=false; }
+          for(q=0;q<pv.reasons.length;q++){ if(!cv[pv.reasons[q]]) onp=false; }
+          for(q=0;q<pv.checks.length;q++){ if(!cv[pv.checks[q]]) onp=false; }
+        }
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, report:r.report, txn:r.txn, start:r.start, status:r.status, sameDay:r.sameDay,
+      diffStart:r.diffStart, beforeRep:r.beforeRep,
+      verdictShort:r.verdictShort, verdictDetail:r.verdictDetail,
+      cardBv:r.cardBv, cardBs:r.cardBs, cardCv:r.cardCv, cardCs:r.cardCs,
+      reasonCount:r.reasonCount, reasonNames:r.reasonNames,
+      checksDone:r.checksDone, checksTotal:r.checksTotal, checklistTxt:r.checklistTxt, reasonTxt:r.reasonTxt,
+      basis:r.basis, limits:r.limits
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='분실신고일 '+c.report+' · 소급 보상 검토 시작일 '+c.start+' (신고일 − 60일)';
+      var l2='문제 거래일 '+c.txn+' → '+c.verdictShort+' ('+c.cardBv+' · '+c.cardBs+')';
+      var l3='거절 사유 '+c.reasonCount+'건'+(c.reasonCount?' — '+c.reasonNames:'')+' · 분실 대응 체크 '+c.checksDone+'/'+c.checksTotal;
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  function applyPreset(p){
+    $('report').value=p.report;
+    $('txn').value=p.txn;
+    var i;
+    for(i=0;i<REASONS.length;i++){ var id='r_'+REASONS[i].key; if($(id)) $(id).checked=(p.reasons.indexOf(id)>=0); }
+    for(i=0;i<CHECKS.length;i++){ if($(CHECKS[i].key)) $(CHECKS[i].key).checked=(p.checks.indexOf(CHECKS[i].key)>=0); }
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-20 기준 · 여신전문금융업법 제16조·시행령 제6조의9·표준약관]'];
+      lines.push('내 조건: 분실신고일 '+c.report+' · 문제 거래일 '+c.txn);
+      lines.push('소급 보상 검토 시작일(신고일 − 60일): '+c.start);
+      lines.push('판정: '+c.verdictShort+' — '+c.verdictDetail);
+      lines.push('판정 근거: '+c.basis);
+      lines.push('적용 한계: '+c.limits);
+      lines.push('회원 부담 가능 사유: '+c.reasonTxt);
+      lines.push('분실 직후 체크리스트: '+c.checklistTxt);
+      lines.push('※ 60일은 신고 후 60일의 신청 마감일이 아니라 신고 이전 거래의 소급 검토 범위입니다 — 단정 아님, 실제 보상은 카드사 약관·사고 경위에 따릅니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  /* ---- 기본 날짜 ---- */
+  (function(){
+    var today=kstToday(), t=toDay(today);
+    if($('report') && !$('report').value) $('report').value=today;
+    if($('txn') && !$('txn').value) $('txn').value=isoFromMs(addDays(t,-45));
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '분실신고일', c.report]);
+    R.push(['내 조건', '문제 거래일', c.txn]);
+    R.push(['결과', '소급 보상 검토 시작일(신고일 − 60일)', c.start]);
+    R.push(['결과', '판정', c.verdictShort+' — '+c.verdictDetail]);
+    R.push(['결과', '문제 거래일의 위치', c.cardBv+' · '+c.cardBs]);
+    R.push(['결과', '판정 근거', c.basis]);
+    R.push(['결과', '적용 한계', c.limits]);
+    R.push(['결과', '보상 거절 사유 체크', c.reasonTxt]);
+    R.push(['결과', '분실 직후 체크리스트', c.checklistTxt]);
+    R.push(['참고', '소급 기준', '여신전문금융업법 제16조·시행령 제6조의9 — 신고일 기준 60일 전까지 제3자 부정사용 보상 검토']);
+    R.push(['참고', '일괄신고', '카드사 한 곳 고객센터 또는 어카운트인포 앱 · 법인카드 제외 · 가족카드는 명의자 본인 · 일부 체크카드는 개별 신고 · 일괄신고는 한 번에 취소 불가']);
+    R.push(['참고', 'DCC 차단', '해외원화결제(DCC) 약 3~8% 추가 수수료 · 카드사 앱에서 해외원화결제 차단 신청 · 현지통화 결제']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/';
+  var POST=m.POST||'https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block';
+  var NAME=m.NAME||'카드 분실 부정결제 60일 보상 판정기';
+  var POSTTEXT='카드를 잃어버렸을 때 60일 전 부정결제 보상, 카드 일괄신고와 DCC 차단 3단계';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
