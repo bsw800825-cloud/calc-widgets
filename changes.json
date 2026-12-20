@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T16:50:00+09:00",
+  "updated_at": "2026-12-20T17:10:00+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -605,6 +605,57 @@
         "고속도로 1차로 정속주행 — 80km/h 미만 정체 예외, 현장 범칙금 4만·벌점 10점 vs 미특정 과태료 5만·벌점 없음"
       ],
       "primary_source_url": "https://www.law.go.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "wrong-transfer-refund-check",
+      "title": "착오송금 반환지원 자격·기한 판정기",
+      "channel": "티1",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/wrong-transfer-refund-check/",
+      "article_url": "https://lifetipslab.tistory.com/entry/wrong-bank-transfer-kdic-refund-eligibility-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "예금보험공사 착오송금 반환지원제도(건당 5만~1억 원, 잘못 보낸 날부터 1년, 금융회사 사전 반환 요청), 금융위원회 착오송금 반환지원제도 안내",
+      "key_changes": [
+        "착오송금 반환지원 자격·기한 판정 — 건당 5만~1억 원·송금일부터 1년·은행 사전 반환 요청·송금 방식 제외"
+      ],
+      "primary_source_url": "https://fins.kdic.or.kr/",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "special-copayment-30day-check",
+      "title": "산정특례 본인부담률·30일 소급 적용 판정기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/special-copayment-30day-check/",
+      "article_url": "https://caremedicallab.tistory.com/entry/special-copayment-registration-30-day-retroactive-rule",
+      "effective_date": "2026-12-01 (희귀질환·중증난치질환 7% 시행)",
+      "status": "ongoing",
+      "legal_basis": "보건복지부 고시 제2026-243호(본인일부부담금 산정특례에 관한 기준), 국민건강보험공단 산정특례 등록 안내",
+      "key_changes": [
+        "산정특례 본인부담률·30일 소급 판정 — 암 5%·희귀·중증난치 7%·결핵 0%, 확진일 30일 이내 소급, 뇌·심장 무등록"
+      ],
+      "primary_source_url": "https://www.nhis.or.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "ccrs-lapse-revival-check",
+      "title": "채무조정 실효·부활·재신청 기한 계산기",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/ccrs-lapse-revival-check/",
+      "article_url": "https://financemoneylab.tistory.com/entry/ccrs-debt-adjustment-lapse-grace-period-revival-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "신용회복위원회 채무조정 약정·개인채무자보호법 관련 기준(누적 3회분 이상 미납 실효, 실효일부터 2개월 효력부활, 합의 해제 후 3개월 재신청)",
+      "key_changes": [
+        "채무조정 실효·효력부활(실효일+2개월·1회)·재신청(합의 해제 후 3개월) 기한 계산"
+      ],
+      "primary_source_url": "https://www.credit.or.kr",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
