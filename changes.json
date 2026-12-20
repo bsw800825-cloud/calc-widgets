@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T20:04:36+09:00",
+  "updated_at": "2026-12-20T20:29:56+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -843,6 +843,57 @@
         "예금자보호 1억 원 — 2025.9.1 시행, 금융회사별 원금+이자 합산, DC·IRP·연금저축 별도 1억"
       ],
       "primary_source_url": "https://www.kdic.or.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "resident-id-reissue-2026",
+      "title": "주민등록증 재발급 총비용·무료 판정 계산기",
+      "channel": "티1",
+      "category": "생활·행정",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/resident-id-reissue-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/resident-id-reissue-cost-free-ic-chip-2027",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "주민등록법 시행규칙 제17조(일반형 5,000원·IC칩형 10,000원·무료 사유 시 IC칩형 5,000원·1년 내 IC칩 결함 면제), 제18조(수수료 감면 — 제1~13호 일반형 면제·IC칩형 2분의 1, 제14호 조례), 제11조(무료 재발급 사유 8가지), 주민등록법 제27조, 행정안전부 주민등록증 안내(등기우편 3,800원)",
+      "key_changes": [
+        "주민등록증 재발급 5,000·10,000원, 등기 3,800원 — 무료·면제도 IC칩형 5,000원, 칩 결함만 0원"
+      ],
+      "primary_source_url": "https://mois.go.kr/frt/sub/a06/b06/IDCard_3/screen.do",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "move-in-household-check-2026",
+      "title": "전입세대확인서 자격·서류·수수료 판정기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/move-in-household-check-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/move-in-household-certificate-eligibility-documents-fee-2027",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "주민등록법 제29조의2(전입세대확인서 신청 자격·제3호 신청자), 주민등록법 시행령 제49조의2(신청서·신분증명서·입증서류), 주민등록법 시행규칙 제17조 제4항(열람 300원·교부 400원·제3호 신청자 500원), 제18조(수수료 감면 — 제1~13호 면제·제14호 조례), 제14조·별표 2(입증서류)",
+      "key_changes": [
+        "전입세대확인서 열람 300·교부 400/500원 — 방문 전용, 계약 전 예비임차인 불가, 대리 위임은 본인만"
+      ],
+      "primary_source_url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000305",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "intl-driving-permit-check-2026",
+      "title": "국제운전면허증 발급 경로·준비물·제한 판정기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/intl-driving-permit-check-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/international-driving-permit-fee-9000-online-limit-guide-2027",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "도로교통법 제98조(국제운전면허증 유효기간 — 발급일부터 1년, 국내 면허 정지 기간 중 신청 시 정지 종료일 다음 날부터 1년), 제98조의2(미납 과태료·범칙금 발급 제한), 도로교통법 시행규칙 별표 36(수수료 9,000원), 한국도로교통공단 안전운전 통합민원 안내(온라인 하루 500건·총 14일, 협약 지자체 220개소, 재외공관 188개소, 여권용 사진 3.5×4.5cm·머리 3.2~3.6cm)",
+      "key_changes": [
+        "국제운전면허증 9,000원 — 온라인 하루 500건·14일, 미납 과태료 제한(제98조의2), 정지 종료일 다음 날부터 1년"
+      ],
+      "primary_source_url": "https://www.safedriving.or.kr/diGuide/selectDiGuide10.do",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
