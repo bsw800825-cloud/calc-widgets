@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T17:20:00+09:00",
+  "updated_at": "2026-12-20T17:45:00+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -690,6 +690,40 @@
         "층간소음 법적 기준(39/34·57/52·45/40dB(A), 이전 단지 직접충격 +2dB) 초과 판정"
       ],
       "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EB%8F%99%EC%A3%BC%ED%83%9D%EC%B8%B5%EA%B0%84%EC%86%8C%EC%9D%8C%EC%9D%98%EB%B2%94%EC%9C%84%EC%99%80%EA%B8%B0%EC%A4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%B9%99",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "used-car-deposit-check",
+      "title": "중고차 계약금 반환 판정기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/used-car-deposit-cancellation-refund-law-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "민법 제563조·제565조·제580조·제398조, 자동차관리법 제58조의6(자동차매매업자 매매·알선 계약의 고지 불일치 해제 — 인도일부터 30일·침수 90일)",
+      "key_changes": [
+        "중고차 계약금 반환 판정 — 가계약금·민법 제565조 해약금·위약금 특약·고지 불일치 30일/90일"
+      ],
+      "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "parking-hit-and-run-check",
+      "title": "주차장 물피도주 vs 문콕 판정기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/parking-hit-and-run-check/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/parking-lot-hit-and-run-door-ding-cctv-insurance-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "도로교통법 제2조·제54조·제148조·제156조 제10호, 시행령 별표 8(범칙금 승용 12만·승합 13만·이륜 8만·자전거등·손수레등 6만), 시행규칙 별표 28(벌점 15점), 경찰청 해석(2025-06-12 문콕은 도로교통법상 운전 아님)",
+      "key_changes": [
+        "물피도주 vs 문콕 판정 — 범칙금 승용 12만·승합 13만·이륜 8만·자전거 6만, 벌점 15점 가능성"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=384948&mode=2&ofiClsCd=350128",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
