@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Pharmacy Skin Cream Safety &amp; Contraindication Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --ok-tx: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --warn-tx: #92400e;
+    --stop-bg: #fef2f2;
+    --stop-bd: #ef4444;
+    --stop-tx: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #99f6e4;
+    white-space: nowrap;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  }
+  .btn-opt {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn-opt:hover { border-color: #94a3b8; }
+  .btn-opt.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .btn-opt .t {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .btn-opt .s {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .chk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chk-pill input { accent-color: var(--accent); }
+  .chk-pill.checked {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .result-box {
+    border-radius: 12px;
+    padding: 16px;
+    border: 1.5px solid var(--ok-bd);
+    background: var(--ok-bg);
+  }
+  .result-box.warn {
+    border-color: var(--warn-bd);
+    background: var(--warn-bg);
+  }
+  .result-box.stop {
+    border-color: var(--stop-bd);
+    background: var(--stop-bg);
+  }
+  .verdict {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .result-box.ok .verdict { color: var(--ok-tx); }
+  .result-box.warn .verdict { color: var(--warn-tx); }
+  .result-box.stop .verdict { color: var(--stop-tx); }
+  .summary {
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr; }
+  }
+  .fact {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .fact .k {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .fact .v {
+    font-size: 12.5px;
+    color: var(--text);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .footer-note {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="widget-root">
+  <div class="header">
+    <div>
+      <h2>Korean Pharmacy OTC Skin Cream Checker</h2>
+      <p>Verify MFDS active ingredients, target match, and red-flag contraindications before applying.</p>
+    </div>
+    <span class="badge">2026–2027 MFDS Rules</span>
+  </div>
+
+  <div class="section-label">1. Select Pharmacy Product</div>
+  <div class="grid-3" id="prod-grid">
+    <button type="button" class="btn-opt active" data-prod="melatoning">
+      <span class="t">Melatoning Cream</span>
+      <span class="s">Hydroquinone 2% (20 mg/g) · OTC</span>
+    </button>
+    <button type="button" class="btn-opt" data-prod="noscarna">
+      <span class="t">Noscarna Gel</span>
+      <span class="s">Heparin 500 IU + Allantoin + Dexpanthenol</span>
+    </button>
+    <button type="button" class="btn-opt" data-prod="acnon">
+      <span class="t">Acnon Cream</span>
+      <span class="s">Ibuprofen Piconol 3% + IPMP 1%</span>
+    </button>
+  </div>
+
+  <div class="section-label">2. Select Your Skin Target</div>
+  <div class="grid-2" id="target-grid">
+    <button type="button" class="btn-opt active" data-target="melasma">
+      <span class="t">Melasma, Freckles &amp; Dark Spots</span>
+      <span class="s">Flat hyperpigmentation / post-acne brown marks</span>
+    </button>
+    <button type="button" class="btn-opt" data-target="red_pimple">
+      <span class="t">Active Red / Pus-Filled Pimple</span>
+      <span class="s">Inflamed, swollen, tender papule or pustule</span>
+    </button>
+    <button type="button" class="btn-opt" data-target="healed_scar">
+      <span class="t">Healed Closed Scar Texture</span>
+      <span class="s">Hypertrophic, keloid, or closed surgical/acne scar</span>
+    </button>
+    <button type="button" class="btn-opt" data-target="open_wound">
+      <span class="t">Open, Picked, or Bleeding Spot</span>
+      <span class="s">Broken skin, oozing pimple, or fresh scab</span>
+    </button>
+    <button type="button" class="btn-opt" data-target="comedone">
+      <span class="t">Blackheads / Closed Comedones</span>
+      <span class="s">Clogged pores without redness or pus</span>
+    </button>
+    <button type="button" class="btn-opt" data-target="cystic">
+      <span class="t">Deep Painful Cystic Nodules</span>
+      <span class="s">Hard, deep under-skin acne</span>
+    </button>
+  </div>
+
+  <div class="section-label">3. Check Any Situational Red Flags</div>
+  <div class="checks" id="flag-list">
+    <label class="chk-pill"><input type="checkbox" value="pregnant"> Pregnant / Breastfeeding</label>
+    <label class="chk-pill"><input type="checkbox" value="bleeding"> Blood Thinners / Bleeding Tendency</label>
+    <label class="chk-pill"><input type="checkbox" value="no_spf"> Daytime Use Without SPF 50+</label>
+    <label class="chk-pill"><input type="checkbox" value="wide_area"> Applying Over &gt;10% of Face</label>
+    <label class="chk-pill"><input type="checkbox" value="over_2mo"> Using Past 2 Months Without Results</label>
+    <label class="chk-pill"><input type="checkbox" value="laser_recent"> Recent Laser / Peel / Retinoid Irritation</label>
+  </div>
+
+  <div class="result-box ok" id="result-box">
+    <div class="verdict" id="verdict"></div>
+    <div class="summary" id="summary"></div>
+    <div class="facts">
+      <div class="fact"><div class="k">MFDS Approved Use &amp; Limit</div><div class="v" id="f-mfds"></div></div>
+      <div class="fact"><div class="k">Safety Window &amp; Home-Country Rule</div><div class="v" id="f-rule"></div></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Informational tool only — not medical advice. Keep original Korean box &amp; leaflet.</span>
+    <span>Sources: Korea MFDS · Dong-A Pharm · U.S. FDA</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  let prod = 'melatoning';
+  let target = 'melasma';
+  const flags = new Set();
+
+  const DATA = {
+    melatoning: {
+      name: 'Melatoning Cream (Hydroquinone 2%)',
+      mfds: 'Approved OTC drug (일반의약품) for melasma, freckles, and hyperpigmentation. Spot-tap on affected area only (<=10% of face).',
+      rule: 'Stop after 2 months if no visible improvement. Banned as OTC in the U.S. (2020 CARES Act), EU, and Japan.',
+      match: {
+        melasma: ['ok', 'INDICATED TARGET — Nighttime Spot Use Only', 'Hydroquinone 2% inhibits tyrosinase on flat dark spots. Apply a thin layer only at night on <=10% of your face and wear SPF 50+ daily.'],
+        red_pimple: ['stop', 'WRONG PRODUCT — Do Not Use on Active Acne', 'Hydroquinone does not treat acne inflammation and can severely irritate active breakouts or cause rebound darkening.'],
+        healed_scar: ['warn', 'PARTIAL FIT — Pigment Only, Not Texture', 'Only addresses flat brown post-inflammatory hyperpigmentation (PIH), not raised or pitted scar texture.'],
+        open_wound: ['stop', 'CONTRAINDICATED — Never Apply on Broken Skin', 'MFDS & Dong-A guidance strictly warns against applying hydroquinone to broken, oozing, or mucous-membrane areas.'],
+        comedone: ['stop', 'WRONG PRODUCT — Zero Effect on Clogged Pores', 'Hydroquinone targets melanin synthesis, not sebum or keratin plugs. Use BHA or a retinoid instead.'],
+        cystic: ['stop', 'WRONG PRODUCT — Requires Dermatologist Care', 'Deep painful nodules need clinical treatment, not a topical bleaching agent.']
+      }
+    },
+    noscarna: {
+      name: 'Noscarna Gel (Heparin + Allantoin + Dexpanthenol)',
+      mfds: 'Approved OTC drug for closed, healed hypertrophic/keloid, surgical, and acne scars. Not for open wounds.',
+      rule: 'Use only after skin fully closes. Note: Korea\'s Central Pharmaceutical Affairs Committee has debated acne-scar efficacy vs. keloid/surgical scars.',
+      match: {
+        healed_scar: ['ok', 'INDICATED TARGET — Closed Scar Aftercare Only', 'Designed for fully healed, closed scar tissue. Massage gently into closed hypertrophic or surgical scars; keep expectations realistic for pitted acne scars.'],
+        melasma: ['warn', 'LOW FIT — Texture Gel, Not a Pigment Bleacher', 'Contains no melanin-inhibiting active; will not lighten flat sunspots or melasma.'],
+        red_pimple: ['stop', 'DO NOT USE — Wrong Stage (Active Inflammation)', 'Applying a scar gel over an active red or pus-filled pimple traps occlusion and does not treat bacteria or inflammation. Wait until fully healed.'],
+        open_wound: ['stop', 'CONTRAINDICATED — Heparin Warning on Open Skin', 'Never apply on open, picked, or bleeding skin. Heparin sodium carries bleeding cautions and is restricted to closed skin.'],
+        comedone: ['stop', 'WRONG PRODUCT — Does Not Unclog Pores', 'Heparin/allantoin/dexpanthenol will not clear blackheads or whiteheads.'],
+        cystic: ['stop', 'WRONG PRODUCT — Deep Nodules Need Clinical Care', 'Scar gels cannot penetrate or resolve deep cystic inflammation.']
+      }
+    },
+    acnon: {
+      name: 'Acnon Cream (Ibuprofen Piconol 3% + IPMP 1%)',
+      mfds: 'Approved OTC drug for red, inflamed pimples and pustular acne (화농성 여드름). Spot application only.',
+      rule: 'Short-term spot calming only; keep away from eyes and deep wounds. Does not reduce sebum production.',
+      match: {
+        red_pimple: ['ok', 'INDICATED TARGET — Spot Treatment for Inflamed Pimples', 'Ibuprofen piconol reduces redness/swelling while isopropylmethylphenol targets bacteria. Dab only on inflamed red or pus-filled spots.'],
+        comedone: ['warn', 'WEAK FIT — Ineffective on Blackheads & Whiteheads', 'Non-inflamed clogged pores lack the inflammation Acnon targets. Use salicylic acid (BHA) or adapalene/retinoids instead.'],
+        cystic: ['warn', 'LIMITED FIT — Only Mild Surface Calming', 'Label is not indicated for severe deep cystic acne; persistent painful nodules require a dermatologist.'],
+        open_wound: ['stop', 'STOP — Keep Off Deeply Broken or Bleeding Skin', 'Do not pack into deep open wounds or picked raw skin; wait until bleeding stops or use plain hydrocolloid/barrier care.'],
+        healed_scar: ['stop', 'WRONG PRODUCT — Zero Effect on Healed Scars', 'Anti-inflammatory acne cream cannot remodel closed scar tissue.'],
+        melasma: ['stop', 'WRONG PRODUCT — Zero Effect on Pigmentation', 'Does not inhibit melanin or fade dark spots.']
+      }
+    }
+  };
+
+  function render() {
+    const p = DATA[prod];
+    let [level, verdict, summary] = p.match[target];
+    const warnings = [];
+
+    if (flags.has('pregnant')) {
+      if (prod === 'melatoning' || prod === 'noscarna') {
+        level = 'stop';
+        warnings.push('Pregnancy/breastfeeding is listed as a contraindication on Melatoning & Noscarna labels—consult a doctor/pharmacist first.');
+      } else {
+        if (level === 'ok') level = 'warn';
+        warnings.push('Check with a pharmacist or OB-GYN before using OTC topical NSAIDs during pregnancy.');
+      }
+    }
+    if (flags.has('bleeding') && prod === 'noscarna') {
+      level = 'stop';
+      warnings.push('Noscarna contains heparin sodium—official label lists bleeding tendency / anticoagulants as a key caution.');
+    }
+    if (prod === 'melatoning') {
+      if (flags.has('no_spf')) {
+        level = 'stop';
+        warnings.push('Daytime hydroquinone without SPF 50+ triggers severe rebound hyperpigmentation. Apply at night only.');
+      }
+      if (flags.has('wide_area')) {
+        level = 'stop';
+        warnings.push('Dong-A official Q&A caps application at <=10% of the face; full-face use raises irritation & ochronosis risk.');
+      }
+      if (flags.has('over_2mo')) {
+        level = 'stop';
+        warnings.push('Official guidance: discontinue Melatoning if no visible improvement after 2 months of consistent use.');
+      }
+    }
+    if (flags.has('laser_recent')) {
+      if (level === 'ok') level = 'warn';
+      warnings.push('Active retinoids, peels, or recent laser redness sharply increase irritation risk—pause strong OTC actives and ask your clinic.');
+    }
+
+    if (warnings.length > 0) {
+      if (level === 'stop') verdict = 'STOP / CONTRAINDICATED — Review Red Flags';
+      else if (level === 'warn') verdict = 'CAUTION — Adjust Routine First';
+      summary = warnings.join(' ') + ' (' + summary + ')';
+    }
+
+    const box = document.getElementById('result-box');
+    box.className = 'result-box ' + level;
+    document.getElementById('verdict').textContent = verdict;
+    document.getElementById('summary').textContent = summary;
+    document.getElementById('f-mfds').textContent = p.mfds;
+    document.getElementById('f-rule').textContent = p.rule;
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({
+        type: 'calc-widget-resize',
+        path: window.location.pathname,
+        height: h
+      }, '*');
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('#prod-grid .btn-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#prod-grid .btn-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      prod = btn.dataset.prod;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#target-grid .btn-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#target-grid .btn-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      target = btn.dataset.target;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#flag-list input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) {
+        flags.add(cb.value);
+        cb.parentElement.classList.add('checked');
+      } else {
+        flags.delete(cb.value);
+        cb.parentElement.classList.remove('checked');
+      }
+      render();
+    });
+  });
+
+  render();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
