@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복지급여 탈락 이의신청 체크리스트 (통지서 수령일 90일 D-day · 탈락 사유·서류 자가점검)</title>
+<meta name="description" content="복지급여 탈락(부적합·선정 제외) 통지 이의신청 체크리스트. 통지서 수령일과 탈락 사유 유형(소득평가액·재산의 소득환산액·부채 미반영·보장가구·차량 특례·소득 감소)을 넣으면 국민기초생활 보장법 제38조의 이의신청 기한 90일 D-day와 우선 확인 항목·준비 서류 체크리스트를 안내합니다. 이의신청과 신규 재신청의 차이, 이의신청서 기재 항목, 급여별 절차 차이까지 정리. 기준일 2026-12-20.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="복지급여 탈락 이의신청 체크리스트 (통지서 수령일 90일 D-day)">
+<meta property="og:description" content="통지서 수령일과 탈락 사유를 넣으면 이의신청 기한 90일 D-day, 우선 확인 항목, 준비 서류 체크리스트를 안내합니다. 기존 처분 오류면 이의신청, 이후 변화면 신규 재신청.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="복지급여 탈락 이의신청 체크리스트">
+<meta name="twitter:description" content="통지서 수령일부터 90일(국민기초생활 보장법 제38조) D-day · 탈락 사유별 확인 순서 · 이의신청 vs 신규 재신청 · 준비 서류 체크리스트. 기준일 2026-12-20.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "복지급여 탈락 이의신청 체크리스트",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "복지급여 탈락 이의신청 체크리스트. 탈락(결정) 통지서 수령일과 탈락 사유 유형(소득평가액·재산의 소득환산액 초과, 금융기관 대출금·임대보증금 차감 누락, 보장가구 불일치, 생업용·장애인 차량 특례 미적용, 실직·폐업·휴업 소득 감소 등)을 입력하면 국민기초생활 보장법 제38조의 이의신청 기한 90일 D-day를 계산하고, 우선 확인 항목과 준비 서류 체크리스트, 이의신청과 신규 재신청 중 검토 방향을 안내합니다. 이의신청서 기재 항목, 급여별 후속 절차(법 제40조), 가상 사례 2건을 포함합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "복지급여 탈락 통지를 받았다면? 이의신청 전에 확인할 4가지",
+        "url": "https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist",
+        "publisher": {
+          "@type": "Organization",
+          "name": "라이프 팁스 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이의신청 기한 90일은 언제부터 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민기초생활 보장법 제38조는 시장·군수·구청장의 처분에 이의가 있는 경우 결정의 통지를 받은 날부터 90일 이내에 해당 보장기관을 거쳐 시·도지사에게 이의신청할 수 있도록 규정합니다. 이 계산기는 통지서 수령일 + 90일을 기한일로 계산합니다. 수령일 당일을 포함해 세는지 등 세부 계산은 관할 주민센터나 보건복지상담센터(129)에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "탈락 통지서를 받았는데 담당자에게 전화로 이의를 제기해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상담과 산정 내역 확인 요청은 전화로 할 수 있습니다. 다만 법정 이의신청은 정식 접수 여부와 접수일을 확인해야 합니다. 구두 이의신청도 법에서 허용하지만 접수 사실을 확인할 수 있도록 접수 기록과 안내를 요청하는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대출금이 있다는 사실만으로 재산에서 차감되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그렇지 않습니다. 금융기관 대출금과 임대보증금 등은 법령과 사업안내에서 정한 요건에 따라 재산가액에서 차감될 수 있으며, 인정되는 부채의 종류와 증빙 요건을 충족해야 합니다. 금융정보 제공동의서 제출과 부채 차감 인정 여부는 별개의 문제입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자동차가 오래됐으면 재산에서 제외되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차량 연식만으로 자동 제외되지는 않습니다. 생업용·장애인 사용 차량 등 법령과 사업안내에서 정한 요건을 충족하는지 확인해야 하며, 차량 연식·차량가액·배기량·사용 목적 및 해당 연도 사업안내의 세부 요건을 함께 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이의신청과 신규 재신청은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이의신청은 기존 처분의 조사·판단 오류를 바로잡는 절차(법정 기한 90일)이고, 신규 재신청은 실직·폐업·재산 감소 등 변경된 현재 상황으로 다시 심사받는 절차입니다. 재신청은 기존 처분의 이의신청 기한을 연장하거나 대신해 주지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이의신청에서 기각되면 다시 신청할 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그렇지 않습니다. 이후 소득이나 재산 등 가구 상황이 달라지고 선정요건을 충족한다면 신규 신청을 검토할 수 있습니다. 다만 동일한 조건으로 다시 신청한다고 기존 탈락 결과가 자동으로 바뀌는 것은 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주거급여도 같은 90일 절차를 적용받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주거급여 등은 법 제40조에 따른 후속 이의신청 절차에서 소관 중앙행정기관이 달라질 수 있습니다. 급여 종류에 따라 절차가 다르고 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아니므로 통지서에 기재된 담당 기관과 이의신청 안내를 반드시 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득인정액이 기준을 초과했다고만 적혀 있으면 무엇부터 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소득인정액은 소득평가액과 재산의 소득환산액을 합산해 산정하므로 두 항목 중 어느 쪽이 문제인지 먼저 구분해야 합니다. 주민센터 담당자에게 각각의 산정 내역과 적용된 자료의 기준 시점을 확인해 달라고 요청하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-20 (티1) 복지급여 탈락 이의신청 체크리스트 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .fld[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .chkwrap{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .chkwrap .lbl{font-size:11.5px;font-weight:700;color:#475569;line-height:1.45}
+  .chkwrap .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .chkwrap label.exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .chkwrap label.exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .chkwrap .sum{margin-top:7px;font-size:11px;font-weight:800;color:#1e3a5f;line-height:1.4}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:118px}
+  .cmpt.ucw tbody td b{color:#1e3a5f}
+  .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:96px}
+  .cmpt.cmp4b thead th,.cmpt.cmp4b td{font-size:10px;line-height:1.45}
+  .cmpt.cmp4b tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .cmpt.cmp5 thead th:first-child,.cmpt.cmp5 tbody th{width:74px}
+  .cmpt.cmp5 thead th,.cmpt.cmp5 td{font-size:10px;line-height:1.45}
+  .cmpt.cmp5 tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .step{margin-top:4px;padding-left:10px}
+  .step li{margin:2px 0}
+  .datehint{margin-top:6px;font-size:10.5px;font-weight:700;color:#1e3a5f;line-height:1.5}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:88px}
+    .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:66px}
+    .cmpt.cmp5 thead th:first-child,.cmpt.cmp5 tbody th{width:54px}
+    .chkwrap label.exi{font-size:10.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>복지급여 탈락 이의신청 체크리스트</h1>
+    <div class="badge">기준일 2026.12.20 · 국민기초생활 보장법 제38조·제40조 · 본문 기준일 2026년 12월</div>
+    <p class="sub">복지급여(주거·생계·의료·차상위 등) 신청이 <b>부적합·선정 제외</b>로 통지됐을 때, <b>통지서 수령일</b>과 <b>탈락 사유 유형</b>을 넣으면 <b>이의신청 기한 90일 D-day</b>와 우선 확인 항목·준비 서류를 안내합니다. 소득인정액(소득평가액+재산의 소득환산액) 중 어디가 문제인지부터 확인하고, 기존 처분의 오류면 <b>이의신청</b>, 이후 상황 변화면 <b>신규 재신청</b>으로 방향을 정하세요.</p>
+  </div>
+
+  <div class="presetlab">3초 내 사례 고르기 <span>예시를 누르면 조건이 채워집니다 (오늘 날짜 기준)</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>오늘 통지서 수령 · 금융기관 대출금 차감 누락 → 기한 D-90 · 이의신청 우선 검토</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>수령 30일 경과 · 보장가구 불일치 → 기한 D-60 · 이의신청 우선 검토</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>수령 78일 경과 · 생업용 차량 특례 미적용 → 기한 D-12 임박</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>수령 100일 경과 · 보장가구 불일치 → 기한 경과 10일 · 기관 상담</span></button>
+    <button type="button" class="preset" data-preset="p5"><span>수령 20일 경과 · 탈락 후 폐업 → 기한 D-70 · 신규 재신청 검토</span></button>
+    <button type="button" class="preset" data-preset="p6"><span>수령 10일 경과 · 재산의 소득환산액 초과 → 기한 D-80 · 산정 내역 먼저</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="received">탈락(결정) 통지서 수령일 <span class="hint">결정 통지를 받은 날</span></label>
+      <input type="date" id="received">
+    </div>
+    <div class="fld">
+      <label class="f" for="reason">탈락 사유 유형 <span class="hint">통지서에 적힌 사유 기준</span></label>
+      <select id="reason">
+        <option value="unknown" selected>잘 모르겠음 — 통지서의 탈락 사유 확인 필요</option>
+        <option value="income_unknown">소득평가액 — 기준 초과 (원인 미확인)</option>
+        <option value="property_unknown">재산의 소득환산액 — 기준 초과 (원인 미확인)</option>
+        <option value="debt">금융기관 대출금·임대보증금 차감 누락</option>
+        <option value="household">실제 가구원과 조사된 보장가구가 다름</option>
+        <option value="car">생업용·장애인 차량 등 재산 특례 미적용</option>
+        <option value="income_drop">실직·폐업·휴업으로 소득 감소 (과거 자료 반영)</option>
+      </select>
+    </div>
+  </div>
+  <div class="chips" id="dateChips">
+    <button type="button" class="chip" data-days="0">오늘 받음</button>
+    <button type="button" class="chip" data-days="10">10일 전</button>
+    <button type="button" class="chip" data-days="30">30일 전</button>
+    <button type="button" class="chip" data-days="60">60일 전</button>
+    <button type="button" class="chip" data-days="78">78일 전</button>
+    <button type="button" class="chip" data-days="100">100일 전</button>
+  </div>
+
+  <div class="tiernote">이의신청 기한은 <b>결정의 통지를 받은 날부터 90일</b>(국민기초생활 보장법 제38조)입니다. <b>모든 복지사업에 동일한 90일 규정이 적용되는 것은 아니며</b>, 주거급여 등은 법 제40조에 따른 후속 절차에서 소관 중앙행정기관이 달라질 수 있으므로 통지서에 적힌 담당 기관·이의신청 안내를 함께 확인하세요.</div>
+
+  <div class="chkwrap">
+    <div class="lbl">이의신청 전 준비·확인 체크리스트 <span class="hint">직접 눌러 확인하세요 (공유 링크에는 포함되지 않음)</span></div>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk1"><span>통지서에서 소득평가액·재산의 소득환산액 중 기준을 초과한 항목을 확인했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk2"><span>금융정보 제공동의서가 가구원별로 필요한 범위에서 제출됐는지 확인했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk3"><span>금융기관 부채증명원과 대출 잔액 자료를 준비했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk4"><span>임대차계약서와 임대보증금 관련 자료를 준비했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk5"><span>실제 거주 형태·가족관계·혼인 여부·생계와 주거를 함께하는지 확인했다 (보장가구 범위)</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk6"><span>생업용 차량이면 사업자등록증·영업 관련 자료·운행 목적 자료를 준비했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk7"><span>실직·폐업·휴업이면 퇴직증명서·폐업사실증명원·휴업사실증명원·최근 급여명세서 등을 준비했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk8"><span>이의신청서에 적을 신청인 정보·통지 받은 날짜·처분 내용·이의신청 사유를 정리했다</span></label>
+    <label class="exi"><input type="checkbox" class="dchk" id="chk9"><span>통지서에 적힌 담당 기관과 이의신청 안내(급여별 절차 차이)를 확인했다</span></label>
+    <div class="sum" id="chkSum">0/9 완료 · 남은 확인 항목 9개</div>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">이의신청 기한 · 검토 방향</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk" id="cardAk">이의신청 기한 (90일)</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk" id="cardBk">우선 확인 항목</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk" id="cardCk">검토 방향</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2 ucw" aria-label="복지급여 탈락 이의신청 체크 결과">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">계산 · 안내</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote" open>
+    <summary>1. 탈락 통지서에서 가장 먼저 확인할 두 가지 — 소득인정액 = 소득평가액 + 재산의 소득환산액</summary>
+    <div class="ab">
+      <div>복지급여 선정 여부를 판단할 때 사용하는 핵심 지표는 <b>소득인정액</b>입니다. 소득인정액은 실제 소득만을 의미하지 않으며, <b>소득평가액</b>과 <b>재산의 소득환산액</b>을 합산해 산정합니다.</div>
+      <table class="dt cmpt cmp4b" style="width:100%;margin-top:5px">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">의미</th><th scope="col">확인할 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>소득평가액</td><td>가구의 실제 소득을 조사하고 각종 지출·공제 기준을 반영한 금액</td><td>근로소득, 사업소득, 연금, 휴업·폐업·실직 여부</td></tr>
+          <tr><td>재산의 소득환산액</td><td>일반재산, 금융재산, 자동차 등에서 인정되는 부채와 공제 등을 반영해 소득으로 환산한 금액</td><td>예금, 부동산, 임차보증금, 자동차, 금융기관 부채</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px">예를 들어 소득평가액이 기준을 초과했다면 자동차 가격이나 임차보증금만 다시 확인해서는 해결되지 않을 수 있습니다. 반대로 소득은 기준 이내인데 재산의 소득환산액 때문에 탈락했다면 부채와 자동차 산정 내역을 집중적으로 살펴봐야 합니다.</div>
+      <div style="margin-top:5px">주민센터 담당자에게 단순히 탈락 이유를 묻는 데서 그치지 말고, <b>소득평가액과 재산의 소득환산액 각각의 산정 내역 및 적용된 자료의 기준 시점</b>을 확인해 달라고 요청하는 것이 좋습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>2. 탈락 전후 반드시 점검할 4가지 항목 — 부채·보장가구·차량 특례·소득 변동</summary>
+    <div class="ab">
+      <div><b>① 금융기관 부채와 임대보증금이 제대로 반영됐는가</b> — 금융기관 대출금, 임대보증금 등은 법령과 사업안내에서 정한 요건에 따라 재산가액에서 차감될 수 있습니다. 대출이 있다고 해서 모든 빚이 자동으로 차감되는 것은 아니며, 대출의 종류·금융기관·잔액·증빙자료를 확인해야 합니다. 개인 간 차용금이나 사채는 일반적으로 모두 인정되지 않고 법원에서 확인되는 사채 등 정해진 요건을 충족해야 할 수 있습니다. <b>금융정보 제공동의서 제출 여부와 부채 차감 인정 여부는 별개의 문제</b>입니다.</div>
+      <ul class="step">
+        <li>금융정보 제공동의서가 가구원별로 필요한 범위에서 제출됐는지 확인</li>
+        <li>금융기관에서 발급한 부채증명원과 대출 잔액 자료 준비</li>
+        <li>임대차계약서와 임대보증금 관련 자료가 정확하게 반영됐는지 확인</li>
+        <li>대출이 실제로 존재하는데 조사 결과에 누락됐다면 누락 사유와 추가 증빙 제출 방법 문의</li>
+      </ul>
+      <div style="margin-top:5px"><b>② 실제 가구원과 조사된 보장가구가 일치하는가</b> — 복지급여는 신청자 혼자만의 소득과 재산으로 판단하지 않는 경우가 많습니다. 주민등록상 주소가 다르다고 무조건 별도 가구가 되는 것도, 같은 주소에 산다고 모든 사람이 동일한 보장가구에 포함되는 것도 아닙니다. 실제 거주 형태, 가족관계, 혼인 여부, 생계와 주거를 함께하는지 등을 확인하고, 비동거 가족의 소득·재산이 포함됐다면 어떤 법적 기준에 따라 보장가구에 포함했는지 담당자에게 설명을 요청하세요. 생계급여·의료급여 등 급여별로 부양의무자 관련 규정이 다르므로 가족이라는 이유만으로 합산 여부를 단정해서는 안 됩니다.</div>
+      <div style="margin-top:5px"><b>③ 생업용·노후 차량의 예외 기준이 적용됐는가</b> — 자동차는 기초생활보장 조사에서 재산으로 반영되며, 차량의 종류와 가액, 사용 목적 등에 따라 소득환산 방식이 달라질 수 있습니다. 특정 요건을 충족하는 생업용 자동차나 장애인 사용 자동차 등은 재산가액 산정에서 제외되거나 일반재산에 준하는 방식으로 환산하는 특례가 적용될 수 있습니다. 사업자등록증, 영업 관련 자료, 운행 목적을 확인할 수 있는 자료를 준비해 특례 대상인지 문의하세요. 오래된 차량이라고 해서 자동으로 재산에서 제외되는 것은 아니므로 차량 연식·차량가액·배기량·사용 목적 및 해당 연도 사업안내의 세부 요건을 함께 확인해야 합니다.</div>
+      <div style="margin-top:5px"><b>④ 최근 실직·폐업·휴업으로 소득이 줄었는데 과거 자료가 반영됐는가</b> — 소득조사에는 공적 자료와 금융정보, 소득 신고 자료 등이 활용되며, 자료의 종류에 따라 실제 소득 변동 시점과 행정기관에서 확인할 수 있는 시점 사이에 차이가 생길 수 있습니다. 최근 실직했거나 사업장을 폐업·휴업했다면 과거의 근로소득·사업소득이 현재 상황과 다르게 반영됐는지 확인하세요.</div>
+      <ul class="step">
+        <li>실직: 퇴직증명서, 고용보험 자격 상실 확인자료</li>
+        <li>폐업: 폐업사실증명원, 사업자등록 관련 자료</li>
+        <li>휴업: 휴업사실증명원 및 실제 소득 감소를 확인할 수 있는 자료</li>
+        <li>근로소득 감소: 최근 급여명세서, 근로계약 변경자료 등</li>
+      </ul>
+      <div style="margin-top:5px">건강보험료나 국세청 자료에 과거 소득이 남아 있다는 이유만으로 현재 소득을 무조건 과거 수준으로 판단하는 것은 적절하지 않을 수 있습니다. 실제 소득이 달라졌다면 변동 시점과 현재 상황을 증명할 수 있는 자료를 제출하고 조사에 반영할 수 있는지 확인해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>3. 이의신청과 신규 재신청, 무엇을 선택해야 할까? (비교표)</summary>
+    <div class="ab">
+      <div>탈락 결과를 바로잡는 방법은 크게 <b>이의신청</b>과 <b>신규 재신청</b>으로 나뉩니다. 두 절차는 목적이 다르므로 탈락 원인과 현재 상황에 맞춰 선택해야 합니다.</div>
+      <table class="dt cmpt cmp5" style="width:100%;margin-top:5px">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">이의신청</th><th scope="col">신규 재신청</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>신청 목적</td><td>기존 처분의 조사·판단 오류를 바로잡음</td><td>변경된 현재 상황으로 다시 심사받음</td></tr>
+          <tr><td>주요 상황</td><td>부채 누락, 가구원 오인, 자동차 산정 오류</td><td>실직, 폐업, 재산 감소 등 이후 상황 변화</td></tr>
+          <tr><td>신청 기한</td><td>법정 기간 90일</td><td>일반적으로 별도 대기기간 없이 신청 가능</td></tr>
+          <tr><td>준비 자료</td><td>기존 조사 결과의 오류를 입증하는 자료</td><td>현재 소득·재산·가구 상황을 확인하는 자료</td></tr>
+          <tr><td>심사 기준</td><td>다투는 기존 처분의 적정성</td><td>새로 신청한 시점의 자격과 요건</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px"><b>이의신청을 우선 고려할 상황</b> — 신청 당시에도 대출금이 있었지만 조사 과정에서 누락됐거나, 실제와 다른 자동차 가액이 적용됐거나, 보장가구 범위가 잘못 판단된 경우입니다. 기존 처분의 오류를 구체적으로 지적하고 이를 입증하는 자료를 제출하는 것이 중요합니다.</div>
+      <div style="margin-top:5px"><b>신규 재신청이 적절한 상황</b> — 최초 신청 당시에는 소득이 선정기준을 초과했지만 이후 실직하거나 폐업해 소득이 실제로 줄어든 경우입니다. 기존 처분 당시에는 문제가 없었고 이후 생활 여건이 달라졌다면 새로운 자료로 다시 신청하는 편이 합리적입니다.</div>
+      <div style="margin-top:5px">다만 기존 처분에 오류가 있다고 판단하면서 90일이 지나도록 재신청만 기다리는 것은 주의해야 합니다. <b>재신청이 기존 처분에 대한 이의신청 기한을 연장하거나 대신해 주지는 않습니다.</b> 필요한 경우 이의신청과 신규 신청을 병행할 수 있는지도 담당 기관에 문의하는 것이 좋습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>4. 이의신청 90일은 언제부터 계산할까 — 접수 방법과 이의신청서 기재 항목</summary>
+    <div class="ab">
+      <div><b>국민기초생활 보장법 제38조</b>는 시장·군수·구청장의 처분에 이의가 있는 경우 결정의 통지를 받은 날부터 90일 이내에 해당 보장기관을 거쳐 시·도지사에게 이의신청할 수 있도록 규정합니다. <b>서면뿐 아니라 구두 신청도 가능</b>합니다.</div>
+      <div style="margin-top:5px">이의신청서에는 <b>신청인 정보, 처분 통지를 받은 날짜, 처분 내용, 이의신청 사유</b> 등을 기재하고 이를 뒷받침할 증빙자료를 첨부하는 것이 좋습니다.</div>
+      <div style="margin-top:5px">주거급여 등은 <b>법 제40조</b>에 따른 후속 이의신청 절차에서 소관 중앙행정기관이 달라질 수 있습니다. 급여 종류에 따라 절차가 다르므로 통지서에 기재된 담당 기관과 이의신청 안내를 반드시 확인해야 합니다. 또한 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아닙니다.</div>
+      <div style="margin-top:5px">이 계산기는 통지서 수령일 + 90일을 기한일로 계산합니다. 수령일 당일을 포함해 세는지 여부 등 세부 기산 방법은 관할 주민센터 또는 보건복지상담센터(129)에서 확인하세요.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>5. 가상 사례 2가지 — 대출금 누락(이의신청) / 탈락 후 폐업(신규 재신청)</summary>
+    <div class="ab">
+      <div><b>가상 사례 ① 대출금이 누락되어 재산 기준 초과로 탈락한 경우</b> — A씨는 주거급여를 신청했지만 재산의 소득환산액이 기준을 초과했다는 통지를 받았습니다. 확인해 보니 금융기관에서 받은 주택 관련 대출금이 조사 내역에 제대로 반영되지 않았습니다. A씨는 금융기관 부채증명원과 대출 잔액 확인자료를 준비해 주민센터에 산정 내역을 재확인해 달라고 요청했습니다. 해당 부채가 인정 대상이고 기존 조사에서 누락된 사실이 확인된다면 이의신청을 검토할 수 있습니다.</div>
+      <div style="margin-top:5px"><b>가상 사례 ② 탈락 이후 폐업해 소득이 줄어든 경우</b> — B씨는 사업소득이 반영되어 생계급여 신청에서 탈락했습니다. 그러나 통지를 받은 뒤 사업을 폐업해 현재는 이전과 같은 소득을 얻지 못하고 있습니다. 이 경우 최초 처분 당시의 조사 오류인지, 처분 이후 새롭게 발생한 소득 변동인지 구분해야 합니다. 폐업사실증명원과 현재 소득을 확인할 수 있는 자료를 준비해 신규 신청을 검토하는 것이 적절할 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>6. 공식 확인처와 핵심 정리 — 탈락 통지 후 확인 순서</summary>
+    <div class="ab">
+      <ol class="step">
+        <li>소득평가액과 재산의 소득환산액 중 어느 항목이 초과했는지 확인합니다.</li>
+        <li>금융기관 부채와 임대보증금의 차감 여부를 확인합니다.</li>
+        <li>실제 보장가구 범위와 조사된 가구원이 일치하는지 살펴봅니다.</li>
+        <li>생업용 자동차 등 재산 산정 특례가 적용됐는지 확인합니다.</li>
+        <li>최근 실직·폐업·휴업으로 달라진 소득이 조사에 반영됐는지 확인합니다.</li>
+        <li>기존 처분의 오류라면 이의신청, 이후 상황 변화라면 신규 재신청을 검토합니다.</li>
+      </ol>
+      <div style="margin-top:5px">복지급여는 급여 종류와 신청 시점에 따라 선정기준이 다릅니다. 단순히 소득이 많다는 이유로 모든 급여에서 탈락하는 것은 아니므로 생계·의료·주거·교육급여의 기준을 각각 확인해야 합니다.</div>
+      <div style="margin-top:5px"><b>공식 확인처</b>: <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로</a>(복지서비스 검색·온라인 신청·서비스별 안내) · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부</a>(기초생활보장 조사 내용·급여별 선정기준·사업 안내) · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>(국민기초생활 보장법 제38조~제41조 및 관련 시행령) · 보건복지상담센터 129</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 국민기초생활 보장법 제38조~제41조 및 관련 시행령</a> · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — 기초생활보장 조사 내용·급여별 선정기준 및 사업 안내</a> · <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로 — 복지서비스 검색·온라인 신청</a> · 보건복지상담센터 129 · 본문 기준일 2026년 12월 — 기준일 2026-12-20
+  </div>
+
+  <div class="disc">
+    <b>참고용 자가점검</b> · 2026-12-20 기준 국민기초생활 보장법 제38조(결정 통지를 받은 날부터 90일 이내 이의신청)·제40조(후속 이의신청 절차)와 본문(2026년 12월 기준)에 따른 일반적인 복지제도 안내입니다. 실제 선정 여부와 이의신청 절차는 급여 종류, 처분 내용 및 해당 연도 사업안내에 따라 달라질 수 있으므로 관할 주민센터 또는 보건복지상담센터(129)를 통해 확인하세요. 이 위젯은 입력값을 브라우저 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../basic-livelihood-2027/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧮 기초생활수급자 자가진단 계산기 (2027 선정기준)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../basic-livelihood-car-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧮 기초생활수급자 자동차 소득환산 계산기 (재산 특례·차량가액)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/4th-basic-livelihood-security-plan-2027-welfare-changes" data-post="https://lifetipslab.tistory.com/entry/4th-basic-livelihood-security-plan-2027-welfare-changes" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 2027년 제4차 기초생활보장 종합계획과 복지제도 변화</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/2027-median-income-increase-welfare-benefit-standards" data-post="https://lifetipslab.tistory.com/entry/2027-median-income-increase-welfare-benefit-standards" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 2027년 기준중위소득 인상과 복지급여 선정기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist" data-post="https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 복지급여 탈락 통지를 받았다면? 이의신청 전에 확인할 4가지</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist" target="_blank" rel="noopener">
+    <b>티스토리 원문 — 복지급여 탈락 통지를 받았다면? 이의신청 전에 확인할 4가지 →</b>
+    <span>소득인정액(소득평가액+재산의 소득환산액) 구조, 탈락 전후 점검 4가지 항목, 이의신청과 신규 재신청 비교, 이의신청 90일 계산법, 가상 사례 2건을 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>이의신청 기한 90일은 언제부터 계산하나요?</dt>
+      <dd>국민기초생활 보장법 제38조는 시장·군수·구청장의 처분에 이의가 있는 경우 결정의 통지를 받은 날부터 90일 이내에 해당 보장기관을 거쳐 시·도지사에게 이의신청할 수 있도록 규정합니다. 이 계산기는 통지서 수령일 + 90일을 기한일로 계산합니다. 수령일 당일을 포함해 세는지 등 세부 계산은 관할 주민센터나 보건복지상담센터(129)에서 확인하세요.</dd>
+      <dt>탈락 통지서를 받았는데 담당자에게 전화로 이의를 제기해도 되나요?</dt>
+      <dd>상담과 산정 내역 확인 요청은 전화로 할 수 있습니다. 다만 법정 이의신청은 정식 접수 여부와 접수일을 확인해야 합니다. 구두 이의신청도 법에서 허용하지만 접수 사실을 확인할 수 있도록 접수 기록과 안내를 요청하는 것이 좋습니다.</dd>
+      <dt>대출금이 있다는 사실만으로 재산에서 차감되나요?</dt>
+      <dd>그렇지 않습니다. 금융기관 대출금과 임대보증금 등은 법령과 사업안내에서 정한 요건에 따라 재산가액에서 차감될 수 있으며, 인정되는 부채의 종류와 증빙 요건을 충족해야 합니다. 금융정보 제공동의서 제출과 부채 차감 인정 여부는 별개의 문제입니다.</dd>
+      <dt>자동차가 오래됐으면 재산에서 제외되나요?</dt>
+      <dd>차량 연식만으로 자동 제외되지는 않습니다. 생업용·장애인 사용 차량 등 법령과 사업안내에서 정한 요건을 충족하는지 확인해야 하며, 차량 연식·차량가액·배기량·사용 목적 및 해당 연도 사업안내의 세부 요건을 함께 확인해야 합니다.</dd>
+      <dt>이의신청과 신규 재신청은 무엇이 다른가요?</dt>
+      <dd>이의신청은 기존 처분의 조사·판단 오류를 바로잡는 절차(법정 기한 90일)이고, 신규 재신청은 실직·폐업·재산 감소 등 변경된 현재 상황으로 다시 심사받는 절차입니다. 재신청은 기존 처분의 이의신청 기한을 연장하거나 대신해 주지 않습니다.</dd>
+      <dt>이의신청에서 기각되면 다시 신청할 수 없나요?</dt>
+      <dd>그렇지 않습니다. 이후 소득이나 재산 등 가구 상황이 달라지고 선정요건을 충족한다면 신규 신청을 검토할 수 있습니다. 다만 동일한 조건으로 다시 신청한다고 기존 탈락 결과가 자동으로 바뀌는 것은 아닙니다.</dd>
+      <dt>주거급여도 같은 90일 절차를 적용받나요?</dt>
+      <dd>주거급여 등은 법 제40조에 따른 후속 이의신청 절차에서 소관 중앙행정기관이 달라질 수 있습니다. 급여 종류에 따라 절차가 다르고 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아니므로 통지서에 기재된 담당 기관과 이의신청 안내를 반드시 확인해야 합니다.</dd>
+      <dt>소득인정액이 기준을 초과했다고만 적혀 있으면 무엇부터 확인하나요?</dt>
+      <dd>소득인정액은 소득평가액과 재산의 소득환산액을 합산해 산정하므로 두 항목 중 어느 쪽이 문제인지 먼저 구분해야 합니다. 주민센터 담당자에게 각각의 산정 내역과 적용된 자료의 기준 시점을 확인해 달라고 요청하세요.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 국민기초생활 보장법 제38조~제41조 및 관련 시행령</a> · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — 기초생활보장 조사 내용·급여별 선정기준 및 사업 안내</a> · <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로 — 복지서비스 검색·온라인 신청</a> — 본문 기준일 2026년 12월 · 기준일 2026-12-20</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"welfare-denial-appeal-check",site:"https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/",cardNote:"참고용 자가점검 결과입니다. 2026-12-20 기준 국민기초생활 보장법 제38조(통지 받은 날부터 90일 이내)·제40조와 본문(2026년 12월 기준)에 따른 일반 안내이며, 실제 선정 여부와 이의신청 절차는 급여 종류·처분 내용·해당 연도 사업안내에 따라 달라질 수 있으므로 관할 주민센터 또는 보건복지상담센터(129)에서 확인하세요."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-20: 복지급여 탈락 이의신청 체크리스트 (티1, 본문 기준일 2026년 12월) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/';
+  var POST_URL='https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist';
+  var NAME='복지급여 탈락 이의신청 체크리스트';
+  var APPEL_DAYS=90;
+  var CHK_MAX=9;
+
+/*PURE_START*/
+  var DAY=86400000;
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function parseD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(y<1990||y>2100||mo<1||mo>12||d<1||d>31) return null;
+    var dt=new Date(Date.UTC(y,mo-1,d));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d) return null;
+    return {y:y,m:mo,d:d};
+  }
+  function toMs(s){ var p=parseD(s); if(!p) return null; return Date.UTC(p.y,p.m-1,p.d); }
+  function addDays(s,n){
+    var p=parseD(s); if(!p) return '';
+    var dt=new Date(Date.UTC(p.y,p.m-1,p.d)+n*DAY);
+    return dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate());
+  }
+  function diffDays(a,b){ return Math.round((a-b)/DAY); }
+
+  var REASONS={
+    unknown:{
+      label:'잘 모르겠음 — 통지서의 탈락 사유 확인 필요',
+      cardBv:'통지서 사유 확인', cardBs:'소득평가액·재산의 소득환산액 중 초과 항목부터', dir:'check_first',
+      first:'통지서에 적힌 탈락 사유와 담당 기관·이의신청 안내',
+      detail:'통지서에 적힌 탈락 사유가 소득인정액 기준 초과인지 다른 사유인지 먼저 확인하고, 소득인정액이 기준을 초과했다면 소득평가액과 재산의 소득환산액 중 어느 항목이 문제인지 구분해야 합니다.',
+      docs:'통지서(처분 내용·통지 받은 날짜 확인), 신청인 확인 자료'
+    },
+    income_unknown:{
+      label:'소득평가액 — 기준 초과 (원인 미확인)',
+      cardBv:'소득평가액 산정', cardBs:'근로·사업소득, 연금, 휴업·폐업·실직 반영 여부', dir:'check_first',
+      first:'소득평가액 산정 내역 — 근로소득·사업소득·연금, 휴업·폐업·실직 여부',
+      detail:'소득평가액은 가구의 실제 소득을 조사하고 각종 지출·공제 기준을 반영한 금액입니다. 어느 소득 자료가 어느 기준 시점으로 반영됐는지 담당자에게 확인해 달라고 요청하세요.',
+      docs:'최근 급여명세서, 근로계약 변경자료, 소득 신고 자료, 퇴직·폐업·휴업 관련 자료'
+    },
+    property_unknown:{
+      label:'재산의 소득환산액 — 기준 초과 (원인 미확인)',
+      cardBv:'재산의 소득환산액', cardBs:'예금·부동산·임차보증금·자동차·금융기관 부채', dir:'check_first',
+      first:'재산의 소득환산액 산정 내역 — 예금·부동산·임차보증금·자동차, 금융기관 부채 차감 여부',
+      detail:'재산의 소득환산액은 일반재산, 금융재산, 자동차 등에서 인정되는 부채와 공제 등을 반영해 소득으로 환산한 금액입니다. 부채 차감·임대보증금·자동차 산정 내역을 확인하세요.',
+      docs:'금융기관 부채증명원, 대출 잔액 자료, 임대차계약서, 임대보증금 관련 자료'
+    },
+    debt:{
+      label:'금융기관 대출금·임대보증금 차감 누락',
+      cardBv:'부채·임대보증금', cardBs:'금융기관 대출금·임대보증금 차감 여부', dir:'appeal',
+      first:'금융기관 부채와 임대보증금 차감 여부',
+      detail:'금융기관 대출금, 임대보증금 등은 법령과 사업안내에서 정한 요건에 따라 재산가액에서 차감될 수 있습니다. 대출이 있다고 모든 빚이 자동으로 차감되는 것은 아니며, 금융정보 제공동의서 제출과 부채 차감 인정 여부는 별개의 문제입니다.',
+      docs:'금융정보 제공동의서(가구원별), 금융기관 부채증명원·대출 잔액 자료, 임대차계약서·임대보증금 관련 자료'
+    },
+    household:{
+      label:'실제 가구원과 조사된 보장가구가 다름',
+      cardBv:'보장가구 범위', cardBs:'실제 가구원과 조사된 가구원 일치 여부', dir:'appeal',
+      first:'보장가구 범위 — 실제 거주 형태, 가족관계, 혼인 여부, 생계·주거 동거 여부',
+      detail:'복지급여는 신청자 혼자만의 소득과 재산으로 판단하지 않는 경우가 많습니다. 주민등록상 주소가 다르다고 무조건 별도 가구가 되는 것도, 같은 주소에 산다고 모두 같은 보장가구에 포함되는 것도 아닙니다. 비동거 가족의 소득·재산이 포함됐다면 어떤 법적 기준에 따른 것인지 담당자에게 설명을 요청하세요.',
+      docs:'가구원 확인 자료(가족관계증명서 등), 실제 거주 형태와 생계·주거 동거 여부를 확인할 수 있는 자료'
+    },
+    car:{
+      label:'생업용·장애인 차량 등 재산 특례 미적용',
+      cardBv:'차량 재산 특례', cardBs:'생업용·장애인 사용 차량 특례·차량 가액 확인', dir:'appeal',
+      first:'차량 재산 산정 — 생업용·장애인 사용 차량 특례 요건, 차량 연식·가액·배기량·사용 목적',
+      detail:'생업용 자동차나 장애인 사용 자동차 등은 재산가액 산정에서 제외되거나 일반재산에 준하는 방식으로 환산하는 특례가 적용될 수 있습니다. 오래된 차량이라고 해서 자동으로 재산에서 제외되는 것은 아니므로 해당 연도 사업안내의 세부 요건을 확인하세요.',
+      docs:'사업자등록증, 영업 관련 자료, 운행 목적을 확인할 수 있는 자료'
+    },
+    income_drop:{
+      label:'실직·폐업·휴업으로 소득 감소 (과거 자료 반영)',
+      cardBv:'소득 변동 시점', cardBs:'실직·폐업·휴업 시점과 조사 반영 시점', dir:'newapp',
+      first:'소득 변동 반영 시점 — 실직·폐업·휴업 시점과 조사에 반영된 자료의 기준 시점',
+      detail:'최초 처분 당시의 조사 오류인지, 처분 이후 새롭게 발생한 소득 변동인지 구분해야 합니다. 기존 처분 당시에는 문제가 없었고 이후 생활 여건이 달라졌다면 새로운 자료로 신규 재신청을 검토하는 것이 적절할 수 있습니다. 다만 재신청은 기존 처분의 이의신청 기한(90일)을 연장하거나 대신해 주지 않습니다.',
+      docs:'실직: 퇴직증명서·고용보험 자격 상실 확인자료 / 폐업: 폐업사실증명원·사업자등록 관련 자료 / 휴업: 휴업사실증명원·소득 감소 자료 / 근로소득 감소: 최근 급여명세서·근로계약 변경자료'
+    }
+  };
+  var DIRS={
+    appeal:{value:'이의신청 우선 검토', sub:'기존 처분의 조사·판단 오류를 다투는 절차',
+      desc:'기존 처분의 조사·판단 오류를 바로잡는 절차 — 부채 누락·가구원 오인·자동차 산정 오류 등이 해당하며, 기존 조사 결과의 오류를 입증하는 자료를 제출합니다.'},
+    newapp:{value:'신규 재신청 검토', sub:'변경된 현재 상황으로 다시 심사받음',
+      desc:'변경된 현재 상황으로 다시 심사받는 절차 — 실직·폐업·재산 감소 등 이후 상황 변화가 해당하며, 현재 소득·재산·가구 상황을 확인하는 자료를 제출합니다.'},
+    check_first:{value:'먼저 산정 내역 확인', sub:'확인 결과에 따라 이의신청 / 신규 재신청',
+      desc:'통지서에서 초과 항목과 산정 내역을 먼저 확인한 뒤, 기존 처분의 오류면 이의신청, 이후 상황 변화면 신규 재신청을 선택합니다.'}
+  };
+
+  function computeCore(inp){
+    var today=parseD(inp.today)?inp.today:'2026-12-20';
+    var todayMs=toMs(today);
+    var received=parseD(inp.received)?inp.received:'';
+    var code=REASONS[inp.reason]?inp.reason:'unknown';
+    var R=REASONS[code];
+    var D=DIRS[R.dir];
+    var chkDone=Math.max(0,Math.min(CHK_MAX,Math.round(+inp.chkDone||0)));
+    var chkLeft=CHK_MAX-chkDone;
+
+    var deadline='', elapsed=null, daysLeft=null, kind='';
+    if(!received){ kind='no_date'; }
+    else{
+      deadline=addDays(received,APPEL_DAYS);
+      elapsed=diffDays(todayMs,toMs(received));
+      daysLeft=diffDays(toMs(deadline),todayMs);
+      if(elapsed<0) kind='future';
+      else if(daysLeft<0) kind='expired';
+      else if(daysLeft<=14) kind='urgent';
+      else kind='open';
+    }
+
+    var hlV='', hlB='', cardAv='-', cardAs='', cardBv=R.cardBv, cardBs=R.cardBs, cardCv=D.value, cardCs=D.sub;
+    var warns=[];
+
+    var chkTxt=chkDone+'/'+CHK_MAX+' 완료'+(chkLeft>0?(' · 남은 확인 항목 '+chkLeft+'개'):' · 모두 확인');
+
+    if(kind==='no_date'){
+      hlV='탈락 통지서 수령일과 탈락 사유를 입력하세요 — 이의신청 기한(90일)과 확인 순서를 안내합니다';
+      hlB='국민기초생활 보장법 제38조는 결정의 통지를 받은 날부터 90일 이내에 해당 보장기관을 거쳐 시·도지사에게 이의신청할 수 있도록 규정합니다. 통지서 수령일을 입력하면 기한일과 오늘 기준 D-day를 계산하고, 탈락 사유 유형에 따라 우선 확인할 항목과 검토 방향(이의신청·신규 재신청)을 안내합니다. 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아니므로 통지서의 급여 종류·담당 기관 안내를 함께 확인하세요.';
+      cardAv='수령일 입력 필요';
+      cardAs='통지서에 적힌 결정 통지일·수령일';
+      warns.push('<span class="wb">수령일 미입력</span>탈락(결정) 통지서를 받은 날짜를 입력하면 이의신청 기한(90일) D-day를 계산합니다.');
+    } else if(kind==='future'){
+      hlV='수령일이 오늘보다 뒤입니다 — 통지서를 받은 날짜를 다시 확인하세요';
+      hlB='입력한 수령일('+received+')이 오늘('+today+')보다 뒤로 입력됐습니다. 통지서에 적힌 결정 통지일 또는 실제 수령일을 기준으로 다시 입력하세요. 이의신청 기한은 결정의 통지를 받은 날부터 90일입니다.';
+      cardAv='수령일 확인';
+      cardAs='오늘('+today+') 이후 날짜';
+      warns.push('<span class="wb">수령일 확인</span>통지서를 받은 날짜가 오늘보다 뒤로 입력됐습니다. 실제 수령일을 다시 입력하세요.');
+    } else {
+      var stateTxt=(kind==='expired')?('기한 경과 '+(-daysLeft)+'일'):('D-'+daysLeft);
+      cardAv=(kind==='urgent')?('D-'+daysLeft+' 임박'):stateTxt;
+      cardAs='기한일 '+deadline+' · 수령일 + 90일 (국민기초생활 보장법 제38조)';
+      if(kind==='expired'){
+        hlV='이의신청 기한 90일 경과 ('+(-daysLeft)+'일 지남) — 신규 재신청·담당 기관 상담 확인';
+      } else if(kind==='urgent'){
+        hlV='이의신청 기한 D-'+daysLeft+' 임박 (기한일 '+deadline+') — '+D.value;
+      } else {
+        hlV='이의신청 기한 D-'+daysLeft+' (기한일 '+deadline+') — '+D.value;
+      }
+      var s1='통지서 수령일('+received+')부터 '+elapsed+'일 지났고, 법정 이의신청 기한(수령일 + 90일)은 '+deadline+'입니다. '
+        +((daysLeft>=0)?('오늘('+today+') 기준 '+daysLeft+'일 남았습니다. '):('기한일이 '+(-daysLeft)+'일 지났습니다. '));
+      var s2='탈락 사유 유형은 "'+R.label+'"으로, 우선 확인 항목은 '+R.first+'입니다. '+R.detail+' ';
+      var s3='';
+      if(R.dir==='appeal') s3='기존 처분의 조사·판단 오류(부채 누락, 가구원 오인, 자동차 산정 오류 등)를 다투는 이의신청을 우선 검토하세요. 이의신청은 해당 보장기관을 거쳐 시·도지사에게 하며 서면·구두 모두 가능합니다. ';
+      else if(R.dir==='newapp') s3='최초 처분 당시의 조사 오류인지, 처분 이후 새롭게 발생한 소득 변동인지 구분해야 합니다. 이후 상황 변화라면 현재 소득·재산·가구 상황을 확인하는 자료로 신규 재신청을 검토하세요. 재신청은 기존 처분의 이의신청 기한(90일)을 연장하거나 대신해 주지 않습니다. ';
+      else s3='통지서에서 소득평가액과 재산의 소득환산액 중 어느 항목이 기준을 초과했는지 먼저 구분하고, 담당자에게 각각의 산정 내역과 적용된 자료의 기준 시점을 확인해 달라고 요청하세요. 확인 결과에 따라 이의신청 또는 신규 재신청을 선택합니다. ';
+      var s4=(kind==='expired')?'기한이 지난 뒤의 이의신청 접수 가능 여부는 담당 기관에 확인해야 합니다.':'통지서에 적힌 담당 기관과 이의신청 안내를 확인하세요.';
+      hlB=s1+s2+s3+s4;
+
+      if(kind==='expired'){
+        warns.push('<span class="wb">기한 경과</span>법정 이의신청 기한(수령일 + 90일, '+deadline+')이 '+(-daysLeft)+'일 지났습니다. 재신청은 기존 처분의 이의신청 기한을 연장하거나 대신해 주지 않으므로, 이의신청 접수 가능 여부와 대안을 담당 기관에 문의하세요.');
+      }
+      if(kind==='urgent'){
+        warns.push('<span class="wb">기한 임박</span>이의신청 기한일 '+deadline+'까지 '+daysLeft+'일 남았습니다. 증빙자료를 준비하는 동안 기한을 넘기지 않도록 바로 접수 일정을 잡으세요.');
+      }
+      if(kind==='open' && R.dir==='newapp'){
+        warns.push('<span class="wb">이의신청 기한 남음</span>이의신청 기한은 '+deadline+'까지 '+daysLeft+'일 남아 있습니다. 기존 처분에 오류가 있다고 판단한다면 재신청만 기다리지 말고 기한 내 이의신청을 검토하세요.');
+      }
+      if(kind==='open' && R.dir==='check_first'){
+        warns.push('<span class="wb">원인 미확인</span>통지서에서 소득평가액·재산의 소득환산액 중 어느 항목이 기준을 초과했는지 먼저 구분하세요. 확인 결과가 오류이면 이의신청, 이후 변화면 신규 재신청으로 방향이 달라집니다.');
+      }
+      if(R.dir==='appeal' && kind!=='expired'){
+        warns.push('<span class="wb">이의신청 우선 검토</span>기존 조사·판단의 오류를 다투는 절차입니다. 기존 처분의 오류를 구체적으로 지적하고 이를 입증하는 자료를 제출하는 것이 중요합니다.');
+      }
+      if(R.dir==='newapp'){
+        warns.push('<span class="wb">신규 재신청 검토</span>이후 실직·폐업 등으로 상황이 달라졌다면 현재 소득·재산·가구 상황을 확인하는 자료로 신규 신청을 검토하세요. 동일한 조건으로 다시 신청해도 기존 탈락 결과가 자동으로 바뀌지는 않습니다.');
+      }
+      warns.push('<span class="wb">급여별 절차</span>모든 복지사업에 동일한 90일 규정이 적용되는 것은 아닙니다. 주거급여 등은 법 제40조에 따른 후속 이의신청 절차에서 소관 중앙행정기관이 다를 수 있으므로 통지서에 기재된 담당 기관과 이의신청 안내를 확인하세요.');
+    }
+    if(chkLeft>0){
+      warns.push('<span class="wb">준비 '+chkDone+'/'+CHK_MAX+' 완료</span>아직 확인하지 않은 준비·확인 항목이 '+chkLeft+'개 있습니다. 서류 보완 여부를 먼저 점검하세요.');
+    }
+
+    /* ---- 표 ---- */
+    var rows=[];
+    if(received){
+      rows.push(['통지서 수령일', '<b>'+received+'</b> (오늘 '+today+' 기준 '+(elapsed>=0?(elapsed+'일 경과'):'오늘보다 뒤 날짜')+')']);
+    } else {
+      rows.push(['통지서 수령일', '미입력 — 통지서에 적힌 결정 통지일·실제 수령일 확인']);
+    }
+    if(deadline){
+      rows.push(['이의신청 기한', '<b>'+deadline+'</b> (수령일 + 90일 · 법정 기간 90일, 국민기초생활 보장법 제38조)'+(daysLeft<0?' — <b>기한 경과 '+(-daysLeft)+'일</b>':' — D-'+daysLeft)]);
+    } else {
+      rows.push(['이의신청 기한', '수령일 입력 시 계산 — 결정 통지를 받은 날부터 90일 이내 (국민기초생활 보장법 제38조)']);
+    }
+    rows.push(['탈락 사유 유형', '<b>'+R.label+'</b>']);
+    rows.push(['소득인정액 구조', '소득인정액 = 소득평가액 + 재산의 소득환산액 — 통지서에서 어느 항목이 기준을 초과했는지 먼저 구분']);
+    rows.push(['우선 확인 항목', '<b>'+R.first+'</b>']);
+    rows.push(['준비 서류', R.docs]);
+    rows.push(['확인 순서', '① 통지서에서 소득평가액·재산의 소득환산액 중 초과 항목 확인 → ② 담당자에게 산정 내역·적용 자료의 기준 시점 요청 → ③ 오류이면 이의신청, 이후 상황 변화면 신규 재신청 → ④ 통지서에 적힌 담당 기관 확인 후 기한 내 접수']);
+    rows.push(['검토 방향', '<b>'+D.value+'</b> — '+D.desc]);
+    rows.push(['이의신청 방법', '해당 보장기관(주민센터)을 거쳐 시·도지사에게 — 서면·구두 가능 · 접수 여부·접수일·접수 기록과 안내 요청 (법 제38조)']);
+    rows.push(['이의신청서 기재', '신청인 정보, 처분 통지를 받은 날짜, 처분 내용, 이의신청 사유 + 이를 뒷받침할 증빙자료 첨부']);
+    rows.push(['주거급여 등 후속 절차', '법 제40조에 따른 후속 이의신청 절차는 소관 중앙행정기관이 달라질 수 있음 — 통지서의 담당 기관·이의신청 안내 확인. 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아님']);
+    rows.push(['문의', '관할 주민센터 · 보건복지상담센터 129 · 복지로(bokjiro.go.kr)']);
+    rows.push(['준비 체크리스트', chkTxt]);
+
+    var tip='복지급여 이의신청은 결정 통지를 받은 날부터 90일 이내(국민기초생활 보장법 제38조)에 해당 보장기관을 거쳐 시·도지사에게 합니다. 통지서 수령일 + 90일로 기한을 계산하며, 수령일 당일 산입 여부 등 세부 계산은 관할 주민센터·보건복지상담센터(129)에서 확인하세요. 오늘 기준일 '+today+'입니다.';
+    var cond='<b>판정 기준</b> 통지서 수령일 '+(received||'미입력')+' · 기한일 '+(deadline||'미계산')+(daysLeft!==null?(' · '+(daysLeft<0?('기한 경과 '+(-daysLeft)+'일'):('D-'+daysLeft))):'')+' · 탈락 사유 '+(R.label)+' · 준비 '+chkDone+'/'+CHK_MAX+'. 국민기초생활 보장법 제38조·제40조와 본문(2026년 12월 기준) 기준의 일반 안내이며, 실제 선정 여부와 이의신청 절차는 급여 종류·처분 내용·해당 연도 사업안내에 따라 달라질 수 있습니다.';
+    var ref='<b>기준일 2026-12-20 · 국민기초생활 보장법 제38조(결정 통지를 받은 날부터 90일 이내 이의신청)·제40조(후속 이의신청 절차) · 본문(2026년 12월 기준)</b> · 모든 복지사업에 동일한 90일 규정이 적용되는 것은 아니며, 급여 종류·처분 내용·해당 연도 사업안내에 따라 달라질 수 있으므로 통지서의 담당 기관과 보건복지상담센터(129)에서 확인하세요.';
+
+    return {
+      today:today, received:received, reason:code, reasonLabel:R.label, dir:R.dir,
+      deadline:deadline, elapsed:elapsed, daysLeft:daysLeft, kind:kind, chkDone:chkDone, chkLeft:chkLeft, chkTxt:chkTxt,
+      hlV:hlV, hlB:hlB, tip:tip, warns:warns,
+      cardAv:cardAv, cardAs:cardAs, cardBv:cardBv, cardBs:cardBs, cardCv:cardCv, cardCs:cardCs,
+      rows:rows, cond:cond, ref:ref
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function kstToday(){
+    var d=new Date();
+    var k=new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);
+    return k.getFullYear()+'-'+pad2(k.getMonth()+1)+'-'+pad2(k.getDate());
+  }
+  function readChk(){
+    var n=0,i;
+    for(i=1;i<=CHK_MAX;i++){ var c=$('chk'+i); if(c&&c.checked) n++; }
+    return n;
+  }
+  function readState(){
+    return {
+      received:($('received')||{}).value||'',
+      reason:($('reason')||{}).value||'unknown',
+      chkDone:readChk()
+    };
+  }
+  function presetSpec(){
+    var t=kstToday();
+    return {
+      p1:{received:t, reason:'debt'},
+      p2:{received:addDays(t,-30), reason:'household'},
+      p3:{received:addDays(t,-78), reason:'car'},
+      p4:{received:addDays(t,-100), reason:'household'},
+      p5:{received:addDays(t,-20), reason:'income_drop'},
+      p6:{received:addDays(t,-10), reason:'property_unknown'}
+    };
+  }
+  function applyPreset(p){
+    $('received').value=p.received; $('reason').value=p.reason; render();
+  }
+
+  function render(){
+    var st=readState();
+    var today=kstToday();
+    var r=computeCore({received:st.received, reason:st.reason, chkDone:st.chkDone, today:today});
+
+    setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAv); setTxt('cardAs', r.cardAs);
+    setTxt('cardBv', r.cardBv); setTxt('cardBs', r.cardBs);
+    setTxt('cardCv', r.cardCv); setTxt('cardCs', r.cardCs);
+    setHtml('tipLine', r.tip);
+    setTxt('chkSum', r.chkTxt);
+
+    var wb=$('warnBox');
+    if(wb){ if(r.warns.length){ wb.hidden=false; wb.innerHTML=r.warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    var tb='', i;
+    for(i=0;i<r.rows.length;i++) tb+='<tr><th scope="row">'+r.rows[i][0]+'</th><td>'+r.rows[i][1]+'</td></tr>';
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+    setHtml('cond', r.cond);
+    setHtml('refNote', r.ref);
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset');
+    for(i=0;i<pbs.length;i++){
+      var pk=pbs[i].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){ onp=(st.received===pv.received && st.reason===pv.reason); }
+      if(onp) pbs[i].classList.add('on'); else pbs[i].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, today:r.today, received:r.received, reason:r.reason, reasonLabel:r.reasonLabel, dir:r.dir,
+      deadline:r.deadline, elapsed:r.elapsed, daysLeft:r.daysLeft, kind:r.kind,
+      chkDone:r.chkDone, chkLeft:r.chkLeft,
+      hlV:r.hlV, hlB:r.hlB,
+      cardAv:r.cardAv, cardAs:r.cardAs, cardBv:r.cardBv, cardBs:r.cardBs, cardCv:r.cardCv, cardCs:r.cardCs
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1;
+      if(c.received && c.deadline){
+        l1='통지서 수령일 '+c.received+' · 이의신청 기한 '+c.deadline+' ('+((c.daysLeft<0)?('기한 경과 '+(-c.daysLeft)+'일'):('D-'+c.daysLeft))+') · 탈락 사유 '+(c.reasonLabel||'');
+      } else {
+        l1='통지서 수령일 미입력 · 탈락 사유 '+(c.reasonLabel||'');
+      }
+      var l2=c.hlV;
+      var l3='검토 방향: '+c.cardCv+' · 우선 확인: '+c.cardBv+' · 준비 '+c.chkDone+'/'+CHK_MAX+' 완료';
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  var cs=document.querySelectorAll('#dateChips .chip');
+  for(var ci=0;ci<cs.length;ci++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var days=Math.round(+ch.getAttribute('data-days')||0);
+        $('received').value=addDays(kstToday(),-days);
+        render();
+      });
+    })(cs[ci]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-20 기준 · 국민기초생활 보장법 제38조·제40조 · 본문 기준일 2026년 12월]'];
+      lines.push('내 조건: 통지서 수령일 '+(c.received||'미입력')+(c.deadline?(' · 이의신청 기한 '+c.deadline+' ('+((c.daysLeft<0)?('기한 경과 '+(-c.daysLeft)+'일'):('D-'+c.daysLeft))+')'):'')+' · 탈락 사유 '+c.reasonLabel);
+      lines.push('판정: '+c.hlV);
+      lines.push(c.hlB);
+      lines.push('기한/확인 항목: '+c.cardAv+' ('+c.cardAs+') · '+c.cardBv+' · '+c.cardCv);
+      lines.push('준비 체크리스트: '+c.chkDone+'/'+CHK_MAX+' 완료');
+      lines.push('※ 일반적인 복지제도 안내이며, 실제 선정 여부와 이의신청 절차는 급여 종류·처분 내용·해당 연도 사업안내에 따라 달라질 수 있으므로 관할 주민센터 또는 보건복지상담센터(129)에서 확인하세요.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '통지서 수령일', c.received||'미입력']);
+    R.push(['내 조건', '탈락 사유 유형', c.reasonLabel]);
+    R.push(['결과', '기한일', c.deadline||'미계산']);
+    R.push(['결과', '남은 기간', c.daysLeft===null?'-':(c.daysLeft<0?('기한 경과 '+(-c.daysLeft)+'일'):('D-'+c.daysLeft))]);
+    R.push(['결과', '검토 방향', c.cardCv+' — '+c.cardCs]);
+    R.push(['결과', '우선 확인 항목', c.cardBv+' — '+c.cardBs]);
+    R.push(['결과', '준비 체크리스트', c.chkDone+'/9 완료']);
+    R.push(['결과', '판정', c.hlV]);
+    R.push(['안내', '이의신청 방법', '해당 보장기관(주민센터)을 거쳐 시·도지사에게 — 서면·구두 가능 (국민기초생활 보장법 제38조)']);
+    R.push(['안내', '이의신청 기한', '결정의 통지를 받은 날부터 90일 이내 — 모든 복지사업에 동일 적용은 아님']);
+    R.push(['참고', '공식 기관', '국가법령정보센터(law.go.kr) · 보건복지부(mohw.go.kr) · 복지로(bokjiro.go.kr) · 보건복지상담센터 129']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/';
+  var POST=m.POST||'https://lifetipslab.tistory.com/entry/welfare-benefit-denial-appeal-checklist';
+  var NAME=m.NAME||'복지급여 탈락 이의신청 체크리스트';
+  var POSTTEXT='복지급여 탈락 통지를 받았다면? 이의신청 전에 확인할 4가지';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
