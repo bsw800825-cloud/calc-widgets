@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19T21:38:00+09:00",
+  "updated_at": "2026-12-20T15:40:00+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -522,6 +522,40 @@
       "primary_source_url": "https://www.law.go.kr/LSW/flDownload.do?flSeq=160912003",
       "last_verified": "2026-12-19",
       "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "identity-theft-lock-check",
+      "title": "명의도용 안심차단 3종 자가점검",
+      "channel": "티1",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/identity-theft-lock-check/",
+      "article_url": "https://lifetipslab.tistory.com/entry/prevent-identity-theft-loans-and-remote-bank-account-opening",
+      "effective_date": "2024-08-23 / 2025-03-12 / 2025-11-14",
+      "status": "ongoing",
+      "legal_basis": "금융위원회 여신거래 안심차단(2024-08-23)·비대면 계좌개설 안심차단(2025-03-12)·오픈뱅킹 안심차단(2025-11-14) 시행, 금융결제원 어카운트인포",
+      "key_changes": [
+        "여신거래(2024-08)·비대면 계좌개설(2025-03)·오픈뱅킹(2025-11) 안심차단 3종, 해제는 영업점 대면"
+      ],
+      "primary_source_url": "https://www.fsc.go.kr/po020201/85645",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "card-loss-60day-check",
+      "title": "카드 분실 부정결제 60일 보상 판정기",
+      "channel": "티1",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/",
+      "article_url": "https://lifetipslab.tistory.com/entry/card-loss-bulk-report-fraud-compensation-dcc-block",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "여신전문금융업법 제16조·시행령 제6조의9, 신용카드 개인회원 표준약관",
+      "key_changes": [
+        "분실·도난 신고일 기준 60일 소급 부정사용 보상 기준(여신전문금융업법 제16조·시행령 제6조의9)"
+      ],
+      "primary_source_url": "https://www.law.go.kr/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20251001&lsiSeq=277267&urlMode=lsInfoP",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
     }
   ]
 }
