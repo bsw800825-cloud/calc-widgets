@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T18:30:40+09:00",
+  "updated_at": "2026-12-20T20:04:36+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -792,6 +792,57 @@
         "불법사금융예방대출 부결 사유 5가지·한도 — 연체 50만, 용도 증빙 100만 원(2026년 개편)"
       ],
       "primary_source_url": "https://www.kinfa.or.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "mri-ct-silson-check",
+      "title": "MRI·CT·초음파 급여·실손 체크",
+      "channel": "티5",
+      "category": "의료·보험",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/",
+      "article_url": "https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "보건복지부 고시 제2023-134호(2023.10.1 시행) 뇌 MRI 급여 기준, 건강보험 급여·비급여 기준(의학적 필요성·검사 목적·보건복지부 고시 세부 기준), 2026년 5세대 실손보험(비급여 중증·비중증 특약)",
+      "key_changes": [
+        "뇌 MRI 두통·어지럼 선별급여 80%·진단 1회 — 비급여 100%, 실손24 청구(고시 제2023-134호)"
+      ],
+      "primary_source_url": "https://www.mohw.go.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "sunshine-loan-rejection-check",
+      "title": "햇살론 부결 단계 자가진단",
+      "channel": "티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/sunshine-loan-rejection-check/",
+      "article_url": "https://financemoneylab.tistory.com/entry/sunshine-loan-rejection-reasons-reapplication-guide",
+      "effective_date": "2026-01-02",
+      "status": "ongoing",
+      "legal_basis": "서민금융진흥원 햇살론 2026년 1월 2일 개편 기준 — 햇살론 일반(근로자햇살론·햇살론뱅크 통합, 소득 3,500만 원 이하 또는 4,500만 원 이하+신용 하위 20%, 보증한도 최대 1,500만 원, 연 10% 이내, 보증료 연 2.5% 이내) / 햇살론 특례(햇살론15·최저신용자 특례보증 통합, 3,500만 원 이하+신용 하위 20%, 최대 1,000만 원, 연 9.9~12.5%, 서금원 직접보증 최대 300만 원), 부결·거절 사유 6가지, 재신청 대기기간 없음",
+      "key_changes": [
+        "햇살론 부결 — 보증심사·금융회사 심사 구분, 일반 1,500만·특례 1,000만 원, 재신청 대기기간 없음"
+      ],
+      "primary_source_url": "https://www.fss.or.kr",
+      "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "deposit-protection-100m-check",
+      "title": "예금자보호 1억 합산 계산기",
+      "channel": "티1·티2",
+      "category": "금융",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/deposit-protection-100m-check/",
+      "article_url": "https://financemoneylab.tistory.com/entry/deposit-protection-limit-100-million-won",
+      "effective_date": "2025-09-01",
+      "status": "ongoing",
+      "legal_basis": "예금자보호 한도 1억 원(2025년 9월 1일 시행, 금융회사별 1인당 원금+소정의 이자 합산), 예금자보호법 제32조 제1항(대출 상계)·시행령 제18조 제7항(합산·별도 보호 구분)·제18조 제3항(DC·IRP 퇴직연금 대출 상계 제외), 「우체국예금·보험에 관한 법률」 제4조(국가 지급 책임)",
+      "key_changes": [
+        "예금자보호 1억 원 — 2025.9.1 시행, 금융회사별 원금+이자 합산, DC·IRP·연금저축 별도 1억"
+      ],
+      "primary_source_url": "https://www.kdic.or.kr",
       "last_verified": "2026-12-20",
       "next_review_date": null
     }
