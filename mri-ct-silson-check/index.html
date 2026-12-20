@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI·CT·초음파 급여·실손 체크 (뇌 MRI 선별급여 80% · 비급여 100% · 실손 청구 서류·실손24)</title>
+<meta name="description" content="MRI·CT·초음파 급여·실손 체크. 검사 종류(뇌 MRI·MRI·CT·초음파), 증상·검사 목적(신경학적 이상, 질환 의심 진단·치료, 뇌질환 의심 두통·어지럼, 단순 두통, 건강검진), 진료 형태(입원/외래), 실손 세대(1~3세대·4세대·5세대)를 입력하면 급여 가능성(급여 외래 30~60% 수준·선별급여 본인부담률 80%·비급여 100%·확인 필요)과 실손보험 청구 가능성, 청구 기본 서류, 실손24 전자청구 경로를 안내합니다. 기준일 2026-12-20.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="MRI·CT·초음파 급여·실손 체크 (선별급여 80%·비급여 100%·실손24)">
+<meta property="og:description" content="검사 종류·증상/목적·입원/외래·실손 세대를 넣으면 급여 가능성과 본인부담(외래 30~60% 수준·선별급여 80%·비급여 100%), 실손 청구 가능성, 청구 서류와 실손24 경로를 안내합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MRI·CT·초음파 급여·실손 체크">
+<meta name="twitter:description" content="뇌 MRI 두통·어지럼 선별급여 80%(고시 제2023-134호) · 단순 검진 비급여 100% · 4세대 비급여 누계 차등제 · 2026년 5세대 실손 MRI 연 200만 원 한도. 기준일 2026-12-20.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MRI·CT·초음파 급여·실손 체크",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "MRI·CT·초음파 건강보험 급여와 실손보험 청구를 자가 점검하는 계산기. 검사 종류(뇌 MRI·MRI·CT·초음파), 증상·검사 목적(신경학적 이상, 질환 의심 진단·치료·추적, 뇌질환을 의심할 만한 두통·어지럼, 단순 두통·어지럼, 무증상 건강검진·예방, 모름), 진료 형태(외래·입원), 실손 세대(1~3세대·4세대·5세대·모름)를 입력하면 급여 가능성(급여 시 외래 30~60% 수준, 뇌 MRI 두통·어지럼 선별급여 본인부담률 80%, 비급여 100%, 확인 필요), 실손보험 청구 가능성, 4세대 비급여 보험금 누계 차등제(연 100만 원 기준)·5세대 비중증 MRI 연 200만 원 한도, 실손보험 청구 기본 서류와 실손24 전자청구 경로를 안내합니다. 의학적 필요성과 보건복지부 고시 기준 확인이 필요하며 개인별 금액을 단정하지 않습니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "MRI·초음파 건강보험 급여 기준 2026 — 비급여 실손 청구 서류·실손24 방법",
+        "url": "https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "케어 메디컬 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "의사가 MRI를 권했는데 비급여로 처리됐습니다. 잘못된 청구인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그렇지는 않습니다. 의학적으로 검사가 필요하더라도 해당 검사와 상황이 건강보험 급여 고시 기준에 포함되지 않으면 비급여가 될 수 있습니다. 급여 적용이 가능하다고 생각되면 병원에 적용 기준과 비급여 사유를 문의하고, 필요하면 건강보험심사평가원 관련 안내도 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "뇌 MRI를 두통·어지럼으로 찍으면 본인부담률이 왜 80%인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2023년 10월 1일 시행된 보건복지부 고시 제2023-134호는 뇌 MRI 급여 기준을 좁혔습니다. 뇌질환을 의심할 만한 두통·어지럼이라도 고시가 정한 급여대상에 들지 않으면 선별급여로 본인부담률 80%가 적용되고 진단 시 최대 1회만 인정됩니다. 촬영은 최대 2회까지 산정하며, 벼락두통·중추성 어지럼처럼 의학적 필요성이 인정되는 경우에만 3회까지 산정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실손보험 청구 전에 병원에서 판독 결과지를 꼭 받아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "처음부터 모든 서류를 발급받을 필요는 없습니다. 우선 영수증과 세부내역서를 준비하고 보험사에 접수한 뒤 추가 요청이 있으면 진료확인서나 판독 결과지를 발급받는 방법이 효율적입니다. 다만 고액 검사라면 진료기록과 검사 사유를 확인할 자료를 미리 준비하는 편이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MRI를 입원해서 찍으면 실손보험금이 더 많이 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입원 여부만으로 보상액이 커지는 것은 아닙니다. 실제 입원 필요성과 진료기록, 약관상 입원·통원 한도 및 자기부담금 기준이 적용됩니다. 검사만을 목적으로 형식적으로 입원 처리하는 방식은 보험금 분쟁으로 이어질 수 있으므로 의료진의 판단과 실제 진료 내용에 따라야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보험 가입 시기가 오래됐는데도 4세대 기준으로 청구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다릅니다. 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비급여 MRI도 4세대 실손의 일반 비급여 통원 한도 20만 원만 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "그렇게 단정하면 안 됩니다. 4세대 실손의 비급여 MRI는 별도 특약의 연간 보장 한도 등을 적용하므로, 일반 비급여 통원 한도 20만 원을 무조건 적용해 보험금이 20만 원으로 제한된다고 단정할 수 없습니다. 실제 지급액은 해당 계약의 MRI 특약 가입 여부, 연간 한도 잔액, 공제금액과 약관에 따라 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 5세대 실손에서는 MRI를 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 5월 출시된 5세대 실손은 비급여를 중증(특약1)과 비중증(특약2)으로 나눕니다. 중증은 연간 5천만 원·자기부담 30%, 비중증은 연간 1천만 원에 입원 50%, 통원은 50%와 5만 원 중 큰 금액을 부담합니다. 비중증 MRI는 연간 200만 원 한도로 따로 계산되므로 특약2의 한도 잔액을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "건강검진으로 받은 복부초음파도 실손 청구가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별다른 증상이나 의사의 질환 의심 소견 없이 예방·검진 목적으로 받은 검사라면 실손보험에서 보상하지 않는 것이 일반적입니다. 반면 기존 질환이 있어 정기 진료를 받던 중 복통 등 증상이 생겨 의사의 판단으로 초음파를 시행했다면 질환 진단이나 치료 경과 확인을 위한 검사인지 심사 대상이 됩니다. 급여·비급여 여부만으로 보상 여부가 결정되는 것은 아닙니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-20 (티5) MRI·CT·초음파 급여·실손 체크 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .refbox a{color:#1e3a5f}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:118px}
+  .cmpt.ucw tbody td b{color:#1e3a5f}
+  .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:72px}
+  .cmpt.cmp4b thead th,.cmpt.cmp4b td{font-size:10px;line-height:1.45}
+  .cmpt.cmp4b tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .cmpt.cmp3b thead th:first-child,.cmpt.cmp3b tbody th{width:88px}
+  .cmpt.cmp3b thead th,.cmpt.cmp3b td{font-size:10px;line-height:1.45}
+  .cmpt.cmp3b tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .step{margin-top:4px;padding-left:10px}
+  .step li{margin:2px 0}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.ucw thead th:first-child,.cmpt.ucw tbody th{width:88px}
+    .cmpt.cmp4b thead th:first-child,.cmpt.cmp4b tbody th{width:54px}
+    .cmpt.cmp3b thead th:first-child,.cmpt.cmp3b tbody th{width:66px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>MRI·CT·초음파 급여·실손 체크</h1>
+    <div class="badge">기준일 2026.12.20 · 보건복지부 고시 제2023-134호(2023.10.1 시행) · 본문 확인 2026년 12월</div>
+    <p class="sub">MRI·CT·초음파를 권유받았을 때 <b>검사 종류</b>·<b>증상/검사 목적</b>·<b>진료 형태(외래/입원)</b>·<b>실손 세대</b>를 넣으면 <b>건강보험 급여 가능성</b>(급여 시 외래 30~60% 수준 · 뇌 MRI 두통·어지럼 <b>선별급여 80%</b> · 비급여 <b>100%</b>)과 <b>실손보험 청구 가능성</b>, 청구 기본 서류와 <b>실손24</b> 경로를 안내합니다. 건강보험 급여와 실손보험 보장은 서로 다른 기준으로 판단하며, 의학적 필요성·고시 기준 확인이 필요합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 사례 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>뇌 MRI · 신경학적 이상 · 외래 · 4세대 → 급여 가능 · 외래 30~60% 수준</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>뇌 MRI · 뇌질환 의심 두통·어지럼 · 외래 · 4세대 → 선별급여 본인부담률 80%</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>뇌 MRI · 단순 두통(신경학적 이상 없음) · 외래 · 4세대 → 비급여 100%</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>CT · 질환 의심(출혈·골절·종양) · 입원 · 5세대 → 급여 가능 · 5세대 특약 확인</span></button>
+    <button type="button" class="preset" data-preset="p5"><span>초음파 · 무증상 건강검진 · 외래 · 5세대 → 비급여 100% · 실손 보상 제외</span></button>
+    <button type="button" class="preset" data-preset="p6"><span>MRI(척추 등) · 암·척추질환 진단·치료 경과 · 외래 · 4세대 → 급여 가능</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="exam">검사 종류 <span class="hint">MRI·CT·초음파</span></label>
+      <select id="exam">
+        <option value="mri_brain" selected>뇌 MRI</option>
+        <option value="mri_other">MRI — 뇌 외 (척추·관절·복부 등)</option>
+        <option value="ct">CT</option>
+        <option value="ultrasound">초음파 (복부·비뇨기·심장·유방 등)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="setting">진료 형태 <span class="hint">외래·입원 여부</span></label>
+      <select id="setting">
+        <option value="outpatient" selected>외래</option>
+        <option value="inpatient">입원</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="purpose">증상 · 검사 목적 <span class="hint">의사가 확인한 증상·진찰 소견 기준</span></label>
+      <select id="purpose">
+        <option value="neuro">신경학적 이상 — 벼락두통·편측 마비·언어장애·시야장애 등 (뇌졸중·뇌종양 등 중증 질환 의심)</option>
+        <option value="disease" selected>질환 의심 진단·치료 계획·치료 경과 확인 (암·척추질환, 출혈·골절·종양, 부위별 고시 기준 질환 등)</option>
+        <option value="headache">뇌질환을 의심할 만한 두통·어지럼</option>
+        <option value="simple_headache">단순 두통·어지럼증만으로 시행 (신경학적 이상 소견 없음)</option>
+        <option value="checkup">무증상 건강검진·단순 검진·예방 목적</option>
+        <option value="unknown">잘 모르겠음 — 의학적 필요성·고시 기준 확인 필요</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="gen">실손보험 세대 <span class="hint">가입 시기·상품 세대</span></label>
+      <select id="gen">
+        <option value="g4" selected>4세대 실손</option>
+        <option value="g5">5세대 실손 (2026년 5월 출시)</option>
+        <option value="g1_3">1~3세대 실손</option>
+        <option value="unknown">잘 모름 — 가입 세대·약관 확인</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tiernote">※ 급여 여부는 검사 이름만으로 결정되지 않습니다. <b>의사가 확인한 증상과 진찰 소견, 의학적 필요성, 검사 목적, 보건복지부 고시의 세부 기준</b>을 함께 적용합니다. 아래 결과는 본문 기준 <b>가능성 안내</b>이며 단정이 아닙니다. 검사 전 원무과에 급여 적용 여부와 예상 본인부담액을, 청구 전 보험사에 보장 한도와 필요 서류를 확인하세요.</div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">급여 가능성 · 실손 청구 점검</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk" id="cardAk">급여 가능성</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk" id="cardBk">예상 본인부담</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk" id="cardCk">실손 청구 가능성</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2 ucw" aria-label="MRI·CT·초음파 급여·실손 체크 결과">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">계산 · 안내</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote" open>
+    <summary>1. 건강보험 급여 여부는 검사 이름이 아니라 증상·의학적 필요성·고시 기준으로 결정됩니다</summary>
+    <div class="ab">
+      <div>건강보험 급여 여부는 검사 이름만으로 결정되지 않습니다. <b>의사가 확인한 증상과 진찰 소견, 의학적 필요성, 검사 목적, 보건복지부 고시의 세부 기준</b>을 함께 적용합니다. 단순히 환자가 원해서 검사를 받거나 건강검진 목적으로 시행하는 경우에는 비급여가 될 수 있습니다.</div>
+      <table class="dt cmpt cmp4b" style="width:100%;margin-top:5px">
+        <thead>
+          <tr><th scope="col">검사</th><th scope="col">급여 적용 가능성이 있는 경우</th><th scope="col">비급여가 될 수 있는 경우</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MRI</td><td>뇌졸중·뇌종양 등 중증 질환이 의심되는 신경학적 이상, 암·척추질환의 진단 및 치료 경과 확인 등 고시 기준 충족</td><td>단순 두통·어지럼증만으로 시행하는 검사, 특별한 의학적 필요성이 없는 예방·선별 검사</td></tr>
+          <tr><td>CT</td><td>출혈·골절·종양 등 질환이 의심되어 진단이나 치료 계획 수립에 필요한 경우</td><td>증상이나 의학적 필요성이 확인되지 않은 단순 검진·선별 목적</td></tr>
+          <tr><td>초음파</td><td>복부·비뇨기·심장·유방 등 부위별 고시 기준에 해당하는 질환 의심, 진단 및 추적 관찰</td><td>무증상 건강검진 옵션, 단순 예방 목적의 선별 검사 등 급여 기준에 해당하지 않는 경우</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px"><b>뇌 MRI 두통·어지럼 — 2023년 10월 1일 시행 보건복지부 고시 제2023-134호</b>가 뇌 MRI 급여 기준을 좁혔습니다. 뇌질환을 의심할 만한 두통·어지럼이라도 고시가 정한 급여대상에 들지 않으면 <b>선별급여로 본인부담률 80%</b>가 적용되고 <b>진단 시 최대 1회</b>만 인정됩니다. 촬영은 <b>최대 2회</b>까지 산정하며, 벼락두통·중추성 어지럼처럼 의학적 필요성이 인정되는 경우에만 <b>3회</b>까지 산정합니다.</div>
+      <div style="margin-top:5px">급여가 적용되더라도 환자 부담액은 <b>병원 종별, 외래·입원 여부, 산정특례 적용 여부</b> 등에 따라 달라집니다. MRI 본인부담률을 일률적으로 30~60%라고 단정하거나 특정 검사비를 모든 병원에 동일하게 적용해서는 안 되며, 검사 전에 원무과에 급여 적용 여부와 예상 본인부담액을 확인하는 것이 정확합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>2. 검사별로 특히 확인할 사항 — 뇌 MRI·CT·초음파</summary>
+    <div class="ab">
+      <div><b>뇌 MRI</b> — 단순 두통이나 어지럼증이 있다는 이유만으로 급여가 보장되는 것은 아닙니다. 갑작스러운 편측 마비, 언어장애, 시야장애 등 신경학적 이상이 확인되고 의사가 뇌출혈·뇌경색 등 중증 질환을 의심해 고시 기준에 따라 검사하면 급여 적용 대상이 될 수 있습니다. 증상과 진찰 결과에 따라 판단이 달라집니다.</div>
+      <div style="margin-top:5px"><b>CT</b> — 외상이나 급성 질환이 의심되는 상황에서 진단에 필요하다고 판단되면 급여 적용이 가능합니다. 다만 촬영 부위와 목적, 검사 횟수 등에 따른 기준이 있으므로 CT라는 이유만으로 모두 급여 처리되는 것은 아닙니다.</div>
+      <div style="margin-top:5px"><b>초음파</b> — 상복부·하복부·비뇨기·남성생식기·여성생식기·유방·심장 초음파 등은 부위별 급여 기준이 다릅니다. 증상이나 질환 의심에 따른 진단·추적 검사와 무증상 건강검진은 구분해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>3. 비급여 검사와 실손보험 — 검사 상황별 판단</summary>
+    <div class="ab">
+      <div>실손보험은 건강보험 급여·비급여 구분만으로 보상 여부를 결정하지 않습니다. 가입한 상품의 약관, 검사 목적, 의학적 필요성, 자기부담금, 보장 한도와 면책사항을 함께 살펴봅니다.</div>
+      <table class="dt cmpt cmp3b" style="width:100%;margin-top:5px">
+        <thead>
+          <tr><th scope="col">검사 상황</th><th scope="col">실손보험 판단</th><th scope="col">확인할 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>단순 건강검진 MRI·초음파</td><td>원칙적으로 보상 제외</td><td>검진·예방 목적 여부</td></tr>
+          <tr><td>증상이나 질환 의심으로 시행한 검사</td><td>약관상 보장 대상이면 청구 가능</td><td>진료기록, 검사 필요성, 급여·비급여 특약</td></tr>
+          <tr><td>치료 경과 및 기존 질환 추적 검사</td><td>의학적 필요성과 약관에 따라 판단</td><td>기존 진단명, 의사 소견, 검사 목적</td></tr>
+          <tr><td>미용·예방·단순 선별 검사</td><td>대체로 보상 제외</td><td>실제 진료 목적과 약관상 면책 조항</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px">예를 들어 복통이나 혈변 등 증상으로 진료를 받고 의사가 질환 확인을 위해 초음파를 시행했다면 보상 심사 대상이 될 수 있습니다. 다만 치료 목적이라는 사실만으로 지급이 확정되는 것은 아니며, 가입 시기와 상품별 약관, 비급여 특약 가입 여부를 확인해야 합니다.</div>
+      <div style="margin-top:5px"><b>비급여라고 해서 실손보험 보상이 무조건 제외되는 것은 아니며, 급여라고 해서 실손보험금이 반드시 지급되는 것도 아닙니다.</b> 건강보험 적용 여부와 실손보험 보장 여부는 서로 다른 기준으로 판단합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>4. 실손보험 청구 서류와 실손24 경로 — 기본서류 먼저, 추가 서류는 요청 시</summary>
+    <div class="ab">
+      <div>검사비를 청구할 때는 실제 지출액뿐 아니라 검사가 필요했던 이유를 확인할 수 있는 자료가 중요합니다.</div>
+      <table class="dt cmpt cmp3b" style="width:100%;margin-top:5px">
+        <thead>
+          <tr><th scope="col">서류</th><th scope="col">확인 목적</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>진료비 계산서·영수증</td><td>실제 납부액과 급여·비급여 구분 확인</td></tr>
+          <tr><td>진료비 세부산정내역서</td><td>MRI·CT·초음파 검사료와 항목별 비용 확인</td></tr>
+          <tr><td>진료확인서 또는 의사 소견서</td><td>진단명과 검사 사유, 의학적 필요성 확인</td></tr>
+          <tr><td>검사 결과지·판독 결과</td><td>추가 심사나 보완 요청이 있을 때 제출</td></tr>
+          <tr><td>보험금 청구서 및 신분 확인 자료</td><td>보험사 접수 절차에 따라 제출</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:5px">모든 청구에 소견서와 판독 결과지가 처음부터 필요한 것은 아닙니다. 보험사와 가입 상품, 청구 금액 및 심사 내용에 따라 추가 서류를 요청할 수 있습니다. <b>'10만 원 초과' 또는 '30만 원 이상'이면 무조건 같은 서류를 내야 한다는 공통 기준도 없습니다.</b> 방문 전에 보험사 앱이나 고객센터에서 해당 청구 건의 필요 서류를 확인하세요.</div>
+      <div style="margin-top:5px"><b>실손24 앱</b>은 전자청구와 병원 전자전송을 지원합니다. 실손24에 연결된 병원에서 진료받았다면 서류 없이 보험사로 청구가 넘어가고, 그 밖의 병원은 영수증·세부내역서를 사진으로 찍어 먼저 접수한 뒤 심사에서 요청받은 초진기록지·판독결과지를 보완하는 편이 빠릅니다. 처음부터 비싼 진단서를 떼는 대신 기본서류를 먼저 내는 것이 비용과 시간을 아낍니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>5. 세대별 실손 — 4세대 비급여 누계 차등제와 2026년 5세대 실손</summary>
+    <div class="ab">
+      <div><b>4세대 실손보험</b>에는 비급여 보험금 지급 실적에 따라 다음 보험연도 비급여 보험료가 달라지는 차등제가 적용됩니다. 핵심 기준은 병원에 낸 비급여 검사비 총액이 아니라 <b>차등제 산정 대상이 되는 비급여 보험금 지급액 누계</b>입니다. 비급여 보험금 지급액이 <b>연간 100만 원 미만</b>이면 할증 구간에 해당하지 않습니다. <b>100만 원 이상</b>이면 지급액 구간에 따라 비급여 보험료가 할증될 수 있습니다. 할증은 비급여 특약 보험료에 적용되는 구조이며 전체 보험료가 같은 비율로 오르는 것으로 이해하면 안 됩니다. 차등제 적용 제외 대상과 산정 방식은 제도 및 약관 기준을 확인해야 합니다.</div>
+      <div style="margin-top:5px">4세대 실손의 비급여 MRI는 별도 특약의 연간 보장 한도 등을 적용하므로, 일반 비급여 통원 한도 20만 원을 무조건 적용해 보험금이 20만 원으로 제한된다고 단정하면 안 됩니다. 실제 지급액은 해당 계약의 MRI 특약 가입 여부, 연간 한도 잔액, 공제금액과 약관에 따라 계산합니다.</div>
+      <div style="margin-top:5px"><b>2026년 5월 출시된 5세대 실손</b>은 비급여를 중증(특약1)과 비중증(특약2)으로 나눕니다. 중증은 연간 5천만 원·자기부담 30%, 비중증은 연간 1천만 원에 입원 50%, 통원은 50%와 5만 원 중 큰 금액을 부담합니다. 비중증 MRI는 연간 200만 원 한도로 따로 계산되므로, 4세대 이하 가입자는 약관상 비급여 MRI 한도와 공제금액을, 5세대 가입자는 특약2의 한도 잔액을 확인해야 합니다.</div>
+      <div style="margin-top:5px">다만 보험료 할증이 걱정된다는 이유만으로 필요한 진단·치료를 미루어서는 안 됩니다. 실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다르므로 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>6. 실제 비용 사례 3가지와 검사·청구 전 확인 질문</summary>
+    <div class="ab">
+      <div><b>사례 1</b> — 긴장성 두통으로 의원을 방문해 뚜렷한 신경학적 이상 소견 없이 본인이 원해 뇌 MRI를 촬영한 경우 비급여 65만 원을 결제할 수 있습니다. 반면 갑자기 팔·다리에 힘이 빠지고 시야장애가 나타나 의사가 뇌졸중을 의심해 급여 기준에 맞는 MRI를 시행했다면 건강보험이 적용될 수 있고, 본인부담금이 20만 원대가 되는 경우도 있지만 병원 종별과 촬영 범위, 조영제 사용, 진료 상황에 따라 실제 금액은 달라집니다.</div>
+      <div style="margin-top:5px"><b>사례 2</b> — 4세대 실손의 비급여 MRI 보장 특약에 가입된 상태에서 비급여 허리 MRI 60만 원을 결제하고 약관상 자기부담률을 30%로 가정하면 자기부담금 18만 원, 계산상 보험금 42만 원입니다. 여기서 일반 비급여 통원 한도 20만 원을 무조건 적용해 보험금이 20만 원으로 제한된다고 단정하면 안 됩니다.</div>
+      <div style="margin-top:5px"><b>사례 3</b> — 건강검진 추가 옵션으로 복부초음파 12만 원을 결제했다면 증상이나 질환 의심 소견이 없는 예방·검진 목적이어서 실손보험 보상에서 제외되는 것이 일반적입니다. 반면 기존 담낭 병변으로 정기 진료를 받던 중 복통이 생겨 의사의 판단으로 초음파를 시행했다면 질환 진단이나 치료 경과 확인을 위한 검사인지 심사 대상이 됩니다.</div>
+      <ul class="step">
+        <li><b>Q1.</b> 의사가 MRI를 권했는데 비급여로 처리됐다면 잘못된 청구일까요? 아닙니다. 의학적으로 필요하더라도 고시 기준에 포함되지 않으면 비급여가 될 수 있습니다. 병원에 적용 기준과 비급여 사유를 문의하세요.</li>
+        <li><b>Q2.</b> 청구 전에 판독 결과지를 꼭 받아야 하나요? 처음부터 모든 서류가 필요한 것은 아닙니다. 영수증·세부내역서를 먼저 접수하고 요청 시 발급받는 방법이 효율적입니다.</li>
+        <li><b>Q3.</b> MRI를 입원해서 찍으면 실손보험금이 더 많이 나오나요? 입원 여부만으로 보상액이 커지는 것은 아닙니다. 실제 입원 필요성과 진료기록, 약관상 입원·통원 한도가 적용됩니다.</li>
+        <li><b>Q4.</b> 가입 시기가 오래됐어도 4세대 기준으로 청구하나요? 아닙니다. 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구합니다.</li>
+      </ul>
+      <div style="margin-top:5px"><b>공식 확인처</b>: <a href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단</a> · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부</a>(MRI·CT·초음파 급여 기준·고시) · <a href="https://www.hira.or.kr" target="_blank" rel="noopener">건강보험심사평가원</a> · <a href="https://www.easylaw.go.kr" target="_blank" rel="noopener">찾기쉬운 생활법령정보</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> · 가입 보험사 앱·고객센터</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단 — 건강보험 급여 및 본인부담 관련 안내</a> · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — MRI·CT·초음파 급여 기준·고시(제2023-134호, 2023.10.1 시행)</a> · <a href="https://www.easylaw.go.kr" target="_blank" rel="noopener">찾기쉬운 생활법령정보</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="https://www.hira.or.kr" target="_blank" rel="noopener">건강보험심사평가원</a> · 본문 확인 2026년 12월(공개 2026-11-20·수정 2026-12-11) — 기준일 2026-12-20
+  </div>
+
+  <div class="disc">
+    <b>참고용 자가점검</b> · 이 위젯은 일반적인 제도와 청구 실무를 설명하기 위한 정보입니다. 건강보험 급여 여부는 검사 당시 적용되는 보건복지부 고시와 진료기록·의학적 필요성에 따라 달라지며, 실손보험금은 가입 상품의 약관과 특약, 가입 시기 및 개별 심사 결과에 따라 결정됩니다. 검사 예약 전 병원 원무과에 급여 여부를, 청구 전 보험사에 보장 한도와 필요 서류를 확인하세요. 이 위젯은 입력값을 브라우저 안에서만 처리하며 서버로 전송·저장하지 않습니다.
+  </div>
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../silson-gen-compare-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧮 실손보험 세대 판정기 (1~4세대·5세대 가입 시기별 자기부담금 비교)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../hira-bill-check-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧮 심평원 진료비 확인요청 계산기 (대상·서류·처리기간 자가진단)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/colonoscopy-polyp-removal-silson-insurance-claim" data-post="https://caremedicallab.tistory.com/entry/colonoscopy-polyp-removal-silson-insurance-claim" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 수면내시경 용종 제거 후 실손·수술비 — 질병수술비 청구 요건과 서류</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/non-covered-injection-nutritional-drip-silson-claim-limit" data-post="https://caremedicallab.tistory.com/entry/non-covered-injection-nutritional-drip-silson-claim-limit" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 비급여 주사·영양제 실손 청구 한도 — 세대별 250만 원 한도와 치료 목적 인정 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/silson24-hospital-not-listed-exceptions-alternatives" data-post="https://caremedicallab.tistory.com/entry/silson24-hospital-not-listed-exceptions-alternatives" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 실손24에 병원이 안 뜰 때 확인할 예외 — 미연계 의료기관의 서류 청구 방법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide" data-post="https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 MRI·초음파 건강보험 급여 기준 2026 — 비급여 실손 청구 서류·실손24 방법</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide" target="_blank" rel="noopener">
+    <b>티스토리 원문 — MRI·초음파 건강보험 급여 기준 2026 — 비급여 실손 청구 서류·실손24 방법 →</b>
+    <span>MRI·CT·초음파 급여·비급여 기준, 뇌 MRI 두통·어지럼 고시 제2023-134호, 비급여 검사 실손보험 판단, 청구 서류와 실손24 경로, 실제 비용 사례 3가지, 4세대·5세대 실손 기준을 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>의사가 MRI를 권했는데 비급여로 처리됐습니다. 잘못된 청구인가요?</dt>
+      <dd>그렇지는 않습니다. 의학적으로 검사가 필요하더라도 해당 검사와 상황이 건강보험 급여 고시 기준에 포함되지 않으면 비급여가 될 수 있습니다. 급여 적용이 가능하다고 생각되면 병원에 적용 기준과 비급여 사유를 문의하고, 필요하면 건강보험심사평가원 관련 안내도 확인하세요.</dd>
+      <dt>뇌 MRI를 두통·어지럼으로 찍으면 본인부담률이 왜 80%인가요?</dt>
+      <dd>2023년 10월 1일 시행된 보건복지부 고시 제2023-134호는 뇌 MRI 급여 기준을 좁혔습니다. 뇌질환을 의심할 만한 두통·어지럼이라도 고시가 정한 급여대상에 들지 않으면 선별급여로 본인부담률 80%가 적용되고 진단 시 최대 1회만 인정됩니다. 촬영은 최대 2회까지 산정하며, 벼락두통·중추성 어지럼처럼 의학적 필요성이 인정되는 경우에만 3회까지 산정합니다.</dd>
+      <dt>실손보험 청구 전에 병원에서 판독 결과지를 꼭 받아야 하나요?</dt>
+      <dd>처음부터 모든 서류를 발급받을 필요는 없습니다. 우선 영수증과 세부내역서를 준비하고 보험사에 접수한 뒤 추가 요청이 있으면 진료확인서나 판독 결과지를 발급받는 방법이 효율적입니다. 다만 고액 검사라면 진료기록과 검사 사유를 확인할 자료를 미리 준비하는 편이 좋습니다.</dd>
+      <dt>MRI를 입원해서 찍으면 실손보험금이 더 많이 나오나요?</dt>
+      <dd>입원 여부만으로 보상액이 커지는 것은 아닙니다. 실제 입원 필요성과 진료기록, 약관상 입원·통원 한도 및 자기부담금 기준이 적용됩니다. 검사만을 목적으로 형식적으로 입원 처리하는 방식은 보험금 분쟁으로 이어질 수 있으므로 의료진의 판단과 실제 진료 내용에 따라야 합니다.</dd>
+      <dt>보험 가입 시기가 오래됐는데도 4세대 기준으로 청구하나요?</dt>
+      <dd>아닙니다. 실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다릅니다. 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구해야 합니다.</dd>
+      <dt>비급여 MRI도 4세대 실손의 일반 비급여 통원 한도 20만 원만 적용되나요?</dt>
+      <dd>그렇게 단정하면 안 됩니다. 4세대 실손의 비급여 MRI는 별도 특약의 연간 보장 한도 등을 적용하므로, 일반 비급여 통원 한도 20만 원을 무조건 적용해 보험금이 20만 원으로 제한된다고 단정할 수 없습니다. 실제 지급액은 해당 계약의 MRI 특약 가입 여부, 연간 한도 잔액, 공제금액과 약관에 따라 계산합니다.</dd>
+      <dt>2026년 5세대 실손에서는 MRI를 어떻게 계산하나요?</dt>
+      <dd>2026년 5월 출시된 5세대 실손은 비급여를 중증(특약1)과 비중증(특약2)으로 나눕니다. 중증은 연간 5천만 원·자기부담 30%, 비중증은 연간 1천만 원에 입원 50%, 통원은 50%와 5만 원 중 큰 금액을 부담합니다. 비중증 MRI는 연간 200만 원 한도로 따로 계산되므로 특약2의 한도 잔액을 확인하세요.</dd>
+      <dt>건강검진으로 받은 복부초음파도 실손 청구가 되나요?</dt>
+      <dd>별다른 증상이나 의사의 질환 의심 소견 없이 예방·검진 목적으로 받은 검사라면 실손보험에서 보상하지 않는 것이 일반적입니다. 반면 기존 질환이 있어 정기 진료를 받던 중 복통 등 증상이 생겨 의사의 판단으로 초음파를 시행했다면 질환 진단이나 치료 경과 확인을 위한 검사인지 심사 대상이 됩니다. 급여·비급여 여부만으로 보상 여부가 결정되는 것은 아닙니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단 — 건강보험 급여 및 본인부담 관련 안내</a> · <a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 — MRI·CT·초음파 건강보험 급여 기준 및 관련 고시(고시 제2023-134호, 2023.10.1 시행)</a> · <a href="https://www.easylaw.go.kr" target="_blank" rel="noopener">찾기쉬운 생활법령정보 — 건강보험과 실손의료보험 관련 생활법률 안내</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 국민건강보험법령 및 요양급여 기준 관련 법령·고시</a> — 본문 확인 2026년 12월(공개 2026-11-20·수정 2026-12-11) · 기준일 2026-12-20</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"mri-ct-silson-check",site:"https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/",cardNote:"참고용 자가점검 결과입니다. 2026-12-20 기준 본문(공개 2026-11-20·수정 2026-12-11)과 보건복지부 고시 제2023-134호(2023.10.1 시행)에 따른 일반 안내이며, 실제 건강보험 급여 여부와 본인부담금·실손보험금은 의학적 필요성, 검사 당시 적용되는 고시와 진료기록, 가입 상품의 약관·특약 및 개별 심사 결과에 따라 달라질 수 있습니다. 병원 원무과와 보험사에 확인하세요."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-20: MRI·CT·초음파 급여·실손 체크 (티5, 본문 확인 2026년 12월) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/';
+  var POST_URL='https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide';
+  var NAME='MRI·CT·초음파 급여·실손 체크';
+
+/*PURE_START*/
+  var EXAMS={
+    mri_brain:{label:'뇌 MRI'},
+    mri_other:{label:'MRI — 뇌 외 (척추·관절·복부 등)'},
+    ct:{label:'CT'},
+    ultrasound:{label:'초음파 (복부·비뇨기·심장·유방 등)'}
+  };
+  var PURPOSES={
+    neuro:{label:'신경학적 이상 — 벼락두통·편측 마비·언어장애·시야장애 등 (뇌졸중·뇌종양 등 중증 질환 의심)'},
+    disease:{label:'질환 의심 진단·치료 계획·치료 경과 확인 (암·척추질환, 출혈·골절·종양, 부위별 고시 기준 질환 등)'},
+    headache:{label:'뇌질환을 의심할 만한 두통·어지럼'},
+    simple_headache:{label:'단순 두통·어지럼증만으로 시행 (신경학적 이상 소견 없음)'},
+    checkup:{label:'무증상 건강검진·단순 검진·예방 목적'},
+    unknown:{label:'잘 모르겠음 — 의학적 필요성·고시 기준 확인 필요'}
+  };
+  var SETTINGS={outpatient:'외래', inpatient:'입원'};
+  var GENS={
+    g1_3:{label:'1~3세대 실손', short:'1~3세대 — 본인 계약 약관·자기부담금·한도 확인',
+      note:'실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다릅니다. 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구해야 합니다.'},
+    g4:{label:'4세대 실손', short:'4세대 — 비급여 MRI 특약·연간 한도 확인',
+      note:'4세대 실손은 비급여 보험금 지급액 누계가 연간 100만 원 미만이면 할증 구간에 해당하지 않고, 100만 원 이상이면 지급액 구간에 따라 다음 보험연도 비급여 보험료가 할증될 수 있습니다(병원에 낸 비급여 검사비 총액이 아닌 보험금 지급액 누계 기준). 비급여 MRI는 별도 특약의 연간 보장 한도와 공제금액을 확인하세요.'},
+    g5:{label:'5세대 실손 (2026년 5월 출시)', short:'5세대 — 비중증 특약2 한도 확인 (MRI 연 200만 원)',
+      note:'2026년 5월 출시된 5세대 실손은 비급여를 중증(특약1: 연간 5천만 원·자기부담 30%)과 비중증(특약2: 연간 1천만 원·입원 50%, 통원은 50%와 5만 원 중 큰 금액)으로 나누며, 비중증 MRI는 연간 200만 원 한도로 따로 계산됩니다. 특약2의 한도 잔액을 확인하세요.'},
+    unknown:{label:'가입 세대 모름', short:'가입 세대·약관 확인',
+      note:'실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다르므로 본인 계약의 세대와 약관을 먼저 확인하세요.'}
+  };
+  var BENEFIT={
+    mri_brain:{neuro:'covered', disease:'covered', headache:'selective', simple_headache:'non', checkup:'non', unknown:'check'},
+    mri_other:{neuro:'covered', disease:'covered', headache:'check', simple_headache:'check', checkup:'non', unknown:'check'},
+    ct:{neuro:'covered', disease:'covered', headache:'check', simple_headache:'check', checkup:'non', unknown:'check'},
+    ultrasound:{neuro:'check', disease:'covered', headache:'check', simple_headache:'check', checkup:'non', unknown:'check'}
+  };
+
+  function benefitBasis(exam, purpose, code){
+    if(code==='covered'){
+      if(exam==='mri_brain' && purpose==='neuro') return '뇌졸중·뇌종양 등 중증 질환이 의심되는 신경학적 이상 + 신경학적 검사 기록';
+      if(exam==='ct') return '출혈·골절·종양 등 질환 의심 — 진단·치료 계획 수립에 필요';
+      if(exam==='ultrasound') return '부위별 고시 기준 해당 질환 의심·진단 및 추적 관찰';
+      if(exam==='mri_brain' && purpose==='disease') return '암·척추질환의 진단 및 치료 경과 확인 등 고시 기준 충족';
+      if(exam==='mri_other' && purpose==='disease') return '암·척추질환의 진단 및 치료 경과 확인 등 고시 기준 충족';
+      return '고시 기준 충족 여부 확인 — 의학적 필요성·진찰 소견';
+    }
+    if(code==='selective') return '뇌질환을 의심할 만한 두통·어지럼 — 고시 급여대상 미해당 시 선별급여(진단 시 최대 1회)';
+    if(code==='non'){
+      if(purpose==='checkup') return '무증상 건강검진 옵션·단순 예방 목적 선별 검사 — 급여 기준 해당 없음';
+      if(purpose==='simple_headache') return '단순 두통·어지럼증만으로 시행 — 급여 기준 미충족 시 비급여';
+      return '급여 기준에 해당하지 않는 경우 — 비급여';
+    }
+    return '검사·목적 조합만으로 단정 불가 — 의학적 필요성·보건복지부 고시 기준 확인';
+  }
+
+  function silsonOf(purpose){
+    if(purpose==='checkup') return 'excluded';
+    if(purpose==='unknown') return 'check';
+    if(purpose==='simple_headache') return 'judge';
+    return 'possible';
+  }
+
+  function computeCore(inp){
+    var today=inp.today||'2026-12-20';
+    var exam=EXAMS[inp.exam]?inp.exam:'mri_brain';
+    var purpose=PURPOSES[inp.purpose]?inp.purpose:'unknown';
+    var setting=SETTINGS[inp.setting]?inp.setting:'outpatient';
+    var gen=GENS[inp.gen]?inp.gen:'unknown';
+    var E=EXAMS[exam], P=PURPOSES[purpose], G=GENS[gen];
+    var code=BENEFIT[exam][purpose]||'check';
+    var basis=benefitBasis(exam, purpose, code);
+    var silson=silsonOf(purpose);
+
+    var cardAv='', cardAs='', cardBv='', cardBs='', cardCv='', cardCs='';
+    var warns=[];
+
+    if(code==='covered'){
+      cardAv='급여 가능';
+      cardAs=basis;
+      if(setting==='outpatient'){
+        if(exam==='mri_brain'){
+          cardBv='외래 30~60% 수준';
+          cardBs='병원 종별에 따라 다름 · 일률 단정 안 함';
+        } else {
+          cardBv='병원 종별 확인';
+          cardBs='본인부담률은 병원 종별·산정특례에 따라 달라짐';
+        }
+      } else {
+        cardBv='입원 — 종별 확인';
+        cardBs='입원 여부만으로 보상액이 커지는 것은 아님';
+      }
+    } else if(code==='selective'){
+      cardAv='선별급여 80%';
+      cardAs='뇌 MRI · 진단 시 최대 1회 · 촬영 최대 2회(필요 시 3회)';
+      cardBv='본인부담률 80%';
+      cardBs='진단 시 최대 1회 · 고시 제2023-134호';
+    } else if(code==='non'){
+      cardAv='비급여 100%';
+      cardAs=basis;
+      cardBv='본인부담 100%';
+      cardBs='비급여 — 검사 전 원무과에 예상 비용 확인';
+    } else {
+      cardAv='확인 필요';
+      cardAs=basis;
+      cardBv='원무과 확인';
+      cardBs='급여 적용 여부·예상 본인부담액';
+    }
+
+    if(silson==='possible'){ cardCv='청구 가능성 있음'; cardCs=G.short; }
+    else if(silson==='judge'){ cardCv='약관·의학적 필요성 판단'; cardCs=G.short; }
+    else if(silson==='excluded'){ cardCv='원칙적으로 보상 제외'; cardCs='검진·예방 목적 — 약관상 면책 확인 · '+G.short; }
+    else { cardCv='약관·진료기록 확인'; cardCs='검사 목적·의학적 필요성 · '+G.short; }
+
+    var hlV='';
+    if(code==='covered'){
+      if(setting==='outpatient'){
+        hlV=(exam==='mri_brain') ? '급여 가능 — 외래 본인부담 30~60% 수준 (병원 종별 차이)' : '급여 가능 — 본인부담은 병원 종별·산정특례에 따라 다름';
+      } else {
+        hlV='급여 가능 — 입원 본인부담은 병원 종별·산정특례 확인';
+      }
+    } else if(code==='selective'){
+      hlV='선별급여 — 본인부담률 80% (진단 시 최대 1회)';
+    } else if(code==='non'){
+      hlV='비급여 100% — 건강보험 급여 기준 미해당';
+    } else {
+      hlV='확인 필요 — 의학적 필요성·고시 기준 확인';
+    }
+
+    var s1='';
+    if(code==='covered'){
+      if(exam==='mri_brain' && purpose==='neuro'){
+        s1='선택한 검사는 "뇌졸중·뇌종양 등 중증 질환이 의심되는 신경학적 이상(벼락두통·편측 마비 등)이 있고 신경학적 검사를 기록한 경우"에 해당해 건강보험 급여로 처리될 수 있습니다. 외래 본인부담은 병원 종별에 따라 30~60% 수준으로 안내되지만, 본인부담금은 병원 종별과 촬영 범위, 조영제 사용, 산정특례 적용 여부, 진료 상황에 따라 달라지므로 일률적으로 단정할 수 없습니다. ';
+      } else if(exam==='ct'){
+        s1='선택한 검사는 "출혈·골절·종양 등 질환이 의심되어 진단이나 치료 계획 수립에 필요한 경우"에 해당해 급여 적용이 가능합니다. 다만 촬영 부위와 목적, 검사 횟수 등에 따른 기준이 있으므로 CT라는 이유만으로 모두 급여 처리되는 것은 아닙니다. ';
+      } else if(exam==='ultrasound'){
+        s1='선택한 검사는 "복부·비뇨기·심장·유방 등 부위별 고시 기준에 해당하는 질환 의심, 진단 및 추적 관찰"에 해당해 급여 적용 대상이 될 수 있습니다. 초음파는 부위별 급여 기준이 다르고, 증상이나 질환 의심에 따른 진단·추적 검사와 무증상 건강검진은 구분해야 합니다. ';
+      } else {
+        s1='선택한 검사는 "암·척추질환의 진단 및 치료 경과 확인 등 고시 기준 충족"에 해당해 급여 적용 대상이 될 수 있습니다. 다만 건강보험 급여 여부는 검사 이름만으로 결정되지 않고 의사가 확인한 증상과 진찰 소견, 의학적 필요성, 검사 목적, 보건복지부 고시의 세부 기준을 함께 적용합니다. ';
+      }
+      s1+='급여가 적용되더라도 환자 부담액은 병원 종별, 외래·입원 여부, 산정특례 적용 여부 등에 따라 달라지므로 검사 전 원무과에 급여 적용 여부와 예상 본인부담액을 확인하는 것이 정확합니다. ';
+    } else if(code==='selective'){
+      s1='뇌질환을 의심할 만한 두통·어지럼이라도 2023년 10월 1일 시행된 보건복지부 고시 제2023-134호가 정한 급여대상에 들지 않으면 선별급여로 본인부담률 80%가 적용되고 진단 시 최대 1회만 인정됩니다. 촬영은 최대 2회까지 산정하며, 벼락두통·중추성 어지럼처럼 의학적 필요성이 인정되는 경우에만 3회까지 산정합니다. ';
+    } else if(code==='non'){
+      if(purpose==='simple_headache'){
+        s1='단순 두통이나 어지럼증이 있다는 이유만으로 급여가 보장되는 것은 아닙니다. 갑작스러운 편측 마비, 언어장애, 시야장애 등 신경학적 이상이 확인되고 의사가 뇌출혈·뇌경색 등 중증 질환을 의심해 고시 기준에 따라 검사하면 급여 적용 대상이 될 수 있지만, 단순 두통만으로 급여 기준을 충족하지 못한 경우라면 비급여(본인부담 100%)로 처리될 수 있습니다. ';
+      } else if(purpose==='checkup'){
+        s1='무증상 건강검진 옵션이나 단순 예방 목적의 선별 검사는 급여 기준에 해당하지 않아 비급여(본인부담 100%)가 될 수 있습니다. 단순 건강검진 목적의 MRI·초음파는 실손보험에서도 원칙적으로 보상 제외입니다. ';
+      } else {
+        s1='선택한 검사·목적은 급여 기준에 해당하지 않아 비급여(본인부담 100%)로 처리될 수 있습니다. 검사 전 원무과에 예상 비용을 확인하세요. ';
+      }
+    } else {
+      s1='선택한 검사·목적만으로는 급여·비급여를 단정할 수 없습니다. 건강보험 급여 여부는 검사 이름만으로 결정되지 않고 의사가 확인한 증상과 진찰 소견, 의학적 필요성, 검사 목적, 보건복지부 고시의 세부 기준을 함께 적용합니다. 검사 전 원무과에 급여 적용 여부와 비급여 사유를 문의하고, 필요하면 건강보험심사평가원 관련 안내도 확인하세요. ';
+    }
+
+    var s2='실손보험은 건강보험 급여·비급여 구분만으로 보상 여부를 결정하지 않습니다. ';
+    if(silson==='possible'){
+      s2+='증상이나 질환 의심으로 시행한 검사이고 약관상 보장 대상이면 실손보험 청구가 가능합니다(가입 상품의 약관, 검사 목적, 의학적 필요성, 자기부담금, 보장 한도와 면책사항 확인). ';
+    } else if(silson==='judge'){
+      s2+='증상으로 시행한 검사는 약관상 보장 대상이면 청구할 수 있으나, 의학적 필요성과 약관에 따라 판단이 달라집니다. 기존 진단명, 의사 소견, 검사 목적을 확인하세요. ';
+    } else if(silson==='excluded'){
+      s2+='단순 건강검진·예방·미용 목적 검사는 원칙적으로 보상에서 제외됩니다. 약관상 면책 조항을 확인하세요. ';
+    } else {
+      s2+='검사 목적과 의학적 필요성, 가입 상품의 약관·특약에 따라 달라집니다. ';
+    }
+    s2+='비급여라고 해서 실손보험 보상이 무조건 제외되는 것은 아니며, 급여라고 해서 실손보험금이 반드시 지급되는 것도 아닙니다. ';
+    s2+=G.note;
+
+    warns.push('<span class="wb">급여≠실손</span>비급여라고 해서 실손보험 보상이 무조건 제외되는 것은 아니며, 급여라고 해서 실손보험금이 반드시 지급되는 것도 아닙니다. 건강보험 적용 여부와 실손보험 보장 여부는 서로 다른 기준으로 판단합니다.');
+    if(code==='check'){
+      warns.push('<span class="wb">고시 기준 확인</span>건강보험 급여 여부는 검사 이름만으로 결정되지 않습니다. 의사가 확인한 증상과 진찰 소견, 의학적 필요성, 검사 목적, 보건복지부 고시의 세부 기준을 함께 적용하므로 원무과에 급여 적용 여부와 비급여 사유를 문의하세요.');
+    }
+    if(code==='covered' && setting==='outpatient'){
+      warns.push('<span class="wb">본인부담 단정 금지</span>MRI 본인부담률을 일률적으로 30~60%라고 단정하거나 특정 검사비를 모든 병원에 동일하게 적용할 수 없습니다. 병원 종별·촬영 범위·조영제·산정특례에 따라 달라지므로 원무과에 예상 본인부담액을 확인하세요.');
+    }
+    if(code==='covered' && setting==='inpatient'){
+      warns.push('<span class="wb">입원 진료</span>입원 여부만으로 급여·실손 보상액이 커지는 것은 아닙니다. 실제 입원 필요성과 진료기록, 약관상 입원·통원 한도 및 자기부담금 기준이 적용됩니다.');
+    }
+    if(code==='selective'){
+      warns.push('<span class="wb">선별급여 80%</span>뇌질환을 의심할 만한 두통·어지럼이라도 고시가 정한 급여대상에 들지 않으면 선별급여로 본인부담률 80%가 적용되고 진단 시 최대 1회만 인정됩니다. 촬영은 최대 2회(벼락두통·중추성 어지럼 등 의학적 필요성이 인정되는 경우에만 3회)까지 산정합니다.');
+    }
+    if(code==='non'){
+      warns.push('<span class="wb">비급여 100%</span>건강보험 급여 기준에 해당하지 않아 비급여(본인부담 100%)로 처리될 수 있습니다. 검사 전 원무과에 예상 비용을 확인하고, 질병 진단·치료 목적이라면 실손보험 약관상 청구 가능 여부를 확인하세요.');
+    }
+    if(purpose==='checkup'){
+      warns.push('<span class="wb">건강검진·예방 목적</span>단순 건강검진·예방 목적 검사는 건강보험과 실손보험 모두 보장에 제한이 있습니다. 실손보험은 검진·예방 목적 여부를 확인하며 원칙적으로 보상 제외입니다.');
+    }
+    if(gen==='g4'){
+      warns.push('<span class="wb">4세대 차등제</span>4세대 실손보험은 비급여 보험금 지급 실적에 따라 다음 보험연도 비급여 보험료가 달라지는 차등제가 적용됩니다. 기준은 병원에 낸 비급여 검사비 총액이 아니라 차등제 산정 대상이 되는 비급여 보험금 지급액 누계이며, 연간 100만 원 미만이면 할증 구간에 해당하지 않고 100만 원 이상이면 지급액 구간에 따라 비급여 보험료가 할증될 수 있습니다(할증은 비급여 특약 보험료에 적용). 할증이 걱정된다는 이유만으로 필요한 진단·치료를 미루어서는 안 됩니다.');
+      warns.push('<span class="wb">4세대 비급여 MRI 특약</span>4세대 실손의 비급여 MRI는 별도 특약의 연간 보장 한도 등을 적용하므로, 일반 비급여 통원 한도 20만 원을 무조건 적용해 보험금이 20만 원으로 제한된다고 단정하면 안 됩니다. 실제 지급액은 MRI 특약 가입 여부, 연간 한도 잔액, 공제금액과 약관에 따라 계산합니다.');
+    }
+    if(gen==='g5'){
+      warns.push('<span class="wb">5세대 실손(2026년 5월 출시)</span>비급여를 중증(특약1: 연간 5천만 원·자기부담 30%)과 비중증(특약2: 연간 1천만 원, 입원 50%, 통원은 50%와 5만 원 중 큰 금액)으로 나눕니다. 비중증 MRI는 연간 200만 원 한도로 따로 계산되므로 특약2의 한도 잔액을 확인하세요.');
+    }
+    if(gen==='g1_3'){
+      warns.push('<span class="wb">1~3세대 약관</span>실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다릅니다. 1~4세대 약관을 구분하고 본인 계약의 보장내용을 기준으로 청구하세요.');
+    }
+    if(gen==='unknown'){
+      warns.push('<span class="wb">가입 세대 확인</span>실손보험은 가입 시기와 상품 세대에 따라 보장 범위와 자기부담금, 한도가 다릅니다. 본인 계약의 세대와 약관을 먼저 확인하세요.');
+    }
+    warns.push('<span class="wb">청구 서류</span>모든 청구에 소견서와 판독 결과지가 처음부터 필요한 것은 아니며, \'10만 원 초과\' 또는 \'30만 원 이상\'이면 무조건 같은 서류를 내야 한다는 공통 기준도 없습니다. 방문 전에 보험사 앱이나 고객센터에서 해당 청구 건의 필요 서류를 확인하세요.');
+
+    /* ---- 표 ---- */
+    var rows=[];
+    rows.push(['검사 종류', '<b>'+E.label+'</b>']);
+    rows.push(['증상·검사 목적', '<b>'+P.label+'</b>']);
+    rows.push(['진료 형태', '<b>'+SETTINGS[setting]+'</b>'+(setting==='inpatient'?' — 입원 여부만으로 급여·실손 보상액이 커지는 것은 아님':' — 외래 본인부담은 병원 종별·산정특례에 따라 달라짐')]);
+    rows.push(['급여 가능성', '<b>'+cardAv+'</b> — '+basis]);
+    rows.push(['급여 시 본인부담', '<b>'+cardBv+'</b> — '+cardBs+(setting==='outpatient'?' · 외래 본인부담은 병원 종별에 따라 30~60% 수준으로 안내되지만 일률적으로 단정하지 않음':'')]);
+    rows.push(['뇌 MRI 두통·어지럼 기준', '2023.10.1 시행 보건복지부 고시 제2023-134호 — 고시 급여대상 미해당 시 선별급여 본인부담률 80%, 진단 시 최대 1회, 촬영 최대 2회(벼락두통·중추성 어지럼 등 의학적 필요성 인정 시 3회)']);
+    var silTxt = silson==='possible' ? '약관상 보장 대상이면 청구 가능 — 증상·질환 의심으로 시행한 검사'
+      : silson==='judge' ? '의학적 필요성과 약관에 따라 판단 — 기존 진단명·의사 소견·검사 목적 확인'
+      : silson==='excluded' ? '원칙적으로 보상 제외 — 검진·예방 목적 여부·약관상 면책 조항 확인'
+      : '약관·진료기록 확인 필요 — 검사 목적·의학적 필요성';
+    rows.push(['실손보험 판단', '<b>'+silTxt+'</b> — 급여·비급여 구분만으로 보상 여부가 결정되는 것은 아님']);
+    rows.push(['실손 세대별 확인', '<b>'+G.label+'</b> — '+G.note]);
+    rows.push(['실손 청구 기본 서류', '진료비 계산서·영수증(납부액·급여·비급여 구분) · 진료비 세부산정내역서(검사료·항목별 비용) · 진료확인서 또는 의사 소견서(진단명·검사 사유·의학적 필요성, 심사 시) · 검사 결과지·판독 결과(추가 심사·보완 요청 시) · 보험금 청구서 및 신분 확인 자료 — 처음부터 소견서·판독 결과지가 모두 필요한 것은 아님']);
+    rows.push(['실손24 경로', '실손24 앱 전자청구·병원 전자전송 지원 — 연결된 병원은 서류 없이 보험사로 청구가 넘어감. 그 밖의 병원은 영수증·세부내역서를 사진으로 먼저 접수하고 심사에서 요청받은 외래 초진기록지·판독결과지를 보완']);
+    rows.push(['공식 확인처', '국민건강보험공단 · 보건복지부(고시) · 건강보험심사평가원 · 찾기쉬운 생활법령정보 · 국가법령정보센터 · 가입 보험사 앱·고객센터']);
+
+    var tip='건강보험 급여와 실손보험 보장은 서로 다른 제도입니다. 검사 예약 전에는 병원 원무과에 급여 적용 여부와 예상 본인부담액을, 보험금 청구 전에는 보험사에 보장 한도와 필요 서류를 확인하세요. 오늘 기준일 '+today+'이며, 본문(공개 2026-11-20·수정 2026-12-11)과 보건복지부 고시 제2023-134호(2023.10.1 시행) 기준 일반 안내입니다.';
+    var cond='<b>판정 기준</b> '+E.label+' · '+P.label+' · '+SETTINGS[setting]+' · '+G.label+' → 급여 가능성 <b>'+cardAv+'</b>, 본인부담 <b>'+cardBv+'</b>, 실손 <b>'+cardCv+'</b>. 의학적 필요성·고시 기준 확인이 필요하며 본인부담금과 실손보험금을 단정하지 않습니다.';
+    var ref='<b>기준일 2026-12-20 · 보건복지부 고시 제2023-134호(2023.10.1 시행) · 본문 확인 2026년 12월(공개 2026-11-20·수정 2026-12-11)</b> · 건강보험 급여 여부는 검사 당시 적용되는 고시와 진료기록에 따라 달라지며, 실손보험금은 가입 상품의 약관과 특약, 가입 시기 및 개별 심사 결과에 따라 결정됩니다. 병원 원무과·보험사에 확인하세요.';
+
+    return {
+      today:today, exam:exam, examLabel:E.label, purpose:purpose, purposeLabel:P.label,
+      setting:setting, settingLabel:SETTINGS[setting], gen:gen, genLabel:G.label,
+      benefit:code, basis:basis, silson:silson,
+      hlV:hlV, hlB:s1+s2, tip:tip, warns:warns,
+      cardAv:cardAv, cardAs:cardAs, cardBv:cardBv, cardBs:cardBs, cardCv:cardCv, cardCs:cardCs,
+      rows:rows, cond:cond, ref:ref
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function kstToday(){
+    var d=new Date();
+    var k=new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);
+    return k.getFullYear()+'-'+('0'+(k.getMonth()+1)).slice(-2)+'-'+('0'+k.getDate()).slice(-2);
+  }
+  function readState(){
+    return {
+      exam:($('exam')||{}).value||'mri_brain',
+      purpose:($('purpose')||{}).value||'disease',
+      setting:($('setting')||{}).value||'outpatient',
+      gen:($('gen')||{}).value||'g4'
+    };
+  }
+  function presetSpec(){
+    return {
+      p1:{exam:'mri_brain', purpose:'neuro', setting:'outpatient', gen:'g4'},
+      p2:{exam:'mri_brain', purpose:'headache', setting:'outpatient', gen:'g4'},
+      p3:{exam:'mri_brain', purpose:'simple_headache', setting:'outpatient', gen:'g4'},
+      p4:{exam:'ct', purpose:'disease', setting:'inpatient', gen:'g5'},
+      p5:{exam:'ultrasound', purpose:'checkup', setting:'outpatient', gen:'g5'},
+      p6:{exam:'mri_other', purpose:'disease', setting:'outpatient', gen:'g4'}
+    };
+  }
+  function applyPreset(p){
+    $('exam').value=p.exam; $('purpose').value=p.purpose; $('setting').value=p.setting; $('gen').value=p.gen; render();
+  }
+
+  function render(){
+    var st=readState();
+    var today=kstToday();
+    var r=computeCore({exam:st.exam, purpose:st.purpose, setting:st.setting, gen:st.gen, today:today});
+
+    setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAv); setTxt('cardAs', r.cardAs);
+    setTxt('cardBv', r.cardBv); setTxt('cardBs', r.cardBs);
+    setTxt('cardCv', r.cardCv); setTxt('cardCs', r.cardCs);
+    setHtml('tipLine', r.tip);
+
+    var wb=$('warnBox');
+    if(wb){ if(r.warns.length){ wb.hidden=false; wb.innerHTML=r.warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    var tb='', i;
+    for(i=0;i<r.rows.length;i++) tb+='<tr><th scope="row">'+r.rows[i][0]+'</th><td>'+r.rows[i][1]+'</td></tr>';
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+    setHtml('cond', r.cond);
+    setHtml('refNote', r.ref);
+
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset');
+    for(i=0;i<pbs.length;i++){
+      var pk=pbs[i].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){ onp=(st.exam===pv.exam && st.purpose===pv.purpose && st.setting===pv.setting && st.gen===pv.gen); }
+      if(onp) pbs[i].classList.add('on'); else pbs[i].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, today:r.today, exam:r.exam, examLabel:r.examLabel, purpose:r.purpose, purposeLabel:r.purposeLabel,
+      setting:r.setting, settingLabel:r.settingLabel, gen:r.gen, genLabel:r.genLabel,
+      benefit:r.benefit, basis:r.basis, silson:r.silson,
+      hlV:r.hlV, hlB:r.hlB,
+      cardAv:r.cardAv, cardAs:r.cardAs, cardBv:r.cardBv, cardBs:r.cardBs, cardCv:r.cardCv, cardCs:r.cardCs
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='검사 '+c.examLabel+' · '+c.purposeLabel+' · '+c.settingLabel+' · '+c.genLabel;
+      var l2=c.hlV;
+      var l3='본인부담: '+c.cardBv+' · 실손: '+c.cardCv+' ('+c.cardCs+')';
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-20 기준 · 보건복지부 고시 제2023-134호(2023.10.1 시행) · 본문 확인 2026년 12월]'];
+      lines.push('내 조건: '+c.examLabel+' · '+c.purposeLabel+' · '+c.settingLabel+' · '+c.genLabel);
+      lines.push('판정: '+c.hlV);
+      lines.push(c.hlB);
+      lines.push('급여 가능성: '+c.cardAv+' ('+c.cardAs+') · 본인부담: '+c.cardBv+' ('+c.cardBs+') · 실손: '+c.cardCv+' ('+c.cardCs+')');
+      lines.push('※ 의학적 필요성·고시 기준 확인이 필요하며, 본인부담금과 실손보험금은 병원 종별·약관·개별 심사에 따라 달라질 수 있습니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '검사 종류', c.examLabel]);
+    R.push(['내 조건', '증상·검사 목적', c.purposeLabel]);
+    R.push(['내 조건', '진료 형태', c.settingLabel]);
+    R.push(['내 조건', '실손보험 세대', c.genLabel]);
+    R.push(['결과', '급여 가능성', c.cardAv+' — '+c.cardAs]);
+    R.push(['결과', '예상 본인부담', c.cardBv+' — '+c.cardBs]);
+    R.push(['결과', '실손 청구 가능성', c.cardCv+' — '+c.cardCs]);
+    R.push(['결과', '판정', c.hlV]);
+    R.push(['안내', '급여 기준', '검사 이름이 아니라 증상·진찰 소견·의학적 필요성·검사 목적·보건복지부 고시 세부 기준을 함께 적용 — 단정 아님']);
+    R.push(['안내', '뇌 MRI 두통·어지럼', '2023.10.1 시행 고시 제2023-134호 — 선별급여 본인부담률 80%, 진단 시 최대 1회, 촬영 최대 2회(의학적 필요성 인정 시 3회)']);
+    R.push(['안내', '실손 청구 서류', '진료비 계산서·영수증, 진료비 세부산정내역서 기본 / 진료확인서·소견서, 검사 결과지·판독 결과는 심사·보완 요청 시']);
+    R.push(['안내', '실손24', '실손24 앱 전자청구·병원 전자전송 — 연결 병원은 서류 없이 청구, 그 밖의 병원은 영수증·세부내역서 사진 접수 후 보완']);
+    R.push(['안내', '공식 확인처', '국민건강보험공단 · 보건복지부 · 건강보험심사평가원 · 찾기쉬운 생활법령정보 · 국가법령정보센터 · 가입 보험사']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/';
+  var POST=m.POST||'https://caremedicallab.tistory.com/entry/mri-ct-ultrasound-nhis-coverage-silson-claim-guide';
+  var NAME=m.NAME||'MRI·CT·초음파 급여·실손 체크';
+  var POSTTEXT='MRI·초음파 건강보험 급여 기준 2026 — 비급여 실손 청구 서류·실손24 방법';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
