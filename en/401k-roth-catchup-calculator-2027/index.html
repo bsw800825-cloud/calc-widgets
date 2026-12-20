@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 401(k) Mandatory Roth Catch-Up &amp; Paycheck Calculator</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --navy: #1e3a8a;
+    --navy-soft: #eff6ff;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --ok-tx: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --warn-tx: #92400e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--navy-soft); color: var(--navy); border: 1px solid #bfdbfe; white-space: nowrap;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .inputs { grid-template-columns: 1fr; } }
+  .field label {
+    display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 14px; font-family: inherit; background: var(--bg); color: var(--text);
+  }
+  .checks {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  }
+  .chk {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+    padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); cursor: pointer;
+  }
+  .chk input { accent-color: var(--navy); }
+  .banner {
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;
+    border: 1.5px solid var(--ok-bd); background: var(--ok-bg);
+  }
+  .banner.warn { border-color: var(--warn-bd); background: var(--warn-bg); }
+  .banner .vt { font-size: 14.5px; font-weight: 800; color: var(--ok-tx); }
+  .banner.warn .vt { color: var(--warn-tx); }
+  .banner .vs { font-size: 13px; margin-top: 4px; color: var(--text); }
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .kpi .k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi .v { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 3px; }
+  .kpi .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px;
+  }
+  th, td {
+    padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left;
+  }
+  th { font-size: 11.5px; color: var(--muted); text-transform: uppercase; background: var(--bg); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .footer-note {
+    font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="widget-root">
+  <div class="header">
+    <div>
+      <h2>2027 401(k) Mandatory Roth Catch-Up &amp; Paycheck Calculator</h2>
+      <p>Model your 2027 IRS Notice 2026-66 limits, $155,000 Box 3 FICA trigger, and bi-weekly HR portal elections.</p>
+    </div>
+    <span class="badge">IRS Notice 2026-66</span>
+  </div>
+
+  <div class="inputs">
+    <div class="field">
+      <label for="age">Age by Dec 31, 2027</label>
+      <select id="age">
+        <option value="under50">Under 50 (Base Limit Only)</option>
+        <option value="50to59" selected>50–59 (Standard Catch-Up: $8,500)</option>
+        <option value="60to63">60–63 (Super Catch-Up: $11,750)</option>
+        <option value="64plus">64+ (Age 64 Cliff: $8,500)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fica">2026 W-2 Box 3 FICA Wages (Same Employer, $)</label>
+      <input type="number" id="fica" value="165000" min="0" step="1000">
+    </div>
+    <div class="field">
+      <label for="paychecks">Paychecks Per Year</label>
+      <select id="paychecks">
+        <option value="26" selected>Bi-Weekly (26 / yr)</option>
+        <option value="24">Semi-Monthly (24 / yr)</option>
+        <option value="12">Monthly (12 / yr)</option>
+        <option value="52">Weekly (52 / yr)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bracket">Marginal Federal Tax Bracket (%)</label>
+      <select id="bracket">
+        <option value="12">12%</option>
+        <option value="22">22%</option>
+        <option value="24" selected>24%</option>
+        <option value="32">32%</option>
+        <option value="35">35%</option>
+        <option value="37">37%</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="checks">
+    <label class="chk"><input type="checkbox" id="new_emp"> New Employer in 2027 ($0 2026 FICA from them)</label>
+    <label class="chk"><input type="checkbox" id="no_roth"> Employer Plan Offers NO Roth 401(k) Option</label>
+  </div>
+
+  <div class="banner" id="banner">
+    <div class="vt" id="vt"></div>
+    <div class="vs" id="vs"></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">2027 Base Max</div><div class="v" id="k-base">$25,500</div><div class="s">Can stay Pre-Tax</div></div>
+    <div class="kpi"><div class="k">2027 Catch-Up</div><div class="v" id="k-catch">$8,500</div><div class="s" id="k-catch-sub">Mandatory Roth</div></div>
+    <div class="kpi"><div class="k">Total Employee Max</div><div class="v" id="k-tot">$34,000</div><div class="s">§415(c) cap: $75,000</div></div>
+    <div class="kpi"><div class="k">Extra 2027 Tax</div><div class="v" id="k-tax">$2,040</div><div class="s" id="k-tax-sub">From forced Roth</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>401(k) Bucket</th>
+        <th>Tax Treatment</th>
+        <th class="num">2027 Annual</th>
+        <th class="num">Per Paycheck</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Planning estimate only — not personalized tax advice. Verify W-2 Box 3 with payroll.</span>
+    <span>SECURE 2.0 §603 · IRC §414(v)(7)</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+  const fmt2 = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function calc() {
+    const age = document.getElementById('age').value;
+    const fica = Math.max(0, Number(document.getElementById('fica').value) || 0);
+    const paychecks = Number(document.getElementById('paychecks').value) || 26;
+    const bracket = (Number(document.getElementById('bracket').value) || 24) / 100;
+    const newEmp = document.getElementById('new_emp').checked;
+    const noRoth = document.getElementById('no_roth').checked;
+
+    const base = 25500;
+    let catchup = 0;
+    if (age === '50to59' || age === '64plus') catchup = 8500;
+    else if (age === '60to63') catchup = 11750;
+
+    const triggered = (!newEmp) && (fica > 155000);
+    let effectiveCatch = catchup;
+    let catchTaxType = 'Pre-Tax (Flexible)';
+    let bannerClass = 'banner';
+    let vt = '';
+    let vs = '';
+
+    if (catchup === 0) {
+      vt = 'Under Age 50 — Base $25,500 Limit Applies';
+      vs = 'You are not yet eligible for age 50+ catch-up contributions in 2027, so the mandatory Roth catch-up rule does not affect you.';
+      catchTaxType = 'N/A';
+    } else if (triggered && noRoth) {
+      effectiveCatch = 0;
+      catchTaxType = 'Blocked ($0 Allowed)';
+      bannerClass = 'banner warn';
+      vt = 'PLAN TRAP — $0 Catch-Up Allowed Without a Roth Option';
+      vs = 'Your 2026 FICA wages exceed $155,000, triggering mandatory Roth catch-up. Under IRC §414(v)(7)(B), if your plan lacks a Roth option, you cannot make ANY catch-up contributions.';
+    } else if (triggered) {
+      catchTaxType = 'Mandatory Roth (After-Tax)';
+      bannerClass = 'banner warn';
+      vt = 'MANDATORY ROTH CATCH-UP APPLIES (> $155,000 FICA Trigger)';
+      vs = 'Your 2026 W-2 Box 3 wages exceed $155,000 by ' + fmt(fica - 155000) + '. Your ' + fmt(catchup) + ' catch-up must go to Roth 401(k), while your $25,500 base deferral can stay Pre-Tax.';
+    } else if (newEmp && fica > 155000) {
+      catchTaxType = 'Pre-Tax Exempt (Year 1)';
+      vt = 'EXEMPT IN YEAR 1 — Job-Switcher Rule Applies';
+      vs = 'Because the $155,000 lookback applies per employer, $0 prior-year Box 3 wages with a new employer exempts your 2027 catch-up from mandatory Roth.';
+    } else {
+      vt = 'EXEMPT — Pre-Tax Catch-Up Still Allowed';
+      vs = 'Your 2026 W-2 Box 3 wages are at or below $155,000. You may contribute both your $25,500 base and ' + fmt(catchup) + ' catch-up as Pre-Tax or Roth.';
+    }
+
+    const total = base + effectiveCatch;
+    const extraTax = (triggered && effectiveCatch > 0) ? effectiveCatch * bracket : 0;
+
+    document.getElementById('banner').className = bannerClass;
+    document.getElementById('vt').textContent = vt;
+    document.getElementById('vs').textContent = vs;
+    document.getElementById('k-base').textContent = fmt(base);
+    document.getElementById('k-catch').textContent = fmt(effectiveCatch);
+    document.getElementById('k-catch-sub').textContent = catchTaxType;
+    document.getElementById('k-tot').textContent = fmt(total);
+    document.getElementById('k-tax').textContent = fmt(extraTax);
+    document.getElementById('k-tax-sub').textContent = extraTax > 0 ? (fmt(extraTax / paychecks) + ' / paycheck') : 'No forced Roth tax';
+
+    const rows = [
+      ['Base Elective Deferral', 'Pre-Tax (or Roth)', fmt(base), fmt2(base / paychecks)],
+      [age === '60to63' ? 'Super Catch-Up (60–63)' : 'Standard Catch-Up (50+)', catchTaxType, fmt(effectiveCatch), fmt2(effectiveCatch / paychecks)],
+      ['<strong>Total 2027 Employee Deferral</strong>', '<strong>Combined</strong>', '<strong>' + fmt(total) + '</strong>', '<strong>' + fmt2(total / paychecks) + '</strong>']
+    ];
+    document.getElementById('tbody').innerHTML = rows.map(r =>
+      '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="num">' + r[2] + '</td><td class="num">' + r[3] + '</td></tr>'
+    ).join('');
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  ['age', 'fica', 'paychecks', 'bracket', 'new_emp', 'no_roth'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+
+  calc();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
