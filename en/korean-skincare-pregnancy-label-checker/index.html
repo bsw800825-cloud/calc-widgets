@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Skincare Pregnancy Label Checker (전성분 Decoder)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #be123c;
+    --accent-soft: #fff1f2;
+    --red-bg: #fef2f2; --red-bd: #fca5a5; --red-tx: #991b1b;
+    --amb-bg: #fffbeb; --amb-bd: #fcd34d; --amb-tx: #92400e;
+    --gry-bg: #f1f5f9; --gry-bd: #cbd5e1; --gry-tx: #334155;
+    --grn-bg: #ecfdf5; --grn-bd: #6ee7b7; --grn-tx: #065f46;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid #fecdd3; white-space: nowrap;
+  }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .presets button {
+    font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); cursor: pointer; font-weight: 600;
+  }
+  .presets button:hover { background: var(--accent-soft); border-color: #fda4af; color: var(--accent); }
+  textarea {
+    width: 100%; min-height: 92px; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 13px; line-height: 1.5; resize: vertical; margin-bottom: 10px;
+    font-family: inherit;
+  }
+  .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .btn-primary {
+    padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-clear {
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff;
+    color: var(--muted); font-size: 12.5px; cursor: pointer;
+  }
+  .summary {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .summary { grid-template-columns: repeat(2, 1fr); } }
+  .sbox { border-radius: 10px; padding: 8px 10px; border: 1px solid var(--border); }
+  .sbox .num { font-size: 18px; font-weight: 800; }
+  .sbox .lbl { font-size: 11px; font-weight: 600; }
+  .s-red { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-tx); }
+  .s-amb { background: var(--amb-bg); border-color: var(--amb-bd); color: var(--amb-tx); }
+  .s-gry { background: var(--gry-bg); border-color: var(--gry-bd); color: var(--gry-tx); }
+  .s-grn { background: var(--grn-bg); border-color: var(--grn-bd); color: var(--grn-tx); }
+  .results { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .item {
+    border-radius: 10px; padding: 9px 12px; border: 1px solid var(--border); font-size: 12.5px;
+  }
+  .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+  .item-note { font-size: 12px; margin-top: 3px; opacity: 0.92; }
+  .empty { font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 10px; padding: 12px; border: 1px dashed var(--border); }
+  .note {
+    font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 8px;
+    padding: 9px 11px; border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div id="widget-root" class="wrap">
+  <div class="header">
+    <div>
+      <h2>Korean Skincare Pregnancy Label Checker</h2>
+      <p>Paste a Hangul <strong>전성분</strong> list or English INCI ingredients to scan for common OB-GYN caution flags.</p>
+    </div>
+    <span class="badge">Label Decoder</span>
+  </div>
+
+  <div class="presets">
+    <button type="button" data-sample="정제수, 글리세린, 부틸렌글라이콜, 나이아신아마이드, 레티날, 병풀추출물, 세라마이드엔피">Sample: Wrinkle Mask</button>
+    <button type="button" data-sample="정제수, 글리세린, 살리실릭애씨드, 알파-알부틴, 티트리잎오일, 판테놀">Sample: BHA Brightening Pad</button>
+    <button type="button" data-sample="정제수, 징크옥사이드, 티타늄디옥사이드, 아젤라익애씨드, 병풀추출물, 세라마이드엔피, 판테놀">Sample: Mineral Cica Routine</button>
+    <button type="button" data-sample="정제수, 달팽이점액여과물, 바쿠치올, 소듐디엔에이, 비스-에칠헥실옥시페놀메톡시페닐트리아진">Sample: Trendy K-Beauty Actives</button>
+  </div>
+
+  <textarea id="inci-input" placeholder="Paste Korean 전성분 (e.g., 레티놀, 알부틴, 살리실릭애씨드, 옥시벤존) or English INCI names...">정제수, 글리세린, 나이아신아마이드, 레티날, 살리실릭애씨드, 병풀추출물, 판테놀</textarea>
+
+  <div class="actions">
+    <button type="button" id="btn-scan" class="btn-primary">Scan Ingredients</button>
+    <button type="button" id="btn-clear" class="btn-clear">Clear</button>
+  </div>
+
+  <div class="summary">
+    <div class="sbox s-red"><div class="num" id="c-avoid">0</div><div class="lbl">Avoid (Precaution)</div></div>
+    <div class="sbox s-amb"><div class="num" id="c-ask">0</div><div class="lbl">Ask OB / Gray Zone</div></div>
+    <div class="sbox s-gry"><div class="num" id="c-data">0</div><div class="lbl">No Pregnancy Trial</div></div>
+    <div class="sbox s-grn"><div class="num" id="c-ok">0</div><div class="lbl">Lower-Risk Options</div></div>
+  </div>
+
+  <div class="results" id="results"></div>
+
+  <div class="note">
+    <strong>Not medical advice:</strong> Cosmetic label-screening aid only. Korean labels generally do not show ingredient percentages. Always show the full ingredient list to your OB-GYN or dermatologist before starting or continuing products during pregnancy or nursing.
+  </div>
+</div>
+
+<script>
+(function() {
+  const DB = [
+    { tier: 'avoid', label: 'Avoid', ko: '레티놀', en: 'Retinol', keys: ['레티놀','retinol'], note: 'Topical vitamin A retinoid. Standard OB/dermatology guidance advises avoiding during pregnancy.' },
+    { tier: 'avoid', label: 'Avoid', ko: '레티날 / 레틴알데하이드', en: 'Retinal (Retinaldehyde)', keys: ['레티날','레틴알데하이드','retinal','retinaldehyde'], note: 'Stronger OTC retinoid common in Korean "wrinkle care" serums and eye creams.' },
+    { tier: 'avoid', label: 'Avoid', ko: '레티닐팔미테이트 / 에스터', en: 'Retinyl Palmitate / Acetate', keys: ['레티닐팔미테이트','레티닐아세테이트','레티닐프로피오네이트','retinyl palmitate','retinyl acetate','retinyl propionate'], note: 'Vitamin A ester derivative often hidden lower in Korean ingredient lists.' },
+    { tier: 'avoid', label: 'Avoid', ko: '하이드록시피나콜론레티노에이트', en: 'HPR (Granactive Retinoid)', keys: ['하이드록시피나콜론레티노에이트','hydroxypinacolone retinoate','granactive retinoid'], note: 'Retinoic acid ester classified with topical retinoids.' },
+    { tier: 'avoid', label: 'Avoid', ko: '하이드로퀴논', en: 'Hydroquinone', keys: ['하이드로퀴논','hydroquinone'], note: 'Higher topical absorption brightening drug. Avoid during pregnancy.' },
+
+    { tier: 'ask', label: 'Ask OB', ko: '살리실릭애씨드', en: 'Salicylic Acid (BHA)', keys: ['살리실릭애씨드','salicylic acid'], note: 'Korean labels omit %. Low-strength wash-off/spot use is sometimes permitted by OBs, leave-on acids vary.' },
+    { tier: 'ask', label: 'Ask OB', ko: '알부틴 / 알파-알부틴', en: 'Arbutin / Alpha-Arbutin', keys: ['알파-알부틴','알부틴','alpha-arbutin','arbutin'], note: 'Hydroquinone glycoside derivative. Many clinicians advise skipping conservatively in favor of azelaic acid.' },
+    { tier: 'ask', label: 'Ask OB', ko: '옥시벤존 / 벤조페논-3', en: 'Oxybenzone (Benzophenone-3)', keys: ['옥시벤존','벤조페논-3','oxybenzone','benzophenone-3'], note: 'Older chemical UV filter often flagged; mineral filters (zinc/titanium) are the conservative swap.' },
+    { tier: 'ask', label: 'Ask OB', ko: '호모살레이트 / 옥티녹세이트', en: 'Older Chemical UV Filters', keys: ['호모살레이트','옥티녹세이트','homosalate','octinoxate','ethylhexyl methoxycinnamate'], note: 'Sometimes questioned by clinicians preferring mineral SPF during pregnancy.' },
+    { tier: 'ask', label: 'Ask OB', ko: '로즈마리잎오일 / 세이지 / 페퍼민트 / 티트리', en: 'Essential Oils', keys: ['로즈마리잎오일','세이지오일','페퍼민트오일','티트리잎오일','rosemary leaf oil','sage oil','peppermint oil','tea tree'], note: 'Concentrated botanical essential oils can trigger sensitivity or caution flags; check with your OB.' },
+    { tier: 'ask', label: 'Ask OB', ko: '비스-에칠헥실옥시페놀메톡시페닐트리아진', en: 'Bemotrizinol (Tinosorb S)', keys: ['비스-에칠헥실옥시페놀메톡시페닐트리아진','bemotrizinol','tinosorb s','bis-ethylhexyloxyphenol methoxyphenyl triazine'], note: 'Modern large-molecule UV filter (low absorption; U.S. FDA monograph move in June 2026), still no pregnancy-specific trial.' },
+
+    { tier: 'data', label: 'Limited Data', ko: '달팽이점액여과물', en: 'Snail Mucin (Secretion Filtrate)', keys: ['달팽이점액여과물','snail secretion filtrate','snail mucin'], note: 'Surface hydrator with no major authority ban, but no pregnancy-specific clinical trials.' },
+    { tier: 'data', label: 'Limited Data', ko: '바쿠치올', en: 'Bakuchiol', keys: ['바쿠치올','bakuchiol'], note: 'Plant-derived retinol alternative; widely marketed as gentler, though lacks formal pregnancy trials.' },
+    { tier: 'data', label: 'Limited Data', ko: '소듐디엔에이 (PDRN)', en: 'PDRN / Salmon DNA', keys: ['소듐디엔에이','sodium dna','pdrn'], note: 'Popular soothing/repair active without pregnancy-specific human safety trials.' },
+
+    { tier: 'ok', label: 'Lower-Risk', ko: '나이아신아마이드', en: 'Niacinamide', keys: ['나이아신아마이드','niacinamide'], note: 'Commonly used gentle brightener/barrier support.' },
+    { tier: 'ok', label: 'Lower-Risk', ko: '아젤라익애씨드', en: 'Azelaic Acid', keys: ['아젤라익애씨드','azelaic acid'], note: 'Frequently recommended by AAD/OBs as a pregnancy-friendly alternative for acne and tone.' },
+    { tier: 'ok', label: 'Lower-Risk', ko: '징크옥사이드 / 티타늄디옥사이드', en: 'Zinc Oxide / Titanium Dioxide', keys: ['징크옥사이드','티타늄디옥사이드','zinc oxide','titanium dioxide'], note: 'Mineral UV filters favored by AAD for sensitive/pregnant skin.' },
+    { tier: 'ok', label: 'Lower-Risk', ko: '세라마이드 / 판테놀 / 병풀추출물', en: 'Ceramides / Panthenol / Centella', keys: ['세라마이드','판테놀','병풀추출물','ceramide','panthenol','centella'], note: 'Standard barrier-soothing hydrators widely considered lower-risk.' }
+  ];
+
+  const clsMap = { avoid: 's-red', ask: 's-amb', data: 's-gry', ok: 's-grn' };
+
+  function scan() {
+    const raw = (document.getElementById('inci-input').value || '').toLowerCase();
+    const hits = [];
+    DB.forEach(item => {
+      if (item.keys.some(k => raw.includes(k.toLowerCase()))) hits.push(item);
+    });
+
+    const counts = { avoid: 0, ask: 0, data: 0, ok: 0 };
+    hits.forEach(h => counts[h.tier]++);
+    document.getElementById('c-avoid').textContent = counts.avoid;
+    document.getElementById('c-ask').textContent = counts.ask;
+    document.getElementById('c-data').textContent = counts.data;
+    document.getElementById('c-ok').textContent = counts.ok;
+
+    const box = document.getElementById('results');
+    if (!hits.length) {
+      box.innerHTML = '<div class="empty">No flagged ingredients matched from our quick-scan dictionary. Always double-check full labels manually (especially unfamiliar Hangul names ending in <strong>레티-</strong> or fragrance oils).</div>';
+    } else {
+      const order = { avoid: 0, ask: 1, data: 2, ok: 3 };
+      hits.sort((a,b) => order[a.tier] - order[b.tier]);
+      box.innerHTML = hits.map(h =>
+        `<div class="item ${clsMap[h.tier]}">
+          <div class="item-head"><span>${h.en} · ${h.ko}</span><span>${h.label}</span></div>
+          <div class="item-note">${h.note}</div>
+        </div>`
+      ).join('');
+    }
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  document.getElementById('btn-scan').addEventListener('click', scan);
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    document.getElementById('inci-input').value = '';
+    scan();
+  });
+  document.querySelectorAll('.presets button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById('inci-input').value = b.getAttribute('data-sample');
+      scan();
+    });
+  });
+  scan();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
