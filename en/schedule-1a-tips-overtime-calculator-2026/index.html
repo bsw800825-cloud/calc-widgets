@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Schedule 1-A No Tax on Tips &amp; Overtime Calculator</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --ok-bg: #ecfdf5; --ok-bd: #10b981; --ok-tx: #065f46;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid #99f6e4; white-space: nowrap;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; background: #fff; color: var(--text);
+  }
+  .result-box {
+    background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-tx);
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+  }
+  .result-title { font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+  .result-sub { font-size: 13px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi .k-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .note {
+    font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 8px;
+    padding: 9px 11px; border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div id="widget-root" class="wrap">
+  <div class="header">
+    <div>
+      <h2>2026 No Tax on Tips &amp; Overtime Calculator</h2>
+      <p>IRS Schedule 1-A Part II &amp; III caps, separate MAGI phaseouts ($100 per full $1,000), and estimated federal tax savings.</p>
+    </div>
+    <span class="badge">Tax Year 2026</span>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="status">Filing Status</label>
+      <select id="status">
+        <option value="single">Single / Head of Household / QSS</option>
+        <option value="mfj">Married Filing Jointly (MFJ)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="magi">Modified AGI (MAGI, $)</label>
+      <input type="number" id="magi" min="0" step="1000" value="120000">
+    </div>
+    <div class="field">
+      <label for="tips">Qualified Tips (W-2 Code TP / 1099, $)</label>
+      <input type="number" id="tips" min="0" step="500" value="10000">
+    </div>
+    <div class="field">
+      <label for="ot_mode">Overtime Input Mode</label>
+      <select id="ot_mode">
+        <option value="qualified">Qualified 0.5× FLSA Premium (W-2 Code TT)</option>
+        <option value="total15">Total 1.5× Overtime Pay (auto ÷3)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="ot_amt">Overtime Amount ($)</label>
+      <input type="number" id="ot_amt" min="0" step="500" value="9000">
+    </div>
+    <div class="field">
+      <label for="bracket">Federal Marginal Tax Bracket</label>
+      <select id="bracket">
+        <option value="0.10">10%</option>
+        <option value="0.12">12%</option>
+        <option value="0.22" selected>22%</option>
+        <option value="0.24">24%</option>
+        <option value="0.32">32%</option>
+        <option value="0.35">35%</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="result-box">
+    <div class="result-title" id="v-title"></div>
+    <div class="result-sub" id="v-sub"></div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="k-lbl">Tips Deduction</div><div class="k-val" id="k-tips"></div></div>
+    <div class="kpi"><div class="k-lbl">Overtime Deduction</div><div class="k-val" id="k-ot"></div></div>
+    <div class="kpi"><div class="k-lbl">Est. Federal Savings</div><div class="k-val" id="k-save"></div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Schedule 1-A Line Item</th>
+        <th class="num">Tips (Part II)</th>
+        <th class="num">Overtime (Part III)</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="note">
+    <strong>Educational estimate only — not tax advice.</strong> Applies 2026 Schedule 1-A statutory rules: Tips cap $25,000; Overtime cap $12,500 ($25,000 MFJ); phaseout $100 per full $1,000 of MAGI over $150,000 ($300,000 MFJ), applied separately to each deduction. Social Security &amp; Medicare (FICA) taxes still apply. Married Filing Separately is ineligible.
+  </div>
+</div>
+
+<script>
+(function() {
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function calc() {
+    const status = document.getElementById('status').value;
+    const magi = Math.max(0, parseFloat(document.getElementById('magi').value) || 0);
+    const tipsRaw = Math.max(0, parseFloat(document.getElementById('tips').value) || 0);
+    const otMode = document.getElementById('ot_mode').value;
+    const otInput = Math.max(0, parseFloat(document.getElementById('ot_amt').value) || 0);
+    const rate = parseFloat(document.getElementById('bracket').value) || 0.22;
+
+    const tipsCap = 25000;
+    const otCap = status === 'mfj' ? 25000 : 12500;
+    const thresh = status === 'mfj' ? 300000 : 150000;
+
+    const otQual = otMode === 'total15' ? otInput / 3 : otInput;
+    const tipsCapped = Math.min(tipsRaw, tipsCap);
+    const otCapped = Math.min(otQual, otCap);
+
+    const excess = Math.max(0, magi - thresh);
+    const steps = Math.floor(excess / 1000);
+    const reduction = steps * 100;
+
+    const tipsDed = Math.max(0, tipsCapped - reduction);
+    const otDed = Math.max(0, otCapped - reduction);
+    const totalDed = tipsDed + otDed;
+    const savings = totalDed * rate;
+
+    document.getElementById('k-tips').textContent = fmt(tipsDed);
+    document.getElementById('k-ot').textContent = fmt(otDed);
+    document.getElementById('k-save').textContent = fmt(savings);
+
+    document.getElementById('v-title').textContent = 'Total Schedule 1-A Deduction: ' + fmt(totalDed);
+    document.getElementById('v-sub').textContent =
+      (steps > 0
+        ? `MAGI exceeds ${fmt(thresh)} by ${fmt(excess)} → ${steps} full $1,000 steps → ${fmt(reduction)} reduction applied to each deduction separately.`
+        : `Below ${fmt(thresh)} MAGI phaseout threshold — no income reduction applies.`) +
+      ` FICA (Social Security/Medicare) tax still applies.`;
+
+    document.getElementById('tbody').innerHTML = `
+      <tr><td>Qualified Amount Entered</td><td class="num">${fmt(tipsRaw)}</td><td class="num">${fmt(otQual)}</td></tr>
+      <tr><td>Annual Statutory Cap</td><td class="num">${fmt(tipsCap)}</td><td class="num">${fmt(otCap)}</td></tr>
+      <tr><td>Amount After Cap</td><td class="num">${fmt(tipsCapped)}</td><td class="num">${fmt(otCapped)}</td></tr>
+      <tr><td>MAGI Phaseout Reduction</td><td class="num">-${fmt(Math.min(tipsCapped, reduction))}</td><td class="num">-${fmt(Math.min(otCapped, reduction))}</td></tr>
+      <tr><td><strong>Final Deduction</strong></td><td class="num"><strong>${fmt(tipsDed)}</strong></td><td class="num"><strong>${fmt(otDed)}</strong></td></tr>
+    `;
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  ['status', 'magi', 'tips', 'ot_mode', 'ot_amt', 'bracket'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
