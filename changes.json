@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T08:36:40+09:00",
+  "updated_at": "2026-12-22T08:54:39+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -945,6 +945,23 @@
         "긴급여권 50,000원·친족 사망·위독 감면 17,000원·6개월 내 사후 증빙 시 33,000원 환불 — 48시간 전자여권 52,000원/49,000원/17,000원·접수 14:00(지자체 13:00 사례), 5년 3회 이상 분실 긴급여권 불가"
       ],
       "primary_source_url": "https://www.passport.go.kr/home/kor/board.do?menuPos=19",
+      "last_verified": "2026-12-22",
+      "next_review_date": null
+    },
+    {
+      "id": "labor-contract-violation-check-2026",
+      "title": "근로계약서 미작성·미교부 처벌 판정기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/labor-contract-violation-check-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/labor-contract-not-written-5m-fine-statute-5-years-2027",
+      "effective_date": null,
+      "status": "ongoing",
+      "legal_basis": "근로기준법 제17조(근로조건 명시·서면 교부)·제114조 제1호(500만 원 이하 벌금)·제11조·시행령 별표 1(상시 4인 이하 사업장에도 제17조 적용)·제36조·제109조(퇴직 후 14일 이내 임금·금품 지급, 3년 이하 징역 또는 3,000만 원 이하 벌금), 기간제법 제17조(기간제·단시간근로자 서면 명시, 500만 원 이하 과태료, 원칙적으로 상시 5인 이상 사업장), 형사소송법 제249조·제252조(벌금형 대상 공소시효 원칙 5년, 범죄행위가 끝난 때부터 진행), 대법원 2020도16541(기간제근로자에 근로기준법 제17조·제114조 병존), 광주지방법원 2019노1862(4인 이하 사업장·15일 근무 후 퇴사)",
+      "key_changes": [
+        "근로계약서 미작성·미교부 — 4인 이하 포함 제17조 500만 원 벌금, 기간제법 5인 이상 500만 원 과태료, 공소시효 5년"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=241175",
       "last_verified": "2026-12-22",
       "next_review_date": null
     }
