@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oklahoma &amp; Louisiana 2027 Privacy Rights &amp; Opt-Out Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --ok-tx: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --warn-tx: #92400e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid #99f6e4; white-space: nowrap;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) { .inputs { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field select, .field input[type="date"] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+  }
+  .result-box {
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .result-box.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+  .result-box.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-tx); }
+  .result-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .result-sub { font-size: 13px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .k-val { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .tpl-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .tpl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .tpl-head span { font-size: 12px; font-weight: 700; color: var(--text); }
+  .copy-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  pre {
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div id="widget-root" class="wrap">
+  <div class="header">
+    <div>
+      <h2>OK &amp; LA 2027 Privacy Rights Checker</h2>
+      <p>Check eligibility, authorized-agent opt-out rules, and your 45-day response deadline under Oklahoma SB 546 &amp; Louisiana Act 502.</p>
+    </div>
+    <span class="badge">Effective Jan 1, 2027</span>
+  </div>
+
+  <div class="inputs">
+    <div class="field">
+      <label for="state">1. Your State of Residence</label>
+      <select id="state">
+        <option value="ok">Oklahoma (SB 546 · OCDPA)</option>
+        <option value="la">Louisiana (Act 502 / SB 386 · LDPA)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="req_type">2. Request You Want to Submit</label>
+      <select id="req_type">
+        <option value="delete">Delete my personal data</option>
+        <option value="optout">Opt out of targeted ads / data sale</option>
+        <option value="access">Access / copy my personal data (portability)</option>
+        <option value="correct">Correct inaccurate personal data</option>
+        <option value="profiling">Opt out of automated profiling decisions</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="biz_size">3. Estimated Business Size / Data Volume</label>
+      <select id="biz_size">
+        <option value="large">Large brand ($25M+ revenue or 100K+ state residents)</option>
+        <option value="mid">Mid-size (75K–99K residents or under $25M rev.)</option>
+        <option value="broker">Data broker (25K+ residents &amp; 50%+ rev. from sales)</option>
+        <option value="small">Small local business (&lt;25K residents, under $25M)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="send_date">4. Date You Submit the Request</label>
+      <input type="date" id="send_date" value="2027-01-04">
+    </div>
+  </div>
+
+  <div id="verdict" class="result-box ok">
+    <div class="result-title" id="v-title"></div>
+    <div class="result-sub" id="v-sub"></div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="k-lbl">Threshold Trigger</div>
+      <div class="k-val" id="k-thresh"></div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Agent / Browser Opt-Out</div>
+      <div class="k-val" id="k-agent"></div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">45-Day Due Date</div>
+      <div class="k-val" id="k-due"></div>
+    </div>
+  </div>
+
+  <div class="tpl-box">
+    <div class="tpl-head">
+      <span>Ready-to-Send Request Starter</span>
+      <button type="button" class="copy-btn" id="copy-btn">Copy Text</button>
+    </div>
+    <pre id="tpl-text"></pre>
+  </div>
+
+  <div class="note">
+    <strong>Disclaimer:</strong> Informational tool based on enacted Oklahoma SB 546 and Louisiana Act 502 (SB 386), effective January 1, 2027. Neither state offers a single centralized deletion portal like California DROP. <strong>Not legal advice.</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const reqMap = {
+    delete: 'deletion of the personal data you have collected from or obtained about me',
+    optout: 'opt-out of the processing of my personal data for targeted advertising and the sale of personal data',
+    access: 'confirmation of whether you process my personal data, plus access to a portable copy',
+    correct: 'correction of inaccurate personal data associated with my account',
+    profiling: 'opt-out of profiling in furtherance of decisions that produce legal or similarly significant effects'
+  };
+
+  function addDays(dateStr, days) {
+    if (!dateStr) return 'Set a date';
+    const d = new Date(dateStr + 'T12:00:00');
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function update() {
+    const st = document.getElementById('state').value;
+    const req = document.getElementById('req_type').value;
+    const sz = document.getElementById('biz_size').value;
+    const dt = document.getElementById('send_date').value;
+
+    const verdict = document.getElementById('verdict');
+    const vTitle = document.getElementById('v-title');
+    const vSub = document.getElementById('v-sub');
+
+    let covered = false;
+    let note = '';
+    if (st === 'ok') {
+      document.getElementById('k-thresh').textContent = '100K+ (or 25K+50%)';
+      document.getElementById('k-agent').textContent = 'Standard Request';
+      if (sz === 'large' || sz === 'broker') {
+        covered = true;
+        note = 'Under Oklahoma SB 546, the controller must respond within 45 days (one 45-day extension allowed with notice). Note: Oklahoma does NOT include California-style centralized deletion.';
+      } else {
+        covered = false;
+        note = 'This company likely falls below Oklahoma SB 546 thresholds (100,000+ OK consumers, or 25,000+ with >50% gross revenue from data sales). You can still request deletion voluntarily.';
+      }
+    } else {
+      document.getElementById('k-thresh').textContent = '$25M+ / 75K+ / 50%';
+      document.getElementById('k-agent').textContent = 'Allowed (Affirmative)';
+      if (sz === 'large' || sz === 'mid' || sz === 'broker') {
+        covered = true;
+        note = 'Under Louisiana Act 502 (SB 386), this business likely meets a coverage threshold ($25M+ revenue, 75,000+ consumers/households/devices, or ≥50% data-sale revenue). For targeted-ad/sale opt-outs, you may use an authorized agent or affirmative browser/global setting subject to verification.';
+      } else {
+        covered = false;
+        note = 'This small business likely falls below Louisiana Act 502 thresholds. Still, many companies honor privacy requests voluntarily across all states.';
+      }
+    }
+
+    verdict.className = 'result-box ' + (covered ? 'ok' : 'warn');
+    vTitle.textContent = covered ? 'Likely Covered — Submit Formal Request' : 'May Be Below Threshold — Voluntary Request Only';
+    vSub.textContent = note;
+
+    document.getElementById('k-due').textContent = addDays(dt, 45) + ' (ext: ' + addDays(dt, 90) + ')';
+
+    const lawName = st === 'ok' ? 'the Oklahoma Consumer Data Privacy Act (SB 546)' : 'the Louisiana Data Privacy Act (Act 502 / SB 386)';
+    const stateLabel = st === 'ok' ? 'Oklahoma' : 'Louisiana';
+    const tpl =
+`Subject: Consumer Privacy Request — ${stateLabel} (${req.toUpperCase()})
+
+Hello Privacy Team,
+
+I am a resident of ${stateLabel} exercising my rights under ${lawName}.
+Please process my authenticated request for: ${reqMap[req]}.
+
+Account Email / Identifier: [YOUR EMAIL]
+Submitted Date: ${dt || '2027-01-04'}
+
+Please confirm receipt and respond within 45 days as applicable under ${lawName}.
+Thank you,
+[YOUR NAME]`;
+    document.getElementById('tpl-text').textContent = tpl;
+    postHeight();
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', function() {
+    const txt = document.getElementById('tpl-text').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById('copy-btn');
+        b.textContent = 'Copied!';
+        setTimeout(() => b.textContent = 'Copy Text', 1500);
+      });
+    }
+  });
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  ['state', 'req_type', 'biz_size', 'send_date'].forEach(id => {
+    document.getElementById(id).addEventListener('change', update);
+  });
+
+  update();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
