@@ -1,0 +1,229 @@
+
+<div style="margin:18px 0;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKkScdI0U2kyZNdC3TySjBaSn2L2cGVHE3YqR2jWIlUegVRtId3hQaZ21pBQilYvLwdLvR9QmelyxHssVu0WYdnslPvXhm7gTIPI1I5wPY0R9VcMYaSKxCsUL8cX6CT0DvXTAzGiENqDQ74WX62Yir1TbozeML2trPteVer7iBklqzqeOfSrjuSK1vYss/s1280/b5_61_img1.jpg"><img alt="Laptop displaying security lock icon representing consumer data privacy protection" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKkScdI0U2kyZNdC3TySjBaSn2L2cGVHE3YqR2jWIlUegVRtId3hQaZ21pBQilYvLwdLvR9QmelyxHssVu0WYdnslPvXhm7gTIPI1I5wPY0R9VcMYaSKxCsUL8cX6CT0DvXTAzGiENqDQ74WX62Yir1TbozeML2trPteVer7iBklqzqeOfSrjuSK1vYss/s1280/b5_61_img1.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;" /></a></div>
+
+<p>Starting January 1, 2027, qualifying businesses operating in Oklahoma and Louisiana must follow new state consumer data privacy requirements. Residents of both states gain rights to access, correct, and delete certain personal data, obtain portable copies, and opt out of specified data uses. The laws aren&#x27;t identical, though. Their business coverage thresholds differ, and Louisiana expressly provides an authorized-agent mechanism for certain opt-out requests that Oklahoma&#x27;s law doesn&#x27;t establish in the same way.</p>
+<p>The practical takeaway is straightforward: you can submit a privacy request, but the company has to be covered by the applicable law, the information has to fall within its scope, and you may need to verify your identity. Neither law creates a universal state-operated deletion portal, so you generally need to contact each covered business separately.</p>
+<p>The two laws are:</p>
+<ul>
+<li>Oklahoma: Senate Bill 546, the Oklahoma consumer data privacy law, effective January 1, 2027.</li>
+<li>Louisiana: Senate Bill 386, enacted as Act 502 and known as the Louisiana Data Privacy Act (LDPA), effective January 1, 2027.</li>
+</ul>
+<p>For consumers, the most important differences concern which companies qualify, how an authorized agent can submit an opt-out, and what happens after a request is filed.</p>
+<h2>Quick Comparison: What Consumers Should Know</h2>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid #cbd5e1;">
+<tr><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Issue</th><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Oklahoma SB 546</th><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Louisiana Act 502</th></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Effective date</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">January 1, 2027</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">January 1, 2027</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Business connection</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Does business in Oklahoma or targets Oklahoma residents</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Does business in Louisiana</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Main data threshold</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">100,000+ consumers, or 25,000+ plus more than 50% revenue from data sales</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">75,000+ consumers, households, or devices, or other qualifying tests</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Revenue threshold</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">More than 50% of gross revenue from selling personal data, under the 25,000-consumer test</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Annual gross revenue exceeding $25 million, or at least 50% from selling personal data</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Access, correction, deletion</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Data portability</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes, subject to statutory limits</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes, subject to statutory limits</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Targeted advertising opt-out</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Sale opt-out</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Certain profiling opt-out</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Express authorized-agent opt-out provision</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">No equivalent express provision</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes, for targeted advertising and sale opt-outs</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Initial response period</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">45 days</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">45 calendar days</td></tr>
+</table></div>
+<div style="margin:24px 0;">
+<iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/ok-la-privacy-rights-checker/" title="Oklahoma &amp; Louisiana 2027 Privacy Rights Checker" style="width:100%;height:780px;border:none;border-radius:16px;overflow:hidden;" loading="lazy"></iframe>
+<script>(function(){window.addEventListener("message",function(e){if(!e.data||e.data.type!=="calc-widget-resize")return;var f=document.querySelectorAll("iframe[src*=ok-la-privacy-rights-checker]");for(var i=0;i<f.length;i++){if(e.data.height>200)f[i].style.height=(e.data.height+16)+"px";}});})();</script>
+</div>
+<h2>1. Which Businesses Must Follow the Laws?</h2>
+<p>A privacy law can give you meaningful rights without applying to every company. That&#x27;s one of the most common reasons consumers get a denial, or no meaningful response, after submitting a request.</p>
+<h3>Oklahoma: Two Alternative Coverage Tests</h3>
+<p>Oklahoma SB 546 applies to a person conducting business in Oklahoma, or producing products or services targeted to Oklahoma residents, provided the person meets either of the law&#x27;s data-processing thresholds.</p>
+<p>The first test is whether the business controls or processes the personal data of at least 100,000 consumers during a calendar year.</p>
+<p>The second test applies when the business controls or processes personal data of at least 25,000 consumers and derives more than 50% of its gross revenue from the sale of personal data.</p>
+<p>These are alternative tests, so a business doesn&#x27;t need to satisfy both.</p>
+<p>For example, an online service processing data for 110,000 Oklahoma consumers may meet the first numerical threshold even if selling personal data is only a small part of its revenue. A smaller business processing data for 30,000 consumers wouldn&#x27;t meet the first test, but it could meet the second if more than half of its gross revenue comes from selling personal data.</p>
+<p>The word more matters. Exactly 50% is not more than 50%.</p>
+<p>Oklahoma&#x27;s law also contains entity-level and data-level exemptions. Meeting a numerical threshold doesn&#x27;t automatically mean every activity or record a business holds is covered.</p>
+<h3>Louisiana: Three Alternative Coverage Tests</h3>
+<p>The Louisiana Data Privacy Act applies to a person doing business in Louisiana that satisfies at least one of three thresholds:</p>
+<ol>
+<li>Annual gross revenues exceeding $25 million.</li>
+<li>Buying or receiving personal information for commercial purposes, or selling or sharing personal information for commercial purposes, involving 75,000 or more consumers, households, or devices.</li>
+<li>Deriving 50% or more of annual revenues from selling consumers&#x27; personal information.</li>
+</ol>
+<p>The revenue threshold is more than $25 million, not $25 million or more. A business reporting exactly $25 million in annual gross revenue doesn&#x27;t satisfy that particular test merely by reaching $25 million, though it may still qualify under either of the other two.</p>
+<p>The second test also counts differently from Oklahoma&#x27;s. Louisiana expressly refers to consumers, households, or devices, so don&#x27;t assume the two states calculate their thresholds in identical units.</p>
+<p>Louisiana also contains exemptions for certain entities and categories of information, including specified government, nonprofit, higher-education, financial, and health-related contexts. A company may therefore meet a numerical threshold while particular data or activities remain exempt.</p>
+<p>Consumer lesson: A company refusing a request isn&#x27;t automatically violating the law. First work out whether it&#x27;s covered, whether the relevant data falls within the law, and whether an exemption applies.</p>
+<h2>2. What Rights Do Residents Receive?</h2>
+<p>Both laws provide several important rights, but the details and limitations matter.</p>
+<h3>Right to Confirm and Access Personal Data</h3>
+<p>Consumers can ask a covered business to confirm whether it processes their personal data and, where the law requires, to provide access to that information.</p>
+<p>A useful request is specific:</p>
+<ul>
+<li>What categories of personal data do you process about me?</li>
+<li>What personal data do you maintain in my account or profile?</li>
+<li>What categories of third parties receive my personal data?</li>
+<li>What is the purpose of processing?</li>
+</ul>
+<p>Don&#x27;t assume access means a company must hand over every internal document, security record, or confidential business file. The statutes establish consumer access rights subject to their definitions, exceptions, and limitations.</p>
+<h3>Right to Correct Inaccurate Information</h3>
+<p>If a company keeps an incorrect address, an outdated profile detail, or other inaccurate personal information, a consumer can request correction.</p>
+<p>For example, a data broker or online service might associate a consumer with an old address or an incorrect household profile. A correction request should identify the inaccurate information and, where appropriate, give the correct information.</p>
+<p>Keep supporting documentation to what&#x27;s reasonably necessary. Avoid sending sensitive documents unless the company explains why they&#x27;re needed and provides a secure method.</p>
+<h3>Right to Delete Personal Data</h3>
+<p>Both laws allow consumers to request deletion of personal data, subject to statutory exceptions.</p>
+<p>Deletion isn&#x27;t necessarily immediate or absolute. A business may have a lawful reason to keep certain information, such as complying with legal obligations, completing a transaction, maintaining security, or exercising and defending legal claims.</p>
+<p>A company may also need to retain information in a limited form for compliance or recordkeeping. A deletion request therefore isn&#x27;t a guarantee that every copy will disappear from every system, backup, or legally required record.</p>
+<p>If a business refuses part of a request, ask it to identify the applicable reason and explain what information it can delete.</p>
+<h3>Right to Data Portability</h3>
+<p>Consumers can request a portable copy of personal data they previously provided to the controller, subject to the statutory requirements.</p>
+<p>This is useful when you&#x27;re moving between services or want to keep a copy of the information tied to an account. It doesn&#x27;t necessarily require a company to export every inferred profile, proprietary score, or internal analytical record.</p>
+<p>The distinction between information a consumer provided and information a business inferred or generated can be important.</p>
+<h3>Right to Opt Out of Certain Processing</h3>
+<p>Both laws provide opt-out rights involving:</p>
+<ul>
+<li>Targeted advertising.</li>
+<li>Sale of personal data.</li>
+<li>Certain profiling in furtherance of decisions that produce legal or similarly significant effects concerning the consumer.</li>
+</ul>
+<p>Targeted advertising generally means advertising selected based on personal data obtained or inferred from a consumer&#x27;s activities over time and across nonaffiliated websites, applications, or services.</p>
+<p>That&#x27;s different from a contextual advertisement based on the page currently being viewed. An ad for running shoes shown on a page about running may be contextual, for example. An ad selected because a company tracked a consumer&#x27;s browsing behavior across unrelated websites may involve targeted advertising.</p>
+<p>The legal definitions and exclusions control. Not every personalized-looking ad qualifies as targeted advertising under these statutes.</p>
+<h2>3. The Major Difference: Louisiana&#x27;s Authorized-Agent Provision</h2>
+<p>One of the most important distinctions is Louisiana&#x27;s express treatment of authorized agents.</p>
+<p>Under Louisiana Act 502, a consumer may designate another person or an authorized mechanism to submit certain opt-out requests on the consumer&#x27;s behalf. The statutory provision covers opt-outs from targeted advertising and the sale of personal data.</p>
+<p>The law describes methods that can include a website link, an internet browser setting or extension, or a global setting on an electronic device. The choice must reflect an affirmative, freely given, and unambiguous action. It can&#x27;t simply be a default setting that silently opts consumers out.</p>
+<p>This is useful for people who want to communicate an opt-out preference through a browser or device instead of filling out individual forms again and again.</p>
+<p>But the provision has limits.</p>
+<p>It doesn&#x27;t mean an agent automatically has authority to exercise every privacy right. The express authorized-agent mechanism concerns targeted-advertising and sale opt-outs. It shouldn&#x27;t be presented as blanket authorization for an agent to obtain account records, demand deletion, correct personal data, or submit every type of profiling request.</p>
+<p>The law also lets a controller decline an agent-submitted request in specified circumstances. These include situations where the controller can&#x27;t verify the consumer&#x27;s identity, Louisiana residency, or the agent&#x27;s authority, or where the communication is unclear or can&#x27;t be processed. Other statutory conditions may also apply.</p>
+<h3>What About Oklahoma?</h3>
+<p>Oklahoma SB 546 provides consumer rights and requires businesses to offer methods for submitting requests. It doesn&#x27;t establish the same express authorized-agent mechanism for targeted-advertising and sale opt-outs that Louisiana&#x27;s law has.</p>
+<p>That isn&#x27;t the same as saying an agent is categorically forbidden from helping a consumer. It means consumers shouldn&#x27;t assume Oklahoma provides the same statutory agent process or the same browser- and device-based mechanism that Louisiana&#x27;s law describes.</p>
+<p>Use the request methods the covered business provides, and check the applicable law before relying on a third party to submit a request.</p>
+
+<div style="margin:18px 0;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTybFvvBUVFpJ2dT_XFuyQjfdazBrACuEUb1y5ctW4ytZAqDdHmK27RfgKWVEQQ4OEbstTtXo2o8l60FmyqogDq7SvCO-Auf3J8sE5DNJYCLCaQXmoxBk6NDIBU557_5qzh13QVLprgC6ET38cF8UqZjfUhndEjqiwDKQ6umOE6GSk4nWDB1N8fAez3aY/s1280/b5_61_img2.jpg"><img alt="Hand unlocking a smartphone passcode screen beside a wooden table" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTybFvvBUVFpJ2dT_XFuyQjfdazBrACuEUb1y5ctW4ytZAqDdHmK27RfgKWVEQQ4OEbstTtXo2o8l60FmyqogDq7SvCO-Auf3J8sE5DNJYCLCaQXmoxBk6NDIBU557_5qzh13QVLprgC6ET38cF8UqZjfUhndEjqiwDKQ6umOE6GSk4nWDB1N8fAez3aY/s1280/b5_61_img2.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;" /></a></div>
+
+<h2>4. The 45-Day Response Deadline: What Happens After You Submit?</h2>
+<p>Both laws establish a 45-day initial response period.</p>
+<p>Under Oklahoma SB 546, a controller generally must respond within 45 days after receiving an authenticated consumer request. When it&#x27;s reasonably necessary because of the complexity or number of requests, the controller may extend the period once by an additional 45 days. It must notify the consumer of the extension, and explain the reason, within the initial response period.</p>
+<p>Louisiana Act 502 also provides an initial response period of 45 calendar days. A controller may use one additional 45-day extension when reasonably necessary, and it must give notice and the reason within the original period.</p>
+<p>A request may therefore take longer than 45 days in a qualifying case. That doesn&#x27;t mean a company can leave it unanswered indefinitely.</p>
+<h3>A Practical Timeline</h3>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid #cbd5e1;">
+<tr><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Stage</th><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">What the consumer should do</th></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Day 0</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Submit the request through the company&#x27;s designated privacy channel</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Initial period</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Keep the confirmation, submission date, and request details</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">By day 45</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Look for a response or a valid extension notice</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Extension period</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">If properly extended, track the additional period</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">After denial</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Review the explanation and available appeal procedure</td></tr>
+</table></div>
+<p>Both laws also provide an appeal process for certain denied requests. The controller generally has 60 days to respond to an appeal. Follow the instructions in the denial notice and keep a copy of your appeal.</p>
+<p>Don&#x27;t confuse a company&#x27;s automated confirmation email with a substantive response. A confirmation may show that the request was received, but it doesn&#x27;t necessarily mean the request was approved or completed.</p>
+<h2>5. Common Consumer Mistakes That Can Cause Problems</h2>
+<h3>Mistake 1: Sending a Request to a Business That Is Not Covered</h3>
+<p>A small local website may not meet either state&#x27;s coverage thresholds. Sending a request doesn&#x27;t automatically make the business subject to the law.</p>
+<p>Better approach: Check the privacy notice, the company&#x27;s identity, and the law&#x27;s applicability requirements. If the business is outside the statute&#x27;s scope, it may still offer voluntary privacy choices, but the statutory deadline may not apply.</p>
+<h3>Mistake 2: Looking for a Statewide Deletion Button</h3>
+<p>Neither law creates a single state-operated portal that automatically sends deletion requests to every company holding a consumer&#x27;s information.</p>
+<p>Better approach: Identify the companies that collect or process your information and use each company&#x27;s designated privacy-request channel. A privacy dashboard or opt-out link isn&#x27;t necessarily a state government portal.</p>
+<h3>Mistake 3: Treating Every Advertisement as Targeted Advertising</h3>
+<p>An advertisement related to the page a consumer is viewing may be contextual instead of targeted advertising under the law.</p>
+<p>Better approach: Look for explanations of cross-site tracking, advertising partners, interest-based advertising, and opt-out controls. Use the legal definition instead of relying only on whether an ad looks personalized.</p>
+<h3>Mistake 4: Assuming a Browser Setting Deletes Existing Data</h3>
+<p>An opt-out signal isn&#x27;t a deletion request. A browser or device setting may communicate a preference about specified processing, but it doesn&#x27;t necessarily erase previously collected information.</p>
+<p>Better approach: Submit a separate deletion request if you want eligible personal data deleted. In Louisiana, also check whether the browser or device mechanism you use satisfies the law&#x27;s requirements for the relevant opt-out.</p>
+<h3>Mistake 5: Missing the Deadline and Losing the Paper Trail</h3>
+<p>Consumers sometimes submit a request through a web form, close the page, and forget to save the confirmation. They may then have no reliable record of when the 45-day period began.</p>
+<p>Better approach: Save the confirmation email, a screenshot of the submission, the date, and any case number. If you receive an extension notice, save that too.</p>
+<h2>6. Consumer Action Checklist for 2027</h2>
+<p>Use this checklist when you review your privacy settings or prepare a request.</p>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid #cbd5e1;">
+<tr><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Action</th><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Oklahoma resident</th><th style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;background:#f1f5f9;font-weight:700;color:#0f172a;">Louisiana resident</th></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Identify the company and its privacy contact</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Check whether the company is covered</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Request access or confirmation</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Request correction</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Request deletion</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available, subject to exceptions</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available, subject to exceptions</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Request a portable copy</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available, subject to limits</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available, subject to limits</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Opt out of targeted advertising</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Opt out of sale of personal data</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Use the express statutory agent mechanism for specified opt-outs</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">No equivalent express mechanism</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Available for targeted-advertising and sale opt-outs</td></tr>
+<tr><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Save the request and response dates</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td><td style="padding:9px 11px;border:1px solid #cbd5e1;text-align:left;vertical-align:top;">Yes</td></tr>
+</table></div>
+<p>Before you submit a request, work through these steps:</p>
+<ol>
+<li>Find the company&#x27;s privacy policy and privacy-request page.</li>
+<li>Confirm that the request is going to the correct legal entity.</li>
+<li>Decide whether you want access, correction, deletion, portability, or an opt-out.</li>
+<li>Submit only the information reasonably needed to identify your account.</li>
+<li>Save the confirmation and note the date.</li>
+<li>Review any denial or extension notice.</li>
+<li>Use the appeal process if you believe the company incorrectly denied your request.</li>
+</ol>
+<h2>7. Copy-and-Paste Privacy Request Template</h2>
+<p>You can adapt this message for a covered company. Remove any request you don&#x27;t need.</p>
+<p>Subject: Consumer Privacy Request Under Applicable State Law</p>
+<p>Hello Privacy Team,</p>
+<p>I am a resident of [Oklahoma or Louisiana] and am submitting a consumer privacy request under the applicable state data privacy law.</p>
+<p>Please process the following request:</p>
+<ul>
+<li>[ ] Confirm whether you process my personal data and provide access to the personal data covered by applicable law.</li>
+<li>[ ] Correct inaccurate personal data.</li>
+<li>[ ] Delete personal data that you are legally required to delete.</li>
+<li>[ ] Provide a portable copy of personal data I previously provided, where applicable.</li>
+<li>[ ] Opt me out of targeted advertising.</li>
+<li>[ ] Opt me out of the sale of my personal data.</li>
+<li>[ ] Opt me out of qualifying profiling, where applicable.</li>
+</ul>
+<p>Please let me know if you need additional information to authenticate my identity or process this request. If you deny any part of the request, please provide the reason and explain how I may appeal the decision.</p>
+<p>Please confirm receipt and provide a reference number if available.</p>
+<p>Thank you,</p>
+<p>[Full Name]</p>
+<p>[Email Address Associated With the Account]</p>
+<p>[State of Residence]</p>
+<p>Don&#x27;t include a Social Security number, full payment-card number, password, or other highly sensitive information in an ordinary email. If identity verification is necessary, use the company&#x27;s secure verification process.</p>
+<h2>8. What These Laws Mean for Consumers Beyond January 2027</h2>
+<p>The practical impact of these laws will depend on how covered businesses implement their privacy programs. A legal right is only useful when consumers can find the request channel, understand the available choices, and get a meaningful response.</p>
+<p>One likely pressure point is the gap between a company&#x27;s privacy policy and its actual user interface. A policy may describe an opt-out right, but a consumer may still struggle to find the correct setting or to tell whether it applies to targeted advertising, data sales, or profiling.</p>
+<p>Another issue is the growing use of third-party data and inferred profiles. Consumers may recognize the information they entered into an account but not know which other details were inferred from browsing activity, purchases, device identifiers, or household-level data. Access and deletion rights can help, but statutory definitions and exemptions determine what a business must disclose or remove.</p>
+<p>Louisiana&#x27;s authorized-agent provision is also worth watching. It provides a defined route for certain opt-out requests through agents and qualifying browser or device mechanisms. Whether those tools work consistently across different websites will depend on implementation, verification, and each company&#x27;s ability to process the signal.</p>
+<p>For consumers in both states, the most reliable strategy is to keep a simple record of requests and responses. Keep copies of privacy notices, confirmations, extension notices, denials, and appeals. That creates a timeline if a business fails to respond or gives an unclear explanation.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Do Oklahoma and Louisiana residents receive the same privacy rights?</h3>
+<p>They receive many similar rights, including access, correction, deletion, portability, and opt-outs for specified processing. The coverage thresholds and authorized-agent rules differ, though.</p>
+<h3>Can I force every company to delete my information?</h3>
+<p>No. The laws apply only to covered businesses and covered personal data, and statutory exceptions may allow some information to be retained.</p>
+<h3>Does a company have 90 days to respond automatically?</h3>
+<p>No. The initial response period is 45 days. A single additional period of up to 45 days is allowed only when the statutory conditions for an extension are met and the required notice is provided.</p>
+<h3>Can a Louisiana authorized agent submit a deletion request for me?</h3>
+<p>The express authorized-agent provision discussed here concerns opt-outs from targeted advertising and the sale of personal data. Don&#x27;t assume it gives an agent blanket authority over access, correction, deletion, portability, or every profiling request.</p>
+<h3>Does Oklahoma require companies to honor every browser privacy signal?</h3>
+<p>Don&#x27;t assume so. Oklahoma SB 546 doesn&#x27;t establish the same express agent and browser/device mechanism described in Louisiana&#x27;s law. Check the company&#x27;s request process and the applicable statutory requirements.</p>
+<h3>Is there a government website where I can delete all my data?</h3>
+<p>Neither law creates a universal state-operated deletion portal. Requests generally need to go to the relevant covered businesses.</p>
+<h2>Official Sources and Further Reading</h2>
+<p>For legal details, use the enacted statutes and official legislative records instead of relying only on summaries.</p>
+<ul>
+<li>Oklahoma Senate Bill 546, enrolled bill:</li>
+</ul>
+<p><a href="https://www.oklegislature.gov/cf%5Fpdf/2025-26%20ENR/SB/SB546%20ENR.PDF" target="_blank" rel="noopener">https://www.oklegislature.gov/cf%5Fpdf/2025-26%20ENR/SB/SB546%20ENR.PDF</a></p>
+<ul>
+<li>Oklahoma Legislature, SB 546 bill history:</li>
+</ul>
+<p><a href="https://www.oklegislature.gov/Billinfo.aspx?Bill=SB546" target="_blank" rel="noopener">https://www.oklegislature.gov/Billinfo.aspx?Bill=SB546</a></p>
+<ul>
+<li>Louisiana Act 502 / Senate Bill 386, enrolled text:</li>
+</ul>
+<p><a href="https://www.legis.la.gov/LEGIS/ViewDocument.aspx?d=1480202" target="_blank" rel="noopener">https://www.legis.la.gov/LEGIS/ViewDocument.aspx?d=1480202</a></p>
+<ul>
+<li>Louisiana Legislature, Act 502 résumé digest:</li>
+</ul>
+<p><a href="https://www.legis.la.gov/legis/ViewDocument.aspx?d=1483793" target="_blank" rel="noopener">https://www.legis.la.gov/legis/ViewDocument.aspx?d=1483793</a></p>
+<ul>
+<li>Privacy Rights Clearinghouse, Oklahoma Consumer Data Privacy Act overview:</li>
+</ul>
+<p><a href="https://privacyrights.org/resources-tools/law-overviews/oklahoma-consumer-data-privacy-act" target="_blank" rel="noopener">https://privacyrights.org/resources-tools/law-overviews/oklahoma-consumer-data-privacy-act</a></p>
+<p>Important: This article is for general educational purposes and is not legal advice. Whether a particular company, data category, or request is covered depends on the statutory definitions, exemptions, and facts. Consult the enacted law or a qualified attorney for advice about a specific dispute.</p>
+<p>Last reviewed: December 22, 2026. Recheck official legislative and agency guidance before relying on this article for a specific legal matter.</p>
+<p><strong>Related Guide:</strong> <a href="https://cyberguardprivacylab.blogspot.com/2026/12/california-drop-how-to-remove-your-data.html">California DROP: How to Remove Your Data From 650+ Brokers—and What Other States Offer in 2027</a></p>
+<div style="margin:24px 0;padding:18px 20px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;">
+  <p style="margin:0 0 8px;font-weight:700;color:#115e59;font-size:16px;">Want the Complete U.S. Privacy &amp; Identity Lockdown Kit?</p>
+  <p style="margin:0 0 12px;color:#334155;font-size:14px;line-height:1.55;">Get our 7-in-1 PDF + Excel Broker/Freeze Tracker + FCRA Dispute Word Templates + Pocket Cards ($5).</p>
+  <a href="https://usefulliving.gumroad.com/l/us-privacy-lockdown-pack-2027" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#0f766e;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px;">Get the U.S. Privacy 7-in-1 Pack ($5) &rarr;</a>
+</div>
