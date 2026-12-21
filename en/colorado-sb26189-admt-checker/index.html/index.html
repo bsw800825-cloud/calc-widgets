@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colorado SB 26-189 (2027) ADMT Compliance Checker</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --navy: #1e3a8a;
+    --navy-soft: #eff6ff;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --ok-tx: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-bd: #f59e0b;
+    --warn-tx: #92400e;
+    --risk-bg: #fef2f2;
+    --risk-bd: #ef4444;
+    --risk-tx: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--navy-soft); color: var(--navy); border: 1px solid #bfdbfe; white-space: nowrap;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .inputs { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+  }
+  .field select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.12);
+  }
+  .result-box {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .result-box.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+  .result-box.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-tx); }
+  .result-box.risk { background: var(--risk-bg); border-color: var(--risk-bd); color: var(--risk-tx); }
+  .result-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .result-sub { font-size: 13px; line-height: 1.5; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .k-val { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.req { background: #fee2e2; color: #991b1b; }
+  .tag.opt { background: #e0f2fe; color: #075985; }
+  .tag.na { background: #f1f5f9; color: #475569; }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div id="widget-root" class="wrap">
+  <div class="header">
+    <div>
+      <h2>Colorado SB 26-189 ADMT Checker (2027)</h2>
+      <p>Check whether a software or AI tool triggers Colorado's ADMT Act, effective Jan 1, 2027.</p>
+    </div>
+    <span class="badge">4 CCR 904-6 · No Small-Biz Exemption</span>
+  </div>
+
+  <div class="inputs">
+    <div class="field">
+      <label for="processes_data">1. Uses personal data to score, rank, or guide a decision?</label>
+      <select id="processes_data">
+        <option value="yes">Yes (ranking, scoring, screening, recommendations)</option>
+        <option value="summarize">No — summarize / translate / route only (human decides)</option>
+        <option value="no">No — basic calculator, spell-check, or database</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="influence">2. Materially influences the final outcome?</label>
+      <select id="influence">
+        <option value="yes">Yes (screens what humans see, scores, or decides)</option>
+        <option value="incidental">No — incidental / clerical check only</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="domain">3. Covered consequential domain?</label>
+      <select id="domain">
+        <option value="employment">Employment (hiring, promotion, compensation)</option>
+        <option value="housing">Residential Real Estate (Colorado lease/purchase)</option>
+        <option value="finance">Financial or Lending Services</option>
+        <option value="insurance">Insurance (underwriting, pricing, claims)</option>
+        <option value="healthcare">Health Care Services</option>
+        <option value="education">Education Enrollment / Opportunity</option>
+        <option value="gov">Government Services / Public Benefits</option>
+        <option value="none">None of the 7 (marketing, ads, routine triage, search)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="exemption">4. Entity-based exemption (§ 6-1-1708)?</label>
+      <select id="exemption">
+        <option value="none">None (standard business — any headcount)</option>
+        <option value="hipaa">HIPAA covered entity / business associate</option>
+        <option value="insurer">Insurer under § 10-3-1104.9</option>
+        <option value="fda">FDA-regulated medical device / R&amp;D</option>
+      </select>
+    </div>
+    <div class="field" style="grid-column: 1 / -1;">
+      <label for="role">5. Your role with this tool</label>
+      <select id="role">
+        <option value="deployer">Deployer — licensing/using a vendor's software (or internal-only build)</option>
+        <option value="developer">Developer — building or substantially modifying &amp; offering to others</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="verdict" class="result-box risk">
+    <div class="result-title" id="v-title"></div>
+    <div class="result-sub" id="v-sub"></div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="k-lbl">Effective Date</div>
+      <div class="k-val">Jan 1, 2027</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Rules / AG Grace</div>
+      <div class="k-val" id="k-grace">Jan 14 / 3 mo.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Cure Window</div>
+      <div class="k-val">60 Days (to 2030)</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Obligation</th>
+        <th style="width:16%;">Status</th>
+        <th>What You Must Have Ready</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="note">
+    <strong>Disclaimer:</strong> Informational screening tool based on Colorado SB 26-189, AG Final Rules 4 CCR 904-6 (adopted Nov 19, 2026), and AG Phil Weiser's Dec 11, 2026 enforcement-delay letter. <strong>Not legal advice.</strong> Consult qualified counsel before making compliance decisions.
+  </div>
+</div>
+
+<script>
+(function() {
+  const ids = ['processes_data', 'influence', 'domain', 'exemption', 'role'];
+
+  function evaluate() {
+    const pd = document.getElementById('processes_data').value;
+    const inf = document.getElementById('influence').value;
+    const dom = document.getElementById('domain').value;
+    const ex = document.getElementById('exemption').value;
+    const role = document.getElementById('role').value;
+
+    const verdictEl = document.getElementById('verdict');
+    const vTitle = document.getElementById('v-title');
+    const vSub = document.getElementById('v-sub');
+    const tbody = document.getElementById('tbody');
+
+    let status = 'covered'; // covered | exempt | out
+    let reason = '';
+
+    if (pd !== 'yes') {
+      status = 'out';
+      reason = 'Tools limited to summarizing, translating, routing for human review, or basic calculations fall outside the ADMT definition — as long as they do not produce scores, rankings, or predictions used to decide.';
+    } else if (inf !== 'yes') {
+      status = 'out';
+      reason = 'Incidental or clerical use does not trigger "material influence." However, if a human simply rubber-stamps a ranked output or only sees pre-screened candidates, it IS covered.';
+    } else if (dom === 'none') {
+      status = 'out';
+      reason = 'Marketing, advertising, product recommendations, search, and routine scheduling fall outside the 7 covered consequential domains.';
+    } else if (ex === 'fda') {
+      status = 'exempt';
+      reason = 'FDA-regulated medical devices and supervised R&D are exempt under § 6-1-1708 for that specific regulated use. Document and retain the exemption basis.';
+    } else if ((ex === 'hipaa' || ex === 'insurer') && dom !== 'employment') {
+      status = 'exempt';
+      reason = (ex === 'hipaa' ? 'HIPAA entities/business associates' : 'Insurers subject to § 10-3-1104.9') + ' are exempt for this non-employment domain. Keep written documentation of the exemption basis.';
+    } else if ((ex === 'hipaa' || ex === 'insurer') && dom === 'employment') {
+      status = 'covered';
+      reason = 'Careful: Employment decisions are carved back IN under SB 26-189. Even HIPAA entities and insurers must comply when using covered ADMT for hiring, promotion, or compensation.';
+    } else {
+      status = 'covered';
+      reason = 'There is no small-business exemption or employee-count threshold. This tool triggers full ' + (role === 'developer' ? 'Developer + Deployer' : 'Deployer') + ' obligations in Colorado.';
+    }
+
+    let rows = [];
+    if (status === 'covered') {
+      verdictEl.className = 'result-box risk';
+      vTitle.textContent = 'Likely Covered — Action Required (' + (role === 'developer' ? 'Developer + Deployer' : 'Deployer') + ')';
+      vSub.textContent = reason;
+      rows = [
+        ['Pre-Use Notice', 'req', 'Clear, accessible notice before covered ADMT materially influences the decision, with instructions for more info.'],
+        ['Adverse Outcome Notice', 'req', 'Within 30 days: plain-language explanation of the decision, ADMT\'s role, and consumer rights.'],
+        ['Data Correction Process', 'req', 'Simple route for consumers to obtain and correct factually inaccurate personal data used by the tool.'],
+        ['Meaningful Human Review', 'opt', 'Where commercially reasonable: trained reviewer with authority to override, not defaulting to the score.'],
+        ['Vendor Documentation', 'req', 'Obtain and retain the developer\'s intended uses, known limits, data categories, and monitoring docs.'],
+        ['Record Retention', 'req', 'Keep compliance documentation for at least 3 years after each consequential decision.']
+      ];
+      if (role === 'developer') {
+        rows.push(
+          ['Downstream Docs', 'req', 'Provide deployers intended uses, inappropriate uses, data categories, and monitoring guidance.'],
+          ['Material Update Notice', 'req', 'Disclose substantial modifications or risk-mitigation changes within a reasonable time.']
+        );
+      }
+    } else if (status === 'exempt') {
+      verdictEl.className = 'result-box warn';
+      vTitle.textContent = 'Entity Exemption Likely Applies (§ 6-1-1708)';
+      vSub.textContent = reason;
+      rows = [
+        ['Exemption Record', 'opt', 'Record why § 6-1-1708 applies to this specific workflow and revisit if the tool expands to hiring.'],
+        ['Pre-Use / 30-Day Notice', 'na', 'Not required under SB 26-189 for this exempt domain (check HIPAA, FCRA, ECOA, or other laws separately).'],
+        ['Employment Carve-In', 'opt', 'Double-check whether HR/recruiting uses the same vendor tool — those uses remain covered.']
+      ];
+    } else {
+      verdictEl.className = 'result-box ok';
+      vTitle.textContent = 'Likely Out of Scope (Keep Scope Guardrails)';
+      vSub.textContent = reason;
+      rows = [
+        ['Written Usage Policy', 'opt', 'Confirm in writing that staff do not repurpose this tool for ranking or screening in the 7 domains.'],
+        ['Periodic Re-Check', 'opt', 'Re-run this check if a vendor adds automated scoring or ranking features in 2027 updates.'],
+        ['Pre-Use / 30-Day Notice', 'na', 'Not triggered by SB 26-189 under your current selections.']
+      ];
+    }
+
+    tbody.innerHTML = rows.map(r => {
+      const label = r[1] === 'req' ? 'Required' : (r[1] === 'opt' ? 'Recommended / Conditional' : 'Not Triggered');
+      return '<tr><td><strong>' + r[0] + '</strong></td><td><span class="tag ' + r[1] + '">' + label + '</span></td><td>' + r[2] + '</td></tr>';
+    }).join('');
+
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  ids.forEach(id => {
+    document.getElementById(id).addEventListener('change', evaluate);
+  });
+
+  evaluate();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
