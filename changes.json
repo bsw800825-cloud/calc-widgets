@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T21:01:34+09:00",
+  "updated_at": "2026-12-22T08:36:40+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -929,6 +929,23 @@
       ],
       "primary_source_url": "https://www.payinfo.or.kr/",
       "last_verified": "2026-12-20",
+      "next_review_date": null
+    },
+    {
+      "id": "emergency-passport-check-2026",
+      "title": "긴급여권 50,000원 vs 48시간 전자여권 판정기",
+      "channel": "티1",
+      "category": "생활·행정",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/emergency-passport-check-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/emergency-passport-fee-50000-vs-48hour-epassport-2027",
+      "effective_date": "2026-03-01",
+      "status": "ongoing",
+      "legal_basis": "외교부 여권안내(passport.go.kr) — 긴급여권(비전자 단수여권, 유효기간 1년) 수수료 50,000원·친족 사망·위독 관련 증빙서류 제출 시 17,000원·발급 신청 후 6개월 이내 증빙 제출 시 33,000원 환불, 5년 이내 3회 이상 분실자 발급 불가(여권법 제11조 제2항 제1호), 48시간 내 발급여권(전자여권) — 행정착오·여권 결함·가족·친인척 사건사고·인도적·사업상 긴급 출국 심사, 접수 당일 14:00 이전 처리 완료, 일반 전자여권 수수료 성인 10년 복수 58면 52,000원·26면 49,000원·1년 단수 17,000원(2026-03-01 인상), 분실 횟수별 유효기간 제한(최근 5년 2회 5년·3회 2년·최근 1년 2회 2년, 경위 확인 최대 30일 이상)",
+      "key_changes": [
+        "긴급여권 50,000원·친족 사망·위독 감면 17,000원·6개월 내 사후 증빙 시 33,000원 환불 — 48시간 전자여권 52,000원/49,000원/17,000원·접수 14:00(지자체 13:00 사례), 5년 3회 이상 분실 긴급여권 불가"
+      ],
+      "primary_source_url": "https://www.passport.go.kr/home/kor/board.do?menuPos=19",
+      "last_verified": "2026-12-22",
       "next_review_date": null
     }
   ]
