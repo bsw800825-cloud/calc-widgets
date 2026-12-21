@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korea Post EMS vs. Extra Checked Bag Calculator (2026–2027)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #b45309;
+    --accent-soft: #fffbeb;
+    --ok-bg: #ecfdf5;
+    --ok-bd: #10b981;
+    --ok-tx: #065f46;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+  .header p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid #fde68a; white-space: nowrap;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .dims {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .inputs { grid-template-columns: 1fr; }
+    .dims { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+  }
+  .result-box {
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-bd);
+    color: var(--ok-tx);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+  }
+  .result-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .result-sub { font-size: 13px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .k-val { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.win { background: #ecfdf5; font-weight: 700; }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div id="widget-root" class="wrap">
+  <div class="header">
+    <div>
+      <h2>Korea Post EMS vs. Extra Checked Bag (Seoul → U.S.)</h2>
+      <p>Includes volumetric weight (L×W×H÷6,000), Dec 2026 Korea Post rates, and Korean Air extra/overweight bag fees.</p>
+    </div>
+    <span class="badge">Dec 2026 Rates</span>
+  </div>
+
+  <div class="inputs">
+    <div class="field">
+      <label for="weight">Scale Weight (kg)</label>
+      <input type="number" id="weight" min="0.5" max="23" step="0.5" value="10">
+    </div>
+    <div class="field">
+      <label for="bag_scenario">Airline Baggage Option (Korean Air U.S.)</label>
+      <select id="bag_scenario">
+        <option value="200000">3rd Extra Bag — Airport (₩200,000 / ≤23 kg)</option>
+        <option value="180000">3rd Extra Bag — Online Prepaid (₩180,000 / ≤23 kg)</option>
+        <option value="100000">Overweight Existing Bag (₩100,000 / 24–32 kg)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="dims">
+    <div class="field">
+      <label for="dim_l">Box Length (cm)</label>
+      <input type="number" id="dim_l" min="10" max="150" value="40">
+    </div>
+    <div class="field">
+      <label for="dim_w">Box Width (cm)</label>
+      <input type="number" id="dim_w" min="10" max="150" value="30">
+    </div>
+    <div class="field">
+      <label for="dim_h">Box Height (cm)</label>
+      <input type="number" id="dim_h" min="10" max="150" value="30">
+    </div>
+  </div>
+
+  <div class="result-box">
+    <div class="result-title" id="v-title"></div>
+    <div class="result-sub" id="v-sub"></div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="k-lbl">Actual Weight</div>
+      <div class="k-val" id="k-act"></div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Volumetric Weight</div>
+      <div class="k-val" id="k-vol"></div>
+    </div>
+    <div class="kpi">
+      <div class="k-lbl">Billable (EMS)</div>
+      <div class="k-val" id="k-bill"></div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>Transit / Limit</th>
+        <th class="num">Est. Cost (KRW)</th>
+        <th class="num">≈ USD*</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> Interpolated from Dec 2026 published Korea Post U.S. non-document rate bands (EMS all-in since Jul 1, 2026; Air/Sea include Nov 16, 2026 surcharges). <strong>U.S. postal import duty is extra</strong> because the $800 de minimis exemption was suspended for small postal packages. *USD uses ≈₩1,350/$1 planning rate. Always confirm exact fees at the Korea Post counter and airline site.
+  </div>
+</div>
+
+<script>
+(function() {
+  const FX = 1350;
+  // Verified Dec 2026 published anchor points (kg -> KRW)
+  const emsPts = [[0.5,39000],[1,46000],[2,68500],[5,128500],[10,233500],[20,441000],[30,650000]];
+  const premPts = [[0.5,43800],[1,54100],[2,73300],[5,109400],[10,158700],[20,262300]];
+  const airPts = [[0.5,26750],[1,34500],[2,50000],[5,103500],[10,193000],[20,372500]];
+  const seaPts = [[1,12500],[2,19500],[6,33500],[10,48000],[20,84000]];
+
+  function interp(pts, w) {
+    if (w <= pts[0][0]) return pts[0][1];
+    for (let i = 1; i < pts.length; i++) {
+      if (w <= pts[i][0]) {
+        const [x0, y0] = pts[i-1];
+        const [x1, y1] = pts[i];
+        return Math.round(y0 + (y1 - y0) * ((w - x0) / (x1 - x0)));
+      }
+    }
+    return null;
+  }
+
+  function won(n) { return n == null ? 'Over max' : '₩' + n.toLocaleString('en-US'); }
+  function usd(n) { return n == null ? '—' : '$' + Math.round(n / FX).toLocaleString('en-US'); }
+
+  function calc() {
+    const w = Math.max(0.5, Math.min(23, parseFloat(document.getElementById('weight').value) || 1));
+    const L = Math.max(10, parseFloat(document.getElementById('dim_l').value) || 30);
+    const W = Math.max(10, parseFloat(document.getElementById('dim_w').value) || 20);
+    const H = Math.max(10, parseFloat(document.getElementById('dim_h').value) || 20);
+    const bagFee = parseInt(document.getElementById('bag_scenario').value, 10);
+    const bagLabel = bagFee === 200000 ? 'Korean Air 3rd Bag (Airport)' : (bagFee === 180000 ? 'Korean Air 3rd Bag (Online)' : 'Korean Air Overweight (24–32 kg)');
+
+    const vol = (L * W * H) / 6000;
+    const bill = Math.max(w, vol);
+
+    document.getElementById('k-act').textContent = w.toFixed(1) + ' kg (' + (w * 2.2046).toFixed(1) + ' lb)';
+    document.getElementById('k-vol').textContent = vol.toFixed(1) + ' kg';
+    document.getElementById('k-bill').textContent = bill.toFixed(1) + ' kg';
+
+    const ems = interp(emsPts, bill);
+    const prem = bill <= 20 ? interp(premPts, bill) : null;
+    const air = w <= 20 ? interp(airPts, w) : null;
+    const sea = w <= 20 ? interp(seaPts, w) : null;
+
+    const options = [
+      { name: 'EMS (Korea Post)', note: 'Fast air · Max 30 kg · +U.S. duty', cost: ems },
+      { name: 'EMS Premium', note: 'UPS air · Max 70 kg · +U.S. duty', cost: prem },
+      { name: 'Air Parcel', note: 'Slower air · Max 20 kg · +U.S. duty', cost: air },
+      { name: 'Sea Parcel', note: 'Months · Max 20 kg · +U.S. duty', cost: sea },
+      { name: bagLabel, note: 'Arrives with you · No postal duty', cost: bagFee }
+    ];
+
+    const airOnlyBest = [options[0], options[1], options[2], options[4]].filter(o => o.cost != null).sort((a,b) => a.cost - b.cost)[0];
+    document.getElementById('v-title').textContent = 'Cheapest Fast Option: ' + airOnlyBest.name + ' (' + won(airOnlyBest.cost) + ' / ' + usd(airOnlyBest.cost) + ')';
+    const volWarn = vol > w ? ' Box size triggers volumetric weight (+' + (vol - w).toFixed(1) + ' kg).' : ' Scale weight controls (no box-size penalty).';
+    document.getElementById('v-sub').textContent = (sea != null ? 'Sea Parcel is cheapest overall at ' + won(sea) + ' if you can wait months. ' : '') + volWarn;
+
+    document.getElementById('tbody').innerHTML = options.map(o => {
+      const winCls = o.name === airOnlyBest.name ? ' class="win"' : '';
+      return `<tr${winCls}><td>${o.name}</td><td>${o.note}</td><td class="num">${won(o.cost)}</td><td class="num">${usd(o.cost)}</td></tr>`;
+    }).join('');
+
+    postHeight();
+  }
+
+  function postHeight() {
+    const h = document.getElementById('widget-root').offsetHeight + 12;
+    try {
+      window.parent.postMessage({ type: 'calc-widget-resize', path: window.location.pathname, height: h }, '*');
+    } catch (e) {}
+  }
+
+  ['weight', 'bag_scenario', 'dim_l', 'dim_w', 'dim_h'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+    document.getElementById(id).addEventListener('change', calc);
+  });
+
+  calc();
+  [50, 250, 800, 1500].forEach(ms => setTimeout(postHeight, ms));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.getElementById('widget-root'));
+  }
+})();
+</script>
+</body>
+</html>
