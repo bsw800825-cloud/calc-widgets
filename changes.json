@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T21:50:37+09:00",
+  "updated_at": "2026-12-23T08:00:22+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1116,6 +1116,57 @@
       ],
       "primary_source_url": "https://www.law.go.kr/법령/소득세법시행령",
       "last_verified": "2026-12-22",
+      "next_review_date": null
+    },
+    {
+      "id": "emergency-welfare-2026",
+      "title": "2026 긴급복지지원 자격·지원금 판정기",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/2026-emergency-welfare-support-eligibility-amount-application",
+      "effective_date": "2026-01-01",
+      "status": "ongoing",
+      "legal_basis": "「긴급복지지원법」 제9조·제10조·시행령 제2조(생계지원 기준 중위소득의 40% 한도, 기본 3개월·최대 6개월), 보건복지부고시 제2025-210호 「긴급지원 지원금액 및 재산의 합계액 기준」(2026년 1월 1일 지급분부터: 생계지원 1인 783,000원~6인 2,636,700원·7인 이상 +301,000원, 의료지원 300만 원 이내, 주거지원 상한 1~2인 398,900~5~6인 874,100원, 재산 기준 대도시 2억 4,100만·중소도시 1억 5,200만·농어촌 1억 3,000만 원·주거용 재산 공제한도 6,900만·4,200만·3,500만 원, 금융재산 기준 생활준비금+600만 원·주거지원 +200만 원), 2026년 기준 중위소득 고시(소득 기준 중위소득 75%: 1인 1,923,179원·4인 4,871,054원)",
+      "key_changes": [
+        "소득 기준 중위소득 75%, 재산 기준 대도시 2억 4,100만·중소도시 1억 5,200만·농어촌 1억 3,000만 원, 금융재산 가구원수별 생활준비금+600만 원(주거지원 +200만 원), 생계지원 1인 783,000원·4인 1,994,600원·6인 2,636,700원(7인 이상 +301,000원), 기본 3개월·최대 6개월, 의료지원 300만 원 이내"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/긴급복지지원법",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "retirement-vs-irp-2026",
+      "title": "퇴직금 일시금 vs IRP 연금 세금 비교 계산기",
+      "channel": "티2",
+      "category": "세금",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/retirement-vs-irp-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/retirement-lump-sum-vs-irp-pension-tax-saving-guide",
+      "effective_date": "2026-01-01",
+      "status": "ongoing",
+      "legal_basis": "「소득세법」 제48조·제55조(근속연수공제, 환산급여, 환산급여공제, 기본세율 6~45%, 지방소득세 10%), 「소득세법」 제20조의3·제129조 제1항 제5호의3(퇴직소득 연금수령 감면: 연금 실제 수령연차 10년 이하 70%·10년 초과 20년 이하 60%·20년 초과 50% — 2026년 1월 1일 이후 연금수령분부터 20년 초과 구간 신설), 「소득세법 시행령」 제40조의2(연금수령한도 = 연금계좌 평가액 ÷ (11 − 연금수령연차) × 120%, 11년차 이상 미적용), 「근로자퇴직급여 보장법」(퇴직급여 IRP 이전 의무·300만 원 이하 등 법정 예외)",
+      "key_changes": [
+        "퇴직소득세 자동 계산 + IRP 연금 실제 수령연차 감면율(1~10년차 30%·11~20년차 40%·21년차 이상 50%) 적용 세금·절세액, 연금수령한도 120% 공식, 세액공제 납입금·운용수익의 연금 외 16.5% vs 연금 수령 시 5.5%/4.4%/3.3% 비교"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/소득세법",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "nhis-dependent-status-2026",
+      "title": "건강보험 피부양자 자격 판정기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/nhis-dependent-status-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/nhis-dependent-eligibility-arbitrary-continuation-guide",
+      "effective_date": "2026-09-28",
+      "status": "ongoing",
+      "legal_basis": "「국민건강보험법 시행규칙」 제2조·별표 1·별표 1의2(2026년 9월 28일 시행) — 합산소득 연 2,000만 원 이하(재산세 과세표준 5억 4,000만 원 초과~9억 원 이하는 1,000만 원 이하), 사업소득 없음(미등록 사업소득 500만 원 이하·장애인·국가유공자·보훈보상대상자 상이자 500만 원 이하 예외, 주택임대소득 제외), 재산세 과세표준 9억 원 초과 탈락, 형제자매 1억 8,000만 원 이하·부양요건, 기혼자 부부 모두 소득요건 충족, 이자·배당 1,000만 원 이하 합산 제외·초과 시 전액 합산, 사적연금 제외·공적연금 합산, 국민건강보험법 시행령 제44조·노인장기요양보험법 시행령 제4조(2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448%) — 임의계속가입 최장 36개월",
+      "key_changes": [
+        "피부양자 유지·탈락 판정(합산소득 2,000만·과세표준 5.4억 초과~9억은 1,000만·9억 초과 탈락·형제자매 1.8억·금융소득 1,000만 절벽·사업소득 500만 예외) + 퇴직 후 임의계속가입 월 보험료(7.19% 전액 본인, 장기요양 13.14%) 비교"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/국민건강보험법시행규칙",
+      "last_verified": "2026-12-23",
       "next_review_date": null
     }
   ]
