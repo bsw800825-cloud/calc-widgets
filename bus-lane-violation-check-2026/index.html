@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버스전용차로 통행·위반 처분 판정기 (고속도로 9~12인승 6명 조건 · 범칙금 6만 원·벌점 30점 vs 과태료 9만 원·벌점 없음 · 20% 감경 불가)</title>
+<meta name="description" content="버스전용차로 통행·위반 처분 판정기. 도로 구분(고속도로 버스전용차로 / 일반도로·시내 버스전용차로), 차량 구분(8인승 이하 승용, 9~10인승 승용, 11~12인승 승합, 13인승 이상 승합, 36인승 이상 대형승합, 지정 통학버스·사업용 승합), 실제 탑승 인원(운전자 포함 1~15명), 단속 유형(현장 단속·영상 단속), 현재 누적 벌점(0~40점)을 넣으면 통행 가능 여부와 처분을 판정합니다. 고속도로 현장 단속 범칙금 승용차 6만 원·승합차 7만 원 + 벌점 30점, 영상 단속 과태료 승용차 9만 원·승합차 10만 원(벌점 없음), 일반도로 현장 단속 범칙금 승용차 4만 원·승합차 5만 원 + 벌점 10점, 영상 단속 과태료 승용차 5만 원·승합차 6만 원(벌점 없음). 고속도로는 9~10인승 승용·11~12인승 승합 6명 이상 탑승 시 가능, 13인승 이상 승합은 인원 조건 없음, 8인승 이하 승용 불가. 일반도로는 36인승 이상 대형승합·법정 요건 충족 사업용·지정 통학버스만 가능. 20% 자진납부 감경은 적용되지 않습니다(도로교통법 시행규칙 별표 39). 기준일 2026-12-22, 경부선 구간·시간은 경찰청 고시 제2026-8호(2026-06-30 시행) 기준.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="버스전용차로 통행·위반 처분 판정기 (고속도로 9~12인승 6명 조건 · 20% 감경 불가)">
+<meta property="og:description" content="도로 구분·차량 구분·탑승 인원·단속 유형·누적 벌점을 넣으면 버스전용차로 통행 가능 여부와 범칙금·과태료, 벌점 30점·10점, 40점 면허정지 경고를 판정합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="버스전용차로 통행·위반 처분 판정기">
+<meta name="twitter:description" content="고속도로 9~10인승 승용·11~12인승 승합은 6명 이상, 13인승 이상 승합은 인원 조건 없음 · 현장 범칙금 6만·7만+벌점 30점 vs 영상 과태료 9만·10만 · 일반도로 4만·5만+10점 · 20% 자진납부 감경 불가 · 기준일 2026-12-22.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "버스전용차로 통행·위반 처분 판정기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/",
+      "applicationCategory": "LegalServiceApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "도로교통법 시행령 별표 1(전용차로의 종류와 전용차로로 통행할 수 있는 차), 도로교통법 시행규칙 별표 28(벌점)·별표 39(과태료 감경 제외), 경찰청 고속도로 버스전용차로 시행 고시(제2026-8호, 2026-06-30 시행) 기준(기준일 2026-12-22)으로 도로 구분(고속도로 버스전용차로, 일반도로·시내 버스전용차로), 차량 구분(8인승 이하 승용, 9~10인승 승용, 11~12인승 승합, 13인승 이상 승합, 36인승 이상 대형승합, 지정 통학버스·사업용 승합), 실제 탑승 인원(운전자 포함 1~15명), 단속 유형(현장 단속, 영상 단속), 현재 누적 벌점(0~40점)을 입력하면 통행 가능 여부와 처분을 판정합니다. 고속도로 현장 단속 범칙금 승용차 6만 원·승합차 7만 원 + 벌점 30점, 고속도로 영상 단속 과태료 승용차 9만 원·승합차 10만 원(벌점 없음), 일반도로 현장 단속 범칙금 승용차 4만 원·승합차 5만 원 + 벌점 10점, 일반도로 영상 단속 과태료 승용차 5만 원·승합차 6만 원(벌점 없음)을 계산합니다. 고속도로는 9~10인승 승용·11~12인승 승합은 실제 6명 이상 탑승 시 통행 가능, 13인승 이상 승합은 인원 조건 없음, 8인승 이하 승용은 불가. 일반도로는 36인승 이상 대형승합차와 법정 요건을 갖춘 사업용·지정 통학버스만 통행 가능. 누적 벌점 합계와 40점 면허정지 경고 배지(예: 누적 10점 + 고속도로 벌점 30점 = 40점 면허정지 기준 도달), 20% 자진납부 감경 적용 불가(도로교통법 시행규칙 별표 39 주1), 경부선 운영 구간·시간(경찰청 고시 제2026-8호) 안내를 포함합니다. 빠른 프리셋 6종, 결과 복사·CSV·PNG 카드·Embed 코드를 지원합니다.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "9인승도 5명이면 벌점 30점, 고속도로·시내 버스전용차로 통행 조건과 위반 금액",
+        "url": "https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027",
+        "publisher": {
+          "@type": "Organization",
+          "name": "모빌리티 카 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "9인승 차량에 운전자 포함 6명이 타면 고속도로 버스전용차로를 이용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시행령 별표 1은 '승용자동차 또는 12인승 이하의 승합자동차는 6명 이상이 승차한 경우로 한정한다'고만 정하고 있어, 문언상 운전자도 탑승 인원에 포함된다고 읽을 수 있습니다. 다만 단속 현장에서 인원 산정으로 다툼이 생기지 않도록 경찰청의 공식 안내를 확인해 두는 게 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "13인승 이상 승합차는 1명만 타도 고속도로 버스전용차로를 이용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고속도로에서는 13인승 이상 승합자동차가 6명 이상 승차 조건의 예외입니다. 다만 실제 자동차등록증상 승합자동차인지, 운영 구간과 시간에 들어가는지를 확인해야 합니다. 일반도로(시내) 버스전용차로는 별도 지정·사업용 요건이 없는 일반 자가용 15인승 승합차가 통행할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "9인승 차량에 6명이 타면 서울 시내 버스전용차로도 이용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 일반도로 버스전용차로는 36인승 이상 대형승합차, 여객자동차 운수사업법상 사업용 요건을 갖춘 승합차, 어린이통학버스, 지방경찰청장이 지정한 통학·통근용 승합차 등 법령에 열거된 차량만 통행할 수 있습니다. 일반 자가용 9~10인승 승용차는 6명이 타도 통행 대상이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카메라에 찍히면 벌점 30점도 부과되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영상 단속으로 운전자가 특정되지 않으면 차량 소유자 등에게 과태료가 부과되고 벌점은 없습니다. 고속도로 영상 단속은 승용차 9만 원·승합차 10만 원, 일반도로는 승용차 5만 원·승합차 6만 원입니다. 반대로 현장에서 운전자가 확인되거나 범칙금 통고처분으로 처리되면 고속도로 승용차 6만 원·승합차 7만 원에 벌점 30점, 일반도로는 승용차 4만 원·승합차 5만 원에 벌점 10점이 부과될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "버스전용차로 과태료도 미리 내면 20% 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반적인 20% 자진납부 감경은 버스전용차로 통행 위반에 적용되지 않습니다. 도로교통법 시행규칙 별표 39의 감경 대상 위반행위에 포함되지 않기 때문입니다(같은 별표 주1 — 위 표 외 위반행위 감경 제외). 고지서에 표시된 금액과 납부기한을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고속도로 버스전용차로는 어느 구간·시간에 운영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 6월 30일 시행된 경찰청 고시 제2026-8호 기준으로 경부고속도로는 평일 서울·부산 양방향 안성IC부터 양재IC까지 운영합니다. 토요일·공휴일과 설날·추석 연휴 및 연휴 전날에는 신탄진IC부터 양재IC까지로 구간이 넓어집니다. 운영시간은 평일·토요일·공휴일 07시부터 21시까지, 설날·추석 연휴 및 연휴 전날은 07시부터 다음 날 01시까지입니다. 고시 개정 여부를 운행 전에 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "벌점 30점을 받으면 면허정지까지 얼마나 남나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고속도로 버스전용차로 위반으로 벌점 30점이 부과되면 면허정지 기준인 40점까지 10점이 남습니다. 이미 유효한 누산 벌점이 10점 있다면 합계 40점이 되어 면허정지 기준에 도달할 수 있습니다. 30점만으로 곧바로 면허가 정지되지는 않지만 기존 벌점이 있는 운전자에게는 영향이 큽니다. 일반도로 버스전용차로 위반은 벌점 10점입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어린이통학버스는 시내 버스전용차로를 이용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "도로교통법 제52조에 따라 증명서를 발급받고 어린이를 운송할 목적으로 운행 중인 어린이통학버스라면 일반도로 버스전용차로를 통행할 수 있습니다. 차량 외관만 비슷하다고 통행할 수 있는 것은 아니고, 증명서 발급과 운행 목적 등 법정 요건을 갖춰야 합니다. 고속도로에서는 일반 차량 기준을 따르므로 12인승 이하 차량이라면 6명 이상 탑승 조건이 붙습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-22 (티4 59호) 버스전용차로 통행·위반 처분 판정기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .fld[hidden]{display:none !important}
+  .exi[hidden]{display:none !important}
+  .refbox a{color:#1e3a5f}
+  .paxbox{margin-top:9px;padding:8px 10px 10px;border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe}
+  .paxbox.off{opacity:.55}
+  .paxbox .st{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .paxbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .paxbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .paxbox .val{font-size:15px;font-weight:700;color:#1e3a5f;letter-spacing:-.3px;white-space:nowrap}
+  .paxnote{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:22px;margin:2px 0 0;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#e3eaf3}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#1e3a5f;border:2px solid #fff;box-shadow:0 1px 3px rgba(15,32,56,.3)}
+  input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#e3eaf3}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#1e3a5f;border:2px solid #fff}
+  input[type=range]:focus{outline:none}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(30,58,95,.2)}
+  input[type=range]:disabled{cursor:not-allowed}
+  .dlbadge{margin:9px 0 0;padding:8px 11px;border-radius:8px;background:#fdecec;border:1px solid #f3b9b9;color:#9b1c1c;font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+  .dlbadge[hidden]{display:none !important}
+  .dlbadge span{display:inline-block;background:#b91c1c;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;font-size:10.5px;vertical-align:1px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:104px}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.two2 tbody tr.final td{background:#f2f7fb}
+  .cmpt.cmp3b thead th:first-child,.cmpt.cmp3b tbody th{width:84px}
+  .cmpt.cmp3b thead th,.cmpt.cmp3b td{font-size:10px;line-height:1.45}
+  .cmpt.cmp3b tbody th{font-weight:700;color:#1e3a5f;background:#f5f9fd}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .anote .ab th{color:#1e3a5f;font-weight:700}
+  .anote .ab ul.step{margin:5px 0 0 14px;padding:0}
+  .anote .ab ul.step li{margin:2px 0}
+  .anote .ab table.ht th:first-child,.anote .ab table.ht td:first-child{width:112px}
+  .anote .ab table.ht4 th:nth-child(1),.anote .ab table.ht4 td:nth-child(1){width:96px}
+  .anote .ab table.ht4 th:nth-child(2),.anote .ab table.ht4 td:nth-child(2),.anote .ab table.ht4 th:nth-child(3),.anote .ab table.ht4 td:nth-child(3),.anote .ab table.ht4 th:nth-child(4),.anote .ab table.ht4 td:nth-child(4){text-align:center}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:84px}
+    .cmpt.cmp3b thead th:first-child,.cmpt.cmp3b tbody th{width:64px}
+    .anote .ab table.ht th:first-child,.anote .ab table.ht td:first-child{width:78px}
+    .anote .ab table.ht4 th:nth-child(1),.anote .ab table.ht4 td:nth-child(1){width:66px}
+    .dlbadge{font-size:11px}
+    .paxbox .val{font-size:14px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>버스전용차로 통행·위반 처분 판정기 (고속도로 9~12인승 6명 조건)</h1>
+    <div class="badge">기준일 2026.12.22 · 도로교통법 시행령 별표 1 · 시행규칙 별표 28·39(20% 감경 제외) · 경찰청 고시 제2026-8호</div>
+    <p class="sub"><b>도로 구분</b>(고속도로 / 일반도로·시내)과 <b>차량 구분</b>(8인승 이하 승용 ~ 36인승 이상 대형승합·지정 통학버스), <b>실제 탑승 인원</b>(운전자 포함), <b>단속 유형</b>(현장 / 영상), <b>현재 누적 벌점</b>을 고르면 <b>통행 가능 여부</b>, <b>범칙금·과태료</b>, <b>벌점(30점·10점)</b>, <b>40점 면허정지 경고</b>가 바로 나옵니다. 버스전용차로 위반은 <b>20% 자진납부 감경 대상이 아닙니다.</b></p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>고속도로 · 9~10인승 승용 · 5명 · 현장 → 범칙금 6만 원 + 벌점 30점</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>고속도로 · 9~10인승 승용 · 6명 → 통행 가능</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>시내 · 9~10인승 승용 · 6명 · 영상 → 과태료 5만 원 (벌점 없음)</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>고속도로 · 11~12인승 승합 · 5명 · 현장 → 범칙금 7만 원 + 벌점 30점</span></button>
+    <button type="button" class="preset" data-preset="p5"><span>고속도로 · 13인승 이상 승합 · 3명 → 인원 조건 없이 통행 가능</span></button>
+    <button type="button" class="preset" data-preset="p6"><span>누적 10점 + 고속도로 9~10인승 승용 5명 현장 → 합계 40점 면허정지</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="road">도로 구분 <span class="hint">고속도로 / 일반도로(시내)</span></label>
+      <select id="road">
+        <option value="hw" selected>고속도로 버스전용차로</option>
+        <option value="city">일반도로(시내) 버스전용차로</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="vclass">차량 구분 <span class="hint">자동차등록증 차종·정원 기준</span></label>
+      <select id="vclass">
+        <option value="car8">8인승 이하 승용 (5인승 세단·SUV 등)</option>
+        <option value="car9" selected>9~10인승 승용 (카니발·팰리세이드 9인승 등)</option>
+        <option value="van11">11~12인승 승합 (11인승 카니발·스타리아 등)</option>
+        <option value="van13">13인승 이상 승합 (15인승 등 · 36인승 미만)</option>
+        <option value="bus36">36인승 이상 대형승합 (대형버스)</option>
+        <option value="school">지정 통학버스·사업용 승합 (법정 요건 충족)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="mode">단속 유형 <span class="hint">현장은 범칙금+벌점 / 영상은 과태료·벌점 없음</span></label>
+      <select id="mode">
+        <option value="field" selected>현장 단속 — 운전자 확인 · 범칙금 + 벌점</option>
+        <option value="video">영상 단속(무인) — 과태료 · 벌점 없음</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="pts">현재 누적 벌점 <span class="hint">최근 1년간 유효 누산 벌점 (0~40점)</span></label>
+      <input type="number" id="pts" inputmode="numeric" min="0" max="40" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="paxbox" id="paxBox">
+    <div class="st">
+      <div class="lbl">실제 탑승 인원 (운전자 포함) <span class="hint">고속도로 + 9~12인승 차량일 때 활성화</span></div>
+      <div class="val" id="paxEcho">5명</div>
+    </div>
+    <input type="range" id="pax" min="1" max="15" step="1" value="5" aria-label="실제 탑승 인원 (운전자 포함)">
+    <div class="paxnote" id="paxNote"></div>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">버스전용차로 통행·처분 판정</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards3">
+      <div class="rc">
+        <div class="rk">통행 가능 여부</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">처분 금액 (20% 감경 불가)</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc win">
+        <div class="rk">벌점 합계 · 면허정지</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="dlbadge" id="dlBadge" hidden></div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="버스전용차로 통행·위반 처분 판정 내역">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">내용 · 판정</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>고속도로 vs 일반도로 버스전용차로 — 통행할 수 있는 차량 비교</summary>
+    <div class="ab">
+      <table class="ht">
+        <tr><th>차량 종류</th><th>고속도로 버스전용차로</th><th>일반도로(시내) 버스전용차로</th></tr>
+        <tr><td>8인승 이하 승용차</td><td>통행 불가</td><td>통행 불가</td></tr>
+        <tr><td>9~10인승 승용차</td><td>6명 이상 탑승 시 가능</td><td>일반 자가용은 통행 불가</td></tr>
+        <tr><td>11~12인승 승합차</td><td>6명 이상 탑승 시 가능</td><td>일반 자가용은 통행 불가</td></tr>
+        <tr><td>13인승 이상 승합차 (36인승 미만)</td><td>6명 조건 없이 가능</td><td>일반 자가용은 통행 불가</td></tr>
+        <tr><td>36인승 이상 대형승합차</td><td>9인승 이상 승합차 기준(인원 조건 없음)</td><td>통행 가능</td></tr>
+        <tr><td>36인승 미만 사업용 승합차</td><td>9인승 이상 승합차 기준에 따름</td><td>법령상 사업용 요건을 갖춘 차량은 가능</td></tr>
+        <tr><td>어린이통학버스</td><td>일반 차량 기준에 따름</td><td>법정 증명서를 발급받고 어린이를 운송할 목적으로 운행 중이면 가능</td></tr>
+        <tr><td>지정 통학·통근용 승합차</td><td>일반 차량 기준에 따름</td><td>지방경찰청장이 지정한 16인승 이상 등 법정 요건 충족 시 가능</td></tr>
+        <tr><td>외국인 관광객 수송용 승합차</td><td>일반 차량 기준에 따름</td><td>지정된 사업자가 운행하는 25인승 이상 차량에 외국인 관광객이 탑승한 경우 등 요건 충족 시 가능</td></tr>
+      </table>
+      <div style="margin-top:5px">도로교통법 시행령 별표 1은 고속도로 버스전용차로를 "9인승 이상 승용자동차 및 승합자동차(승용자동차 또는 12인승 이하의 승합자동차는 6명 이상이 승차한 경우로 한정한다)"로 정합니다. 일반도로 버스전용차로는 36인승 이상 대형승합자동차, 여객자동차 운수사업법상 36인승 미만 사업용 승합자동차, 어린이통학버스, 지방경찰청장이 지정한 통학·통근용 승합차 등만 통행할 수 있습니다. 차량 외관이나 좌석 수만 보고 판단하지 마세요.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>처분 금액 한눈에 보기 — 현장 단속 범칙금+벌점 vs 영상 단속 과태료</summary>
+    <div class="ab">
+      <table class="ht ht4">
+        <tr><th>위반 장소·단속</th><th>승용차</th><th>승합차</th><th>벌점</th></tr>
+        <tr><td>고속도로 현장 단속</td><td>범칙금 6만 원</td><td>범칙금 7만 원</td><td>30점</td></tr>
+        <tr><td>고속도로 영상 단속</td><td>과태료 9만 원</td><td>과태료 10만 원</td><td>없음</td></tr>
+        <tr><td>일반도로 현장 단속</td><td>범칙금 4만 원</td><td>범칙금 5만 원</td><td>10점</td></tr>
+        <tr><td>일반도로 영상 단속</td><td>과태료 5만 원</td><td>과태료 6만 원</td><td>없음</td></tr>
+      </table>
+      <div style="margin-top:5px">승용차와 승합차는 좌석 수가 아니라 자동차관리법 제3조의 차종 분류로 나뉩니다. 원칙적으로 10인 이하를 운송하기에 적합한 자동차가 승용자동차, 11인 이상이 승합자동차이므로 9~10인승은 승용차 기준(6만·9만·4만·5만 원), 11인승 이상은 승합차 기준(7만·10만·5만·6만 원)이 적용됩니다. 자동차등록증의 차종을 확인하세요. 과태료는 영상 단속 등으로 운전자가 특정되지 않은 경우 차량 소유자 등에게 부과되며 벌점이 없습니다. 도로교통법 제160조 제4항은 같은 위반으로 운전자가 처벌되거나 범칙금 통고처분을 받은 경우에는 과태료를 부과할 수 없도록 하고 있어, 같은 위반으로 범칙금과 과태료가 중복 부과되는 구조는 아닙니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>20% 자진납부 감경이 적용되지 않는 이유 — 도로교통법 시행규칙 별표 39 주1</summary>
+    <div class="ab">
+      <b>도로교통법 시행규칙 별표 39</b>는 과태료의 20% 자진납부 감경 대상 위반행위를 따로 열거하면서, 그 표에 없는 위반행위는 감경하지 않는다고 정합니다(같은 별표 주1 — 위 표 외 위반행위 감경 제외, 법무부 1차 해석 확인). 버스전용차로 통행 위반은 이 열거에 포함되지 않습니다.
+      <ul class="step">
+        <li>고속도로 승용차 영상 단속 과태료 <b>9만 원</b>, 일반도로 승용차 영상 단속 과태료 <b>5만 원</b>을 20% 줄여 계산하면 안 됩니다.</li>
+        <li>고지서에 표시된 금액과 납부기한을 확인하세요. 다른 교통위반의 자진납부 감경 사례를 버스전용차로 위반에 그대로 적용하는 것이 대표적인 착오입니다.</li>
+        <li>별도의 특별 감경 사유에 해당하는지는 과태료 부과기관에 확인하세요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>경부고속도로 운영 구간·시간 — 경찰청 고시 제2026-8호(2026-06-30 시행)</summary>
+    <div class="ab">
+      <table class="ht">
+        <tr><th>구분</th><th>운영 구간</th><th>운영 시간</th></tr>
+        <tr><td>평일</td><td>서울·부산 양방향 안성IC ~ 양재IC</td><td>07:00 ~ 21:00</td></tr>
+        <tr><td>토요일·공휴일</td><td>신탄진IC ~ 양재IC</td><td>07:00 ~ 21:00</td></tr>
+        <tr><td>설날·추석 연휴 및 연휴 전날</td><td>신탄진IC ~ 양재IC</td><td>07:00 ~ 다음 날 01:00</td></tr>
+      </table>
+      <div style="margin-top:5px">고속도로 버스전용차로는 전국 모든 고속도로에서 같은 시간에 운영되지 않습니다. 경찰청 고시로 시행 구간과 시간이 정해지니 출발 전에 최신 고시를 확인하세요. 고시에는 석유자원안보 위기 심각 단계 발령에 따른 평일 운영 구간·시간 연장 특례와, 경찰청장이 특별교통관리기간 중 따로 정해 고시할 수 있는 통행 허용 차량(시행령 별표 1 비고 1)도 들어 있습니다. 이 구간·시간을 2027년 내내 고정된 기준으로 외우지 말고, 고시 개정 여부와 특별교통관리기간의 별도 통행 허용 차량을 확인하세요. 단속 카메라 위치를 확인하지 않은 채 특정 장소를 단속 지점으로 단정하지 마세요.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>운전자가 자주 착각하는 상황 5가지</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>9인승 차량에 5명 탑승</b> — 고속도로 버스전용차로 통행 조건을 충족하지 못합니다(승용차 기준 범칙금 6만 원·벌점 30점 / 영상 과태료 9만 원).</li>
+        <li><b>9인승 차량에 6명 탑승</b> — 고속도로는 통행할 수 있지만, 일반 자가용은 시내 버스전용차로를 이용할 수 없습니다.</li>
+        <li><b>12인승 승합차에 5명 탑승</b> — 고속도로 6명 승차 조건을 충족하지 못합니다(승합차 기준 범칙금 7만 원·벌점 30점 / 영상 과태료 10만 원).</li>
+        <li><b>15인승 승합차에 5명 탑승</b> — 고속도로에서는 6명 조건의 예외지만, 시내 버스전용차로는 별도 지정·사업용 통행 자격이 있어야 합니다.</li>
+        <li><b>어린이통학버스</b> — 외관만 비슷하다고 통행할 수 있는 게 아닙니다. 법정 증명서를 받고 어린이를 운송할 목적으로 운행 중이어야 합니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=56537831&amp;gubun=" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법 시행령 별표 1</a> — 고속도로·일반도로 버스전용차로 통행 가능 차량 · <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281828" target="_blank" rel="noopener">경찰청 고속도로 버스전용차로 시행 고시</a> — 2026년 6월 30일 시행, 구간·시간·통행 가능 차량 · <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290387" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법 시행령</a> — 별표 6 과태료 및 별표 8 범칙금 관련 기준 · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029343093" target="_blank" rel="noopener">국가법령정보센터 · 자동차관리법 제3조</a> — 승용자동차와 승합자동차의 구분 · <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=168509315" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법 시행규칙 별표 39</a> — 과태료 감경 대상 및 감경 기준 · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1034339107" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법 제160조</a> — 과태료 부과와 과태료 부과 제외 사유 · <a href="https://www.law.go.kr/flDownload.do?bylClsCd=110201&amp;flSeq=152618505&amp;gubun=" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법 시행규칙 별표 28</a> — 고속도로 30점·일반도로 10점 등 벌점 기준 · <a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8319414" target="_blank" rel="noopener">KBS 뉴스 · 고속도로 버스전용차로 집중단속 보도(2025-08-01)</a> — 기준일 2026-12-22
+  </div>
+
+  <div class="disc">
+    <b>참고용 판정기</b> · 2026-12-22 기준 도로교통법 시행령 별표 1, 도로교통법 시행규칙 별표 28·39, 경찰청 고시 제2026-8호(2026-06-30 시행)를 바탕으로 한 일반 안내입니다. 개별 위반의 최종 처분은 자동차등록증상 차종, 단속 방식, 운전자 확인 여부와 구체적인 사실관계에 따라 달라질 수 있습니다. 운영 구간·시간과 특별교통관리기간의 통행 허용 차량은 최신 고시를 확인하세요. 이 판정기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../highway-lane-fine-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🛣️ 고속도로 1차로 정속주행 처분 판정기 (80km/h 미만 예외 · 범칙금 4만 원·벌점 10점)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../traffic-fine-discount-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🚨 과태료 20% 감경 가능 여부·감경액 판정기 (주정차·과속·신호위반)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/highway-first-lane-designated-lane-violation-fine-penalty" data-post="https://mobilitycarlab.tistory.com/entry/highway-first-lane-designated-lane-violation-fine-penalty" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 고속도로 1차로 지정차로 위반 과태료·범칙금 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/driving-license-penalty-points-40-121-cancellation-mileage-education" data-post="https://mobilitycarlab.tistory.com/entry/driving-license-penalty-points-40-121-cancellation-mileage-education" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 운전면허 벌점 40점 정지·소멸·마일리지 교육 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027" data-post="https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 9인승도 5명이면 벌점 30점, 고속도로·시내 버스전용차로 통행 조건과 위반 금액</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027" target="_blank" rel="noopener">
+    <b>모빌리티 카 랩 — 9인승도 5명이면 벌점 30점, 고속도로·시내 버스전용차로 통행 조건과 위반 금액 →</b>
+    <span>고속도로·시내 버스전용차로의 통행 가능 차량과 6명 탑승 조건, 현장 단속 범칙금·벌점과 영상 단속 과태료, 20% 자진납부 감경이 적용되지 않는 이유, 40점 면허정지 기준, 경부선 운영 구간·시간을 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>9인승 차량에 운전자 포함 6명이 타면 고속도로 버스전용차로를 이용할 수 있나요?</dt>
+      <dd>시행령 별표 1은 &#x27;승용자동차 또는 12인승 이하의 승합자동차는 6명 이상이 승차한 경우로 한정한다&#x27;고만 정하고 있어, 문언상 운전자도 탑승 인원에 포함된다고 읽을 수 있습니다. 다만 단속 현장에서 인원 산정으로 다툼이 생기지 않도록 경찰청의 공식 안내를 확인해 두는 게 안전합니다.</dd>
+      <dt>13인승 이상 승합차는 1명만 타도 고속도로 버스전용차로를 이용할 수 있나요?</dt>
+      <dd>고속도로에서는 13인승 이상 승합자동차가 6명 이상 승차 조건의 예외입니다. 다만 실제 자동차등록증상 승합자동차인지, 운영 구간과 시간에 들어가는지를 확인해야 합니다. 일반도로(시내) 버스전용차로는 별도 지정·사업용 요건이 없는 일반 자가용 15인승 승합차가 통행할 수 없습니다.</dd>
+      <dt>9인승 차량에 6명이 타면 서울 시내 버스전용차로도 이용할 수 있나요?</dt>
+      <dd>아니요. 일반도로 버스전용차로는 36인승 이상 대형승합차, 여객자동차 운수사업법상 사업용 요건을 갖춘 승합차, 어린이통학버스, 지방경찰청장이 지정한 통학·통근용 승합차 등 법령에 열거된 차량만 통행할 수 있습니다. 일반 자가용 9~10인승 승용차는 6명이 타도 통행 대상이 아닙니다.</dd>
+      <dt>카메라에 찍히면 벌점 30점도 부과되나요?</dt>
+      <dd>영상 단속으로 운전자가 특정되지 않으면 차량 소유자 등에게 과태료가 부과되고 벌점은 없습니다. 고속도로 영상 단속은 승용차 9만 원·승합차 10만 원, 일반도로는 승용차 5만 원·승합차 6만 원입니다. 반대로 현장에서 운전자가 확인되거나 범칙금 통고처분으로 처리되면 고속도로 승용차 6만 원·승합차 7만 원에 벌점 30점, 일반도로는 승용차 4만 원·승합차 5만 원에 벌점 10점이 부과될 수 있습니다.</dd>
+      <dt>버스전용차로 과태료도 미리 내면 20% 줄어드나요?</dt>
+      <dd>일반적인 20% 자진납부 감경은 버스전용차로 통행 위반에 적용되지 않습니다. 도로교통법 시행규칙 별표 39의 감경 대상 위반행위에 포함되지 않기 때문입니다(같은 별표 주1 — 위 표 외 위반행위 감경 제외). 고지서에 표시된 금액과 납부기한을 확인하세요.</dd>
+      <dt>고속도로 버스전용차로는 어느 구간·시간에 운영되나요?</dt>
+      <dd>2026년 6월 30일 시행된 경찰청 고시 제2026-8호 기준으로 경부고속도로는 평일 서울·부산 양방향 안성IC부터 양재IC까지 운영합니다. 토요일·공휴일과 설날·추석 연휴 및 연휴 전날에는 신탄진IC부터 양재IC까지로 구간이 넓어집니다. 운영시간은 평일·토요일·공휴일 07시부터 21시까지, 설날·추석 연휴 및 연휴 전날은 07시부터 다음 날 01시까지입니다. 고시 개정 여부를 운행 전에 확인하세요.</dd>
+      <dt>벌점 30점을 받으면 면허정지까지 얼마나 남나요?</dt>
+      <dd>고속도로 버스전용차로 위반으로 벌점 30점이 부과되면 면허정지 기준인 40점까지 10점이 남습니다. 이미 유효한 누산 벌점이 10점 있다면 합계 40점이 되어 면허정지 기준에 도달할 수 있습니다. 30점만으로 곧바로 면허가 정지되지는 않지만 기존 벌점이 있는 운전자에게는 영향이 큽니다. 일반도로 버스전용차로 위반은 벌점 10점입니다.</dd>
+      <dt>어린이통학버스는 시내 버스전용차로를 이용할 수 있나요?</dt>
+      <dd>도로교통법 제52조에 따라 증명서를 발급받고 어린이를 운송할 목적으로 운행 중인 어린이통학버스라면 일반도로 버스전용차로를 통행할 수 있습니다. 차량 외관만 비슷하다고 통행할 수 있는 것은 아니고, 증명서 발급과 운행 목적 등 법정 요건을 갖춰야 합니다. 고속도로에서는 일반 차량 기준을 따르므로 12인승 이하 차량이라면 6명 이상 탑승 조건이 붙습니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=56537831&amp;gubun=" target="_blank" rel="noopener">국가법령정보센터 도로교통법 시행령 별표 1</a> · <a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000281828" target="_blank" rel="noopener">경찰청 고속도로 버스전용차로 시행 고시</a> · <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290387" target="_blank" rel="noopener">도로교통법 시행령(별표 6 과태료·별표 8 범칙금)</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029343093" target="_blank" rel="noopener">자동차관리법 제3조</a> · <a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=168509315" target="_blank" rel="noopener">도로교통법 시행규칙 별표 39(과태료 감경)</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034339107" target="_blank" rel="noopener">도로교통법 제160조</a> · <a href="https://www.law.go.kr/flDownload.do?bylClsCd=110201&amp;flSeq=152618505&amp;gubun=" target="_blank" rel="noopener">도로교통법 시행규칙 별표 28(벌점)</a> · <a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8319414" target="_blank" rel="noopener">KBS 뉴스 고속도로 버스전용차로 집중단속 보도(2025-08-01)</a> — 기준일 2026-12-22</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"bus-lane-violation-check-2026",site:"https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/",cardNote:"참고용 판정 결과입니다. 2026-12-22 기준 도로교통법 시행령 별표 1·시행규칙 별표 28·39, 경찰청 고시 제2026-8호(2026-06-30 시행)에 따른 것이며, 실제 처분은 자동차등록증상 차종·단속 방식·운전자 확인 여부와 구체적인 사실관계에 따라 달라질 수 있습니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-22: 버스전용차로 통행·위반 처분 판정기 (도로교통법 시행령 별표 1, 시행규칙 별표 28·39, 경찰청 고시 제2026-8호, 기준일 2026-12-22) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/';
+  var POST_URL='https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027';
+  var NAME='버스전용차로 통행·위반 처분 판정기';
+
+/*PURE_START*/
+  var ROAD={
+    hw:{key:'hw', label:'고속도로 버스전용차로', short:'고속도로'},
+    city:{key:'city', label:'일반도로(시내) 버스전용차로', short:'일반도로(시내)'}
+  };
+  var VCLASS={
+    car8:{key:'car8', short:'8인승 이하 승용', full:'8인승 이하 승용 (5인승 세단·SUV 등)', cls:'car', clsLabel:'승용자동차', cap:8},
+    car9:{key:'car9', short:'9~10인승 승용', full:'9~10인승 승용 (카니발·팰리세이드 9인승 등)', cls:'car', clsLabel:'승용자동차', cap:10},
+    van11:{key:'van11', short:'11~12인승 승합', full:'11~12인승 승합 (11인승 카니발·스타리아 등)', cls:'van', clsLabel:'승합자동차', cap:12},
+    van13:{key:'van13', short:'13인승 이상 승합', full:'13인승 이상 승합 (15인승 등 · 36인승 미만)', cls:'van', clsLabel:'승합자동차', cap:0},
+    bus36:{key:'bus36', short:'36인승 이상 대형승합', full:'36인승 이상 대형승합 (대형버스)', cls:'van', clsLabel:'승합자동차', cap:0},
+    school:{key:'school', short:'지정 통학버스·사업용 승합', full:'지정 통학버스·사업용 승합 (법정 요건 충족)', cls:'van', clsLabel:'승합자동차', cap:0}
+  };
+  var MODE={
+    field:{key:'field', label:'현장 단속 — 운전자 확인 · 범칙금 + 벌점', short:'현장 단속'},
+    video:{key:'video', label:'영상 단속(무인) — 과태료 · 벌점 없음', short:'영상 단속'}
+  };
+  var FINE={
+    hw:{field:{car:60000, van:70000}, video:{car:90000, van:100000}},
+    city:{field:{car:40000, van:50000}, video:{car:50000, van:60000}}
+  };
+  var PTS={hw:{field:30, video:0}, city:{field:10, video:0}};
+  var DL_LIMIT=40;
+
+  function nf(n){ var s=String(Math.round(n)), out='', i; for(i=0;i<s.length;i++){ if(i>0&&(s.length-i)%3===0) out+=','; out+=s.charAt(i); } return out; }
+  function wonTxt(n){ if(n%10000===0) return (n/10000)+'만 원'; return nf(n)+'원'; }
+
+  function computeCore(inp){
+    var road=(inp.road==='city')?'city':'hw';
+    var vc=VCLASS[inp.vclass]?inp.vclass:'car9';
+    var mode=(inp.mode==='video')?'video':'field';
+    var pax=parseInt(inp.pax,10); if(!isFinite(pax)) pax=5;
+    pax=Math.max(1, Math.min(15, pax));
+    var prev=parseInt(inp.prevPoints,10); if(!isFinite(prev)) prev=0;
+    prev=Math.max(0, Math.min(40, prev));
+    var R=ROAD[road], V=VCLASS[vc], M=MODE[mode];
+    var paxApplied=(road==='hw' && (vc==='car9'||vc==='van11'));
+    var paxOver=!!(paxApplied && V.cap && pax>V.cap);
+    var violation=false, reason='', rule='', basis='', hlDetail='';
+
+    if(road==='hw'){
+      if(vc==='car8'){
+        violation=true; rule='hw8';
+        reason='8인승 이하 승용자동차는 고속도로 버스전용차로 통행 대상이 아닙니다(시행령 별표 1: 9인승 이상 승용자동차 및 승합자동차).';
+        basis='도로교통법 시행령 별표 1 — 고속도로 버스전용차로는 9인승 이상 승용자동차 및 승합자동차만 통행 가능(8인승 이하 승용 불가)';
+        hlDetail='고속도로 · 승용자동차 · 8인승 이하 승용 통행 불가';
+      } else if(vc==='car9' || vc==='van11'){
+        if(pax>=6){
+          rule='hw6ok';
+          reason=V.short+' — 실제 '+pax+'명(운전자 포함) 탑승으로 6명 이상 승차 조건을 충족합니다.';
+          basis='도로교통법 시행령 별표 1 — 승용자동차 또는 12인승 이하의 승합자동차는 6명 이상이 승차한 경우로 한정';
+          hlDetail='고속도로 · '+V.clsLabel+' · 실제 '+pax+'명(6명 이상)';
+        } else {
+          violation=true; rule='hw6no';
+          reason=V.short+'은 6명 이상 승차해야 통행할 수 있는데 실제 '+pax+'명(운전자 포함)으로 6명 미만입니다.';
+          basis='도로교통법 시행령 별표 1 — 승용자동차 또는 12인승 이하의 승합자동차는 6명 이상이 승차한 경우로 한정';
+          hlDetail='고속도로 · '+V.clsLabel+' · 실제 '+pax+'명(6명 미만)';
+        }
+      } else if(vc==='van13'){
+        rule='hw13';
+        reason='13인승 이상 승합자동차는 6명 이상 승차 조건에서 제외됩니다(시행령 별표 1: 승용자동차 또는 12인승 이하 승합자동차만 6명 이상 한정).';
+        basis='도로교통법 시행령 별표 1 — 6명 이상 승차 조건은 승용자동차·12인승 이하 승합자동차에만 적용(13인승 이상 승합 제외)';
+        hlDetail='고속도로 · 승합자동차 · 13인승 이상 인원 조건 없음';
+      } else if(vc==='bus36'){
+        rule='hw36';
+        reason='36인승 이상 대형승합자동차는 9인승 이상 승합자동차로 인원 조건 없이 고속도로 버스전용차로를 통행할 수 있습니다.';
+        basis='도로교통법 시행령 별표 1 — 9인승 이상 승합자동차(36인승 이상 대형승합), 인원 조건 없음';
+        hlDetail='고속도로 · 36인승 이상 대형승합 · 인원 조건 없음';
+      } else {
+        rule='hwschool';
+        reason='지정 통학버스·사업용 승합은 고속도로에서 일반 차량 기준(9인승 이상 승합자동차)을 따릅니다 — 13인승 이상이면 인원 조건 없이 가능하고, 12인승 이하라면 6명 이상 탑승해야 합니다.';
+        basis='도로교통법 시행령 별표 1 — 고속도로는 차종 기준(9인승 이상 승합), 지정·사업용 여부로 인원 조건이 완화되지 않음';
+        hlDetail='고속도로 · 지정 통학버스·사업용 승합 · 일반 승합차 기준';
+      }
+    } else {
+      if(vc==='bus36'){
+        rule='city36';
+        reason='36인승 이상 대형승합자동차는 일반도로 버스전용차로를 통행할 수 있습니다.';
+        basis='도로교통법 시행령 별표 1 나목 — 36인승 이상 대형승합자동차';
+        hlDetail='일반도로(시내) · 36인승 이상 대형승합 · 통행 가능';
+      } else if(vc==='school'){
+        rule='cityschool';
+        reason='법정 요건을 충족한 어린이통학버스·지정 통학·통근용 승합차·사업용 승합차는 일반도로 버스전용차로를 통행할 수 있습니다.';
+        basis='도로교통법 시행령 별표 1 나목 — 36인승 미만 사업용 승합, 어린이통학버스, 지방경찰청장 지정 통학·통근용(16인승 이상) 등';
+        hlDetail='일반도로(시내) · 지정 통학버스·사업용 승합 · 법정 요건 충족 시 가능';
+      } else if(vc==='car8'){
+        violation=true; rule='city8';
+        reason='8인승 이하 승용자동차는 일반도로 버스전용차로 통행 대상이 아닙니다.';
+        basis='도로교통법 시행령 별표 1 나목 — 일반 자가용은 통행 대상이 아님';
+        hlDetail='일반도로(시내) · 승용자동차 · 탑승 인원 무관 통행 불가';
+      } else if(vc==='van13'){
+        violation=true; rule='city13';
+        reason='13인승 이상 승합자동차라도 일반 자가용이면 일반도로 버스전용차로를 통행할 수 없습니다. 지방경찰청장이 지정한 통학·통근용(16인승 이상)이나 사업용 요건을 갖춘 경우에만 해당합니다.';
+        basis='도로교통법 시행령 별표 1 나목 — 일반 자가용 13인승 이상 승합차는 통행 대상이 아님(지정·사업용 요건 필요)';
+        hlDetail='일반도로(시내) · 승합자동차 · 탑승 인원 무관 통행 불가';
+      } else {
+        violation=true; rule='citygeneral';
+        reason='일반 자가용 '+V.short+' 차량은 몇 명이 타도 일반도로 버스전용차로를 통행할 수 없습니다. 36인승 이상 대형승합차와 법정 요건을 갖춘 사업용·지정 통학버스만 통행할 수 있습니다.';
+        basis='도로교통법 시행령 별표 1 나목 — 일반 자가용은 탑승 인원과 무관하게 통행 불가';
+        hlDetail='일반도로(시내) · '+V.clsLabel+' · 탑승 인원 무관 통행 불가';
+      }
+    }
+
+    var cls=V.cls;
+    var amount=0, fineKind='', amountTxt='처분 없음', imposedPoints=0;
+    if(violation){
+      amount=FINE[road][mode][cls];
+      fineKind=(mode==='field')?'범칙금':'과태료';
+      amountTxt=fineKind+' '+wonTxt(amount);
+      imposedPoints=PTS[road][mode];
+    }
+    var total=prev+imposedPoints;
+    var dlReached=!!(violation && imposedPoints>0 && total>=DL_LIMIT);
+    var dlLeft=Math.max(0, DL_LIMIT-total);
+    var dlStatus, dlBadgeMsg='', dlLine;
+    if(!violation){
+      dlStatus=(prev>=DL_LIMIT) ? '위반 아님 — 입력한 누적 벌점이 이미 40점 이상' : ('위반 아님 — 누적 '+prev+'점 그대로');
+      dlLine=(prev>=DL_LIMIT) ? '해당 없음(이미 입력 누적이 40점 이상)' : '해당 없음 — 벌점 부과 없음';
+    } else if(imposedPoints===0){
+      dlStatus='벌점 없음 — 누적 '+prev+'점 그대로';
+      dlLine='해당 없음 — 영상 단속(과태료)은 벌점 없음';
+    } else if(dlReached){
+      dlStatus='합계 '+total+'점 — 면허정지 기준 도달';
+      dlLine='도달 — 누적 '+prev+'점 + 벌점 '+imposedPoints+'점 = 합계 '+total+'점';
+      dlBadgeMsg='누적 '+prev+'점 + 벌점 '+imposedPoints+'점 = 합계 '+total+'점 — 면허정지 기준 도달!';
+    } else {
+      dlStatus='합계 '+total+'점 — 40점까지 '+dlLeft+'점';
+      dlLine='40점까지 '+dlLeft+'점 남음 — 누적 '+prev+'점 + 벌점 '+imposedPoints+'점 = 합계 '+total+'점';
+    }
+
+    var paxRow;
+    if(paxApplied){ paxRow=pax+'명 (운전자 포함) — 6명 이상 조건 '+(pax>=6?'충족':'미충족'); }
+    else if(road==='city'){ paxRow='일반도로는 탑승 인원과 무관'; }
+    else if(vc==='car8'){ paxRow='해당 없음 — 8인승 이하 승용은 통행 대상 아님'; }
+    else if(vc==='school'){ paxRow='인원 조건 미적용 — 12인승 이하라면 6명 이상 필요'; }
+    else { paxRow='인원 조건 미적용'; }
+
+    var hlV;
+    if(violation){
+      hlV=(imposedPoints>0) ? ('위반 — '+amountTxt+' · 벌점 '+imposedPoints+'점') : ('위반 — '+amountTxt+' · 벌점 없음');
+    } else {
+      hlV='통행 가능 — 위반 아님';
+    }
+
+    return {
+      road:road, roadLabel:R.label, roadShort:R.short,
+      vclass:vc, vclassShort:V.short, vclassFull:V.full, cls:cls, clsLabel:V.clsLabel,
+      pax:pax, paxApplied:paxApplied, paxOver:paxOver, paxRow:paxRow,
+      mode:mode, modeLabel:M.label, modeShort:M.short,
+      prevPoints:prev, imposedPoints:imposedPoints, totalPoints:total,
+      dlReached:dlReached, dlLeft:dlLeft, dlStatus:dlStatus, dlLine:dlLine, dlBadgeMsg:dlBadgeMsg,
+      violation:violation, ruleKey:rule, reason:reason, basis:basis,
+      fineKind:fineKind, amount:amount, amountTxt:amountTxt,
+      hlV:hlV, hlDetail:hlDetail
+    };
+  }
+/*PURE_END*/
+
+  function readInputs(){
+    return {
+      road:$('road') ? $('road').value : 'hw',
+      vclass:$('vclass') ? $('vclass').value : 'car9',
+      mode:$('mode') ? $('mode').value : 'field',
+      pax:$('pax') ? $('pax').value : '5',
+      prevPoints:$('pts') ? $('pts').value : '0'
+    };
+  }
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+
+  function render(){
+    var inp=readInputs();
+    var r=computeCore(inp);
+
+    /* 탑승 인원 슬라이더 활성 상태 */
+    var paxEl=$('pax'), box=$('paxBox');
+    if(paxEl) paxEl.disabled=!r.paxApplied;
+    if(box){ if(r.paxApplied) box.classList.remove('off'); else box.classList.add('off'); }
+    setTxt('paxEcho', r.paxApplied ? (r.pax+'명') : '해당 없음');
+    var pn=$('paxNote');
+    if(pn){
+      if(r.paxApplied){
+        pn.textContent=(r.pax>=6 ? ('실제 '+r.pax+'명 — 6명 이상 조건 충족') : ('실제 '+r.pax+'명 — 6명 이상이어야 통행 가능')) + (r.paxOver ? (' · 정원 초과 입력: '+r.vclassShort+' 차량 정원 최대 '+VCLASS[r.vclass].cap+'명 — 실제 인원을 다시 확인하세요.') : '');
+      } else if(r.road==='city'){
+        pn.textContent='일반도로(시내) 버스전용차로는 탑승 인원과 관계없이 차량 종류로만 판정합니다.';
+      } else if(r.vclass==='van13' || r.vclass==='bus36'){
+        pn.textContent='13인승 이상 승합자동차는 6명 이상 승차 조건이 적용되지 않습니다(인원 조건 없음).';
+      } else if(r.vclass==='car8'){
+        pn.textContent='8인승 이하 승용자동차는 탑승 인원과 관계없이 통행 대상이 아닙니다.';
+      } else {
+        pn.textContent='지정 통학버스·사업용 승합은 고속도로에서 일반 승합차 기준을 따릅니다 — 12인승 이하라면 6명 이상 탑승이 필요합니다.';
+      }
+    }
+
+    /* 헤드라인 */
+    setTxt('hlV', r.hlV);
+    setTxt('hlB', r.roadShort+' · '+r.vclassShort+' · '+(r.paxApplied?('실제 '+r.pax+'명'):'인원 조건 미적용')+' · '+r.modeShort+' · 누적 '+r.prevPoints+'점');
+
+    /* 카드 A: 통행 가능 여부 */
+    setTxt('cardAv', r.violation ? '통행 불가' : '통행 가능');
+    setTxt('cardAs', r.reason);
+    /* 카드 B: 처분 금액 */
+    if(r.violation){
+      setTxt('cardBv', r.amountTxt);
+      setTxt('cardBs', (r.mode==='field' ? '현장 단속 — 운전자 확인' : '영상 단속 — 무인(운전자 미특정)') + ' · 20% 자진납부 감경 불가');
+    } else {
+      setTxt('cardBv', '처분 없음');
+      setTxt('cardBs', '통행 가능 — 위반 처분 없음');
+    }
+    /* 카드 C: 벌점 합계·면허정지 */
+    if(r.violation && r.imposedPoints>0){
+      setTxt('cardCv', '합계 '+r.totalPoints+'점');
+      setTxt('cardCs', (r.dlReached ? ('40점 면허정지 기준 도달 — 누적 '+r.prevPoints+'점 + 벌점 '+r.imposedPoints+'점') : ('40점까지 '+r.dlLeft+'점 남음 — 누적 '+r.prevPoints+'점 + 벌점 '+r.imposedPoints+'점')));
+    } else if(r.violation){
+      setTxt('cardCv', '벌점 없음');
+      setTxt('cardCs', '영상 단속(무인)은 차량 소유자 등에게 과태료 — 벌점 없음 · 누적 '+r.prevPoints+'점 그대로');
+    } else {
+      setTxt('cardCv', '변동 없음');
+      setTxt('cardCs', '위반 아님 — 누적 '+r.prevPoints+'점 그대로'+(r.prevPoints>=40?' (이미 40점 이상)':''));
+    }
+
+    /* 면허정지 배지 */
+    var db=$('dlBadge');
+    if(db){
+      if(r.dlReached){ db.hidden=false; db.innerHTML='<span>면허정지 경고</span>'+r.dlBadgeMsg; }
+      else { db.hidden=true; db.innerHTML=''; }
+    }
+
+    /* 경고 */
+    var warns=[];
+    if(r.dlReached){ warns.push('<span class="wb">면허정지 기준 도달</span>'+r.dlBadgeMsg); }
+    if(r.violation){ warns.push('<span class="wb">20% 자진납부 감경 불가</span>버스전용차로 통행 위반은 도로교통법 시행규칙 별표 39의 감경 대상 위반행위에 포함되지 않습니다. 고지 금액 그대로 납부 대상입니다.'); }
+    if(r.ruleKey==='hw8'){ warns.push('<span class="wb">8인승 이하 승용 불가</span>고속도로 버스전용차로는 9인승 이상 승용자동차·승합자동차만 통행할 수 있습니다.'); }
+    if(r.ruleKey==='hw6no'){ warns.push('<span class="wb">6명 미만</span>9~10인승 승용·11~12인승 승합은 실제 6명 이상(운전자 포함) 탑승해야 합니다.'); }
+    if(r.road==='city' && (r.vclass==='car9' || r.vclass==='van11') && r.pax>=6){ warns.push('<span class="wb">시내는 인원 무관</span>9~10인승 승용차·11~12인승 승합차는 6명 이상이 타도 일반도로 버스전용차로를 통행할 수 없습니다.'); }
+    if(r.ruleKey==='city13'){ warns.push('<span class="wb">고속도로 예외 ≠ 시내 통행</span>13인승 이상 승합차의 고속도로 6명 조건 예외는 일반도로에 그대로 적용되지 않습니다 — 지정·사업용 요건을 확인하세요.'); }
+    if(r.paxOver){ warns.push('<span class="wb">정원 초과 입력</span>'+r.vclassShort+' 차량의 정원은 최대 '+VCLASS[r.vclass].cap+'명입니다 — 실제 탑승 인원을 다시 확인하세요.'); }
+    if(r.road==='hw' && r.vclass==='school'){ warns.push('<span class="wb">일반 기준 적용</span>지정 통학버스·사업용 승합도 고속도로에서는 일반 승합차 기준입니다 — 12인승 이하 차량이라면 6명 이상 탑승해야 합니다.'); }
+    if(r.road==='city' && r.vclass==='school'){ warns.push('<span class="wb">법정 요건 충족 필요</span>외관만으로는 안 됩니다 — 어린이통학버스 증명서·어린이 운송 목적 운행, 지방경찰청장 지정(16인승 이상 등), 여객자동차 운수사업법상 사업용 요건을 확인하세요.'); }
+    if(r.prevPoints>=40){ warns.push('<span class="wb">이미 40점 이상</span>현재 입력한 누적 벌점이 이미 면허정지 기준(40점) 이상입니다.'); }
+    var wb=$('warnBox');
+    if(wb){ if(warns.length){ wb.hidden=false; wb.innerHTML=warns.join('<br>'); } else { wb.hidden=true; wb.innerHTML=''; } }
+
+    /* 한 줄 팁 */
+    var tip;
+    if(!r.violation){
+      if(r.road==='hw'){
+        tip='<b>고속도로 통행 가능 — 위반 아님.</b> '+r.reason+(r.paxApplied?((r.pax>=6)?' 6명은 차량 정원이 아니라 실제로 타고 있는 사람 수(운전자 포함)입니다.':''):'')+' 운영 구간·시간은 경찰청 최신 고시를 확인하세요.';
+      } else {
+        tip='<b>일반도로 통행 가능 — 위반 아님.</b> '+(r.vclass==='school' ? '어린이통학버스 증명서·운행 목적, 지정·사업용 요건을 실제로 갖췄는지 확인하세요.' : '36인승 이상 대형승합차만 통행할 수 있고, 일반 자가용은 몇 명이 타도 통행할 수 없습니다.');
+      }
+    } else if(r.mode==='field'){
+      tip='<b>'+r.roadShort+' 현장 단속 — '+r.amountTxt+' + 벌점 '+r.imposedPoints+'점.</b> 20% 자진납부 감경은 적용되지 않습니다. '+(r.road==='hw' ? '9~10인승 승용·11~12인승 승합은 실제 6명 이상(운전자 포함) 탑승해야 통행할 수 있습니다.' : '일반 자가용은 몇 명이 타도 시내 버스전용차로를 통행할 수 없습니다. 36인승 이상 대형승합차와 법정 요건 충족 사업용·지정 통학버스만 가능합니다.');
+    } else {
+      tip='<b>'+r.roadShort+' 영상 단속 — '+r.amountTxt+' (벌점 없음).</b> 운전자가 특정되지 않아 차량 소유자 등에게 부과됩니다. 20% 자진납부 감경은 적용되지 않습니다.';
+    }
+    if($('tipLine')) $('tipLine').innerHTML=tip;
+
+    /* 표 */
+    var rows=[];
+    rows.push(['도로 구분', r.roadLabel]);
+    rows.push(['차량 구분', r.vclassFull+' — '+r.clsLabel]);
+    rows.push(['실제 탑승 인원', r.paxRow]);
+    rows.push(['단속 유형', r.modeLabel]);
+    rows.push(['통행 가능 여부', (r.violation?'통행 불가 (위반)':'통행 가능 (위반 아님)')+' — '+r.reason]);
+    rows.push(['적용 기준', r.basis]);
+    rows.push(['처분 금액', r.violation ? (r.amountTxt+' — '+(r.mode==='field'?'현장 단속·범칙금':'영상 단속·과태료')) : '처분 없음 — 위반 아님']);
+    rows.push(['벌점', r.violation ? (r.imposedPoints>0 ? ('벌점 '+r.imposedPoints+'점') : '벌점 없음 (영상 단속·과태료)') : '변동 없음']);
+    rows.push(['누적 벌점', '기존 '+r.prevPoints+'점 → 합계 '+r.totalPoints+'점 · '+r.dlStatus]);
+    rows.push(['면허정지 기준 (40점)', r.dlLine]);
+    rows.push(['20% 자진납부 감경', '적용 불가 — 시행규칙 별표 39 감경 대상 위반행위에 미포함']);
+    rows.push(['최종 판정', r.hlV+' — '+r.reason, true]);
+    var tb='', i;
+    for(i=0;i<rows.length;i++){ tb+='<tr'+(rows[i][2]?' class="final"':'')+'><th scope="row">'+rows[i][0]+'</th><td>'+rows[i][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    /* 근거 */
+    var c1=[];
+    c1.push('<b>판정 근거</b> '+r.roadShort+' · '+r.vclassShort+' · '+r.paxRow+' · '+r.modeShort+' → '+r.hlV+'.');
+    c1.push('<b>처분 기준</b> 고속도로 현장: 승용 6만 원·승합 7만 원 + 벌점 30점 / 고속도로 영상: 승용 9만 원·승합 10만 원(벌점 없음) / 일반도로 현장: 승용 4만 원·승합 5만 원 + 벌점 10점 / 일반도로 영상: 승용 5만 원·승합 6만 원(벌점 없음).');
+    c1.push('<b>감경</b> 버스전용차로 통행 위반은 도로교통법 시행규칙 별표 39의 20% 자진납부 감경 대상에서 제외됩니다 — 고지 금액 그대로 납부 대상.');
+    c1.push('<b>주의</b> 경부선 운영 구간·시간은 경찰청 고시 제2026-8호(2026-06-30 시행) 기준이며, 최신 고시와 특별교통관리기간 별도 기준을 확인하세요.');
+    if($('cond')) $('cond').innerHTML=c1.join(' ');
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-22 · 도로교통법 시행령 별표 1 · 시행규칙 별표 28·39 · 경찰청 고시 제2026-8호(2026-06-30 시행)</b> · 지금 입력: '+r.roadShort+' · '+r.vclassShort+' · '+r.paxRow+' · '+r.modeShort+' · 누적 '+r.prevPoints+'점 → '+r.hlV+' · 20% 자진납부 감경 불가.';
+    }
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){ onp=(r.road===pv.road && r.vclass===pv.vclass && r.pax===pv.pax && r.mode===pv.mode && r.prevPoints===pv.prevPoints); }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, road:r.road, roadLabel:r.roadLabel, roadShort:r.roadShort,
+      vclass:r.vclass, vclassShort:r.vclassShort, vclassFull:r.vclassFull, cls:r.cls, clsLabel:r.clsLabel,
+      pax:r.pax, paxApplied:r.paxApplied, paxOver:r.paxOver, paxRow:r.paxRow,
+      mode:r.mode, modeLabel:r.modeLabel, modeShort:r.modeShort,
+      prevPoints:r.prevPoints, imposedPoints:r.imposedPoints, totalPoints:r.totalPoints,
+      dlReached:r.dlReached, dlLeft:r.dlLeft, dlStatus:r.dlStatus, dlLine:r.dlLine,
+      violation:r.violation, ruleKey:r.ruleKey, reason:r.reason, basis:r.basis,
+      fineKind:r.fineKind, amount:r.amount, amountTxt:r.amountTxt,
+      hlV:r.hlV, hlDetail:r.hlDetail
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1=c.roadShort+' · '+c.vclassShort+' · '+(c.paxApplied?('실제 '+c.pax+'명(운전자 포함)'):'인원 조건 미적용')+' · '+c.modeShort+' · 누적 '+c.prevPoints+'점';
+      var l2=c.hlV+' ('+c.hlDetail+')';
+      var l3=c.violation ? ('20% 자진납부 감경 불가 · 누적 합계 '+c.totalPoints+'점'+(c.dlReached?' — 면허정지 기준 도달':' · 40점까지 '+c.dlLeft+'점')) : ('위반 아님 · 누적 '+c.prevPoints+'점 그대로 · 운영 구간·시간은 최신 고시 확인');
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  /* ---- 프리셋 ---- */
+  function presetSpec(){
+    return {
+      p1:{road:'hw', vclass:'car9', pax:5, mode:'field', prevPoints:0},
+      p2:{road:'hw', vclass:'car9', pax:6, mode:'field', prevPoints:0},
+      p3:{road:'city', vclass:'car9', pax:6, mode:'video', prevPoints:0},
+      p4:{road:'hw', vclass:'van11', pax:5, mode:'field', prevPoints:0},
+      p5:{road:'hw', vclass:'van13', pax:3, mode:'field', prevPoints:0},
+      p6:{road:'hw', vclass:'car9', pax:5, mode:'field', prevPoints:10}
+    };
+  }
+
+  function applyPreset(p){
+    $('road').value=p.road;
+    $('vclass').value=p.vclass;
+    $('mode').value=p.mode;
+    $('pts').value=p.prevPoints;
+    $('pax').value=p.pax;
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-22 기준 · 도로교통법 시행령 별표 1 · 시행규칙 별표 28·39]'];
+      lines.push('내 조건: '+c.roadLabel+' · '+c.vclassFull+' · '+(c.paxApplied?('실제 '+c.pax+'명(운전자 포함)'):'탑승 인원 조건 미적용')+' · '+c.modeLabel+' · 누적 '+c.prevPoints+'점');
+      lines.push('판정: '+c.hlV+' — '+c.reason);
+      lines.push('처분: '+(c.violation?c.amountTxt:'처분 없음 — 위반 아님'));
+      lines.push('벌점: '+(c.violation?(c.imposedPoints>0?('벌점 '+c.imposedPoints+'점'):'벌점 없음 (영상 단속)'):'변동 없음'));
+      lines.push('누적 벌점: 기존 '+c.prevPoints+'점 → 합계 '+c.totalPoints+'점 · '+c.dlStatus);
+      lines.push('20% 자진납부 감경: 적용 불가 (도로교통법 시행규칙 별표 39 감경 대상 위반행위에 미포함)');
+      lines.push('※ 2026-12-22 기준 도로교통법 시행령 별표 1·시행규칙 별표 28·39, 경찰청 고시 제2026-8호(2026-06-30 시행) 기준이며 실제 처분은 차종·단속 방식·사실관계에 따라 달라질 수 있습니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '도로 구분', c.roadLabel]);
+    R.push(['내 조건', '차량 구분', c.vclassFull + ' (' + c.clsLabel + ')']);
+    R.push(['내 조건', '실제 탑승 인원', c.paxApplied ? (c.pax + '명 (운전자 포함)') : '탑승 인원 조건 미적용']);
+    R.push(['내 조건', '단속 유형', c.modeLabel]);
+    R.push(['내 조건', '현재 누적 벌점', c.prevPoints + '점']);
+    R.push(['결과', '통행 가능 여부', c.violation ? '통행 불가 — 위반' : '통행 가능 — 위반 아님']);
+    R.push(['결과', '판정 근거', c.reason]);
+    R.push(['결과', '처분', c.violation ? c.amountTxt : '처분 없음']);
+    R.push(['결과', '벌점', c.violation ? (c.imposedPoints > 0 ? ('벌점 ' + c.imposedPoints + '점') : '벌점 없음 (영상 단속·과태료)') : '변동 없음']);
+    R.push(['결과', '누적 벌점 합계', c.prevPoints + '점 + ' + c.imposedPoints + '점 = ' + c.totalPoints + '점 — ' + c.dlStatus]);
+    R.push(['결과', '20% 자진납부 감경', '적용 불가 — 도로교통법 시행규칙 별표 39 감경 대상 위반행위에 미포함']);
+    R.push(['결과', '최종 판정', c.hlV + ' — ' + c.reason]);
+    R.push(['안내', '처분 기준', '고속도로 현장 승용 6만 원·승합 7만 원 + 벌점 30점 / 고속도로 영상 승용 9만 원·승합 10만 원(벌점 없음) / 일반도로 현장 승용 4만 원·승합 5만 원 + 벌점 10점 / 일반도로 영상 승용 5만 원·승합 6만 원(벌점 없음)']);
+    R.push(['안내', '고속도로 통행 조건', '9~10인승 승용·11~12인승 승합은 실제 6명 이상(운전자 포함) 탑승, 13인승 이상 승합은 인원 조건 없음, 8인승 이하 승용 불가']);
+    R.push(['안내', '일반도로 통행 조건', '36인승 이상 대형승합차와 법정 요건 충족 사업용·지정 통학버스만 가능 — 일반 자가용은 탑승 인원과 무관하게 불가']);
+    R.push(['안내', '경부선 운영(경찰청 고시 제2026-8호, 2026-06-30 시행)', '평일 안성IC~양재IC, 토요일·공휴일·설·추석 연휴 및 전날 신탄진IC~양재IC, 07:00~21:00(설·추석 연휴 및 전날 07:00~다음 날 01:00) — 최신 고시 확인']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027';
+  var NAME=m.NAME||'버스전용차로 통행·위반 처분 판정기';
+  var POSTTEXT='9인승도 5명이면 벌점 30점, 고속도로·시내 버스전용차로 통행 조건과 위반 금액';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
