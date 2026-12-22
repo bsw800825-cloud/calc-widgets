@@ -143,12 +143,14 @@
 <h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">6. How to Read a Korean Ingredient List Correctly</h2>
 <p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Korean cosmetic labels use standardized ingredient names, many of which are Hangul renderings of international ingredient names. The Korea Cosmetic Association provides an ingredient information resource that can help identify unfamiliar names.</p>
 <p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Use this process when you shop:</p>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">1. Photograph the complete &quot;전성분&quot; list.</h2>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">2. Search the Korean ingredient name exactly as printed.</h2>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">3. Match it to the English INCI or common name.</h2>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">4. Check whether it belongs to one of the three caution tiers.</h2>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">5. Ask the brand for concentration information if it isn&#x27;t disclosed.</h2>
-<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">6. Review the complete formula with your clinician when necessary.</h2>
+<ol style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>Photograph the complete &quot;전성분&quot; list.</li>
+<li>Search the Korean ingredient name exactly as printed.</li>
+<li>Match it to the English INCI or common name.</li>
+<li>Check whether it belongs to one of the three caution tiers.</li>
+<li>Ask the brand for concentration information if it isn&#x27;t disclosed.</li>
+<li>Review the complete formula with your clinician when necessary.</li>
+</ol>
 <p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Ingredient order can provide clues, but it can&#x27;t tell you the exact percentage. Under Korean cosmetic labeling rules, ingredients used at 1% or less may be listed in flexible order, and fragrance and colorants have their own ordering provisions. A late position therefore doesn&#x27;t reliably tell you whether an ingredient is present at 0.1%, 0.5%, or 1%.</p>
 <p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">A label is a starting point for identification, not a substitute for a product-specific medical review.</p>
 <h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">7. Safe Swaps for a Simpler Pregnancy-Conscious Routine</h2>
