@@ -1,0 +1,185 @@
+<div style="margin:18px 0;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1UaZS3UY965Fy-6tYS8XzFX8BYc9BpBtqes8oQ2saIGnW96xrnbQ3u4edHUfHgh4Rx-N62o_beUTkdFMdyzCNJmaNcT1HyKGN2257jBesoYWtCjZqHlaXqsO7hrRae17DKS8f1s3olObGBlksvo1cWdLUuwJ3wB9YI3t0Mox9zywdyBtAwdlABcU3Qak/s1280/b4_62_img1.jpg"><img alt="Calculator, U.S. dollar bills, coffee, and laptop for 2026 tax deduction planning" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1UaZS3UY965Fy-6tYS8XzFX8BYc9BpBtqes8oQ2saIGnW96xrnbQ3u4edHUfHgh4Rx-N62o_beUTkdFMdyzCNJmaNcT1HyKGN2257jBesoYWtCjZqHlaXqsO7hrRae17DKS8f1s3olObGBlksvo1cWdLUuwJ3wB9YI3t0Mox9zywdyBtAwdlABcU3Qak/s1280/b4_62_img1.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;" /></a></div>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The biggest misconception about &quot;No Tax on Overtime&quot; is that your entire overtime paycheck becomes tax-free. It doesn&#x27;t. For standard time-and-a-half overtime required under Section 7 of the federal Fair Labor Standards Act (FLSA), only the additional 0.5× premium generally qualifies for the deduction. The regular 1.0× portion remains ordinary wages. Because the premium is one-third of the total 1.5× payment, deducting the entire overtime amount would overstate the qualifying amount by three times.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The 2026 tax year is the second year of the federal &quot;No Tax on Tips&quot; and &quot;No Tax on Overtime&quot; deductions. Eligible taxpayers claim them on IRS Schedule 1-A, attached to their 2026 federal income tax return filed in 2027. Both deductions are available whether you take the standard deduction or itemize, and they apply to tax years 2025 through 2028 under current law.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">There&#x27;s one major filing-status restriction: if you&#x27;re married, you must file jointly. Married Filing Separately (MFS) taxpayers can&#x27;t claim either deduction. The person claiming the deduction must also meet the valid-for-employment Social Security number (SSN) requirement.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">These deductions reduce the qualifying income subject to federal income tax. They don&#x27;t eliminate Social Security and Medicare payroll taxes, and tips and overtime compensation generally remain subject to applicable FICA taxes.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">This guide explains the 2026 annual limits, W-2 Box 12 Codes TP and TT, 1099 reporting locations, the FLSA overtime calculation, the MAGI phaseout, and five costly filing mistakes.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">1. Quick Rules: Tips vs. Overtime</h2>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Rule</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">No Tax on Tips</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">No Tax on Overtime</th></tr></thead><tbody><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Schedule 1-A location</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Part II</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Part III</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Maximum annual deduction</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$25,000 per return</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$12,500 individual; $25,000 Married Filing Jointly</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Main W-2 reporting</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 12, Code TP</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 12, Code TT</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Additional W-2 information</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 14b occupation code</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Qualified FLSA overtime premium</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">1099 reporting</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">NEC 1(b), MISC 13(a), K 1(c)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">NEC 1(d), MISC 14</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">MAGI phaseout begins</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Over $150,000 / $300,000 joint</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Over $150,000 / $300,000 joint</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Eligible tax years</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">2025–2028</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">2025–2028</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Married filing status</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Joint return required</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Joint return required</td></tr></tbody></table></div>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The tips deduction has a $25,000 ceiling per return, not per worker. For overtime, the annual ceiling is $12,500 for Single, Head of Household, and Qualifying Surviving Spouse filers, or $25,000 for Married Filing Jointly. These are deductions, not refundable tax credits, so your actual tax savings depend on your taxable income and tax bracket.</p>
+
+<div style="margin:24px 0;">
+  <iframe id="calc-widget-tips" src="https://bsw800825-cloud.github.io/calc-widgets/en/schedule-1a-tips-overtime-calculator-2026/" style="width:100%;border:0;min-height:660px;overflow:hidden;" loading="lazy" title="2026 Schedule 1-A No Tax on Tips and Overtime Calculator"></iframe>
+  <script>
+  window.addEventListener("message", function(e) {
+    if (e.data && e.data.type === "calc-widget-resize" && e.data.path && e.data.path.indexOf("schedule-1a-tips-overtime-calculator-2026") !== -1) {
+      var f = document.getElementById("calc-widget-tips");
+      if (f && e.data.height) f.style.height = e.data.height + "px";
+    }
+  });
+  </script>
+</div>
+
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">2. No Tax on Tips: Which Payments Qualify?</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The tips deduction applies to qualified tips received in occupations that customarily and regularly received tips on or before December 31, 2024, as identified in the IRS occupation list.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Qualified tips generally must be cash tips, including charged tips, received voluntarily from customers. Employee tips received through a qualifying tip-sharing arrangement may also count. The payment must not be negotiated or imposed as a mandatory charge.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">That last distinction matters. A customer choosing to leave a tip is different from a restaurant automatically adding a 20% service charge to every bill. A mandatory service charge doesn&#x27;t automatically qualify just because the employer passes some of it on to employees.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The occupation requirement is just as important. A worker can&#x27;t turn ordinary wages, commissions, or a discretionary bonus into qualified tips simply because customers sometimes provide extra money. Check the IRS list and the Treasury Tipped Occupation Code (TTOC) associated with the work.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">The $25,000 annual cap</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The maximum tips deduction is $25,000 per return. If both spouses earn qualified tips and file jointly, their combined deduction is still subject to one $25,000 limit.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Self-employed workers face an additional restriction. Their deduction can&#x27;t exceed the net income from the trade or business in which the tips were earned, calculated after applicable business deductions other than the tips deduction itself. A sole proprietor with $16,000 in qualifying tips but only $10,000 of relevant business net income, for example, can&#x27;t simply deduct all $16,000.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Other statutory restrictions can apply, including rules involving specified service trades or businesses. Don&#x27;t assume every worker who receives tips qualifies automatically.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Code TP is a reporting figure, not automatic approval</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For 2026, employers use W-2 Box 12, Code TP to report the total cash tips reported to the employer. The employer also reports the relevant Treasury Tipped Occupation Code or codes in Box 14b.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The Code TP amount isn&#x27;t necessarily the final deductible amount. You still need to establish that the tips meet the legal definition and the occupation qualifies, and that the annual cap and MAGI rules don&#x27;t reduce the deduction.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">If you&#x27;re an employee who directly reported tips, Form 4137 may also be relevant. Schedule 1-A provides a calculation that takes reported tips and applicable Form 4137 amounts into account. Keep tip records, and don&#x27;t assume the W-2 alone tells the complete story.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For 2026 through 2028, qualified tips generally must be separately identified on the applicable information return or reported through Form 4137. The broader transition relief that applied to 2025 shouldn&#x27;t be treated as a permanent rule.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">3. No Tax on Overtime: The FLSA Half-Time Premium Trap</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The overtime deduction is narrower than many workers expect. Federal FLSA Section 7 generally requires covered, nonexempt employees to receive at least 1.5 times their regular rate for hours worked over 40 in a workweek.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For the deduction, the qualifying amount is generally the premium above the regular rate, not the full overtime payment.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">A simple time-and-a-half example</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Suppose your regular hourly rate is $24.</p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>Regular hourly rate: $24.</li>
+<li>Time-and-a-half rate: $36.</li>
+<li>Additional premium: $12.</li>
+<li>Potentially qualified amount per overtime hour: $12.</li>
+</ul>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The $36 overtime payment contains $24 of regular-rate compensation and $12 of premium compensation. Only the additional $12 is potentially deductible.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">If you work 10 qualifying overtime hours:</p>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Calculation</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Amount</th></tr></thead><tbody><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Regular hourly rate</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$24</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Overtime hourly rate</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$36</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Total overtime wages (10 × $36)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$360</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Regular-rate portion (10 × $24)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$240</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Qualified premium (10 × $12)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">$120</td></tr></tbody></table></div>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Your potential deduction is $120, not $360.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The general calculation for a standard time-and-a-half workweek is:</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">FLSA overtime hours × 0.5 × regular hourly rate</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The actual regular rate can be more complicated than the base hourly wage if the employee receives certain nondiscretionary bonuses or other includable compensation. Employers must apply the FLSA regular-rate rules, not just use whichever hourly figure appears most prominently on a paystub.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Why state and union overtime may not qualify</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The federal FLSA generally requires overtime after 40 hours in a workweek for covered, nonexempt employees. It doesn&#x27;t generally require extra pay just because someone works more than eight hours in a day, on a weekend, or on a holiday.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">State law and union agreements may provide more generous overtime benefits, but those payments don&#x27;t automatically qualify for the federal deduction.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For example, a state may require overtime after eight hours in one day. An employee works nine hours on Monday but only 38 hours during the full workweek. The state may require an extra premium for that ninth hour, but the payment isn&#x27;t automatically qualified federal FLSA overtime.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The same issue can arise when a union contract provides double-time after a certain shift length. The contractual premium beyond the federal FLSA requirement isn&#x27;t automatically deductible.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The right question isn&#x27;t whether the employer labels a payment &quot;overtime.&quot; It&#x27;s whether the amount represents compensation required under FLSA Section 7 that exceeds the employee&#x27;s regular rate.</p>
+<div style="margin:18px 0;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_rMrSFEXcMl7JUjUQl-iO0lbz7W2jHgwOJTqIdR_fez0y8RHODC9TBmSi22vuPUngKPyyIANpv9HD5NknJTZHlBa1byIeJXezGUx_1aMOo9PseCRphLi1lMgycTKKAGgb0SuLF-GjoGcpxYh0bI7DEd7Z4mxN_8TPFdGSjkmBn58ejBg_kpbNQnKr3iY/s1280/b4_62_img2.jpg"><img alt="Cafe staff tearing a payment receipt from a countertop card terminal" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_rMrSFEXcMl7JUjUQl-iO0lbz7W2jHgwOJTqIdR_fez0y8RHODC9TBmSi22vuPUngKPyyIANpv9HD5NknJTZHlBa1byIeJXezGUx_1aMOo9PseCRphLi1lMgycTKKAGgb0SuLF-GjoGcpxYh0bI7DEd7Z4mxN_8TPFdGSjkmBn58ejBg_kpbNQnKr3iY/s1280/b4_62_img2.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;" /></a></div>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">4. W-2 Code TP/TT and 1099 Reporting Map</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The 2026 reporting locations are essential because the IRS has updated several information returns to identify tips and overtime separately.</p>
+<div style="overflow-x:auto;margin:18px 0;"><table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Form</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Tip Amount</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Tipped Occupation Code</th><th style="text-align:left;padding:10px 12px;background:#f0fdfa;border-bottom:2px solid #99f6e4;font-weight:700;color:#115e59;">Qualified Overtime</th></tr></thead><tbody><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">W-2</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 12, Code TP</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 14b</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 12, Code TT</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">1099-NEC</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 1(b)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 1(c)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 1(d)</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">1099-MISC</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 13(a)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 13(b)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 14</td></tr><tr><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">1099-K</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 1(c)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Box 1(d)</td><td style="padding:9px 12px;border-bottom:1px solid #e2e8f0;">Not a listed overtime reporting location</td></tr></tbody></table></div>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">On 1099 forms, the tip amount is included in the broader payment amount shown elsewhere on the form. Don&#x27;t add the separately identified tips to gross receipts a second time when you report business income.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">The 2026 Code TT rule: Missing amounts require correction</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For 2026, employers must report qualified overtime compensation on W-2 Box 12 using Code TT. The amount reported is the qualified FLSA premium, not the employee&#x27;s entire overtime paycheck.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The IRS provided transition relief for 2025 while employers and payroll systems adapted. That relief doesn&#x27;t continue for 2026. Under the IRS guidance, an employee generally can&#x27;t claim qualified overtime that the employer failed to include in Code TT.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">If you reasonably believe your employer omitted or understated the amount, request a corrected Form W-2c. Don&#x27;t just calculate an amount yourself and add it to the W-2 figure. Keep your original W-2, the corrected form, pay statements, time records, and employer correspondence.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The IRS also makes clear that an amount reported in Code TT doesn&#x27;t automatically become fully deductible. The annual cap and MAGI phaseout still apply.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">A 1099 form doesn&#x27;t, by itself, turn an independent contractor into an FLSA-covered employee. A nonemployee amount has to independently meet the legal definition of qualified overtime compensation, and the reporting box isn&#x27;t proof that the underlying work arrangement qualifies.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">5. MAGI Phaseout: When Income Reduces the Deduction</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Both deductions are reduced separately when modified adjusted gross income exceeds the applicable threshold:</p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>$150,000 for Single, Head of Household, and Qualifying Surviving Spouse.</li>
+<li>$300,000 for Married Filing Jointly.</li>
+</ul>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The deduction drops by $100 for each complete $1,000 of MAGI above the threshold. A partial $1,000 increment is rounded down.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For example, a Single taxpayer has MAGI of $168,900. That&#x27;s $18,900 above the $150,000 threshold, and only 18 complete $1,000 increments count.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">18 × $100 = $1,800</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The deduction is reduced by $1,800.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">If the taxpayer had $10,000 in qualified overtime premiums before the phaseout, the potential deduction becomes $8,200, assuming no other limitation applies.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The same phaseout method applies separately to the tips deduction. If you qualify for both, calculate each deduction in its own Schedule 1-A section. Don&#x27;t combine the tips and overtime amounts and apply one shared reduction.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">What counts as MAGI?</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For these deductions, Schedule 1-A generally starts with adjusted gross income from Form 1040 and adds certain income excluded under Sections 911, 931, and 933. MAGI may therefore differ from the gross wage amount on your W-2 or the income figure you use informally.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Use the Schedule 1-A calculation instead of relying on a paystub estimate.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">6. Five Costly Filing Mistakes</h2>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Mistake 1: Deducting all 1.5× overtime wages</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">If you received $900 in standard time-and-a-half wages, the potentially qualified premium is generally $300, not $900. The other $600 is regular-rate compensation.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Use the qualified amount in Code TT, not the total overtime wages shown on a pay statement.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Mistake 2: Assuming FICA taxes disappear</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">These provisions reduce qualifying federal income subject to income tax. They don&#x27;t generally eliminate Social Security and Medicare taxes.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Tips and overtime compensation remain generally subject to applicable payroll taxes. A deduction on Schedule 1-A doesn&#x27;t mean the wages or tips drop out of the FICA calculation.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Mistake 3: Filing Married Filing Separately</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Married taxpayers must file jointly to claim either deduction. MFS isn&#x27;t an alternative that preserves a smaller version of the benefit.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Confirm your filing status before you estimate the deduction or change withholding.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Mistake 4: Including state or union daily overtime</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">A state law or union agreement may require premiums beyond the federal FLSA minimum. Those extra payments aren&#x27;t automatically eligible.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Separate the federal Section 7 premium from additional contractual or state-law compensation. If payroll combines them, request a clear breakdown.</p>
+<h3 style="margin:20px 0 8px;font-size:17px;line-height:1.4;color:#1e293b;">Mistake 5: Claiming missing 2026 overtime without Code TT or a W-2c</h3>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Don&#x27;t use the 2025 transition-year approach for 2026. If your employer omitted or understated qualified overtime, request a corrected W-2c.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Keep the corrected form and supporting records. If the employer refuses or can&#x27;t correct the reporting, consult a qualified tax professional before filing instead of inventing a substitute figure.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">7. A Practical 2027 Filing Checklist</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Before you prepare your 2026 federal return, collect:</p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>All 2026 Forms W-2 and relevant Forms 1099.</li>
+<li>W-2 Box 12 Code TP amounts and Box 14b occupation codes.</li>
+<li>W-2 Box 12 Code TT amounts.</li>
+<li>Any corrected Forms W-2c.</li>
+<li>Tip records supporting amounts reported to your employer.</li>
+<li>Records of tips reported directly through Form 4137, where applicable.</li>
+<li>Payroll statements showing FLSA overtime hours, regular rates, and premium calculations.</li>
+<li>Business income and expense records if you&#x27;re self-employed and claiming qualified tips.</li>
+<li>Your filing status and Schedule 1-A MAGI calculation.</li>
+</ul>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Then complete Schedule 1-A:</p>
+<ol style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>Calculate MAGI in Part I.</li>
+<li>Identify qualified tips and calculate the Part II deduction.</li>
+<li>Identify qualified overtime compensation and calculate the Part III deduction.</li>
+<li>Apply the separate annual limits and MAGI reductions.</li>
+<li>Transfer the Schedule 1-A total to the applicable Form 1040 line.</li>
+</ol>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Remember that a deduction isn&#x27;t a dollar-for-dollar refund. A $5,000 deduction reduces taxable income by $5,000, and the actual federal tax savings depend on your tax bracket and other return details.</p>
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">Final Takeaway</h2>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The 2026 No Tax on Tips and No Tax on Overtime deductions can reduce federal income tax, but the eligibility rules and reporting details matter more than the headlines.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">For tips, verify the occupation, the voluntary-payment requirement, separate reporting, and the self-employed net-profit limit. For overtime, focus on the FLSA-required premium, not the full time-and-a-half paycheck. Check the annual caps, calculate MAGI separately for each deduction, and remember that married taxpayers must file jointly.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">Most important, review your 2026 information returns before filing. Code TP helps identify reported cash tips, while Code TT identifies qualified overtime compensation. If your 2026 overtime amount is missing or understated, request a corrected W-2c instead of estimating a replacement amount.</p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;"><strong>Disclaimer:</strong> This article provides an educational tax-planning estimate, not tax advice. Verify the final 2026 Schedule 1-A instructions and consult a qualified tax professional about your individual circumstances.</p>
+
+<div style="margin:28px 0 18px;padding:16px 18px;background:#f8fafc;border-left:4px solid #0f766e;border-radius:8px;">
+  <p style="margin:0 0 6px;font-weight:700;font-size:15px;">Related 2026–2027 U.S. Tax Planning Guides</p>
+  <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;">
+    <li><a href="https://smartwealthsidehustle.blogspot.com/2026/12/2027-401k-roth-catch-up-rules-and.html">2027 401(k) Roth Catch-Up Rules and Paycheck Math</a></li>
+    <li><a href="https://smartwealthsidehustle.blogspot.com/2026/12/irs-notice-2026-72-when-office-coffee.html">IRS Notice 2026-72: When Office Coffee Is 50% Deductible</a></li>
+  </ul>
+</div>
+<div style="margin:18px 0 24px;padding:18px 20px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;">
+  <p style="margin:0 0 6px;font-weight:700;font-size:15px;color:#115e59;">Keep Every 2026–2027 IRS Tax Tracker &amp; Checklist Ready</p>
+  <p style="margin:0 0 10px;font-size:14px;color:#334155;">Grab the <strong>U.S. Tax, HSA &amp; 1099-K 6-in-1 Pack ($5)</strong> — editable Excel trackers, documentation checklists, and IRS notice summaries built for W-2 earners and side hustlers.</p>
+  <p style="margin:0;"><a href="https://usefulliving.gumroad.com/l/us-tax-hsa-1099k-pack" target="_blank" rel="noopener" style="display:inline-block;padding:9px 16px;background:#0f766e;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:13.5px;">Get the $5 U.S. Tax Pack →</a></p>
+</div>
+
+<h2 style="margin:26px 0 10px;font-size:21px;line-height:1.35;color:#0f172a;">Official Sources &amp; Notes</h2>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — 2026 Schedule 1-A (Form 1040):</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf" target="_blank" rel="noopener">https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — 2026 Instructions for Form 1040, including Schedule 1-A:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf" target="_blank" rel="noopener">https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf</a></p>
+<p style="margin:0 0 14px;line-height:1.75;color:#1e293b;">The linked 2026 instruction document is a draft; check the final version before filing.</p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — What to Know About the No Tax on Overtime Deduction:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" target="_blank" rel="noopener">https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — Working Families Tax Cuts: Individuals and Workers:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers" target="_blank" rel="noopener">https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — General Instructions for Forms W-2 and W-3 (2026):</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/instructions/iw2w3" target="_blank" rel="noopener">https://www.irs.gov/instructions/iw2w3</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — Updates to Questions and Answers About the New Deduction for Qualified Overtime Compensation (FS-2026-13):</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" target="_blank" rel="noopener">https://www.irs.gov/pub/taxpros/fs-2026-13.pdf</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — Instructions for Forms 1099-MISC and 1099-NEC:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/instructions/i1099mec" target="_blank" rel="noopener">https://www.irs.gov/instructions/i1099mec</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>IRS — Instructions for Form 1099-K:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.irs.gov/instructions/i1099k" target="_blank" rel="noopener">https://www.irs.gov/instructions/i1099k</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>U.S. Department of Labor — Fact Sheet #23: Overtime Pay Requirements of the FLSA:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" target="_blank" rel="noopener">https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay</a></p>
+<ul style="margin:10px 0 16px;padding-left:22px;line-height:1.7;">
+<li>U.S. Department of Labor — Overtime Pay:</li>
+</ul>
+<p style="margin:2px 0 10px;"><a href="https://www.dol.gov/agencies/whd/overtime" target="_blank" rel="noopener">https://www.dol.gov/agencies/whd/overtime</a></p>
