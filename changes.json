@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T08:54:39+09:00",
+  "updated_at": "2026-12-22T09:12:17+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -962,6 +962,23 @@
         "근로계약서 미작성·미교부 — 4인 이하 포함 제17조 500만 원 벌금, 기간제법 5인 이상 500만 원 과태료, 공소시효 5년"
       ],
       "primary_source_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=241175",
+      "last_verified": "2026-12-22",
+      "next_review_date": null
+    },
+    {
+      "id": "bus-lane-violation-check-2026",
+      "title": "버스전용차로 통행·위반 처분 판정기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027",
+      "effective_date": "2026-06-30",
+      "status": "ongoing",
+      "legal_basis": "도로교통법 시행령 별표 1(전용차로의 종류와 전용차로로 통행할 수 있는 차 — 고속도로는 9인승 이상 승용자동차·승합자동차, 승용자동차 또는 12인승 이하 승합자동차는 6명 이상 승차한 경우로 한정, 13인승 이상 승합자동차는 인원 조건 없음, 8인승 이하 승용 불가; 일반도로는 36인승 이상 대형승합자동차·여객자동차 운수사업법상 36인승 미만 사업용 승합자동차·어린이통학버스·지방경찰청장 지정 통학·통근용 승합차(16인승 이상) 등), 도로교통법 시행규칙 별표 28(고속도로 벌점 30점·일반도로 10점), 시행규칙 별표 39 주1(과태료 20% 자진납부 감경 대상 제외), 시행령 별표 6·별표 8(과태료·범칙금 — 고속도로 현장 승용 6만·승합 7만 원, 영상 승용 9만·승합 10만 원, 일반도로 현장 승용 4만·승합 5만 원, 영상 승용 5만·승합 6만 원), 도로교통법 제160조, 자동차관리법 제3조, 경찰청 고속도로 버스전용차로 시행 고시 제2026-8호(2026-06-30 시행 — 경부선 평일 안성IC~양재IC, 토요일·공휴일·설·추석 연휴 및 전날 신탄진IC~양재IC, 07:00~21:00·연휴 07:00~다음 날 01:00)",
+      "key_changes": [
+        "고속도로 9~12인승은 6명 이상 탑승 시 통행 가능·13인승 이상 승합은 인원 조건 없음·8인승 이하 승용 불가, 일반도로는 36인승 이상 대형승합·법정 요건 충족 사업용·지정 통학버스만 가능 — 현장 범칙금 승용 6만·승합 7만 원+벌점 30점 vs 영상 과태료 9만·10만 원, 일반도로 4만·5만+10점·5만·6만 원, 20% 자진납부 감경 불가"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=56537831&gubun=",
       "last_verified": "2026-12-22",
       "next_review_date": null
     }
