@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T08:00:22+09:00",
+  "updated_at": "2026-12-23T19:16:07+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1166,6 +1166,23 @@
         "피부양자 유지·탈락 판정(합산소득 2,000만·과세표준 5.4억 초과~9억은 1,000만·9억 초과 탈락·형제자매 1.8억·금융소득 1,000만 절벽·사업소득 500만 예외) + 퇴직 후 임의계속가입 월 보험료(7.19% 전액 본인, 장기요양 13.14%) 비교"
       ],
       "primary_source_url": "https://www.law.go.kr/법령/국민건강보험법시행규칙",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "death-inheritance-deadlines-2026",
+      "title": "사망신고·상속 기한 계산기",
+      "channel": "티1",
+      "category": "생활·행정",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027",
+      "effective_date": "2026-12-30",
+      "status": "ongoing",
+      "legal_basis": "「가족관계의 등록 등에 관한 법률」 제84조·제85조·제86조·제121조·제122조, 「가족관계의 등록 등에 관한 규칙」 제50조·별표 3(과태료 부과기준: 지연 7일 미만 1만 원~6개월 이상 5만 원, 사유서 첨부 시 1/2 경감), 「민법」 제157조·제160조·제161조(초일 불산입·월 단위 기간·말일이 토요일·공휴일이면 익일 만료)·제1019조(상속포기·한정승인 3개월)·제1026조, 국세청 상속세 신고기한 6개월(피상속인·상속인 외국 주소 9개월), 「지방세법」 제20조(상속취득세 6개월), 「자동차등록령」 제26조(상속 이전등록 6개월), 행정안전부 안심상속 원스톱 서비스 신청기한 1년→2년·4촌 이내 방계혈족 확대(2026-12-30 시행)",
+      "key_changes": [
+        "사망신고 1개월(초일 불산입·토/일/공휴일 순연)과 지연 구간별 과태료(7일 미만 1만~6개월 이상 5만 원), 상속포기·한정승인 3개월, 상속세·상속취득세·자동차 이전등록 6개월(사망한 달의 말일 기준, 외국 주소 9개월), 안심상속 2년(2026-12-30 시행, 종전 1년) 마감일·D-day 계산"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/가족관계의등록등에관한법률",
       "last_verified": "2026-12-23",
       "next_review_date": null
     }
