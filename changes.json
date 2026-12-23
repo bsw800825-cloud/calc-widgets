@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T19:16:07+09:00",
+  "updated_at": "2026-12-23T19:28:01+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1183,6 +1183,23 @@
         "사망신고 1개월(초일 불산입·토/일/공휴일 순연)과 지연 구간별 과태료(7일 미만 1만~6개월 이상 5만 원), 상속포기·한정승인 3개월, 상속세·상속취득세·자동차 이전등록 6개월(사망한 달의 말일 기준, 외국 주소 9개월), 안심상속 2년(2026-12-30 시행, 종전 1년) 마감일·D-day 계산"
       ],
       "primary_source_url": "https://www.law.go.kr/법령/가족관계의등록등에관한법률",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "rest-break-violation-check-2026",
+      "title": "휴게시간 미부여·4시간 예외 판정기",
+      "channel": "티3",
+      "category": "노동·법률",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/",
+      "article_url": "https://lawproplab.tistory.com/entry/rest-break-violation-report-4-hour-exception",
+      "effective_date": "2026-12-10 (법률 제21784호 근로기준법 제54조 제1항 단서 시행)",
+      "status": "ongoing",
+      "legal_basis": "「근로기준법」 제54조(근로시간 도중 휴게 — 4시간 이상 8시간 미만 30분 이상, 8시간 이상 1시간 이상)·제54조 제1항 단서(법률 제21784호, 2026-06-09 공포·2026-12-10 시행: 근로시간이 4시간인 경우로서 근로자가 휴게시간을 이용하지 아니할 것을 명시적으로 요청한 때)·제54조 제2항(휴게시간의 자유 이용)·제110조 제1호(2년 이하 징역 또는 2,000만 원 이하 벌금)·제11조 제2항·시행령 별표 1(상시 4인 이하 사업장에도 제54조 적용), 대법원 2017. 12. 5. 선고 2014다74254 판결(휴게시간은 사용자의 지휘·감독에서 벗어나 근로자가 자유롭게 이용할 수 있는 시간)",
+      "key_changes": [
+        "휴게시간 미부여·4시간 예외 판정 — 법정 최소 휴게시간(0/30/60분)과 부족분, 2026-12-10 개정 제54조 단서(정확히 4시간 + 명시적 요청) 적용 가능 여부, 제110조 제1호 벌금 상한(2년 이하 징역 또는 2,000만 원 이하), 5인 미만 사업장 적용, 휴게 중 대기·전화 응대의 자유 이용 판단, 신고 준비 증거 체크리스트 6종"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/근로기준법",
       "last_verified": "2026-12-23",
       "next_review_date": null
     }
