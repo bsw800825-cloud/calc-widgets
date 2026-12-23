@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>South Korea 2027 Holiday &amp; Closure Planner</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "South Korea 2027 Holiday & Closure Planner",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "All",
+  "description": "Check your 2027 South Korea travel dates against official public holidays, Seollal, Chuseok, and newly added substitute Mondays (May 3 & July 19) to see closure and crowd risk."
+}
+</script>
+<style>
+  :root {
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #e11d48;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr { background: linear-gradient(135deg, #0f172a 0%, #9f1239 100%); color: #fff; padding: 18px 22px; }
+  .hdr-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #ffe4e6; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pbtn {
+    border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+    font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .pbtn.active, .pbtn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+  .status-box { border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; border: 1px solid; }
+  .status-box.ok { background: var(--ok-soft); border-color: #a7f3d0; color: #065f46; }
+  .status-box.warn { background: var(--warn-soft); border-color: #fde68a; color: #92400e; }
+  .status-box.danger { background: var(--danger-soft); border-color: #fecaca; color: #991b1b; }
+  .hits { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .hit {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+  }
+  .hit-date { font-weight: 700; font-size: 13px; color: var(--navy); }
+  .hit-name { font-size: 13px; font-weight: 600; }
+  .hit-desc { font-size: 12px; color: var(--muted); }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.high { background: var(--danger-soft); color: var(--danger); }
+  .pill.med { background: var(--warn-soft); color: var(--warn); }
+  .pill.low { background: var(--ok-soft); color: var(--ok); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 8px; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot { font-size: 11px; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .embed-panel { display: none; margin-top: 10px; background: #f1f5f9; padding: 8px 10px; border-radius: 8px; font-size: 11px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .embed-panel.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">KASA 2027 Official Calendar</span>
+      <span class="badge">72 Holidays · 10 Long Weekends</span>
+    </div>
+    <h1>South Korea 2027 Holiday &amp; Closure Planner</h1>
+    <p>Pick your travel window to detect Seollal, Chuseok, and newly added 2027 substitute Mondays (May 3 &amp; Jul 19).</p>
+  </div>
+  <div class="body">
+    <div class="presets">
+      <button class="pbtn active" data-s="2027-02-05" data-e="2027-02-11">Seollal (Feb)</button>
+      <button class="pbtn" data-s="2027-04-30" data-e="2027-05-07">May Golden Week</button>
+      <button class="pbtn" data-s="2027-09-12" data-e="2027-09-19">Chuseok (Sep)</button>
+      <button class="pbtn" data-s="2027-10-01" data-e="2027-10-12">Oct Double Weekend</button>
+      <button class="pbtn" data-s="2027-03-10" data-e="2027-03-17">Quiet Week (Mar)</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="startDate">Arrival Date (2027)</label>
+        <input type="date" id="startDate" value="2027-02-05" min="2027-01-01" max="2027-12-31" />
+      </div>
+      <div class="field">
+        <label for="endDate">Departure Date (2027)</label>
+        <input type="date" id="endDate" value="2027-02-11" min="2027-01-01" max="2027-12-31" />
+      </div>
+    </div>
+    <div class="status-box danger" id="statusBox"></div>
+    <div class="hits" id="hits"></div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">🔗 Copy Dates Link</button>
+      <button class="btn" id="allBtn">📅 Show All 2027 Holidays</button>
+      <button class="btn" id="embedToggleBtn">&lt;/&gt; Embed</button>
+    </div>
+    <div class="embed-panel" id="embedPanel">
+      &lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/korea-2027-holiday-planner/" style="width:100%;height:700px;border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;
+    </div>
+    <div class="foot">
+      <span>Source: Korea AeroSpace Administration (KASA) 2027 Almanac (Jun 29, 2026)</span>
+      <span>Verify venue hours 2 weeks before travel</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const holidays = [
+    { d: '2027-01-01', name: "New Year's Day (Fri)", lvl: 'med', desc: 'Banks & offices closed; 3-day weekend (Jan 1–3). Tourist districts stay busy.' },
+    { d: '2027-02-06', name: 'Seollal Holiday (Sat)', lvl: 'high', desc: 'Major exodus begins; KTX/buses sell out weeks early.' },
+    { d: '2027-02-07', name: 'Seollal — Lunar New Year (Sun)', lvl: 'high', desc: 'Peak closure day: many independent shops, markets & dept. stores close.' },
+    { d: '2027-02-08', name: 'Seollal Holiday (Mon)', lvl: 'high', desc: '4-day break continues; check palace & museum hours before going.' },
+    { d: '2027-02-09', name: 'Seollal Substitute Holiday (Tue)', lvl: 'high', desc: 'Official substitute day! Return traffic & transit congestion peak.' },
+    { d: '2027-03-01', name: 'Independence Movement Day (Mon)', lvl: 'med', desc: '3-day weekend (Feb 27–Mar 1). Banks closed; retail mostly open.' },
+    { d: '2027-05-01', name: 'Labor Day (Sat)', lvl: 'med', desc: 'Newly designated public holiday (Apr 2026 law). Banks closed.' },
+    { d: '2027-05-03', name: 'Labor Day Substitute (Mon)', lvl: 'med', desc: 'NEW substitute Monday for 2027! Creates 3-day weekend (May 1–3).' },
+    { d: '2027-05-05', name: "Children's Day (Wed)", lvl: 'med', desc: 'Heavy domestic crowds at theme parks, zoos & palaces.' },
+    { d: '2027-05-13', name: "Buddha's Birthday (Thu)", lvl: 'low', desc: 'Temples festive (lanterns); banks closed, most retail open.' },
+    { d: '2027-06-06', name: 'Memorial Day (Sun)', lvl: 'low', desc: 'Sunday observance — NO substitute Monday by law.' },
+    { d: '2027-07-17', name: 'Constitution Day (Sat)', lvl: 'med', desc: 'Newly reinstated public holiday (Apr 2026 law).' },
+    { d: '2027-07-19', name: 'Constitution Day Substitute (Mon)', lvl: 'med', desc: 'NEW substitute Monday! 3-day weekend (Jul 17–19).' },
+    { d: '2027-08-15', name: 'Liberation Day (Sun)', lvl: 'med', desc: '3-day weekend (Aug 14–16); summer peak travel.' },
+    { d: '2027-08-16', name: 'Liberation Day Substitute (Mon)', lvl: 'med', desc: 'Banks & government offices closed; museums may shift Mon closure.' },
+    { d: '2027-09-14', name: 'Chuseok Holiday (Tue)', lvl: 'high', desc: 'Major exodus; reserve intercity trains & airport transfers early.' },
+    { d: '2027-09-15', name: 'Chuseok Day (Wed)', lvl: 'high', desc: 'Peak closure day: many local restaurants & shops close.' },
+    { d: '2027-09-16', name: 'Chuseok Holiday (Thu)', lvl: 'high', desc: 'Check Friday Sep 17 for possible bridge-day crowd spillover.' },
+    { d: '2027-10-03', name: 'National Foundation Day (Sun)', lvl: 'med', desc: '3-day weekend (Oct 2–4); peak autumn travel starts.' },
+    { d: '2027-10-04', name: 'Foundation Day Substitute (Mon)', lvl: 'med', desc: 'Offices & banks closed; popular sights busy.' },
+    { d: '2027-10-09', name: 'Hangeul Day (Sat)', lvl: 'med', desc: '3-day weekend (Oct 9–11); cultural events across Seoul.' },
+    { d: '2027-10-11', name: 'Hangeul Day Substitute (Mon)', lvl: 'med', desc: 'Offices & banks closed; watch Monday museum schedules.' },
+    { d: '2027-12-25', name: 'Christmas Day (Sat)', lvl: 'med', desc: '3-day weekend (Dec 25–27). Shopping districts very crowded.' },
+    { d: '2027-12-27', name: 'Christmas Substitute (Mon)', lvl: 'med', desc: 'Offices & banks closed; most tourist retail open.' }
+  ];
+
+  let showAll = false;
+
+  function render() {
+    const s = $('startDate').value;
+    const e = $('endDate').value;
+    const matches = holidays.filter(h => h.d >= s && h.d <= e);
+    const box = $('statusBox');
+
+    if (matches.some(m => m.lvl === 'high')) {
+      box.className = 'status-box danger';
+      box.innerHTML = `🚨 <strong>Major Holiday Closure Risk (${matches.length} day${matches.length > 1 ? 's' : ''}):</strong> Your trip overlaps Seollal or Chuseok. Expect sold-out KTX trains, closed local eateries, and shifted museum schedules.`;
+    } else if (matches.length > 0) {
+      box.className = 'status-box warn';
+      box.innerHTML = `⚠️ <strong>Moderate Long-Weekend Impact (${matches.length} holiday${matches.length > 1 ? 's' : ''}):</strong> Banks/offices close and domestic crowds rise. Most tourist retail & convenience stores stay open.`;
+    } else {
+      box.className = 'status-box ok';
+      box.innerHTML = `✅ <strong>Clear Travel Window:</strong> No official 2027 public holidays inside ${s} to ${e}. Still check regular palace/museum off-days (usually Mon or Tue).`;
+    }
+
+    const list = showAll ? holidays : matches;
+    $('hits').innerHTML = list.map(h => `
+      <div class="hit">
+        <div>
+          <div class="hit-date">${h.d} · <span class="hit-name">${h.name}</span></div>
+          <div class="hit-desc">${h.desc}</div>
+        </div>
+        <span class="pill ${h.lvl}">${h.lvl === 'high' ? 'High Risk' : h.lvl === 'med' ? 'Moderate' : 'Low'}</span>
+      </div>
+    `).join('') || '<div style="font-size:12.5px;color:#64748b;padding:6px 2px;">No official public holidays in this range. Click "Show All 2027 Holidays" to browse the full calendar.</div>';
+
+    $('allBtn').textContent = showAll ? '📅 Show Only My Trip Dates' : '📅 Show All 2027 Holidays';
+    notifyHeight();
+  }
+
+  document.querySelectorAll('.pbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.pbtn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      $('startDate').value = b.dataset.s;
+      $('endDate').value = b.dataset.e;
+      showAll = false;
+      render();
+    });
+  });
+
+  ['startDate', 'endDate'].forEach(id => $(id).addEventListener('change', () => { showAll = false; render(); }));
+  $('allBtn').addEventListener('click', () => { showAll = !showAll; render(); });
+  $('copyBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({ s: $('startDate').value, e: $('endDate').value });
+    navigator.clipboard?.writeText(location.origin + location.pathname + '?' + q.toString()).then(() => {
+      $('copyBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyBtn').textContent = '🔗 Copy Dates Link', 1800);
+    });
+  });
+  $('embedToggleBtn').addEventListener('click', () => { $('embedPanel').classList.toggle('show'); notifyHeight(); });
+
+  function notifyHeight() {
+    const h = $('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: '/en/korea-2027-holiday-planner/' }, '*');
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(notifyHeight).observe($('widgetRoot'));
+
+  const p = new URLSearchParams(location.search);
+  if (p.has('s')) $('startDate').value = p.get('s');
+  if (p.has('e')) $('endDate').value = p.get('e');
+  render();
+})();
+</script>
+</body>
+</html>
