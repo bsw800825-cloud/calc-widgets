@@ -294,6 +294,9 @@
   .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
   .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
   .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .exccta{display:block;padding:7px 12px;border-bottom:1px solid #e3eaf3;background:#f8fafc;text-decoration:none;color:#1e3a5f;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:-0.15px;overflow-wrap:anywhere}
+  .exccta:hover{background:#eef4fb}
+  .exccta .tag{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#476176;background:#e7eef6;border:1px solid #c9d8e8;border-radius:4px;padding:1px 5px;vertical-align:1.5px;letter-spacing:.1px}
   .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
   .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
   .rc:last-child{border-right:0}
@@ -531,6 +534,7 @@
       <div class="v" id="hlV">-</div>
       <div class="b" id="hlB"></div>
     </div>
+    <a class="exccta" id="excCta" href="https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027" target="_blank" rel="noopener"><span class="tag">예외 확인</span>단순승인·한정승인·안심상속(2년 연장) 예외 기준은 원문 확인 →</a>
 
     <div class="cards4">
       <div class="rc" id="cardA">
@@ -904,7 +908,13 @@
     var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
     var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
     var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
-    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var MAP=m.MAP||'';
+    function noScheme(u){ return String(u||'').replace(/^https?:\/\//,''); }
+    var srcTxt=(POST?'원문 '+noScheme(POST):'계산기 '+noScheme(SITE))+(MAP?'  ·  계산기 지도 '+noScheme(MAP):'');
+    var F_SRC=F_F, srcW=0;
+    mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width;
+    while(F_SRC>9.5&&srcW>W-2*PAD){ F_SRC=Math.round((F_SRC-0.5)*10)/10; mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width; }
+    var fL=wrapLines(mc,srcTxt,W-2*PAD,'500 '+F_SRC+'px '+FF,srcW<=W-2*PAD?1:2);
     var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
 
     var headerH=30+tL.length*38+6+sL.length*21+26;
@@ -962,11 +972,12 @@
     /* 꼬리말 */
     x.fillStyle='#94a3b8'; x.font=F_F;
     for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
-    x.fillStyle='#64748b';
+    x.fillStyle='#64748b'; x.font='500 '+F_SRC+'px '+FF;
     for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
-    x.fillStyle='#94a3b8';
+    x.fillStyle='#94a3b8'; x.font=F_F;
     for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
     x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    window.__cwCardMeta={srcText:srcTxt,srcFont:F_SRC,srcWidth:Math.round(srcW),maxWidth:W-2*PAD,srcLines:fL.length,srcLineText:fL.slice(),width:cv.width,height:cv.height,mapUrl:MAP};
     return cv;
   }
   window.cwMakeCard=makeCard;
@@ -996,6 +1007,7 @@
   var $=function(id){ return document.getElementById(id); };
   var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/';
   var POST_URL='https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027';
+  var MAP_URL='https://bsw800825-cloud.github.io/calc-widgets/map/';
   var NAME='사망신고·상속 기한 계산기';
 
 /*PURE_START*/
@@ -1332,7 +1344,7 @@
   }
 
   function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
-  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,MAP:MAP_URL,NAME:NAME};
 
   function presetSpec(){
     return {
