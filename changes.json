@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T22:25:08+09:00",
+  "updated_at": "2026-12-24T05:53:39+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1269,6 +1269,23 @@
       ],
       "primary_source_url": "https://www.nhis.or.kr/nhis/policy/wbhada19700m01.do",
       "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "parents-care-medical-tax-credit-2026",
+      "title": "부모님 요양병원·요양원 의료비 세액공제 계산기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/parents-care-medical-tax-credit-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/parents-nursing-home-hospital-medical-expense-tax-credit-2026",
+      "effective_date": "2026-01-01",
+      "status": "ongoing",
+      "legal_basis": "「소득세법」 제59조의4 제2항(의료비 세액공제 15%·총급여 3% 초과분·연 700만 원 한도 — 65세 이상·장애인·중증질환자 등 한도 미적용), 「소득세법 시행령」 제118조의5(요양병원 진료비·처방 약제비, 「노인장기요양보험법」상 장기요양급여 본인부담금)·제107조(장애인 범위·장애인증명서), 「노인장기요양보험법」 제40조(장기요양급여 본인부담금)·시행규칙 제14조(식사재료비·상급침실료·이미용비 등 비급여), 국세청 연말정산 의료비 세액공제 안내(사적 간병인 비용 제외, 실손보험금·본인부담상한제 환급금 차감)",
+      "key_changes": [
+        "부모님 요양병원·요양원 의료비 세액공제 — 공제 대상(요양병원 진료비·입원료·식대, 요양원·주간보호·방문요양 법정 본인부담금, 처방 약제비)과 제외(사적 간병비·비급여), 65세 이상·장애인·중증/희귀난치성/결핵 한도 없음 vs 일반 65세 미만 연 700만 원 한도, 총급여 3% 문턱, 실손보험금·본인부담상한제 환급금 차감, 예상 세액공제액 15%"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030736547",
+      "last_verified": "2026-12-24",
       "next_review_date": null
     }
   ]
