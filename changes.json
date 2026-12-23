@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T19:39:55+09:00",
+  "updated_at": "2026-12-23T22:25:08+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -138,7 +138,7 @@
       "channel": "티5",
       "category": "의료·건강",
       "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/",
-      "article_url": "https://caremedicallab.tistory.com/entry/hira-medical-bill-check-noncovered-refund-guide",
+      "article_url": "https://caremedicallab.tistory.com/entry/medical-bill-full-self-pay-noncovered-refund",
       "effective_date": null,
       "status": "ongoing",
       "legal_basis": "국민건강보험법 제48조·시행규칙 제22조의3, 의료법 시행규칙 제15조, 심평원 진료비 확인 서비스 안내",
@@ -1217,6 +1217,57 @@
         "음주운전 면허 재취득 — 결격기간 종료일·재취득 절차 시작 가능일(D-day), 최근 5년 전력별 특별교통안전 의무교육(12·16·48시간·회차), 2026-10-13 개정 제80조의2 조건부 면허 대상 여부·부착기간(적용 결격기간과 같은 N년)·부칙 경과조치, 정기검사 6개월·운행기록 제출·미이행 500만 원 이하 과태료, 방지장치 미설치·해체·조작 처벌"
       ],
       "primary_source_url": "https://www.law.go.kr/법령/도로교통법",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "mobile-id-card-ic-vs-qr-2026",
+      "title": "모바일 신분증 IC카드 vs QR 발급 비용 계산기",
+      "channel": "티1",
+      "category": "신분증·민원",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/",
+      "article_url": "https://lifetipslab.tistory.com/entry/mobile-id-card-issuance-ic-tag-qr-guide",
+      "effective_date": "2026-12-23",
+      "status": "ongoing",
+      "legal_basis": "「주민등록법」 제24조의2(모바일 주민등록증 — 실물 주민등록증과 동일한 효력), 「도로교통법」 제85조의2(모바일운전면허증)·제139조(수수료), 행정안전부 모바일 신분증 발급 안내(IC 주민등록증 10,000원·IC 운전면허증 15,000원), 정부24 모바일 주민등록증 발급(재발급) 안내(QR 무료, IC 주민등록증 재발급 5,000원+IC칩 5,000원, 17세 최초 발급 무료), 한국도로교통공단 안전운전 통합민원 운전면허증 발급 가이드(모바일IC 15,000원·현장QR 1,000원, 유효기간 3년, 안드로이드 8.0 이상·아이폰 8·iOS 16 이상)",
+      "key_changes": [
+        "모바일 신분증 IC카드 태그 vs QR 발급 총비용 비교 — 주민등록증 IC 10,000원(17세 최초 무료)·QR 무료, 운전면허증 IC 15,000원·현장QR 1,000원, QR 유효기간 3년 재발급과 폰 교체마다 재방문 횟수, IC 태그 시간(폰 교체 시 태그 재등록) 반영, 방문 교통비·소요 시간·시간가치 입력"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/주민등록법",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "car-accident-settlement-2026",
+      "title": "교통사고 합의금 항목별 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/car-accident-settlement-calculation-guide",
+      "effective_date": "2026-09-10",
+      "status": "ongoing",
+      "legal_basis": "자동차보험 표준약관(보험업감독업무시행세칙 별표 15, 2026.8.28 개정) 대인배상 보험금 지급기준 — 상해등급 1~14급 위자료(1급 200만 원~14급 15만 원), 휴업손해(1일 수입감소액×휴업일수×85%), 통원교통비(1일 8,000원), 입원 식대(한 끼 4,030원), 「자동차손해배상 보장법 시행령」 별표 1(상해등급·책임보험금 한도: 12급 120만·13급 80만·14급 50만 원 등)·제11조의2(경상환자 4주·8주 진단서), 「자동차손해배상 보장법」 제41조(소멸시효 3년), 「민법」 제766조(3년·10년)",
+      "key_changes": [
+        "교통사고 합의금 항목별 계산 — 위자료(1~14급)·휴업손해(85%)·통원교통비(8,000원)·입원 식대(4,030원) 합산, 과실상계, 기지급 보험금 차감, 대인배상Ⅰ 한도와 12~14급 차량운전자 한도 초과 치료비 과실 부담 특례, 2026-09-10 이후 경상환자 향후치료비 기준·4주/8주 진단서 안내"
+      ],
+      "primary_source_url": "https://www.law.go.kr/행정규칙/보험업감독업무시행세칙",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "national-health-screening-2026",
+      "title": "2026 국가건강검진·암검진 대상 판정기",
+      "channel": "티5",
+      "category": "의료·건강",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/",
+      "article_url": "https://caremedicallab.tistory.com/entry/2026-national-health-screening-deadline-carryover",
+      "effective_date": "2026-01-01",
+      "status": "ongoing",
+      "legal_basis": "「국민건강보험법」 제52조·시행령 제25조, 건강검진 실시기준(보건복지부고시 제2026-6호), 국민건강보험공단 일반건강검진 대상·주기(지역가입자 세대주 및 20세 이상 세대원, 직장가입자 피부양자 20세 이상, 사무직 2년·비사무직 매년, 의료급여수급권자 20~64세·66세 이상 생애전환기검진)와 암검진 대상·주기·비용부담(위암 40세 이상 2년, 간암 40세 이상 고위험군 6개월, 대장암 50세 이상 1년, 유방암 40세 이상 여성 2년, 자궁경부암 20세 이상 여성 2년, 폐암 54~74세 고위험군 2년, 공단 90%·수검자 10%, 대장·자궁경부 공단 전액, 전년도 11월 보험료 하위 50%·의료급여 무료), 「산업안전보건법」(건강진단 의무 위반 과태료)",
+      "key_changes": [
+        "2026년(짝수년도 출생자) 일반건강검진 대상 판정 — 가입 유형별 주기(비사무직 매년·사무직 2년·의료급여 20~64세), 6대 암검진 대상·주기(간 고위험군·폐암 30갑년 이상 현재 흡연), 암검진 본인부담(10%·하위 50%과 의료급여 무료·대장·자궁경부 무료), 산업안전보건법상 과태료, 2027년 전년도 미수검자 추가신청 안내"
+      ],
+      "primary_source_url": "https://www.nhis.or.kr/nhis/policy/wbhada19700m01.do",
       "last_verified": "2026-12-23",
       "next_review_date": null
     }
