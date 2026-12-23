@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T05:53:39+09:00",
+  "updated_at": "2026-12-24T06:15:48+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1285,6 +1285,23 @@
         "부모님 요양병원·요양원 의료비 세액공제 — 공제 대상(요양병원 진료비·입원료·식대, 요양원·주간보호·방문요양 법정 본인부담금, 처방 약제비)과 제외(사적 간병비·비급여), 65세 이상·장애인·중증/희귀난치성/결핵 한도 없음 vs 일반 65세 미만 연 700만 원 한도, 총급여 3% 문턱, 실손보험금·본인부담상한제 환급금 차감, 예상 세액공제액 15%"
       ],
       "primary_source_url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030736547",
+      "last_verified": "2026-12-24",
+      "next_review_date": null
+    },
+    {
+      "id": "marriage-birth-gift-deduction-2026",
+      "title": "혼인·출산 증여재산공제 1억 한도·신고기한 계산기",
+      "channel": "티2",
+      "category": "세금",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/marriage-birth-gift-deduction-2026/",
+      "article_url": "https://financemoneylab.tistory.com/entry/marriage-childbirth-gift-tax-deduction-100-million-limit",
+      "effective_date": "2026-01-01",
+      "status": "ongoing",
+      "legal_basis": "「상속세 및 증여세법」 제53조(직계존속 공제 성년 5천만 원·미성년 2천만 원·10년 합산), 제53조의2(혼인·출산 증여재산공제 통합 1억 원·혼인신고일 전후 2년·출생일부터 2년·2년 내 혼인 불성립 시 수정신고), 제68조(신고기한 증여월 말일부터 3개월), 제69조 제2항(기한 내 신고세액공제 3%), 제55조 제2항(과세최저한 50만 원), 제56조(세율 10~50%), 국세청 혼인·출산 증여재산공제 안내",
+      "key_changes": [
+        "혼인·출산 증여재산공제 — 통합 1억 원 한도(평생 누적)와 직계존속 일반공제 5천만 원(미성년 2천만 원·10년 합산) 별도 적용, 혼인신고일 전후 2년·출생일부터 2년 요건, 증여세 누진세율 10~50%·기한 내 신고 3% 공제, 신고기한 증여월 말일부터 3개월, 2년 내 혼인 불성립 시 수정신고 기한"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025381033",
       "last_verified": "2026-12-24",
       "next_review_date": null
     }
