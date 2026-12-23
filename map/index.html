@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 생활비·지원금 계산기 74선 | 2026-12-23 기준 한 장 지도</title>
+<meta name="description" content="2026-12-23 기준 공개된 법령·고시로 계산하는 2027 생활비·지원금 계산기 74선 한 장 지도. 생활·행정 11 · 금융·채무 23 · 노동·법률 9 · 자동차·교통 17 · 의료·건강 14. 무료 · 가입 없음 · 광고 없음.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/map/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 생활비·지원금 계산기 74선">
+<meta property="og:description" content="2026-12-23 기준 공개된 법령·고시로 계산하는 2027 생활비·지원금 계산기 74선 한 장 지도. 생활·행정 11 · 금융·채무 23 · 노동·법률 9 · 자동차·교통 17 · 의료·건강 14. 무료 · 가입 없음 · 광고 없음.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/map/">
+<meta property="og:image" content="https://bsw800825-cloud.github.io/calc-widgets/map/share_card_cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",sans-serif;color:#121a24;background:#f4f2ed;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .page{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+  .topline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 11px;border-bottom:1px solid #d9d4c8;font-size:11px;font-weight:700;letter-spacing:.09em;color:#5b6878;text-transform:uppercase}
+  .topline .asof{letter-spacing:.02em;font-weight:600;white-space:nowrap}
+  h1{margin-top:18px;font-size:clamp(29px,7.4vw,50px);line-height:1.12;letter-spacing:-.035em;font-weight:800;color:#121a24;word-break:keep-all}
+  h1 .h1-num{color:#1e3a5f;font-variant-numeric:tabular-nums}
+  .lede{margin-top:11px;font-size:14px;line-height:1.62;color:#3b4757;max-width:640px;word-break:keep-all}
+  .lede strong{color:#121a24;font-weight:700;white-space:nowrap}
+  .stats{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;max-width:560px}
+  .stat{display:flex;flex-direction:column;gap:0;border-left:2px solid #d9d4c8;padding-left:9px;min-width:0}
+  .stat-n{font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#121a24}
+  .stat-l{font-size:11px;color:#64748b;letter-spacing:.01em;white-space:nowrap}
+  .mast-actions{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mast-url{font-size:11.5px;color:#64748b;word-break:break-all;font-variant-numeric:tabular-nums}
+  @media (min-width:760px){
+    .stats{grid-template-columns:repeat(6,max-content);column-gap:26px}
+  }
+  /* controls */
+  .controls{position:sticky;top:0;z-index:30;background:rgba(244,242,237,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin:18px -16px 0;padding:10px 16px 7px;border-top:1px solid #d9d4c8;border-bottom:1px solid #d9d4c8}
+  .search{position:relative;display:flex;align-items:center}
+  .search svg{position:absolute;left:12px;width:15px;height:15px;color:#7b8794;pointer-events:none}
+  #q{display:block;width:100%;height:44px;font:inherit;font-size:16px;font-weight:500;padding:0 66px 0 36px;border:1px solid #cfc9bb;border-radius:8px;background:#fff;color:#121a24;outline:none;-webkit-appearance:none;appearance:none}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  #q::placeholder{color:#8a94a3;font-weight:400}
+  #q:focus{border-color:#1e3a5f;box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+  .clear{position:absolute;right:7px;border:0;background:#eef0f3;color:#475569;font:inherit;font-size:12px;font-weight:600;border-radius:6px;padding:6px 9px;min-height:30px;cursor:pointer}
+  .chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding:1px 0 3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border:1px solid #cfc9bb;border-radius:999px;background:#fff;color:#334155;font:inherit;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+  .chip .n{font-size:11px;font-weight:700;color:#8a94a3;font-variant-numeric:tabular-nums}
+  .chip:hover{border-color:#8b98a8}
+  .chip.is-active{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .chip.is-active .n{color:rgba(255,255,255,.78)}
+  .control-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;min-height:22px}
+  .count{font-size:12px;color:#5b6878;font-variant-numeric:tabular-nums}
+  .reset{border:0;background:none;color:#1e3a5f;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:4px 0}
+  /* sections */
+  .sec{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;gap:9px;padding-bottom:9px;border-bottom:1.5px solid #121a24;margin-bottom:12px}
+  .sec-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:#1e3a5f;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sec-head h2{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;word-break:keep-all}
+  .sec-note{margin-left:auto;font-size:11.5px;color:#64748b;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media (max-width:719px){ .sec-note{display:none} }
+  .feat-grid,.list{list-style:none;display:grid;grid-template-columns:1fr;gap:9px}
+  @media (min-width:720px){ .feat-grid{grid-template-columns:1fr 1fr} }
+  @media (min-width:820px){ .list{grid-template-columns:1fr 1fr;gap:11px} }
+  /* cards */
+  .card{background:#fff;border:1px solid #e2ddd2;border-radius:8px;padding:13px 14px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .card--feat{border-color:#cfc9bb;border-left:3px solid #1e3a5f}
+  .card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;line-height:1.4;color:#64748b}
+  .idx{font-weight:800;color:#1e3a5f;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+  .tag{font-weight:700;color:#334155}
+  .status{margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .dot--confirmed{background:#1e3a5f}
+  .dot--ongoing{background:#8b98a8}
+  .dot--projected{background:#b7791f}
+  .dot--sunset{background:#a14a3a}
+  .card-title{font-size:16.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere}
+  .card-title a{color:#121a24;text-decoration:none}
+  .card-title a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+  .card-sum{font-size:13px;line-height:1.52;color:#3b4757;word-break:keep-all;overflow-wrap:anywhere}
+  .card-foot{margin-top:auto;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .date{font-size:11px;color:#7b8794;font-variant-numeric:tabular-nums}
+  .card-btns{display:flex;gap:5px;flex-shrink:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;line-height:1.2;white-space:nowrap;text-decoration:none;cursor:pointer;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:#121a24;transition:background .12s,border-color .12s}
+  .btn:focus-visible{outline:2px solid #1e3a5f;outline-offset:2px}
+  .btn--sm{font-size:12.5px;font-weight:600;padding:7px 11px;min-height:34px}
+  .btn--open{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .btn--open:hover{background:#16304f}
+  .btn--copy:hover{border-color:#8b98a8;background:#f8f7f3}
+  .btn--copy.is-copied{background:#eef2f7;border-color:#1e3a5f;color:#1e3a5f}
+  .btn--solid{background:#121a24;border-color:#121a24;color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;min-height:44px}
+  .btn--solid:hover{background:#1e3a5f;border-color:#1e3a5f}
+  .btn--solid.is-copied{background:#1e3a5f;border-color:#1e3a5f}
+  @media (max-width:480px){ .btn--sm{min-height:38px;padding:8px 12px;font-size:13px} }
+  .empty{padding:34px 16px;border:1px dashed #cfc9bb;border-radius:8px;text-align:center;color:#5b6878;font-size:13.5px;word-break:keep-all}
+  .empty strong{display:block;margin-bottom:4px;font-size:15px;color:#121a24}
+  .empty .btn{margin-top:10px}
+  /* footer */
+  .foot{margin-top:38px;padding-top:14px;border-top:1.5px solid #121a24}
+  .foot-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .foot-url{font-size:12px;color:#64748b;word-break:break-all}
+  .foot-note{margin-top:12px;font-size:12px;line-height:1.6;color:#475569;word-break:keep-all}
+  .foot-meta{margin-top:6px;font-size:11.5px;color:#7b8794;word-break:keep-all}
+  .foot-meta a{color:#1e3a5f}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);z-index:100;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;background:#121a24;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .16s,transform .16s}
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="topline">
+      <span>CALC-WIDGETS · INDEX 74</span>
+      <span class="asof">기준일 2026-12-23</span>
+    </div>
+    <h1>2027 생활비·지원금<br> 계산기 <span class="h1-num">74</span>선</h1>
+    <p class="lede">공개된 법령·고시 기준을 그대로 입력해 계산하는 74개 도구. <strong>무료 · 가입 없음 · 광고 없음.</strong></p>
+    <div class="stats" aria-label="실측 요약">
+        <div class="stat"><span class="stat-n">74</span><span class="stat-l">계산기</span></div>
+        <div class="stat"><span class="stat-n">5</span><span class="stat-l">분야</span></div>
+        <div class="stat"><span class="stat-n">16</span><span class="stat-l">시행 확정</span></div>
+        <div class="stat"><span class="stat-n">54</span><span class="stat-l">상시</span></div>
+        <div class="stat"><span class="stat-n">3</span><span class="stat-l">예상</span></div>
+        <div class="stat"><span class="stat-n">1</span><span class="stat-l">종료 예정</span></div>
+    </div>
+    <div class="mast-actions">
+      <button type="button" class="btn btn--solid" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/map/" data-map-btn>전체 지도 링크 복사</button>
+      <span class="mast-url">bsw800825-cloud.github.io/calc-widgets/map/</span>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="검색과 분야 필터">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <label class="sr-only" for="q">계산기 검색</label>
+      <input id="q" name="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="검색 — 연체, 퇴직, 음주, 과태료">
+      <button type="button" class="clear" id="clear" hidden>지우기</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분야 선택">
+      <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">전체 <span class="n">74</span></button>
+      <button type="button" class="chip" data-cat="생활·행정" aria-pressed="false">생활·행정 <span class="n">11</span></button>
+      <button type="button" class="chip" data-cat="금융·채무" aria-pressed="false">금융·채무 <span class="n">23</span></button>
+      <button type="button" class="chip" data-cat="노동·법률" aria-pressed="false">노동·법률 <span class="n">9</span></button>
+      <button type="button" class="chip" data-cat="자동차·교통" aria-pressed="false">자동차·교통 <span class="n">17</span></button>
+      <button type="button" class="chip" data-cat="의료·건강" aria-pressed="false">의료·건강 <span class="n">14</span></button>
+    </div>
+    <div class="control-foot">
+      <p class="count" id="count" aria-live="polite">전체 74개</p>
+      <button type="button" class="reset" id="reset" hidden>조건 초기화</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="sec" id="featured" aria-labelledby="h-featured">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 id="h-featured">바로 많이 찾는 핵심 8선</h2>
+        <span class="sec-note">대표 8개</span>
+      </div>
+      <ol class="feat-grid">
+      <li class="card card--feat" data-featured="death-inheritance-deadlines-2026">
+        <div class="card-top">
+          <span class="idx">01</span>
+          <span class="tag">생활·행정</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" target="_blank" rel="noopener">사망신고·상속 기한 계산기</a></h3>
+        <p class="card-sum">사망신고 1개월·상속포기 3개월·상속세 6개월·안심상속 2년 마감일</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-30</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" target="_blank" rel="noopener" aria-label="사망신고·상속 기한 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" aria-label="사망신고·상속 기한 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="rest-break-violation-check-2026">
+        <div class="card-top">
+          <span class="idx">02</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" target="_blank" rel="noopener">휴게시간 미부여·4시간 예외 판정기</a></h3>
+        <p class="card-sum">법정 휴게시간 부족분·2026-12-10 개정 4시간 예외·벌금 상한 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-10</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" target="_blank" rel="noopener" aria-label="휴게시간 미부여·4시간 예외 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" aria-label="휴게시간 미부여·4시간 예외 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="drunk-driving-reacquisition-2026">
+        <div class="card-top">
+          <span class="idx">03</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" target="_blank" rel="noopener">음주운전 면허 재취득 계산기</a></h3>
+        <p class="card-sum">결격기간 종료일·재취득 가능일과 의무교육 시간(12·16·48시간)</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-10-13</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" target="_blank" rel="noopener" aria-label="음주운전 면허 재취득 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" aria-label="음주운전 면허 재취득 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="mobile-id-card-ic-vs-qr-2026">
+        <div class="card-top">
+          <span class="idx">04</span>
+          <span class="tag">생활·행정 · 신분증·민원</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" target="_blank" rel="noopener">모바일 신분증 IC카드 vs QR 발급 비용 계산기</a></h3>
+        <p class="card-sum">IC카드·QR 발급 비용과 폰 교체·재발급까지 총비용 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-23</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" target="_blank" rel="noopener" aria-label="모바일 신분증 IC카드 vs QR 발급 비용 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" aria-label="모바일 신분증 IC카드 vs QR 발급 비용 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="newhope-loan-2-eligibility-2026">
+        <div class="card-top">
+          <span class="idx">05</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" target="_blank" rel="noopener">새희망홀씨Ⅱ 자격·한도·금리 판정기</a></h3>
+        <p class="card-sum">자격·최대 3,500만 원·금리 상한 10.5%(KB 9.5%)·예상 월 상환액</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" target="_blank" rel="noopener" aria-label="새희망홀씨Ⅱ 자격·한도·금리 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" aria-label="새희망홀씨Ⅱ 자격·한도·금리 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="car-accident-settlement-2026">
+        <div class="card-top">
+          <span class="idx">06</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" target="_blank" rel="noopener">교통사고 합의금 항목별 계산기</a></h3>
+        <p class="card-sum">위자료·휴업손해·통원교통비·식대 합산, 과실상계 후 합의금</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-09-10</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" target="_blank" rel="noopener" aria-label="교통사고 합의금 항목별 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" aria-label="교통사고 합의금 항목별 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="national-health-screening-2026">
+        <div class="card-top">
+          <span class="idx">07</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" target="_blank" rel="noopener">2026 국가건강검진·암검진 대상 판정기</a></h3>
+        <p class="card-sum">출생연도·가입 유형별 일반검진·6대 암검진 대상 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" target="_blank" rel="noopener" aria-label="2026 국가건강검진·암검진 대상 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" aria-label="2026 국가건강검진·암검진 대상 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card card--feat" data-featured="emergency-welfare-2026">
+        <div class="card-top">
+          <span class="idx">08</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" target="_blank" rel="noopener">2026 긴급복지지원 자격·지원금 판정기</a></h3>
+        <p class="card-sum">소득(중위 75%)·재산 기준 충족 여부와 생계·의료 지원금</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" target="_blank" rel="noopener" aria-label="2026 긴급복지지원 자격·지원금 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" aria-label="2026 긴급복지지원 자격·지원금 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      </ol>
+    </section>
+
+    <section class="sec" id="all" aria-labelledby="h-all">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 id="h-all">전체 74선</h2>
+        <span class="sec-note" id="all-note">생활·행정 11 · 금융·채무 23 · 노동·법률 9 · 자동차·교통 17 · 의료·건강 14</span>
+      </div>
+      <ol class="list" id="calc-list">
+      <li class="card" id="c-basic-livelihood-2027" data-slug="basic-livelihood-2027" data-cat="생활·행정" data-raw-cat="복지" data-search="기초생활수급자자가진단계산기소득인정액으로2027년생계32%·의료40%·주거48%·교육50%충족판정복지생활·행정basic-livelihood-2027시행확정2027-01-012027년1월시행기초생활보장선정기준·제4차종합계획반영">
+        <div class="card-top">
+          <span class="idx">01</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/" target="_blank" rel="noopener">기초생활수급자 자가진단 계산기</a></h3>
+        <p class="card-sum">소득인정액으로 2027년 생계 32%·의료 40%·주거 48%·교육 50% 충족 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2027-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/" target="_blank" rel="noopener" aria-label="기초생활수급자 자가진단 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/" aria-label="기초생활수급자 자가진단 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-basic-livelihood-car-2026" data-slug="basic-livelihood-car-2026" data-cat="생활·행정" data-raw-cat="복지" data-search="기초생활수급자자동차소득환산계산기배기량·차량가액·차령으로재산제외/월4.17%/월100%기준판정복지생활·행정basic-livelihood-car-2026시행확정2026-01-012026년1월시행자동차재산가액산정기준고시반영">
+        <div class="card-top">
+          <span class="idx">02</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/" target="_blank" rel="noopener">기초생활수급자 자동차 소득환산 계산기</a></h3>
+        <p class="card-sum">배기량·차량가액·차령으로 재산 제외 / 월 4.17% / 월 100% 기준 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/" target="_blank" rel="noopener" aria-label="기초생활수급자 자동차 소득환산 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/" aria-label="기초생활수급자 자동차 소득환산 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-munhwa-nuri-2027" data-slug="munhwa-nuri-2027" data-cat="생활·행정" data-raw-cat="복지" data-search="2027문화누리카드자동재충전판정·가구지원금계산기2027자동재충전대상·부족금액·가구별예상지원금(1인15만~21만원)복지생활·행정munhwa-nuri-2027예상20272027년문화누리카드자동재충전기준개편(2027년지원금은발급공고전)">
+        <div class="card-top">
+          <span class="idx">03</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--projected" aria-hidden="true"></i>예상</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/" target="_blank" rel="noopener">2027 문화누리카드 자동재충전 판정·가구 지원금 계산기</a></h3>
+        <p class="card-sum">2027 자동재충전 대상·부족 금액·가구별 예상 지원금(1인 15만~21만 원)</p>
+        <div class="card-foot">
+          <span class="date">시행 2027</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/" target="_blank" rel="noopener" aria-label="2027 문화누리카드 자동재충전 판정·가구 지원금 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/" aria-label="2027 문화누리카드 자동재충전 판정·가구 지원금 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-welfare-denial-appeal-check" data-slug="welfare-denial-appeal-check" data-cat="생활·행정" data-raw-cat="복지" data-search="복지급여탈락이의신청체크리스트탈락통지서수령일부터90일이의신청기한과준비서류9항목복지생활·행정welfare-denial-appeal-check상시복지급여탈락이의신청—통지서수령일부터90일기한(제38조),이의신청vs신규재신청구분">
+        <div class="card-top">
+          <span class="idx">04</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/" target="_blank" rel="noopener">복지급여 탈락 이의신청 체크리스트</a></h3>
+        <p class="card-sum">탈락 통지서 수령일부터 90일 이의신청 기한과 준비 서류 9항목</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/" target="_blank" rel="noopener" aria-label="복지급여 탈락 이의신청 체크리스트 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/" aria-label="복지급여 탈락 이의신청 체크리스트 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-emergency-welfare-2026" data-slug="emergency-welfare-2026" data-cat="생활·행정" data-raw-cat="복지" data-search="2026긴급복지지원자격·지원금판정기소득(중위75%)·재산기준충족여부와생계·의료지원금복지생활·행정emergency-welfare-2026상시2026-01-01소득기준중위소득75%,재산기준대도시2억4,100만·중소도시1억5,200만·농어촌1억3,000만원,금융재산가구원수별생활준비금+600만원(주거지원+200만원),생계지원1인783,000원·4인1,994,600원·6인2,636,700원(7인이상+301,000원),기본3개월·최대6개월,의료지원300만원이내">
+        <div class="card-top">
+          <span class="idx">05</span>
+          <span class="tag">생활·행정 · 복지</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" target="_blank" rel="noopener">2026 긴급복지지원 자격·지원금 판정기</a></h3>
+        <p class="card-sum">소득(중위 75%)·재산 기준 충족 여부와 생계·의료 지원금</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" target="_blank" rel="noopener" aria-label="2026 긴급복지지원 자격·지원금 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/" aria-label="2026 긴급복지지원 자격·지원금 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-resident-id-reissue-2026" data-slug="resident-id-reissue-2026" data-cat="생활·행정" data-raw-cat="생활·행정" data-search="주민등록증재발급총비용·무료판정계산기재발급사유·형태별총비용(일반5,000·ic10,000원)과무료·면제조건생활·행정생활·행정resident-id-reissue-2026상시주민등록증재발급5,000·10,000원,등기3,800원—무료·면제도ic칩형5,000원,칩결함만0원">
+        <div class="card-top">
+          <span class="idx">06</span>
+          <span class="tag">생활·행정</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/resident-id-reissue-2026/" target="_blank" rel="noopener">주민등록증 재발급 총비용·무료 판정 계산기</a></h3>
+        <p class="card-sum">재발급 사유·형태별 총비용(일반 5,000·IC 10,000원)과 무료·면제 조건</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/resident-id-reissue-2026/" target="_blank" rel="noopener" aria-label="주민등록증 재발급 총비용·무료 판정 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/resident-id-reissue-2026/" aria-label="주민등록증 재발급 총비용·무료 판정 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-emergency-passport-check-2026" data-slug="emergency-passport-check-2026" data-cat="생활·행정" data-raw-cat="생활·행정" data-search="긴급여권50,000원vs48시간전자여권판정기긴급여권50,000원vs48시간전자여권—감면·환불조건판정생활·행정생활·행정emergency-passport-check-2026상시2026-03-01긴급여권50,000원·친족사망·위독감면17,000원·6개월내사후증빙시33,000원환불—48시간전자여권52,000원/49,000원/17,000원·접수14:00(지자체13:00사례),5년3회이상분실긴급여권불가">
+        <div class="card-top">
+          <span class="idx">07</span>
+          <span class="tag">생활·행정</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/emergency-passport-check-2026/" target="_blank" rel="noopener">긴급여권 50,000원 vs 48시간 전자여권 판정기</a></h3>
+        <p class="card-sum">긴급여권 50,000원 vs 48시간 전자여권 — 감면·환불 조건 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-03-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/emergency-passport-check-2026/" target="_blank" rel="noopener" aria-label="긴급여권 50,000원 vs 48시간 전자여권 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/emergency-passport-check-2026/" aria-label="긴급여권 50,000원 vs 48시간 전자여권 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-death-inheritance-deadlines-2026" data-slug="death-inheritance-deadlines-2026" data-cat="생활·행정" data-raw-cat="생활·행정" data-search="사망신고·상속기한계산기사망신고1개월·상속포기3개월·상속세6개월·안심상속2년마감일생활·행정생활·행정death-inheritance-deadlines-2026상시2026-12-30사망신고1개월(초일불산입·토/일/공휴일순연)과지연구간별과태료(7일미만1만~6개월이상5만원),상속포기·한정승인3개월,상속세·상속취득세·자동차이전등록6개월(사망한달의말일기준,외국주소9개월),안심상속2년(2026-12-30시행,종전1년)마감일·d-day계산">
+        <div class="card-top">
+          <span class="idx">08</span>
+          <span class="tag">생활·행정</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" target="_blank" rel="noopener">사망신고·상속 기한 계산기</a></h3>
+        <p class="card-sum">사망신고 1개월·상속포기 3개월·상속세 6개월·안심상속 2년 마감일</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-30</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" target="_blank" rel="noopener" aria-label="사망신고·상속 기한 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/" aria-label="사망신고·상속 기한 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-winter-heating-cost-2026" data-slug="winter-heating-cost-2026" data-cat="생활·행정" data-raw-cat="생활·에너지" data-search="겨울난방비절감계산기설정온도1℃(약7%)·외출모드·단열보강별월·겨울4개월절감액생활·에너지생활·행정winter-heating-cost-2026상시2026-122026년12월서울도시가스요금기준겨울난방비절감계산">
+        <div class="card-top">
+          <span class="idx">09</span>
+          <span class="tag">생활·행정 · 생활·에너지</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/" target="_blank" rel="noopener">겨울 난방비 절감 계산기</a></h3>
+        <p class="card-sum">설정 온도 1℃(약 7%)·외출모드·단열 보강별 월·겨울 4개월 절감액</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/" target="_blank" rel="noopener" aria-label="겨울 난방비 절감 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/" aria-label="겨울 난방비 절감 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-kpass-gyeonggi-pass-refund-2026" data-slug="kpass-gyeonggi-pass-refund-2026" data-cat="생활·행정" data-raw-cat="생활·에너지" data-search="k-패스·the경기패스환급액계산기지역·나이·월이용액별k-패스·the경기패스환급액생활·에너지생활·행정kpass-gyeonggi-pass-refund-2026상시2026모두의카드·the경기패스—기본형20~53.3%와모두의카드기준금액초과분100%중자동최대환급,경기도민은청년30%만39세까지·월60회제한없음">
+        <div class="card-top">
+          <span class="idx">10</span>
+          <span class="tag">생활·행정 · 생활·에너지</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/kpass-gyeonggi-pass-refund-2026/" target="_blank" rel="noopener">K-패스·The 경기패스 환급액 계산기</a></h3>
+        <p class="card-sum">지역·나이·월 이용액별 K-패스·The 경기패스 환급액</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/kpass-gyeonggi-pass-refund-2026/" target="_blank" rel="noopener" aria-label="K-패스·The 경기패스 환급액 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/kpass-gyeonggi-pass-refund-2026/" aria-label="K-패스·The 경기패스 환급액 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-mobile-id-card-ic-vs-qr-2026" data-slug="mobile-id-card-ic-vs-qr-2026" data-cat="생활·행정" data-raw-cat="신분증·민원" data-search="모바일신분증ic카드vsqr발급비용계산기ic카드·qr발급비용과폰교체·재발급까지총비용비교신분증·민원생활·행정mobile-id-card-ic-vs-qr-2026상시2026-12-23모바일신분증ic카드태그vsqr발급총비용비교—주민등록증ic10,000원(17세최초무료)·qr무료,운전면허증ic15,000원·현장qr1,000원,qr유효기간3년재발급과폰교체마다재방문횟수,ic태그시간(폰교체시태그재등록)반영,방문교통비·소요시간·시간가치입력">
+        <div class="card-top">
+          <span class="idx">11</span>
+          <span class="tag">생활·행정 · 신분증·민원</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" target="_blank" rel="noopener">모바일 신분증 IC카드 vs QR 발급 비용 계산기</a></h3>
+        <p class="card-sum">IC카드·QR 발급 비용과 폰 교체·재발급까지 총비용 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-23</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" target="_blank" rel="noopener" aria-label="모바일 신분증 IC카드 vs QR 발급 비용 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/" aria-label="모바일 신분증 IC카드 vs QR 발급 비용 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-loan-repayment-quiz-2026" data-slug="loan-repayment-quiz-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="대출상환방식1:1진단퀴즈원리금균등·원금균등비교—1억원·연4.0%·10년총이자차이금융금융·채무loan-repayment-quiz-2026상시2025-01-13원리금균등·원금균등대출상환방식비교,중도상환수수료실비용기준">
+        <div class="card-top">
+          <span class="idx">12</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/" target="_blank" rel="noopener">대출 상환방식 1:1 진단 퀴즈</a></h3>
+        <p class="card-sum">원리금균등·원금균등 비교 — 1억 원·연 4.0%·10년 총이자 차이</p>
+        <div class="card-foot">
+          <span class="date">시행 2025-01-13</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/" target="_blank" rel="noopener" aria-label="대출 상환방식 1:1 진단 퀴즈 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/" aria-label="대출 상환방식 1:1 진단 퀴즈 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-youth-leap-termination-2026" data-slug="youth-leap-termination-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="청년도약계좌중도해지손익계산기중도해지유형별정부기여금60%·100%·미지급손익비교금융금융·채무youth-leap-termination-2026시행확정2025-01-012025년1월이후납입분청년도약계좌정부기여금기준반영">
+        <div class="card-top">
+          <span class="idx">13</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/youth-leap-termination-2026/" target="_blank" rel="noopener">청년도약계좌 중도해지 손익 계산기</a></h3>
+        <p class="card-sum">중도해지 유형별 정부기여금 60%·100%·미지급 손익 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2025-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/youth-leap-termination-2026/" target="_blank" rel="noopener" aria-label="청년도약계좌 중도해지 손익 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/youth-leap-termination-2026/" aria-label="청년도약계좌 중도해지 손익 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-national-pension-makeup-2027" data-slug="national-pension-makeup-2027" data-cat="금융·채무" data-raw-cat="금융" data-search="국민연금추납(추가납입)손익계산기추납개월·기준소득월액별월연금증가액과손익분기(원금회수기간)금융금융·채무national-pension-makeup-2027시행확정2027-01-012027년1월국민연금보험료율인상적용(추납손익기준)">
+        <div class="card-top">
+          <span class="idx">14</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/national-pension-makeup-2027/" target="_blank" rel="noopener">국민연금 추납(추가납입) 손익 계산기</a></h3>
+        <p class="card-sum">추납 개월·기준소득월액별 월 연금 증가액과 손익분기(원금 회수기간)</p>
+        <div class="card-foot">
+          <span class="date">시행 2027-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/national-pension-makeup-2027/" target="_blank" rel="noopener" aria-label="국민연금 추납(추가납입) 손익 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/national-pension-makeup-2027/" aria-label="국민연금 추납(추가납입) 손익 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-dormant-asset-claim-2026" data-slug="dormant-asset-claim-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="휴면예금·휴면보험금·미수령주식소멸시효·수령창구판정기자산유형별소멸시효완성여부와1순위공식조회창구·비대면한도금융금융·채무dormant-asset-claim-2026상시휴면예금·휴면보험금·미수령주식소멸시효·공식수령창구기준">
+        <div class="card-top">
+          <span class="idx">15</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/dormant-asset-claim-2026/" target="_blank" rel="noopener">휴면예금·휴면보험금·미수령 주식 소멸시효·수령 창구 판정기</a></h3>
+        <p class="card-sum">자산 유형별 소멸시효 완성 여부와 1순위 공식 조회 창구·비대면 한도</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/dormant-asset-claim-2026/" target="_blank" rel="noopener" aria-label="휴면예금·휴면보험금·미수령 주식 소멸시효·수령 창구 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/dormant-asset-claim-2026/" aria-label="휴면예금·휴면보험금·미수령 주식 소멸시효·수령 창구 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-delinquency-record-2026" data-slug="delinquency-record-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="연체기록보존기간·해제시점계산기단기연체공유(10만·5영업일)·신용평가반영(30만·30일)단계와해제예정일금융금융·채무delinquency-record-2026상시cb단기연체공유·신용평가반영·활용기간기준">
+        <div class="card-top">
+          <span class="idx">16</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/" target="_blank" rel="noopener">연체기록 보존기간·해제 시점 계산기</a></h3>
+        <p class="card-sum">단기연체 공유(10만·5영업일)·신용평가 반영(30만·30일) 단계와 해제 예정일</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/" target="_blank" rel="noopener" aria-label="연체기록 보존기간·해제 시점 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/" aria-label="연체기록 보존기간·해제 시점 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-ccrs-workout-check-2026" data-slug="ccrs-workout-check-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="신용회복위원회채무조정자가진단연체일수·채무규모·소득으로신용회복위원회채무조정후보판정금융금융·채무ccrs-workout-check-2026상시신용회복위원회신속·사전·개인워크아웃채무조정기준">
+        <div class="card-top">
+          <span class="idx">17</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/ccrs-workout-check-2026/" target="_blank" rel="noopener">신용회복위원회 채무조정 자가진단</a></h3>
+        <p class="card-sum">연체 일수·채무 규모·소득으로 신용회복위원회 채무조정 후보 판정</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/ccrs-workout-check-2026/" target="_blank" rel="noopener" aria-label="신용회복위원회 채무조정 자가진단 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/ccrs-workout-check-2026/" aria-label="신용회복위원회 채무조정 자가진단 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-card-annual-fee-refund-2026" data-slug="card-annual-fee-refund-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="신용카드중도해지연회비일할환불계산기사용기간비례연회비일할환불액과반환기한(10영업일·3개월)금융금융·채무card-annual-fee-refund-2026상시여신전문금융업법상신용카드중도해지연회비일할환불기준">
+        <div class="card-top">
+          <span class="idx">18</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/card-annual-fee-refund-2026/" target="_blank" rel="noopener">신용카드 중도해지 연회비 일할 환불 계산기</a></h3>
+        <p class="card-sum">사용 기간 비례 연회비 일할 환불액과 반환 기한(10영업일·3개월)</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/card-annual-fee-refund-2026/" target="_blank" rel="noopener" aria-label="신용카드 중도해지 연회비 일할 환불 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/card-annual-fee-refund-2026/" aria-label="신용카드 중도해지 연회비 일할 환불 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-card-point-cashout-2026" data-slug="card-point-cashout-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="신용카드포인트현금화·소멸시효계산기카드사별포인트계좌입금예상액과소멸예정일(적립월+60개월)금융금융·채무card-point-cashout-2026예상2027년5월카드포인트지역사랑상품권전환추진(개통목표·미확정)">
+        <div class="card-top">
+          <span class="idx">19</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--projected" aria-hidden="true"></i>예상</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/card-point-cashout-2026/" target="_blank" rel="noopener">신용카드 포인트 현금화·소멸시효 계산기</a></h3>
+        <p class="card-sum">카드사별 포인트 계좌 입금 예상액과 소멸 예정일(적립월+60개월)</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/card-point-cashout-2026/" target="_blank" rel="noopener" aria-label="신용카드 포인트 현금화·소멸시효 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/card-point-cashout-2026/" aria-label="신용카드 포인트 현금화·소멸시효 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-identity-theft-lock-check" data-slug="identity-theft-lock-check" data-cat="금융·채무" data-raw-cat="금융" data-search="명의도용안심차단3종자가점검유출·개설예정상황별명의도용안심차단3종과신청·해제경로금융금융·채무identity-theft-lock-check상시2024-08-23/2025-03-12/2025-11-14여신거래(2024-08)·비대면계좌개설(2025-03)·오픈뱅킹(2025-11)안심차단3종,해제는영업점대면">
+        <div class="card-top">
+          <span class="idx">20</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/identity-theft-lock-check/" target="_blank" rel="noopener">명의도용 안심차단 3종 자가점검</a></h3>
+        <p class="card-sum">유출·개설 예정 상황별 명의도용 안심차단 3종과 신청·해제 경로</p>
+        <div class="card-foot">
+          <span class="date">시행 2024-08-23 / 2025-03-12 / 2025-11-14</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/identity-theft-lock-check/" target="_blank" rel="noopener" aria-label="명의도용 안심차단 3종 자가점검 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/identity-theft-lock-check/" aria-label="명의도용 안심차단 3종 자가점검 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-card-loss-60day-check" data-slug="card-loss-60day-check" data-cat="금융·채무" data-raw-cat="금융" data-search="카드분실부정결제60일보상판정기신고일−60일소급보상범위와거절사유4가지판정금융금융·채무card-loss-60day-check상시분실·도난신고일기준60일소급부정사용보상기준(여신전문금융업법제16조·시행령제6조의9)">
+        <div class="card-top">
+          <span class="idx">21</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/" target="_blank" rel="noopener">카드 분실 부정결제 60일 보상 판정기</a></h3>
+        <p class="card-sum">신고일−60일 소급 보상 범위와 거절 사유 4가지 판정</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/" target="_blank" rel="noopener" aria-label="카드 분실 부정결제 60일 보상 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/" aria-label="카드 분실 부정결제 60일 보상 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-silson-gen-compare-check" data-slug="silson-gen-compare-check" data-cat="금융·채무" data-raw-cat="금융" data-search="실손보험세대판정기가입연월로1~5세대판정—자기부담률·5세대중증·비중증비교금융금융·채무silson-gen-compare-check상시2026-05-061~5세대실손보험가입시기별세대판정·자기부담률,4세대비급여할인·할증,5세대중증·비중증분리">
+        <div class="card-top">
+          <span class="idx">22</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/silson-gen-compare-check/" target="_blank" rel="noopener">실손보험 세대 판정기</a></h3>
+        <p class="card-sum">가입 연월로 1~5세대 판정 — 자기부담률·5세대 중증·비중증 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-05-06</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/silson-gen-compare-check/" target="_blank" rel="noopener" aria-label="실손보험 세대 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/silson-gen-compare-check/" aria-label="실손보험 세대 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-wrong-transfer-refund-check" data-slug="wrong-transfer-refund-check" data-cat="금융·채무" data-raw-cat="금융" data-search="착오송금반환지원자격·기한판정기착오송금반환지원자격·송금일부터1년기한d-day·탈락사유금융금융·채무wrong-transfer-refund-check상시착오송금반환지원자격·기한판정—건당5만~1억원·송금일부터1년·은행사전반환요청·송금방식제외">
+        <div class="card-top">
+          <span class="idx">23</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/wrong-transfer-refund-check/" target="_blank" rel="noopener">착오송금 반환지원 자격·기한 판정기</a></h3>
+        <p class="card-sum">착오송금 반환지원 자격·송금일부터 1년 기한 D-day·탈락 사유</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/wrong-transfer-refund-check/" target="_blank" rel="noopener" aria-label="착오송금 반환지원 자격·기한 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/wrong-transfer-refund-check/" aria-label="착오송금 반환지원 자격·기한 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-ccrs-lapse-revival-check" data-slug="ccrs-lapse-revival-check" data-cat="금융·채무" data-raw-cat="금융" data-search="채무조정실효·부활·재신청기한계산기실효일+2개월효력부활마감일·합의해제후3개월재신청가능일금융금융·채무ccrs-lapse-revival-check상시채무조정실효·효력부활(실효일+2개월·1회)·재신청(합의해제후3개월)기한계산">
+        <div class="card-top">
+          <span class="idx">24</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/ccrs-lapse-revival-check/" target="_blank" rel="noopener">채무조정 실효·부활·재신청 기한 계산기</a></h3>
+        <p class="card-sum">실효일+2개월 효력부활 마감일·합의 해제 후 3개월 재신청 가능일</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/ccrs-lapse-revival-check/" target="_blank" rel="noopener" aria-label="채무조정 실효·부활·재신청 기한 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/ccrs-lapse-revival-check/" aria-label="채무조정 실효·부활·재신청 기한 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-deposit-cancel-vs-loan-check" data-slug="deposit-cancel-vs-loan-check" data-cat="금융·채무" data-raw-cat="금융" data-search="예금중도해지vs예금담보대출이자비교계산기예금중도해지이자손실vs예금담보대출이자비교금융금융·채무deposit-cancel-vs-loan-check상시예금중도해지이자손실vs예금담보대출이자비교—30일·500만원·5.2%=21,370원">
+        <div class="card-top">
+          <span class="idx">25</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/deposit-cancel-vs-loan-check/" target="_blank" rel="noopener">예금 중도해지 vs 예금담보대출 이자 비교 계산기</a></h3>
+        <p class="card-sum">예금 중도해지 이자손실 vs 예금담보대출 이자 비교</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/deposit-cancel-vs-loan-check/" target="_blank" rel="noopener" aria-label="예금 중도해지 vs 예금담보대출 이자 비교 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/deposit-cancel-vs-loan-check/" aria-label="예금 중도해지 vs 예금담보대출 이자 비교 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-illegal-loan-prevention-check" data-slug="illegal-loan-prevention-check" data-cat="금융·채무" data-raw-cat="금융" data-search="불법사금융예방대출부결사유·한도자가점검불법사금융예방대출부결사유5가지와2026년개편한도금융금융·채무illegal-loan-prevention-check상시불법사금융예방대출부결사유5가지·한도—연체50만,용도증빙100만원(2026년개편)">
+        <div class="card-top">
+          <span class="idx">26</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/illegal-loan-prevention-check/" target="_blank" rel="noopener">불법사금융예방대출 부결 사유·한도 자가점검</a></h3>
+        <p class="card-sum">불법사금융예방대출 부결 사유 5가지와 2026년 개편 한도</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/illegal-loan-prevention-check/" target="_blank" rel="noopener" aria-label="불법사금융예방대출 부결 사유·한도 자가점검 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/illegal-loan-prevention-check/" aria-label="불법사금융예방대출 부결 사유·한도 자가점검 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-sunshine-loan-rejection-check" data-slug="sunshine-loan-rejection-check" data-cat="금융·채무" data-raw-cat="금융" data-search="햇살론부결단계자가진단햇살론부결단계(보증심사vs금융회사심사)와보완항목금융금융·채무sunshine-loan-rejection-check상시2026-01-02햇살론부결—보증심사·금융회사심사구분,일반1,500만·특례1,000만원,재신청대기기간없음">
+        <div class="card-top">
+          <span class="idx">27</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/sunshine-loan-rejection-check/" target="_blank" rel="noopener">햇살론 부결 단계 자가진단</a></h3>
+        <p class="card-sum">햇살론 부결 단계(보증심사 vs 금융회사 심사)와 보완 항목</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-02</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/sunshine-loan-rejection-check/" target="_blank" rel="noopener" aria-label="햇살론 부결 단계 자가진단 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/sunshine-loan-rejection-check/" aria-label="햇살론 부결 단계 자가진단 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-deposit-protection-100m-check" data-slug="deposit-protection-100m-check" data-cat="금융·채무" data-raw-cat="금융" data-search="예금자보호1억합산계산기금융회사별원금+이자1억보호범위와퇴직연금·연금저축별도1억금융금융·채무deposit-protection-100m-check상시2025-09-01예금자보호1억원—2025.9.1시행,금융회사별원금+이자합산,dc·irp·연금저축별도1억">
+        <div class="card-top">
+          <span class="idx">28</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/deposit-protection-100m-check/" target="_blank" rel="noopener">예금자보호 1억 합산 계산기</a></h3>
+        <p class="card-sum">금융회사별 원금+이자 1억 보호 범위와 퇴직연금·연금저축 별도 1억</p>
+        <div class="card-foot">
+          <span class="date">시행 2025-09-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/deposit-protection-100m-check/" target="_blank" rel="noopener" aria-label="예금자보호 1억 합산 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/deposit-protection-100m-check/" aria-label="예금자보호 1억 합산 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-account-info-inactive-check-2026" data-slug="account-info-inactive-check-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="어카운트인포비활동성계좌해지·잔고이전판정기비활동성계좌(잔고100만이하·1년이상미거래)해지·잔고이전가능여부금융금융·채무account-info-inactive-check-2026상시어카운트인포비활동성계좌—잔고100만원이하·1년이상미거래(정기예금은만기일부터),조회00:30~23:30·해지영업일09:00~22:00/16:00">
+        <div class="card-top">
+          <span class="idx">29</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/account-info-inactive-check-2026/" target="_blank" rel="noopener">어카운트인포 비활동성 계좌 해지·잔고이전 판정기</a></h3>
+        <p class="card-sum">비활동성 계좌(잔고 100만 이하·1년 이상 미거래) 해지·잔고이전 가능 여부</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/account-info-inactive-check-2026/" target="_blank" rel="noopener" aria-label="어카운트인포 비활동성 계좌 해지·잔고이전 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/account-info-inactive-check-2026/" aria-label="어카운트인포 비활동성 계좌 해지·잔고이전 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-credit-card-installment-rights-2026" data-slug="credit-card-installment-rights-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="신용카드할부철회권·항변권판정기할부철회권7일·할부항변권요건판정과기산일금융금융·채무credit-card-installment-rights-2026상시할부철회권7일(계약서수령일·공급일중늦은날)가맹점·카드사서면발송,할부항변권은법정사유시잔여할부금지급거절·카드사7영업일내미통지시수용간주,20만원이상·3개월이상기준(2개월할부는법률·카드사실무구분),일시불후분할납부전환·리볼빙·상행위·자동차·완납제외">
+        <div class="card-top">
+          <span class="idx">30</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/credit-card-installment-rights-2026/" target="_blank" rel="noopener">신용카드 할부 철회권·항변권 판정기</a></h3>
+        <p class="card-sum">할부철회권 7일·할부항변권 요건 판정과 기산일</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/credit-card-installment-rights-2026/" target="_blank" rel="noopener" aria-label="신용카드 할부 철회권·항변권 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/credit-card-installment-rights-2026/" aria-label="신용카드 할부 철회권·항변권 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-newhope-loan-2-eligibility-2026" data-slug="newhope-loan-2-eligibility-2026" data-cat="금융·채무" data-raw-cat="금융" data-search="새희망홀씨ⅱ자격·한도·금리판정기자격·최대3,500만원·금리상한10.5%(kb9.5%)·예상월상환액금융금융·채무newhope-loan-2-eligibility-2026상시연소득4,000만원이하(신용평점무관)또는4,000~5,000만원+신용평점하위20%—최대3,500만원·금리상한연10.5%(kb9.5%),우대금리항목·성실상환감면(6개월0.2%p,최대2.0%p)반영예상금리·월상환액계산">
+        <div class="card-top">
+          <span class="idx">31</span>
+          <span class="tag">금융·채무</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" target="_blank" rel="noopener">새희망홀씨Ⅱ 자격·한도·금리 판정기</a></h3>
+        <p class="card-sum">자격·최대 3,500만 원·금리 상한 10.5%(KB 9.5%)·예상 월 상환액</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" target="_blank" rel="noopener" aria-label="새희망홀씨Ⅱ 자격·한도·금리 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/" aria-label="새희망홀씨Ⅱ 자격·한도·금리 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-rent-tax-vs-cash-receipt-2026" data-slug="rent-tax-vs-cash-receipt-2026" data-cat="금융·채무" data-raw-cat="세금" data-search="월세세액공제vs현금영수증소득공제계산기월세세액공제(17%·15%)vs현금영수증소득공제(30%),유리한쪽과차액세금금융·채무rent-tax-vs-cash-receipt-2026시행확정2026년귀속2026년귀속월세세액공제·현금영수증소득공제비교기준">
+        <div class="card-top">
+          <span class="idx">32</span>
+          <span class="tag">금융·채무 · 세금</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/" target="_blank" rel="noopener">월세 세액공제 vs 현금영수증 소득공제 계산기</a></h3>
+        <p class="card-sum">월세 세액공제(17%·15%) vs 현금영수증 소득공제(30%), 유리한 쪽과 차액</p>
+        <div class="card-foot">
+          <span class="date">시행 2026년 귀속</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/" target="_blank" rel="noopener" aria-label="월세 세액공제 vs 현금영수증 소득공제 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/" aria-label="월세 세액공제 vs 현금영수증 소득공제 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-business-car-expense-2026" data-slug="business-car-expense-2026" data-cat="금융·채무" data-raw-cat="세금" data-search="업무용승용차비용처리시뮬레이터업무용승용차비용처리한도(1,500만·감가상각800만)와불인정구간세금금융·채무business-car-expense-2026상시2026-01-01운행기록부미작성1,500만원·감가상각비상당액800만원한도(월할·초과이월),2026년발생분부터개인사업자복식부기2대째전용보험미가입0원,법인연두색번호판(8,000만원이상)미부착0원">
+        <div class="card-top">
+          <span class="idx">33</span>
+          <span class="tag">금융·채무 · 세금</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/business-car-expense-2026/" target="_blank" rel="noopener">업무용 승용차 비용처리 시뮬레이터</a></h3>
+        <p class="card-sum">업무용 승용차 비용처리 한도(1,500만·감가상각 800만)와 불인정 구간</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/business-car-expense-2026/" target="_blank" rel="noopener" aria-label="업무용 승용차 비용처리 시뮬레이터 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/business-car-expense-2026/" aria-label="업무용 승용차 비용처리 시뮬레이터 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-retirement-vs-irp-2026" data-slug="retirement-vs-irp-2026" data-cat="금융·채무" data-raw-cat="세금" data-search="퇴직금일시금vsirp연금세금비교계산기퇴직소득세자동계산과irp연금감면율(30%·40%·50%)비교세금금융·채무retirement-vs-irp-2026상시2026-01-01퇴직소득세자동계산+irp연금실제수령연차감면율(1~10년차30%·11~20년차40%·21년차이상50%)적용세금·절세액,연금수령한도120%공식,세액공제납입금·운용수익의연금외16.5%vs연금수령시5.5%/4.4%/3.3%비교">
+        <div class="card-top">
+          <span class="idx">34</span>
+          <span class="tag">금융·채무 · 세금</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/retirement-vs-irp-2026/" target="_blank" rel="noopener">퇴직금 일시금 vs IRP 연금 세금 비교 계산기</a></h3>
+        <p class="card-sum">퇴직소득세 자동 계산과 IRP 연금 감면율(30%·40%·50%) 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/retirement-vs-irp-2026/" target="_blank" rel="noopener" aria-label="퇴직금 일시금 vs IRP 연금 세금 비교 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/retirement-vs-irp-2026/" aria-label="퇴직금 일시금 vs IRP 연금 세금 비교 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-separation-certificate-2026" data-slug="separation-certificate-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="이직확인서10일만료·직권처리d-day진단기퇴사일기준10일기한·고용센터직권처리가능일·실업급여만료일노동·법률노동·법률separation-certificate-2026상시고용보험법상이직확인서10일발급기한·직권처리기준">
+        <div class="card-top">
+          <span class="idx">35</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/" target="_blank" rel="noopener">이직확인서 10일 만료·직권처리 D-Day 진단기</a></h3>
+        <p class="card-sum">퇴사일 기준 10일 기한·고용센터 직권처리 가능일·실업급여 만료일</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/" target="_blank" rel="noopener" aria-label="이직확인서 10일 만료·직권처리 D-Day 진단기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/" aria-label="이직확인서 10일 만료·직권처리 D-Day 진단기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-severance-delay-interest-2026" data-slug="severance-delay-interest-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="퇴직금지연이자계산기(연20%·14일기산일)14일지급기한·기산일·지연일수,연20%지연이자와총청구액노동·법률노동·법률severance-delay-interest-2026상시근로기준법상퇴직금지급기한·지연이자기준">
+        <div class="card-top">
+          <span class="idx">36</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/" target="_blank" rel="noopener">퇴직금 지연이자 계산기 (연 20%·14일 기산일)</a></h3>
+        <p class="card-sum">14일 지급기한·기산일·지연일수, 연 20% 지연이자와 총 청구액</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/" target="_blank" rel="noopener" aria-label="퇴직금 지연이자 계산기 (연 20%·14일 기산일) 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/" aria-label="퇴직금 지연이자 계산기 (연 20%·14일 기산일) 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-childcare-reduced-hours-benefit-2026" data-slug="childcare-reduced-hours-benefit-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="육아기근로시간단축급여계산기단축급여(최초10시간100%·나머지80%)·회사급여합산월총수입·보전율노동·법률노동·법률childcare-reduced-hours-benefit-2026시행확정2026-01-012026년1월시행육아기근로시간단축급여지원기준">
+        <div class="card-top">
+          <span class="idx">37</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/childcare-reduced-hours-benefit-2026/" target="_blank" rel="noopener">육아기 근로시간 단축 급여 계산기</a></h3>
+        <p class="card-sum">단축급여(최초 10시간 100%·나머지 80%)·회사 급여 합산 월 총수입·보전율</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/childcare-reduced-hours-benefit-2026/" target="_blank" rel="noopener" aria-label="육아기 근로시간 단축 급여 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/childcare-reduced-hours-benefit-2026/" aria-label="육아기 근로시간 단축 급여 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-infertility-leave-benefit-2026" data-slug="infertility-leave-benefit-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="난임치료휴가유급4일급여계산기유급4일기준정부지원금(최대336,840원)·사업주차액부담액노동·법률노동·법률infertility-leave-benefit-2026시행확정2026-11-272026년11월27일시행난임치료휴가유급확대기준">
+        <div class="card-top">
+          <span class="idx">38</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/infertility-leave-benefit-2026/" target="_blank" rel="noopener">난임치료휴가 유급 4일 급여 계산기</a></h3>
+        <p class="card-sum">유급 4일 기준 정부 지원금(최대 336,840원)·사업주 차액 부담액</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-11-27</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/infertility-leave-benefit-2026/" target="_blank" rel="noopener" aria-label="난임치료휴가 유급 4일 급여 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/infertility-leave-benefit-2026/" aria-label="난임치료휴가 유급 4일 급여 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-dismissal-notice-pay-check" data-slug="dismissal-notice-pay-check" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="해고예고수당·부당해고구제신청기한계산기해고예고수당(30일분이상통상임금)·해고일+3개월구제신청기한노동·법률노동·법률dismissal-notice-pay-check상시해고예고수당30일분이상통상임금(부족일수공제아님)·부당해고구제신청해고일+3개월기한">
+        <div class="card-top">
+          <span class="idx">39</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/" target="_blank" rel="noopener">해고예고수당·부당해고 구제신청 기한 계산기</a></h3>
+        <p class="card-sum">해고예고수당(30일분 이상 통상임금)·해고일+3개월 구제신청 기한</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/" target="_blank" rel="noopener" aria-label="해고예고수당·부당해고 구제신청 기한 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/" aria-label="해고예고수당·부당해고 구제신청 기한 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-floor-noise-db-check" data-slug="floor-noise-db-check" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="층간소음법적기준초과판정기소음유형·시간대별측정값의법적기준초과여부판정노동·법률노동·법률floor-noise-db-check상시2025-01-01적용)층간소음법적기준(39/34·57/52·45/40db(a),이전단지직접충격+2db)초과판정">
+        <div class="card-top">
+          <span class="idx">40</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/floor-noise-db-check/" target="_blank" rel="noopener">층간소음 법적 기준 초과 판정기</a></h3>
+        <p class="card-sum">소음 유형·시간대별 측정값의 법적 기준 초과 여부 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2025-01-01 적용)</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/floor-noise-db-check/" target="_blank" rel="noopener" aria-label="층간소음 법적 기준 초과 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/floor-noise-db-check/" aria-label="층간소음 법적 기준 초과 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-move-in-household-check-2026" data-slug="move-in-household-check-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="전입세대확인서자격·서류·수수료판정기신청자유형별열람·교부가능여부와수수료(300~500원)노동·법률노동·법률move-in-household-check-2026상시전입세대확인서열람300·교부400/500원—방문전용,계약전예비임차인불가,대리위임은본인만">
+        <div class="card-top">
+          <span class="idx">41</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/move-in-household-check-2026/" target="_blank" rel="noopener">전입세대확인서 자격·서류·수수료 판정기</a></h3>
+        <p class="card-sum">신청자 유형별 열람·교부 가능 여부와 수수료(300~500원)</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/move-in-household-check-2026/" target="_blank" rel="noopener" aria-label="전입세대확인서 자격·서류·수수료 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/move-in-household-check-2026/" aria-label="전입세대확인서 자격·서류·수수료 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-labor-contract-violation-check-2026" data-slug="labor-contract-violation-check-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="근로계약서미작성·미교부처벌판정기미작성·미교부처벌(500만원벌금·과태료)과공소시효5년노동·법률노동·법률labor-contract-violation-check-2026상시근로계약서미작성·미교부—4인이하포함제17조500만원벌금,기간제법5인이상500만원과태료,공소시효5년">
+        <div class="card-top">
+          <span class="idx">42</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/labor-contract-violation-check-2026/" target="_blank" rel="noopener">근로계약서 미작성·미교부 처벌 판정기</a></h3>
+        <p class="card-sum">미작성·미교부 처벌(500만 원 벌금·과태료)과 공소시효 5년</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/labor-contract-violation-check-2026/" target="_blank" rel="noopener" aria-label="근로계약서 미작성·미교부 처벌 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/labor-contract-violation-check-2026/" aria-label="근로계약서 미작성·미교부 처벌 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-rest-break-violation-check-2026" data-slug="rest-break-violation-check-2026" data-cat="노동·법률" data-raw-cat="노동·법률" data-search="휴게시간미부여·4시간예외판정기법정휴게시간부족분·2026-12-10개정4시간예외·벌금상한판정노동·법률노동·법률rest-break-violation-check-2026상시2026-12-10휴게시간미부여·4시간예외판정—법정최소휴게시간(0/30/60분)과부족분,2026-12-10개정제54조단서(정확히4시간+명시적요청)적용가능여부,제110조제1호벌금상한(2년이하징역또는2,000만원이하),5인미만사업장적용,휴게중대기·전화응대의자유이용판단,신고준비증거체크리스트6종">
+        <div class="card-top">
+          <span class="idx">43</span>
+          <span class="tag">노동·법률</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" target="_blank" rel="noopener">휴게시간 미부여·4시간 예외 판정기</a></h3>
+        <p class="card-sum">법정 휴게시간 부족분·2026-12-10 개정 4시간 예외·벌금 상한 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-10</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" target="_blank" rel="noopener" aria-label="휴게시간 미부여·4시간 예외 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/" aria-label="휴게시간 미부여·4시간 예외 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-pm-kickboard-penalty-2026" data-slug="pm-kickboard-penalty-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="전동킥보드범칙금·면허정지/취소진단기음주·무면허범칙금합산액과자동차면허정지·취소·결격기간자동차자동차·교통pm-kickboard-penalty-2026시행확정2026-12-032026년12월3일시행도로교통법기준전동킥보드범칙금·면허처분">
+        <div class="card-top">
+          <span class="idx">44</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/pm-kickboard-penalty-2026/" target="_blank" rel="noopener">전동킥보드 범칙금·면허 정지/취소 진단기</a></h3>
+        <p class="card-sum">음주·무면허 범칙금 합산액과 자동차 면허 정지·취소·결격기간</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-03</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/pm-kickboard-penalty-2026/" target="_blank" rel="noopener" aria-label="전동킥보드 범칙금·면허 정지/취소 진단기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/pm-kickboard-penalty-2026/" aria-label="전동킥보드 범칙금·면허 정지/취소 진단기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-ev-charging-cost-2026" data-slug="ev-charging-cost-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="전기차충전비vs기름값계산기월주행거리·완급속비중별충전비와내연차기름값차액자동차자동차·교통ev-charging-cost-2026시행확정2026-08-012026년8월1일공공전기차충전요금개편기준">
+        <div class="card-top">
+          <span class="idx">45</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/" target="_blank" rel="noopener">전기차 충전비 vs 기름값 계산기</a></h3>
+        <p class="card-sum">월 주행거리·완급속 비중별 충전비와 내연차 기름값 차액</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-08-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/" target="_blank" rel="noopener" aria-label="전기차 충전비 vs 기름값 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/" aria-label="전기차 충전비 vs 기름값 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-car-bond-discount-2026" data-slug="car-bond-discount-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="자동차등록공채매입·할인비용계산기서울·경기등록공채매입률에따른매입·할인비용자동차자동차·교통car-bond-discount-2026시행확정2026-01-01/2026-07-012026년자동차등록공채매입률·면제조례·고시기준">
+        <div class="card-top">
+          <span class="idx">46</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/car-bond-discount-2026/" target="_blank" rel="noopener">자동차 등록 공채 매입·할인 비용 계산기</a></h3>
+        <p class="card-sum">서울·경기 등록 공채 매입률에 따른 매입·할인 비용</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01 / 2026-07-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/car-bond-discount-2026/" target="_blank" rel="noopener" aria-label="자동차 등록 공채 매입·할인 비용 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/car-bond-discount-2026/" aria-label="자동차 등록 공채 매입·할인 비용 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-early-scrappage-subsidy-2027" data-slug="early-scrappage-subsidy-2027" data-cat="자동차·교통" data-raw-cat="자동차" data-search="노후경유차조기폐차지원금계산기등급·차량가액별폐차·차량구매지원금추정—5등급은2026년말종료자동차자동차·교통early-scrappage-subsidy-2027종료예정2026-02-11배출가스5등급조기폐차지원2026년말종료·4등급2027년세부일정은지자체공고전">
+        <div class="card-top">
+          <span class="idx">47</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--sunset" aria-hidden="true"></i>종료 예정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/" target="_blank" rel="noopener">노후경유차 조기폐차 지원금 계산기</a></h3>
+        <p class="card-sum">등급·차량가액별 폐차·차량구매 지원금 추정 — 5등급은 2026년 말 종료</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-02-11</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/" target="_blank" rel="noopener" aria-label="노후경유차 조기폐차 지원금 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/" aria-label="노후경유차 조기폐차 지원금 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-school-zone-fine-2026" data-slug="school-zone-fine-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="스쿨존속도위반과태료·벌점계산기제한속도·단속시각·방식별과태료·범칙금·벌점과면허정지·취소기준자동차자동차·교통school-zone-fine-2026상시스쿨존시간대가중과태료·범칙금·벌점기준">
+        <div class="card-top">
+          <span class="idx">48</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/school-zone-fine-2026/" target="_blank" rel="noopener">스쿨존 속도위반 과태료·벌점 계산기</a></h3>
+        <p class="card-sum">제한속도·단속 시각·방식별 과태료·범칙금·벌점과 면허정지·취소 기준</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/school-zone-fine-2026/" target="_blank" rel="noopener" aria-label="스쿨존 속도위반 과태료·벌점 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/school-zone-fine-2026/" aria-label="스쿨존 속도위반 과태료·벌점 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-truck-fuel-subsidy-2026" data-slug="truck-fuel-subsidy-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="화물차유가보조금·월한도량계산기톤급·월주유량별지급한도량·유가보조금·차주실부담유류비자동차자동차·교통truck-fuel-subsidy-2026시행확정2026-10-012026년10월1일시행화물차유가보조금고시·유가연동보조금연말지급기한">
+        <div class="card-top">
+          <span class="idx">49</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/" target="_blank" rel="noopener">화물차 유가보조금·월 한도량 계산기</a></h3>
+        <p class="card-sum">톤급·월 주유량별 지급한도량·유가보조금·차주 실부담 유류비</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-10-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/" target="_blank" rel="noopener" aria-label="화물차 유가보조금·월 한도량 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/" aria-label="화물차 유가보조금·월 한도량 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-traffic-fine-discount-check" data-slug="traffic-fine-discount-check" data-cat="자동차·교통" data-raw-cat="자동차" data-search="과태료20%감경가능여부·감경액판정기주정차·20km/h이하속도위반20%감경대상여부와감경액자동차자동차·교통traffic-fine-discount-check상시주정차·20km/h이하속도위반20%감경대상,신호위반·20km/h초과·버스전용차로는일률적감경대상아님">
+        <div class="card-top">
+          <span class="idx">50</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/traffic-fine-discount-check/" target="_blank" rel="noopener">과태료 20% 감경 가능 여부·감경액 판정기</a></h3>
+        <p class="card-sum">주정차·20km/h 이하 속도위반 20% 감경 대상 여부와 감경액</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/traffic-fine-discount-check/" target="_blank" rel="noopener" aria-label="과태료 20% 감경 가능 여부·감경액 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/traffic-fine-discount-check/" aria-label="과태료 20% 감경 가능 여부·감경액 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-highway-lane-fine-check" data-slug="highway-lane-fine-check" data-cat="자동차·교통" data-raw-cat="자동차" data-search="고속도로1차로정속주행처분판정기1차로정속주행위반판정—현장범칙금4만·벌점10점vs영상과태료5만자동차자동차·교통highway-lane-fine-check상시고속도로1차로정속주행—80km/h미만정체예외,현장범칙금4만·벌점10점vs미특정과태료5만·벌점없음">
+        <div class="card-top">
+          <span class="idx">51</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/highway-lane-fine-check/" target="_blank" rel="noopener">고속도로 1차로 정속주행 처분 판정기</a></h3>
+        <p class="card-sum">1차로 정속주행 위반 판정 — 현장 범칙금 4만·벌점 10점 vs 영상 과태료 5만</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/highway-lane-fine-check/" target="_blank" rel="noopener" aria-label="고속도로 1차로 정속주행 처분 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/highway-lane-fine-check/" aria-label="고속도로 1차로 정속주행 처분 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-used-car-deposit-check" data-slug="used-car-deposit-check" data-cat="자동차·교통" data-raw-cat="자동차" data-search="중고차계약금반환판정기가계약금·해약금·위약금특약·고지불일치별계약금반환검토여부자동차자동차·교통used-car-deposit-check상시중고차계약금반환판정—가계약금·민법제565조해약금·위약금특약·고지불일치30일/90일">
+        <div class="card-top">
+          <span class="idx">52</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/" target="_blank" rel="noopener">중고차 계약금 반환 판정기</a></h3>
+        <p class="card-sum">가계약금·해약금·위약금 특약·고지 불일치별 계약금 반환 검토 여부</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/" target="_blank" rel="noopener" aria-label="중고차 계약금 반환 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/" aria-label="중고차 계약금 반환 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-parking-hit-and-run-check" data-slug="parking-hit-and-run-check" data-cat="자동차·교통" data-raw-cat="자동차" data-search="주차장물피도주vs문콕판정기물피도주vs문콕판정과차종별범칙금·벌점가능성자동차자동차·교통parking-hit-and-run-check상시물피도주vs문콕판정—범칙금승용12만·승합13만·이륜8만·자전거6만,벌점15점가능성">
+        <div class="card-top">
+          <span class="idx">53</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/parking-hit-and-run-check/" target="_blank" rel="noopener">주차장 물피도주 vs 문콕 판정기</a></h3>
+        <p class="card-sum">물피도주 vs 문콕 판정과 차종별 범칙금·벌점 가능성</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/parking-hit-and-run-check/" target="_blank" rel="noopener" aria-label="주차장 물피도주 vs 문콕 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/parking-hit-and-run-check/" aria-label="주차장 물피도주 vs 문콕 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-car-inspection-deadline-check" data-slug="car-inspection-deadline-check" data-cat="자동차·교통" data-raw-cat="자동차" data-search="자동차검사기간·지연과태료계산기검사가능기간(만료전90일~후31일)d-day와지연과태료자동차자동차·교통car-inspection-deadline-check상시2025-01-01자동차검사기간·지연과태료—만료전90일~후31일(122일),30일4만·115일이상60만원">
+        <div class="card-top">
+          <span class="idx">54</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/car-inspection-deadline-check/" target="_blank" rel="noopener">자동차검사 기간·지연 과태료 계산기</a></h3>
+        <p class="card-sum">검사 가능 기간(만료 전 90일~후 31일) D-day와 지연 과태료</p>
+        <div class="card-foot">
+          <span class="date">시행 2025-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/car-inspection-deadline-check/" target="_blank" rel="noopener" aria-label="자동차검사 기간·지연 과태료 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/car-inspection-deadline-check/" aria-label="자동차검사 기간·지연 과태료 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-intl-driving-permit-check-2026" data-slug="intl-driving-permit-check-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="국제운전면허증발급경로·준비물·제한판정기발급경로별준비물·9,000원·온라인하루500건·제한사유판정자동차자동차·교통intl-driving-permit-check-2026상시국제운전면허증9,000원—온라인하루500건·14일,미납과태료제한(제98조의2),정지종료일다음날부터1년">
+        <div class="card-top">
+          <span class="idx">55</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/intl-driving-permit-check-2026/" target="_blank" rel="noopener">국제운전면허증 발급 경로·준비물·제한 판정기</a></h3>
+        <p class="card-sum">발급 경로별 준비물·9,000원·온라인 하루 500건·제한 사유 판정</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/intl-driving-permit-check-2026/" target="_blank" rel="noopener" aria-label="국제운전면허증 발급 경로·준비물·제한 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/intl-driving-permit-check-2026/" aria-label="국제운전면허증 발급 경로·준비물·제한 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-bus-lane-violation-check-2026" data-slug="bus-lane-violation-check-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="버스전용차로통행·위반처분판정기차량·탑승인원별통행가능여부와현장범칙금·영상과태료(20%감경불가)자동차자동차·교통bus-lane-violation-check-2026상시2026-06-30고속도로9~12인승은6명이상탑승시통행가능·13인승이상승합은인원조건없음·8인승이하승용불가,일반도로는36인승이상대형승합·법정요건충족사업용·지정통학버스만가능—현장범칙금승용6만·승합7만원+벌점30점vs영상과태료9만·10만원,일반도로4만·5만+10점·5만·6만원,20%자진납부감경불가">
+        <div class="card-top">
+          <span class="idx">56</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/" target="_blank" rel="noopener">버스전용차로 통행·위반 처분 판정기</a></h3>
+        <p class="card-sum">차량·탑승 인원별 통행 가능 여부와 현장 범칙금·영상 과태료(20% 감경 불가)</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-06-30</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/" target="_blank" rel="noopener" aria-label="버스전용차로 통행·위반 처분 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/" aria-label="버스전용차로 통행·위반 처분 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-disabled-vehicle-tax-2026" data-slug="disabled-vehicle-tax-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="장애인차량세금감면판정기장애정도·공동명의·배기량별취득세·자동차세면제여부와추징자동차자동차·교통disabled-vehicle-tax-2026상시심한장애+같은세대가족공동명의+2,000cc이하(7~10인승·15인승이하승합·1톤이하화물·250cc이하이륜)→취득세·자동차세면제,개별소비세최대500만원한도(5년사후관리),등록1년이내소유권이전·세대분리시취득세추징(60일이내자진신고,지연시20%+1일0.022%)">
+        <div class="card-top">
+          <span class="idx">57</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/disabled-vehicle-tax-2026/" target="_blank" rel="noopener">장애인 차량 세금 감면 판정기</a></h3>
+        <p class="card-sum">장애 정도·공동명의·배기량별 취득세·자동차세 면제 여부와 추징</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/disabled-vehicle-tax-2026/" target="_blank" rel="noopener" aria-label="장애인 차량 세금 감면 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/disabled-vehicle-tax-2026/" aria-label="장애인 차량 세금 감면 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-uninsured-car-penalty-2026" data-slug="uninsured-car-penalty-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="자동차의무보험미가입과태료계산기미가입일수별과태료(1일6,000원·최대90만)·자진납부20%감경자동차자동차·교통uninsured-car-penalty-2026상시2026-09-15자가용15,000원·1일6,000원·최대900,000원(158일째상한),자진납부20%감경,체납최대75%(90만→157.5만),번호판영치일이후일수제외,무보험운행범칙금·형사처벌안내">
+        <div class="card-top">
+          <span class="idx">58</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/uninsured-car-penalty-2026/" target="_blank" rel="noopener">자동차 의무보험 미가입 과태료 계산기</a></h3>
+        <p class="card-sum">미가입 일수별 과태료(1일 6,000원·최대 90만)·자진납부 20% 감경</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-09-15</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/uninsured-car-penalty-2026/" target="_blank" rel="noopener" aria-label="자동차 의무보험 미가입 과태료 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/uninsured-car-penalty-2026/" aria-label="자동차 의무보험 미가입 과태료 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-drunk-driving-reacquisition-2026" data-slug="drunk-driving-reacquisition-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="음주운전면허재취득계산기결격기간종료일·재취득가능일과의무교육시간(12·16·48시간)자동차자동차·교통drunk-driving-reacquisition-2026상시2026-10-13음주운전면허재취득—결격기간종료일·재취득절차시작가능일(d-day),최근5년전력별특별교통안전의무교육(12·16·48시간·회차),2026-10-13개정제80조의2조건부면허대상여부·부착기간(적용결격기간과같은n년)·부칙경과조치,정기검사6개월·운행기록제출·미이행500만원이하과태료,방지장치미설치·해체·조작처벌">
+        <div class="card-top">
+          <span class="idx">59</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" target="_blank" rel="noopener">음주운전 면허 재취득 계산기</a></h3>
+        <p class="card-sum">결격기간 종료일·재취득 가능일과 의무교육 시간(12·16·48시간)</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-10-13</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" target="_blank" rel="noopener" aria-label="음주운전 면허 재취득 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/" aria-label="음주운전 면허 재취득 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-car-accident-settlement-2026" data-slug="car-accident-settlement-2026" data-cat="자동차·교통" data-raw-cat="자동차" data-search="교통사고합의금항목별계산기위자료·휴업손해·통원교통비·식대합산,과실상계후합의금자동차자동차·교통car-accident-settlement-2026상시2026-09-10교통사고합의금항목별계산—위자료(1~14급)·휴업손해(85%)·통원교통비(8,000원)·입원식대(4,030원)합산,과실상계,기지급보험금차감,대인배상ⅰ한도와12~14급차량운전자한도초과치료비과실부담특례,2026-09-10이후경상환자향후치료비기준·4주/8주진단서안내">
+        <div class="card-top">
+          <span class="idx">60</span>
+          <span class="tag">자동차·교통</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" target="_blank" rel="noopener">교통사고 합의금 항목별 계산기</a></h3>
+        <p class="card-sum">위자료·휴업손해·통원교통비·식대 합산, 과실상계 후 합의금</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-09-10</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" target="_blank" rel="noopener" aria-label="교통사고 합의금 항목별 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/" aria-label="교통사고 합의금 항목별 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-nursing-caregiving-2027" data-slug="nursing-caregiving-2027" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="요양병원간병비본인부담모의계산기간병인배치·입원일수별예상본인부담금과사적간병비절감액(2027계획안)의료·건강의료·건강nursing-caregiving-2027예상2027년요양병원간병비시범사업추진계획안(공청회단계·최종확정전)">
+        <div class="card-top">
+          <span class="idx">61</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--projected" aria-hidden="true"></i>예상</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/nursing-caregiving-2027/" target="_blank" rel="noopener">요양병원 간병비 본인부담 모의계산기</a></h3>
+        <p class="card-sum">간병인 배치·입원 일수별 예상 본인부담금과 사적 간병비 절감액(2027 계획안)</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/nursing-caregiving-2027/" target="_blank" rel="noopener" aria-label="요양병원 간병비 본인부담 모의계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/nursing-caregiving-2027/" aria-label="요양병원 간병비 본인부담 모의계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-hira-bill-check-2026" data-slug="hira-bill-check-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="심평원진료비확인요청대상·서류자가진단기6개항목으로심평원진료비확인요청가능여부·준비서류·처리기간판정의료·건강의료·건강hira-bill-check-2026상시국민건강보험법상심평원진료비확인요청대상·서류·처리기간기준">
+        <div class="card-top">
+          <span class="idx">62</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/" target="_blank" rel="noopener">심평원 진료비 확인요청 대상·서류 자가진단기</a></h3>
+        <p class="card-sum">6개 항목으로 심평원 진료비 확인요청 가능 여부·준비서류·처리기간 판정</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/" target="_blank" rel="noopener" aria-label="심평원 진료비 확인요청 대상·서류 자가진단기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/" aria-label="심평원 진료비 확인요청 대상·서류 자가진단기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-cancer-medical-aid-2026" data-slug="cancer-medical-aid-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="암환자의료비지원대상·한도자가진단기(2026)환자구분별연간지원상한·예상지원금·지원후본인부담잔액의료·건강의료·건강cancer-medical-aid-2026시행확정2026-01-012026년시행암환자의료비지원고시기준">
+        <div class="card-top">
+          <span class="idx">63</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/" target="_blank" rel="noopener">암환자 의료비 지원 대상·한도 자가진단기 (2026)</a></h3>
+        <p class="card-sum">환자 구분별 연간 지원 상한·예상 지원금·지원 후 본인부담 잔액</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/" target="_blank" rel="noopener" aria-label="암환자 의료비 지원 대상·한도 자가진단기 (2026) 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/" aria-label="암환자 의료비 지원 대상·한도 자가진단기 (2026) 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-home-based-medical-care-2027" data-slug="home-based-medical-care-2027" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="장기요양재택의료센터본인부담금계산기재택의료자격·기관유형·월방문횟수별월본인부담금과공단지원금의료·건강의료·건강home-based-medical-care-2027시행확정2027-01-012027년장기요양재택의료센터방문간호수가·참여기관확대반영">
+        <div class="card-top">
+          <span class="idx">64</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/home-based-medical-care-2027/" target="_blank" rel="noopener">장기요양 재택의료센터 본인부담금 계산기</a></h3>
+        <p class="card-sum">재택의료 자격·기관 유형·월 방문 횟수별 월 본인부담금과 공단 지원금</p>
+        <div class="card-foot">
+          <span class="date">시행 2027-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/home-based-medical-care-2027/" target="_blank" rel="noopener" aria-label="장기요양 재택의료센터 본인부담금 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/home-based-medical-care-2027/" aria-label="장기요양 재택의료센터 본인부담금 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-disability-aid-benefit-2026" data-slug="disability-aid-benefit-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="장애인보조기기·보청기·전동휠체어건강보험급여&amp;본인부담계산기품목·자격구분별기준액·고시금액·지원율(90~100%)반영본인부담의료·건강의료·건강disability-aid-benefit-2026시행확정2026-03-252026년3월시행장애인보조기기보험급여기준고시반영">
+        <div class="card-top">
+          <span class="idx">65</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/" target="_blank" rel="noopener">장애인 보조기기·보청기·전동휠체어 건강보험 급여 &amp; 본인부담 계산기</a></h3>
+        <p class="card-sum">품목·자격 구분별 기준액·고시금액·지원율(90~100%) 반영 본인부담</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-03-25</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/" target="_blank" rel="noopener" aria-label="장애인 보조기기·보청기·전동휠체어 건강보험 급여 &amp; 본인부담 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/" aria-label="장애인 보조기기·보청기·전동휠체어 건강보험 급여 &amp; 본인부담 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-diabetes-cgm-benefit-2026" data-slug="diabetes-cgm-benefit-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="당뇨소모성재료·연속혈당측정기건강보험지원금계산기당뇨유형·중증도별재료90%·센서70~90%지원금과월본인부담의료·건강의료·건강diabetes-cgm-benefit-2026시행확정2026-12-012026년12월1일시행연속혈당측정기급여중증도기준">
+        <div class="card-top">
+          <span class="idx">66</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/diabetes-cgm-benefit-2026/" target="_blank" rel="noopener">당뇨 소모성 재료·연속혈당측정기 건강보험 지원금 계산기</a></h3>
+        <p class="card-sum">당뇨 유형·중증도별 재료 90%·센서 70~90% 지원금과 월 본인부담</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/diabetes-cgm-benefit-2026/" target="_blank" rel="noopener" aria-label="당뇨 소모성 재료·연속혈당측정기 건강보험 지원금 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/diabetes-cgm-benefit-2026/" aria-label="당뇨 소모성 재료·연속혈당측정기 건강보험 지원금 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-family-care-allowance-2026" data-slug="family-care-allowance-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="장기요양가족요양비자격판정·일할계산기법정사유해당시월240,450원일할지급액·연간수령액판정의료·건강의료·건강family-care-allowance-2026시행확정20262026년가족요양비지급액고시적용·2027년금액미공고">
+        <div class="card-top">
+          <span class="idx">67</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--confirmed" aria-hidden="true"></i>시행 확정</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/family-care-allowance-2026/" target="_blank" rel="noopener">장기요양 가족요양비 자격 판정·일할 계산기</a></h3>
+        <p class="card-sum">법정 사유 해당 시 월 240,450원 일할 지급액·연간 수령액 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/family-care-allowance-2026/" target="_blank" rel="noopener" aria-label="장기요양 가족요양비 자격 판정·일할 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/family-care-allowance-2026/" aria-label="장기요양 가족요양비 자격 판정·일할 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-special-copayment-30day-check" data-slug="special-copayment-30day-check" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="산정특례본인부담률·30일소급적용판정기질환별본인부담률(암5%·희귀7%·결핵0%)과30일소급마감일의료·건강의료·건강special-copayment-30day-check상시2026-12-01산정특례본인부담률·30일소급판정—암5%·희귀·중증난치7%·결핵0%,확진일30일이내소급,뇌·심장무등록">
+        <div class="card-top">
+          <span class="idx">68</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/special-copayment-30day-check/" target="_blank" rel="noopener">산정특례 본인부담률·30일 소급 적용 판정기</a></h3>
+        <p class="card-sum">질환별 본인부담률(암 5%·희귀 7%·결핵 0%)과 30일 소급 마감일</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-12-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/special-copayment-30day-check/" target="_blank" rel="noopener" aria-label="산정특례 본인부담률·30일 소급 적용 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/special-copayment-30day-check/" aria-label="산정특례 본인부담률·30일 소급 적용 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-medical-record-copy-fee-2026" data-slug="medical-record-copy-fee-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="진료기록부사본발급수수료·가족/대리인서류판정기사본수수료(1~5매1,000원·6매부터100원)와가족·대리인서류의료·건강의료·건강medical-record-copy-fee-2026상시2021-02-05/2021-06-30진료기록사본1~5매1,000원·6매부터100원—cd10,000원·dvd20,000원·필름5,000원상한,법정친족·지정대리인·별표2의2서류">
+        <div class="card-top">
+          <span class="idx">69</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/medical-record-copy-fee-2026/" target="_blank" rel="noopener">진료기록부 사본 발급 수수료·가족/대리인 서류 판정기</a></h3>
+        <p class="card-sum">사본 수수료(1~5매 1,000원·6매부터 100원)와 가족·대리인 서류</p>
+        <div class="card-foot">
+          <span class="date">시행 2021-02-05 / 2021-06-30</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/medical-record-copy-fee-2026/" target="_blank" rel="noopener" aria-label="진료기록부 사본 발급 수수료·가족/대리인 서류 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/medical-record-copy-fee-2026/" aria-label="진료기록부 사본 발급 수수료·가족/대리인 서류 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-knee-replacement-support-2026" data-slug="knee-replacement-support-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="노인무릎인공관절수술비지원판정기만60세이상·수급자격별지원한도(한쪽120만·양쪽240만원)의료·건강의료·건강knee-replacement-support-2026상시만60세이상기초생활수급자·차상위계층·한부모가족지원대상자—수술전보건소신청·선정통보필수,한쪽최대120만원·양쪽최대240만원한도,통보전검사비·진료비·수술비제외및수술후소급불가">
+        <div class="card-top">
+          <span class="idx">70</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/knee-replacement-support-2026/" target="_blank" rel="noopener">노인 무릎인공관절 수술비 지원 판정기</a></h3>
+        <p class="card-sum">만 60세 이상·수급 자격별 지원 한도(한쪽 120만·양쪽 240만 원)</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/knee-replacement-support-2026/" target="_blank" rel="noopener" aria-label="노인 무릎인공관절 수술비 지원 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/knee-replacement-support-2026/" aria-label="노인 무릎인공관절 수술비 지원 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-long-term-care-monthly-limit-2026" data-slug="long-term-care-monthly-limit-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="장기요양월한도액·본인부담금계산기2026·2027월한도액과등급·감경(40%·60%)별본인부담금의료·건강의료·건강long-term-care-monthly-limit-2026상시2026-01-012026년재가급여월한도액2,512,900~676,320원,재가15%·시설20%,40%감경9%·12%,60%감경6%·8%,기초생활의료급여면제—한도초과분·비급여는전액본인부담,2027년1등급2,891,400원인상">
+        <div class="card-top">
+          <span class="idx">71</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/long-term-care-monthly-limit-2026/" target="_blank" rel="noopener">장기요양 월 한도액·본인부담금 계산기</a></h3>
+        <p class="card-sum">2026·2027 월 한도액과 등급·감경(40%·60%)별 본인부담금</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/long-term-care-monthly-limit-2026/" target="_blank" rel="noopener" aria-label="장기요양 월 한도액·본인부담금 계산기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/long-term-care-monthly-limit-2026/" aria-label="장기요양 월 한도액·본인부담금 계산기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-nhis-dependent-status-2026" data-slug="nhis-dependent-status-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="건강보험피부양자자격판정기피부양자유지·탈락판정과임의계속가입월보험료비교의료·건강의료·건강nhis-dependent-status-2026상시2026-09-28피부양자유지·탈락판정(합산소득2,000만·과세표준5.4억초과~9억은1,000만·9억초과탈락·형제자매1.8억·금융소득1,000만절벽·사업소득500만예외)+퇴직후임의계속가입월보험료(7.19%전액본인,장기요양13.14%)비교">
+        <div class="card-top">
+          <span class="idx">72</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/nhis-dependent-status-2026/" target="_blank" rel="noopener">건강보험 피부양자 자격 판정기</a></h3>
+        <p class="card-sum">피부양자 유지·탈락 판정과 임의계속가입 월 보험료 비교</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-09-28</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/nhis-dependent-status-2026/" target="_blank" rel="noopener" aria-label="건강보험 피부양자 자격 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/nhis-dependent-status-2026/" aria-label="건강보험 피부양자 자격 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-national-health-screening-2026" data-slug="national-health-screening-2026" data-cat="의료·건강" data-raw-cat="의료·건강" data-search="2026국가건강검진·암검진대상판정기출생연도·가입유형별일반검진·6대암검진대상판정의료·건강의료·건강national-health-screening-2026상시2026-01-012026년(짝수년도출생자)일반건강검진대상판정—가입유형별주기(비사무직매년·사무직2년·의료급여20~64세),6대암검진대상·주기(간고위험군·폐암30갑년이상현재흡연),암검진본인부담(10%·하위50%과의료급여무료·대장·자궁경부무료),산업안전보건법상과태료,2027년전년도미수검자추가신청안내">
+        <div class="card-top">
+          <span class="idx">73</span>
+          <span class="tag">의료·건강</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" target="_blank" rel="noopener">2026 국가건강검진·암검진 대상 판정기</a></h3>
+        <p class="card-sum">출생연도·가입 유형별 일반검진·6대 암검진 대상 판정</p>
+        <div class="card-foot">
+          <span class="date">시행 2026-01-01</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" target="_blank" rel="noopener" aria-label="2026 국가건강검진·암검진 대상 판정기 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/" aria-label="2026 국가건강검진·암검진 대상 판정기 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      <li class="card" id="c-mri-ct-silson-check" data-slug="mri-ct-silson-check" data-cat="의료·건강" data-raw-cat="의료·보험" data-search="mri·ct·초음파급여·실손체크검사종류·증상별급여여부(뇌mri선별급여80%)와실손청구의료·보험의료·건강mri-ct-silson-check상시뇌mri두통·어지럼선별급여80%·진단1회—비급여100%,실손24청구(고시제2023-134호)">
+        <div class="card-top">
+          <span class="idx">74</span>
+          <span class="tag">의료·건강 · 의료·보험</span>
+          <span class="status"><i class="dot dot--ongoing" aria-hidden="true"></i>상시</span>
+        </div>
+        <h3 class="card-title"><a href="https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/" target="_blank" rel="noopener">MRI·CT·초음파 급여·실손 체크</a></h3>
+        <p class="card-sum">검사 종류·증상별 급여 여부(뇌 MRI 선별급여 80%)와 실손 청구</p>
+        <div class="card-foot">
+          <span class="date">상시 적용</span>
+          <div class="card-btns">
+            <a class="btn btn--sm btn--open" href="https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/" target="_blank" rel="noopener" aria-label="MRI·CT·초음파 급여·실손 체크 열기">열기</a>
+            <button type="button" class="btn btn--sm btn--copy" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/" aria-label="MRI·CT·초음파 급여·실손 체크 링크 복사">링크 복사</button>
+          </div>
+        </div>
+      </li>
+      </ol>
+      <div class="empty" id="empty" hidden>
+        <strong>조건에 맞는 계산기가 없습니다.</strong>
+        검색어를 줄이거나 다른 분야를 선택해 보세요.
+        <br>
+        <button type="button" class="btn btn--sm btn--copy" id="empty-reset">검색·필터 초기화</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <button type="button" class="btn btn--solid" data-copy-url="https://bsw800825-cloud.github.io/calc-widgets/map/" data-map-btn>전체 지도 링크 복사</button>
+      <span class="foot-url">https://bsw800825-cloud.github.io/calc-widgets/map/</span>
+    </div>
+    <p class="foot-note">계산 결과는 공개된 기준으로 계산한 모의 결과이며 법적 효력이 없습니다. 실제 급여·과태료·면허 처분·환불은 담당 기관의 확인과 처분으로 정해집니다.</p>
+    <p class="foot-meta">기준일 2026-12-23 · 74개 계산기 · 무료 · 가입 없음 · 광고 없음 · 입력값은 서버로 전송되지 않습니다.</p>
+    <p class="foot-meta">상태 표기: 시행 확정 16 · 상시 54 · 예상 3 · 종료 예정 1 · 전체 목록: <a href="https://bsw800825-cloud.github.io/calc-widgets/">bsw800825-cloud.github.io/calc-widgets/</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "2027 생활비·지원금 계산기 74선", "url": "https://bsw800825-cloud.github.io/calc-widgets/map/", "numberOfItems": 74, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "기초생활수급자 자가진단 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-2027/"}, {"@type": "ListItem", "position": 2, "name": "기초생활수급자 자동차 소득환산 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/basic-livelihood-car-2026/"}, {"@type": "ListItem", "position": 3, "name": "2027 문화누리카드 자동재충전 판정·가구 지원금 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/munhwa-nuri-2027/"}, {"@type": "ListItem", "position": 4, "name": "복지급여 탈락 이의신청 체크리스트", "url": "https://bsw800825-cloud.github.io/calc-widgets/welfare-denial-appeal-check/"}, {"@type": "ListItem", "position": 5, "name": "2026 긴급복지지원 자격·지원금 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/emergency-welfare-2026/"}, {"@type": "ListItem", "position": 6, "name": "주민등록증 재발급 총비용·무료 판정 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/resident-id-reissue-2026/"}, {"@type": "ListItem", "position": 7, "name": "긴급여권 50,000원 vs 48시간 전자여권 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/emergency-passport-check-2026/"}, {"@type": "ListItem", "position": 8, "name": "사망신고·상속 기한 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/"}, {"@type": "ListItem", "position": 9, "name": "겨울 난방비 절감 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/winter-heating-cost-2026/"}, {"@type": "ListItem", "position": 10, "name": "K-패스·The 경기패스 환급액 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/kpass-gyeonggi-pass-refund-2026/"}, {"@type": "ListItem", "position": 11, "name": "모바일 신분증 IC카드 vs QR 발급 비용 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/mobile-id-card-ic-vs-qr-2026/"}, {"@type": "ListItem", "position": 12, "name": "대출 상환방식 1:1 진단 퀴즈", "url": "https://bsw800825-cloud.github.io/calc-widgets/loan-repayment-quiz-2026/"}, {"@type": "ListItem", "position": 13, "name": "청년도약계좌 중도해지 손익 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/youth-leap-termination-2026/"}, {"@type": "ListItem", "position": 14, "name": "국민연금 추납(추가납입) 손익 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/national-pension-makeup-2027/"}, {"@type": "ListItem", "position": 15, "name": "휴면예금·휴면보험금·미수령 주식 소멸시효·수령 창구 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/dormant-asset-claim-2026/"}, {"@type": "ListItem", "position": 16, "name": "연체기록 보존기간·해제 시점 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/delinquency-record-2026/"}, {"@type": "ListItem", "position": 17, "name": "신용회복위원회 채무조정 자가진단", "url": "https://bsw800825-cloud.github.io/calc-widgets/ccrs-workout-check-2026/"}, {"@type": "ListItem", "position": 18, "name": "신용카드 중도해지 연회비 일할 환불 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/card-annual-fee-refund-2026/"}, {"@type": "ListItem", "position": 19, "name": "신용카드 포인트 현금화·소멸시효 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/card-point-cashout-2026/"}, {"@type": "ListItem", "position": 20, "name": "명의도용 안심차단 3종 자가점검", "url": "https://bsw800825-cloud.github.io/calc-widgets/identity-theft-lock-check/"}, {"@type": "ListItem", "position": 21, "name": "카드 분실 부정결제 60일 보상 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/card-loss-60day-check/"}, {"@type": "ListItem", "position": 22, "name": "실손보험 세대 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/silson-gen-compare-check/"}, {"@type": "ListItem", "position": 23, "name": "착오송금 반환지원 자격·기한 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/wrong-transfer-refund-check/"}, {"@type": "ListItem", "position": 24, "name": "채무조정 실효·부활·재신청 기한 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/ccrs-lapse-revival-check/"}, {"@type": "ListItem", "position": 25, "name": "예금 중도해지 vs 예금담보대출 이자 비교 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/deposit-cancel-vs-loan-check/"}, {"@type": "ListItem", "position": 26, "name": "불법사금융예방대출 부결 사유·한도 자가점검", "url": "https://bsw800825-cloud.github.io/calc-widgets/illegal-loan-prevention-check/"}, {"@type": "ListItem", "position": 27, "name": "햇살론 부결 단계 자가진단", "url": "https://bsw800825-cloud.github.io/calc-widgets/sunshine-loan-rejection-check/"}, {"@type": "ListItem", "position": 28, "name": "예금자보호 1억 합산 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/deposit-protection-100m-check/"}, {"@type": "ListItem", "position": 29, "name": "어카운트인포 비활동성 계좌 해지·잔고이전 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/account-info-inactive-check-2026/"}, {"@type": "ListItem", "position": 30, "name": "신용카드 할부 철회권·항변권 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/credit-card-installment-rights-2026/"}, {"@type": "ListItem", "position": 31, "name": "새희망홀씨Ⅱ 자격·한도·금리 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/newhope-loan-2-eligibility-2026/"}, {"@type": "ListItem", "position": 32, "name": "월세 세액공제 vs 현금영수증 소득공제 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/rent-tax-vs-cash-receipt-2026/"}, {"@type": "ListItem", "position": 33, "name": "업무용 승용차 비용처리 시뮬레이터", "url": "https://bsw800825-cloud.github.io/calc-widgets/business-car-expense-2026/"}, {"@type": "ListItem", "position": 34, "name": "퇴직금 일시금 vs IRP 연금 세금 비교 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/retirement-vs-irp-2026/"}, {"@type": "ListItem", "position": 35, "name": "이직확인서 10일 만료·직권처리 D-Day 진단기", "url": "https://bsw800825-cloud.github.io/calc-widgets/separation-certificate-2026/"}, {"@type": "ListItem", "position": 36, "name": "퇴직금 지연이자 계산기 (연 20%·14일 기산일)", "url": "https://bsw800825-cloud.github.io/calc-widgets/severance-delay-interest-2026/"}, {"@type": "ListItem", "position": 37, "name": "육아기 근로시간 단축 급여 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/childcare-reduced-hours-benefit-2026/"}, {"@type": "ListItem", "position": 38, "name": "난임치료휴가 유급 4일 급여 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/infertility-leave-benefit-2026/"}, {"@type": "ListItem", "position": 39, "name": "해고예고수당·부당해고 구제신청 기한 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/dismissal-notice-pay-check/"}, {"@type": "ListItem", "position": 40, "name": "층간소음 법적 기준 초과 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/floor-noise-db-check/"}, {"@type": "ListItem", "position": 41, "name": "전입세대확인서 자격·서류·수수료 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/move-in-household-check-2026/"}, {"@type": "ListItem", "position": 42, "name": "근로계약서 미작성·미교부 처벌 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/labor-contract-violation-check-2026/"}, {"@type": "ListItem", "position": 43, "name": "휴게시간 미부여·4시간 예외 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/rest-break-violation-check-2026/"}, {"@type": "ListItem", "position": 44, "name": "전동킥보드 범칙금·면허 정지/취소 진단기", "url": "https://bsw800825-cloud.github.io/calc-widgets/pm-kickboard-penalty-2026/"}, {"@type": "ListItem", "position": 45, "name": "전기차 충전비 vs 기름값 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/ev-charging-cost-2026/"}, {"@type": "ListItem", "position": 46, "name": "자동차 등록 공채 매입·할인 비용 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/car-bond-discount-2026/"}, {"@type": "ListItem", "position": 47, "name": "노후경유차 조기폐차 지원금 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/early-scrappage-subsidy-2027/"}, {"@type": "ListItem", "position": 48, "name": "스쿨존 속도위반 과태료·벌점 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/school-zone-fine-2026/"}, {"@type": "ListItem", "position": 49, "name": "화물차 유가보조금·월 한도량 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/truck-fuel-subsidy-2026/"}, {"@type": "ListItem", "position": 50, "name": "과태료 20% 감경 가능 여부·감경액 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/traffic-fine-discount-check/"}, {"@type": "ListItem", "position": 51, "name": "고속도로 1차로 정속주행 처분 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/highway-lane-fine-check/"}, {"@type": "ListItem", "position": 52, "name": "중고차 계약금 반환 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/used-car-deposit-check/"}, {"@type": "ListItem", "position": 53, "name": "주차장 물피도주 vs 문콕 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/parking-hit-and-run-check/"}, {"@type": "ListItem", "position": 54, "name": "자동차검사 기간·지연 과태료 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/car-inspection-deadline-check/"}, {"@type": "ListItem", "position": 55, "name": "국제운전면허증 발급 경로·준비물·제한 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/intl-driving-permit-check-2026/"}, {"@type": "ListItem", "position": 56, "name": "버스전용차로 통행·위반 처분 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/bus-lane-violation-check-2026/"}, {"@type": "ListItem", "position": 57, "name": "장애인 차량 세금 감면 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/disabled-vehicle-tax-2026/"}, {"@type": "ListItem", "position": 58, "name": "자동차 의무보험 미가입 과태료 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/uninsured-car-penalty-2026/"}, {"@type": "ListItem", "position": 59, "name": "음주운전 면허 재취득 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/"}, {"@type": "ListItem", "position": 60, "name": "교통사고 합의금 항목별 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/car-accident-settlement-2026/"}, {"@type": "ListItem", "position": 61, "name": "요양병원 간병비 본인부담 모의계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/nursing-caregiving-2027/"}, {"@type": "ListItem", "position": 62, "name": "심평원 진료비 확인요청 대상·서류 자가진단기", "url": "https://bsw800825-cloud.github.io/calc-widgets/hira-bill-check-2026/"}, {"@type": "ListItem", "position": 63, "name": "암환자 의료비 지원 대상·한도 자가진단기 (2026)", "url": "https://bsw800825-cloud.github.io/calc-widgets/cancer-medical-aid-2026/"}, {"@type": "ListItem", "position": 64, "name": "장기요양 재택의료센터 본인부담금 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/home-based-medical-care-2027/"}, {"@type": "ListItem", "position": 65, "name": "장애인 보조기기·보청기·전동휠체어 건강보험 급여 & 본인부담 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/disability-aid-benefit-2026/"}, {"@type": "ListItem", "position": 66, "name": "당뇨 소모성 재료·연속혈당측정기 건강보험 지원금 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/diabetes-cgm-benefit-2026/"}, {"@type": "ListItem", "position": 67, "name": "장기요양 가족요양비 자격 판정·일할 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/family-care-allowance-2026/"}, {"@type": "ListItem", "position": 68, "name": "산정특례 본인부담률·30일 소급 적용 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/special-copayment-30day-check/"}, {"@type": "ListItem", "position": 69, "name": "진료기록부 사본 발급 수수료·가족/대리인 서류 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/medical-record-copy-fee-2026/"}, {"@type": "ListItem", "position": 70, "name": "노인 무릎인공관절 수술비 지원 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/knee-replacement-support-2026/"}, {"@type": "ListItem", "position": 71, "name": "장기요양 월 한도액·본인부담금 계산기", "url": "https://bsw800825-cloud.github.io/calc-widgets/long-term-care-monthly-limit-2026/"}, {"@type": "ListItem", "position": 72, "name": "건강보험 피부양자 자격 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/nhis-dependent-status-2026/"}, {"@type": "ListItem", "position": 73, "name": "2026 국가건강검진·암검진 대상 판정기", "url": "https://bsw800825-cloud.github.io/calc-widgets/national-health-screening-2026/"}, {"@type": "ListItem", "position": 74, "name": "MRI·CT·초음파 급여·실손 체크", "url": "https://bsw800825-cloud.github.io/calc-widgets/mri-ct-silson-check/"}]}</script>
+<script>
+(function () {
+  var list = document.getElementById('calc-list');
+  var cards = Array.prototype.slice.call(list.querySelectorAll('li[data-slug]'));
+  var qInput = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var resetBtn = document.getElementById('reset');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var featuredEl = document.getElementById('featured');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var toastEl = document.getElementById('toast');
+  var state = { q: '', cat: 'all' };
+
+  function stripWs(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function apply() {
+    var qRaw = state.q.trim();
+    var tokens = qRaw.toLowerCase().split(/\s+/).filter(Boolean).map(stripWs);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okCat = state.cat === 'all' || c.getAttribute('data-cat') === state.cat;
+      var hay = c.getAttribute('data-search') || '';
+      var okQ = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      var ok = okCat && okQ;
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    var active = state.cat !== 'all' || tokens.length > 0;
+    featuredEl.hidden = active;
+    emptyEl.hidden = shown !== 0;
+    var txt;
+    if (tokens.length) {
+      txt = (state.cat === 'all' ? '' : state.cat + ' · ') + '“' + qRaw + '” 검색 결과 ' + shown + '개';
+    } else if (state.cat !== 'all') {
+      txt = state.cat + ' ' + shown + '개';
+    } else {
+      txt = '전체 ' + shown + '개';
+    }
+    countEl.textContent = txt;
+    resetBtn.hidden = !active;
+    clearBtn.hidden = state.q.length === 0;
+    chips.forEach(function (ch) {
+      var on = ch.getAttribute('data-cat') === state.cat;
+      ch.classList.toggle('is-active', on);
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function setQuery(v) { state.q = v; apply(); }
+  function resetAll() { state.q = ''; state.cat = 'all'; qInput.value = ''; apply(); }
+
+  qInput.addEventListener('input', function () { setQuery(qInput.value); });
+  qInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { setQuery(''); qInput.value = ''; }
+  });
+  clearBtn.addEventListener('click', function () { setQuery(''); qInput.value = ''; qInput.focus(); });
+  resetBtn.addEventListener('click', function () { resetAll(); qInput.focus(); });
+  document.getElementById('empty-reset').addEventListener('click', function () { resetAll(); });
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () { state.cat = ch.getAttribute('data-cat') || 'all'; apply(); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== '/') return;
+    var el = document.activeElement;
+    var tag = el && el.tagName ? el.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || (el && el.isContentEditable)) return;
+    ev.preventDefault();
+    qInput.focus();
+    qInput.select();
+  });
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1800);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+        return;
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-copy-url]') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var url = btn.getAttribute('data-copy-url') || '';
+    copyText(url).then(function (ok) {
+      if (!ok) { toast('복사하지 못했습니다. 주소를 길게 눌러 복사하세요.'); return; }
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.classList.add('is-copied');
+      btn.textContent = '복사됨';
+      if (btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label');
+        btn.classList.remove('is-copied');
+      }, 1500);
+      toast(btn.hasAttribute('data-map-btn') ? '전체 지도 링크를 복사했습니다' : '링크를 복사했습니다');
+    });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
