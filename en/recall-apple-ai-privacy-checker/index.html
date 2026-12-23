@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Windows Recall &amp; Apple Intelligence Privacy Opt-Out Checker</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Windows Recall & Apple Intelligence Privacy Opt-Out Checker",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "All",
+  "description": "Interactive privacy audit checklist for Windows 11 Copilot+ Recall and Apple Intelligence (macOS 27 / iOS 27). Generates tailored opt-out steps, exposure score, and a shareable checklist."
+}
+</script>
+<style>
+  :root {
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #0ea5e9;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+    color: #fff;
+    padding: 18px 22px;
+  }
+  .hdr-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+  }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #e0f2fe; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tab {
+    border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+    font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .score-box {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; background: #f8fafc;
+  }
+  .score-num { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .score-label { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .score-label.ok { background: var(--ok-soft); color: var(--ok); }
+  .score-label.warn { background: var(--warn-soft); color: var(--warn); }
+  .score-label.danger { background: var(--danger-soft); color: var(--danger); }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .item {
+    display: flex; align-items: flex-start; gap: 10px;
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #fff;
+  }
+  .item.done { background: var(--ok-soft); border-color: #a7f3d0; }
+  .item input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--ok); flex-shrink: 0; }
+  .item-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .item-path { font-size: 12px; color: #0369a1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; }
+  .item-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--navy);
+    font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 8px; cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot { font-size: 11px; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .embed-panel {
+    display: none; margin-top: 10px; background: #f1f5f9; padding: 8px 10px; border-radius: 8px;
+    font-size: 11px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .embed-panel.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">Zero-Tracking Client-Side</span>
+      <span class="badge">Verified Dec 2026</span>
+    </div>
+    <h1>Windows Recall &amp; Apple Intelligence Opt-Out Checker</h1>
+    <p>Select your OS below, tick each setting you have locked down, and export your device hardening checklist.</p>
+  </div>
+  <div class="body">
+    <div class="tabs">
+      <button class="tab active" data-os="win">Windows 11 Copilot+ PC (Recall)</button>
+      <button class="tab" data-os="mac">macOS 27 (Apple Intelligence)</button>
+      <button class="tab" data-os="ios">iOS 27 (iPhone)</button>
+    </div>
+
+    <div class="score-box">
+      <div>
+        <div style="font-size:12px;color:#64748b;font-weight:600;">Hardening Score</div>
+        <div class="score-num" id="scoreNum">0 / 5</div>
+      </div>
+      <span class="score-label danger" id="scoreBadge">Exposed — Review Settings</span>
+    </div>
+
+    <div class="list" id="checklist"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">📋 Copy Checklist Summary</button>
+      <button class="btn" id="icsBtn">📅 90-Day Audit Reminder</button>
+      <button class="btn" id="resetBtn">↺ Reset</button>
+      <button class="btn" id="embedToggleBtn">&lt;/&gt; Embed</button>
+    </div>
+
+    <div class="embed-panel" id="embedPanel">
+      &lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/recall-apple-ai-privacy-checker/" style="width:100%;height:700px;border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;
+    </div>
+
+    <div class="foot">
+      <span>Sources: Microsoft Support · Apple Legal &amp; Support (Dec 2026)</span>
+      <span>Runs 100% locally in your browser · Zero data sent</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const data = {
+    win: [
+      { id: 'w1', title: 'Confirm Save snapshots is OFF (or opt-out)', path: 'Settings > Privacy & security > Recall & snapshots > Save snapshots', note: 'Off by default until opt-in. Pause until tomorrow auto-resumes at 12:00 AM!' },
+      { id: 'w2', title: 'Verify Windows Hello biometric lock is required', path: 'Settings > Accounts > Sign-in options > Windows Hello', note: 'Launching Recall or changing settings always requires face or fingerprint verification.' },
+      { id: 'w3', title: 'Delete existing snapshots & cap storage', path: 'Settings > Privacy & security > Recall & snapshots > Delete snapshots', note: 'Clear historical encrypted local captures and shrink retention window.' },
+      { id: 'w4', title: 'Filter sensitive apps & foreground browser tabs', path: 'Settings > Privacy & security > Recall & snapshots > Filter apps / websites', note: 'Website filters only block active foreground tabs in supported browsers—filter entire apps for banking.' },
+      { id: 'w5', title: 'Optionally remove Recall completely (unmanaged PC)', path: 'Control Panel > Turn Windows features on or off > Recall', note: 'In managed work/school PCs, IT admins can disable Recall but cannot silently enable it.' }
+    ],
+    mac: [
+      { id: 'm1', title: 'Review or disable Apple Intelligence Report', path: 'System Settings > Privacy & Security > Apple Intelligence Report', note: 'Choose 15 minutes (default), 7 days, or Off. Export Activity to audit Private Cloud Compute calls.' },
+      { id: 'm2', title: 'Turn OFF Share Mac Analytics', path: 'System Settings > Privacy & Security > Analytics & Improvements > Share Mac Analytics', note: 'Stops opt-in aggregated trend collection used to improve Apple Intelligence.' },
+      { id: 'm3', title: 'Audit Apple Intelligence Extensions permissions', path: 'System Settings > Privacy & Security > Apple Intelligence Report', note: 'When enabled, third-party extension calls also appear in your transparency log.' },
+      { id: 'm4', title: 'Confirm Touch ID / password lock is active', path: 'System Settings > Touch ID & Password', note: 'If biometrics are temporarily disabled, recent PCC requests may not appear in the report.' },
+      { id: 'm5', title: 'Check Web / Siri off-device requests', path: 'System Settings > Apple Intelligence & Siri', note: 'Separate on-device features (Priority Notifications) from server-backed web search or image generation.' }
+    ],
+    ios: [
+      { id: 'i1', title: 'Review or disable Apple Intelligence Report', path: 'Settings > Privacy & Security > Apple Intelligence Report', note: 'Export Activity to see Private Cloud Compute requests (also covers watchOS origins).' },
+      { id: 'i2', title: 'Turn OFF Share iPhone Analytics', path: 'Settings > Privacy & Security > Analytics & Improvements > Share iPhone Analytics', note: 'Prevents opt-in aggregated trend sharing with Apple.' },
+      { id: 'i3', title: 'Verify Face ID / Touch ID status', path: 'Settings > Face ID & Passcode', note: 'Needed so transparency reports capture recent off-device requests reliably.' },
+      { id: 'i4', title: 'Audit Siri & Apple Intelligence Extensions', path: 'Settings > Apple Intelligence & Siri', note: 'Disable external extensions you do not want receiving prompt context.' },
+      { id: 'i5', title: 'Confirm regional availability & hardware notes', path: 'Settings > General > About', note: 'iOS 27+ Apple Intelligence requires iPhone 15 Pro / Pro Max / iPhone 16 or later.' }
+    ]
+  };
+
+  let cur = 'win';
+  const checked = {};
+
+  function render() {
+    const items = data[cur];
+    const done = items.filter(x => checked[x.id]).length;
+    $('scoreNum').textContent = `${done} / ${items.length}`;
+    const b = $('scoreBadge');
+    if (done === items.length) {
+      b.className = 'score-label ok'; b.textContent = 'Hardened — All Checks Complete';
+    } else if (done >= 3) {
+      b.className = 'score-label warn'; b.textContent = 'Partially Locked Down';
+    } else {
+      b.className = 'score-label danger'; b.textContent = 'Exposed — Review Settings';
+    }
+
+    $('checklist').innerHTML = items.map(x => `
+      <label class="item ${checked[x.id] ? 'done' : ''}">
+        <input type="checkbox" data-id="${x.id}" ${checked[x.id] ? 'checked' : ''} />
+        <div>
+          <div class="item-title">${x.title}</div>
+          <div class="item-path">${x.path}</div>
+          <div class="item-note">${x.note}</div>
+        </div>
+      </label>
+    `).join('');
+
+    $('checklist').querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        checked[inp.dataset.id] = inp.checked;
+        render();
+      });
+    });
+    notifyHeight();
+  }
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      cur = t.dataset.os;
+      render();
+    });
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    data[cur].forEach(x => delete checked[x.id]);
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    const items = data[cur];
+    const lines = items.map(x => `[${checked[x.id] ? 'x' : ' '}] ${x.title} — ${x.path}`);
+    navigator.clipboard?.writeText(`OS Privacy Audit (${cur.toUpperCase()})\n` + lines.join('\n')).then(() => {
+      $('copyBtn').textContent = '✓ Copied!';
+      setTimeout(() => $('copyBtn').textContent = '📋 Copy Checklist Summary', 1800);
+    });
+  });
+
+  $('icsBtn').addEventListener('click', () => {
+    const d = new Date();
+    d.setDate(d.getDate() + 90);
+    const dt = d.toISOString().slice(0,10).replace(/-/g,'');
+    const ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CyberGuard Privacy Lab//OS Audit//EN',
+      'BEGIN:VEVENT',`UID:os-ai-privacy-${dt}@cyberguard`,`DTSTART;VALUE=DATE:${dt}`,
+      'SUMMARY:90-Day Windows Recall & Apple Intelligence Privacy Audit',
+      'DESCRIPTION:Recheck Save snapshots toggle, Apple Intelligence Report, and Device Analytics sharing after OS updates.',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `os-ai-privacy-audit-${dt}.ics`;
+    a.click();
+  });
+
+  $('embedToggleBtn').addEventListener('click', () => {
+    $('embedPanel').classList.toggle('show');
+    notifyHeight();
+  });
+
+  function notifyHeight() {
+    const h = $('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: '/en/recall-apple-ai-privacy-checker/' }, '*');
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(notifyHeight).observe($('widgetRoot'));
+
+  render();
+})();
+</script>
+</body>
+</html>
