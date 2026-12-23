@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T19:28:01+09:00",
+  "updated_at": "2026-12-23T19:39:55+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1200,6 +1200,23 @@
         "휴게시간 미부여·4시간 예외 판정 — 법정 최소 휴게시간(0/30/60분)과 부족분, 2026-12-10 개정 제54조 단서(정확히 4시간 + 명시적 요청) 적용 가능 여부, 제110조 제1호 벌금 상한(2년 이하 징역 또는 2,000만 원 이하), 5인 미만 사업장 적용, 휴게 중 대기·전화 응대의 자유 이용 판단, 신고 준비 증거 체크리스트 6종"
       ],
       "primary_source_url": "https://www.law.go.kr/법령/근로기준법",
+      "last_verified": "2026-12-23",
+      "next_review_date": null
+    },
+    {
+      "id": "drunk-driving-reacquisition-2026",
+      "title": "음주운전 면허 재취득 계산기",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027",
+      "effective_date": "2026-10-13 (법률 제22067호 도로교통법 제80조의2 개정 시행)",
+      "status": "ongoing",
+      "legal_basis": "「도로교통법」 제82조 제2항(운전면허 결격기간 1~5년)·제73조(특별교통안전 의무교육)·제80조의2(음주운전 방지장치 부착 조건부 운전면허 — 2024-10-25 시행, 2026-10-13 법률 제22067호 개정)·제148조의3·제152조 제1호의2(방지장치 미설치·해체·조작 등 처벌)·제50조의3(운행기록 제출·정기검사 6개월) 및 부칙 제3조 경과조치, 한국도로교통공단 안전운전 통합민원 안내(특별교통안전교육 대상자 확인·음주운전 방지장치 교육 1시간·수강료 8,000원)",
+      "key_changes": [
+        "음주운전 면허 재취득 — 결격기간 종료일·재취득 절차 시작 가능일(D-day), 최근 5년 전력별 특별교통안전 의무교육(12·16·48시간·회차), 2026-10-13 개정 제80조의2 조건부 면허 대상 여부·부착기간(적용 결격기간과 같은 N년)·부칙 경과조치, 정기검사 6개월·운행기록 제출·미이행 500만 원 이하 과태료, 방지장치 미설치·해체·조작 처벌"
+      ],
+      "primary_source_url": "https://www.law.go.kr/법령/도로교통법",
       "last_verified": "2026-12-23",
       "next_review_date": null
     }
