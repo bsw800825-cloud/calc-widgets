@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사망신고·상속 기한 계산기 (사망신고 1개월·상속포기 3개월·상속세 6개월·안심상속 2년 날짜 계산)</title>
+<meta name="description" content="사망신고·상속 기한 계산기. 사망일과 사망 사실을 안 날(인지일)을 넣으면 사망신고 1개월(민법 제157·160·161조 초일 불산입·토/일/공휴일 순연)과 지연 구간별 과태료(7일 미만 1만 원~6개월 이상 5만 원, 가족관계등록법 제122조·규칙 별표 3), 상속포기·한정승인 3개월(인지일 기준), 상속세·상속취득세·자동차 상속 이전등록 6개월(사망한 달의 말일 기준, 외국 주소 9개월), 안심상속 원스톱 서비스 2년(2026-12-30 시행)을 계산합니다. 기준일 2026-12-23.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사망신고·상속 기한 계산기 (1개월·3개월·6개월·안심상속 2년)">
+<meta property="og:description" content="사망일과 사망 사실을 안 날을 넣으면 사망신고 1개월과 지연 과태료, 상속포기·한정승인 3개월, 상속세·취득세·자동차 6개월, 안심상속 원스톱 2년 마감일을 한눈에 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사망신고·상속 기한 계산기">
+<meta name="twitter:description" content="사망신고 1개월(과태료 1만~5만 원) · 상속포기·한정승인 3개월 · 상속세·취득세·자동차 6개월 · 안심상속 2년(2026-12-30 시행) · 초일 불산입·토/일/공휴일 순연 — 기준일 2026-12-23.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "사망신고·상속 기한 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/",
+      "applicationCategory": "UtilityApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "사망신고·상속 기한 계산기(가족관계등록법 제84조·제122조, 민법 제157조·제160조·제161조·제1019조·제1026조, 국세청 상속세 안내, 지방세법 제20조, 자동차등록령 제26조, 행정안전부 안심상속 원스톱 서비스 2년 개정). 사망일과 사망 사실을 안 날을 넣으면 ① 사망신고 1개월(초일 불산입, 토요일·일요일·공휴일 순연)과 지연기간별 과태료 기준(7일 미만 1만~6개월 이상 5만 원, 사유서 첨부 시 1/2 경감) ② 상속포기·한정승인 3개월 ③ 상속세·상속취득세·자동차 상속 이전등록 6개월(사망한 달의 말일 기준, 외국 주소 상속인·피상속인이 있으면 9개월) ④ 안심상속 원스톱 서비스 2년(사망한 달의 말일 기준, 2026-12-30 시행)의 마감일과 D-day를 계산합니다. 빠른 프리셋 4종, 결과 복사·내 조건 링크·시트/TSV·CSV·PNG 카드·Embed 코드를 지원합니다. 기준일 2026-12-23.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "1개월·3개월·6개월, 사망신고와 상속 기한 날짜 계산법",
+        "url": "https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027",
+        "publisher": {
+          "@type": "Organization",
+          "name": "라이프 팁스 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "사망신고는 사망한 날부터 1개월인가요, 안 날부터 1개월인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신고의무자가 사망 사실을 안 날부터 1개월 이내예요(가족관계등록법 제84조). 첫날(안 날)은 넣지 않고 다음 날부터 세어(민법 제157조) 3월 12일에 알았다면 4월 12일이 만료일이고, 그날이 토요일·일요일·공휴일이면 다음 날로 순연돼요(제161조)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사망신고를 늦으면 과태료가 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정당한 사유 없이 기한을 넘기면 5만 원 이하의 과태료가 부과될 수 있어요(가족관계등록법 제122조). 규칙 별표 3 기준금액은 7일 미만 1만 원, 7일 이상 1개월 미만 2만 원, 1개월 이상 3개월 미만 3만 원, 3개월 이상 6개월 미만 4만 원, 6개월 이상 5만 원이에요. 사유서를 첨부하면 기준금액의 2분의 1까지 경감될 수 있어요(규칙 제50조 제6항)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상속포기·한정승인 3개월은 언제부터 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상속개시가 있었음을 안 날부터예요(민법 제1019조). 사망신고일이나 가족관계등록부를 정리한 날이 기준이 아니고, 사망신고를 늦게 했다고 3개월이 자동 연장되지도 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사망신고를 늦게 하면 상속포기 3개월도 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니에요. 사망신고는 '사망 사실을 안 날'부터, 상속포기·한정승인은 '상속개시가 있었음을 안 날'부터 따로 세요. 두 날짜가 보통 같아도 사망신고를 미뤘다고 기한이 연장되지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상속세·취득세·자동차 이전등록 6개월은 언제부터 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사망한 달의 말일부터 6개월이에요. 3월 12일에 사망했다면 3월 31일부터 세어 9월 30일이 만료일이에요. 피상속인이나 상속인이 외국에 주소를 둔 경우 상속세·상속취득세는 9개월 기준을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안심상속 원스톱 서비스 신청기한은 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 30일부터 사망일이 속한 달의 말일부터 2년 이내로 늘어나요. 기존에는 1년이었어요. 신청 대상도 실제 상속인이 된 4순위(사망자의 4촌 이내 방계혈족)까지 넓어져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마지막 날이 토요일·공휴일이면 다음 날까지 할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "민법 제161조에 따라 기간의 말일이 토요일이나 공휴일이면 다음 날로 만료돼요. 다만 마지막 날까지 기다리지 말고 법원 접수 시간과 제출 방식을 미리 확인해 여유 있게 내세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상속포기 3개월을 놓쳤는데 방법이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상속채무가 상속재산을 초과한다는 사실을 중대한 과실 없이 3개월 안에 몰랐다면, 그 사실을 안 날부터 3개월 이내에 한정승인(특별한정승인)을 신청할 수 있어요(민법 제1019조 제3항). 언제 몰랐는지와 자료를 함께 살피므로 서류를 보관하고 서둘러 상담하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고인의 예금을 장례비로 인출해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상속재산을 처분하면 법정단순승인으로 볼 수 있어요(민법 제1026조). 다만 인출 목적과 사용처에 따라 판단이 달라질 수 있으니 예금을 인출하거나 재산을 처분하기 전에 법률 전문가에게 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금 수급자가 사망하면 국민연금공단에도 따로 신고해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금법 제121조에 따라 사망 사실을 안 날부터 1개월 이내에 공단에 신고하는 것이 원칙이에요. 같은 기간 안에 가족관계등록법상 사망신고를 했다면 별도로 신고하지 않아도 돼요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-23 (티1) 사망신고·상속 기한 계산기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #e3eaf3;background:#fff}
+  .cards4 .rc{padding:9px 9px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .cards4 .rc:last-child{border-right:0}
+  .cards4 .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .cards4 .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .cards4 .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .cards4 .rc.late .rv{color:#b45309}
+  .cards4 .rc.win{background:#eef4fb}
+  .cmpt tr.sech td{background:#eef4fb;color:#14304f;font-weight:700;font-size:10.5px;letter-spacing:-.1px}
+  .cmpt.finetbl thead th:first-child{width:42%;color:#475569;font-weight:700}
+  .cmpt.finetbl th,.cmpt.finetbl td{text-align:left}
+  .cmpt.finetbl td:nth-child(2){text-align:right;white-space:nowrap;font-weight:700}
+  .cmpt.finetbl td:nth-child(3){text-align:right;white-space:nowrap;font-weight:700;color:#94a3b8;width:78px}
+  .cmpt.finetbl tbody tr.on td{background:#eef4fb;color:#14304f}
+  .cmpt.finetbl tbody tr.on td:nth-child(3){color:#1e3a5f}
+  .ftnote{padding:6px 10px 7px;font-size:10px;color:#64748b;line-height:1.55;border-top:1px solid #eef2f7;background:#fcfdfe;overflow-wrap:anywhere}
+  .fld[hidden]{display:none !important}
+  .anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .anote .ab th{color:#1e3a5f;font-weight:700}
+  .anote .ab td.num,.anote .ab th.num{text-align:right;white-space:nowrap}
+  .anote .ab ul.step{margin:5px 0 0 14px;padding:0}
+  .anote .ab ul.step li{margin:2px 0}
+  .refbox a{color:#1e3a5f}
+  .holrow{font-variant-numeric:tabular-nums}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cards4{grid-template-columns:1fr 1fr}
+    .cards4 .rc{padding:8px 8px 8px}
+    .cards4 .rc:nth-child(2){border-right:0}
+    .cards4 .rc:nth-child(3),.cards4 .rc:nth-child(4){border-top:1px solid #e3eaf3}
+    .cards4 .rc .rv{font-size:15px}
+    .cards4 .rc .rk{font-size:10px}
+    .cmpt.finetbl td:nth-child(3){width:56px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>사망신고·상속 기한 계산기</h1>
+    <div class="badge">기준일 2026.12.23 · 가족관계등록법 제84조 · 민법 제157·160·161·1019조 · 상속세·취득세·자동차 6개월 · 안심상속 2년(2026.12.30 시행)</div>
+    <p class="sub"><b>사망일</b>과 <b>사망 사실을 안 날</b>을 넣으면 <b>사망신고 1개월</b>과 지연 구간별 <b>과태료</b>, <b>상속포기·한정승인 3개월</b>, <b>상속세·상속취득세·자동차 이전등록 6개월</b>, <b>안심상속 원스톱 2년</b> 마감일이 한눈에 나옵니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>본문 예시 — 2027-03-12 사망·그날 인지 → 사망신고 4/12(월) · 상속포기 6/14(월) · 상속세 9/30(목) · 안심상속 2029-04-02(월)</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>최근 사례 — 2026-12-10 사망·기준일 12-23 → 사망신고 2027-01-11(월) D-19 · 상속포기 D-77</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>상속포기 임박 — 2026-09-25 사망·기준일 12-23 → 상속포기 12-28(월) D-5 (성탄절 순연)</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>사망신고 지연 — 2026-11-15 사망·기준일 12-23 → 지연 8일 · 과태료 기준 2만 원 구간</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="dod">사망일 <span class="hint">사망진단서·가족관계등록부의 사망일</span></label>
+      <input type="date" id="dod" value="2026-12-10">
+    </div>
+    <div class="fld">
+      <label class="f" for="knowDeath">사망 사실을 안 날 <span class="hint">사망신고 1개월의 기산점</span></label>
+      <input type="date" id="knowDeath" value="2026-12-10">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="knowInherit">상속개시를 안 날 <span class="hint">비우면 사망 사실을 안 날과 같음</span></label>
+      <input type="date" id="knowInherit" value="">
+    </div>
+    <div class="fld">
+      <label class="f" for="refDate">기준일 (신고·신청 예정일) <span class="hint">비우면 오늘</span></label>
+      <input type="date" id="refDate" value="">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="foreign">외국에 주소를 둔 상속인·피상속인이 있나요? <span class="hint">있으면 상속세·상속취득세 9개월 기준</span></label>
+      <select id="foreign">
+        <option value="no" selected>아니오 — 원칙 6개월 기준</option>
+        <option value="yes">예 — 상속세·취득세 9개월 기준으로 표시 (자동차는 6개월)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">가장 급한 기한</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards4">
+      <div class="rc" id="cardA">
+        <div class="rk">① 사망신고 · 1개월</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc" id="cardB">
+        <div class="rk">② 상속포기·한정승인 · 3개월</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc" id="cardC">
+        <div class="rk">③ 상속세·취득세 · 6개월</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+      <div class="rc" id="cardD">
+        <div class="rk">④ 안심상속 원스톱 · 2년</div>
+        <div class="rv" id="cardDv">-</div>
+        <div class="rs" id="cardDs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="사망신고·상속 기한 계산 내역">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">내용 · 계산</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt finetbl" aria-label="사망신고 지연기간별 과태료 기준">
+        <thead>
+          <tr><th scope="col">신고를 게을리한 기간</th><th scope="col">제122조 기준</th><th scope="col">지금</th></tr>
+        </thead>
+        <tbody id="fineBody"></tbody>
+      </table>
+      <div class="ftnote" id="fineNote"></div>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>사망신고 지연 과태료 — 가족관계등록법 제122조 · 규칙 별표 3 기준금액</summary>
+    <div class="ab">
+      <table>
+        <tr><th>게을리한 기간</th><th class="num">제122조 위반</th><th class="num">제121조 위반</th></tr>
+        <tr><td>7일 미만</td><td class="num">1만 원</td><td class="num">2만 원</td></tr>
+        <tr><td>7일 이상 1개월 미만</td><td class="num">2만 원</td><td class="num">4만 원</td></tr>
+        <tr><td>1개월 이상 3개월 미만</td><td class="num">3만 원</td><td class="num">6만 원</td></tr>
+        <tr><td>3개월 이상 6개월 미만</td><td class="num">4만 원</td><td class="num">8만 원</td></tr>
+        <tr><td>6개월 이상</td><td class="num">5만 원</td><td class="num">10만 원</td></tr>
+      </table>
+      <div style="margin-top:5px">제122조는 정당한 사유 없이 기간 내에 신고하지 않은 사람에게 5만 원 이하의 과태료를 부과하는 규정이고, 별표 3 기준금액은 1만~5만 원입니다. 제121조는 시·읍·면의 장이 기간을 정해 이행을 최고했는데도 따르지 않은 경우의 10만 원 이하 과태료로, 따로 최고가 있어야 문제됩니다. 규칙 제50조 제6항에 따라 위반행위의 동기와 결과를 참작해 기준금액의 2분의 1까지 경감할 수 있으며, 이때는 위반 사유서를 첨부해야 합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>기간 계산 원칙 — 초일 불산입(민법 제157조) · 월 단위(제160조) · 말일 순연(제161조)</summary>
+    <div class="ab">
+      <div>첫날(안 날)은 세지 않습니다(민법 제157조). 3월 12일에 알았다면 3월 13일부터 세고, 월 단위 기간은 마지막 달의 기산일에 해당하는 날의 전일인 4월 12일에 끝납니다(제160조). 마지막 날이 토요일이나 공휴일이면 다음 날이 만료일입니다(제161조). 그래서 6월 12일(토)은 6월 14일(월)이 실제 마감입니다. 하루 일찍 잡아 4월 11일·6월 11일로 계산하지 마세요.</div>
+      <table>
+        <tr><th>사례 — 2027-03-12 사망 · 그날 인지</th><th class="num">계산상 만료일</th><th class="num">실제 마감</th></tr>
+        <tr><td>사망신고 1개월</td><td class="num">2027-04-12(월)</td><td class="num">2027-04-12(월)</td></tr>
+        <tr><td>상속포기·한정승인 3개월</td><td class="num">2027-06-12(토)</td><td class="num">2027-06-14(월)</td></tr>
+        <tr><td>상속세·상속취득세 6개월</td><td class="num">2027-09-30(목)</td><td class="num">2027-09-30(목)</td></tr>
+        <tr><td>자동차 상속 이전등록 6개월</td><td class="num">2027-09-30(목)</td><td class="num">2027-09-30(목)</td></tr>
+        <tr><td>안심상속 원스톱 2년</td><td class="num">2029-03-31(토)</td><td class="num">2029-04-02(월)</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>기한별 기산점 · 법적 근거 비교 — 1개월·3개월·6개월·2년</summary>
+    <div class="ab">
+      <table>
+        <tr><th>절차</th><th>기한</th><th>기산점</th><th>근거</th></tr>
+        <tr><td>사망신고</td><td>1개월</td><td>사망 사실을 안 날</td><td>가족관계등록법 제84조</td></tr>
+        <tr><td>국민연금 수급자 사망 신고</td><td>1개월</td><td>사망 사실을 안 날</td><td>국민연금법 제121조 — 같은 기간 내 가족관계등록법상 사망신고를 했다면 별도 신고 예외</td></tr>
+        <tr><td>상속포기·한정승인</td><td>원칙 3개월</td><td>상속개시가 있었음을 안 날</td><td>민법 제1019조</td></tr>
+        <tr><td>상속세 신고·납부</td><td>원칙 6개월</td><td>사망한 달의 말일</td><td>국세청 안내 — 피상속인·상속인이 외국에 주소를 둔 경우 9개월</td></tr>
+        <tr><td>상속취득세 신고·납부</td><td>원칙 6개월</td><td>사망한 달의 말일</td><td>지방세법 제20조 — 외국에 주소를 둔 상속인이 있으면 9개월 기준 확인</td></tr>
+        <tr><td>자동차 상속 이전등록</td><td>6개월</td><td>사망한 달의 말일</td><td>자동차등록령 제26조</td></tr>
+        <tr><td>안심상속 원스톱 서비스</td><td>2년(2026-12-30 시행)</td><td>사망한 달의 말일</td><td>행정안전부 예규 개정 — 종전 1년, 실제 상속인이 된 4촌 이내 방계혈족까지 확대</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>공휴일 순연 판단에 반영한 공휴일 (2024~2030)</summary>
+    <div class="ab">
+      <div class="holrow"><b>2024</b> 1/1 · 2/9~2/12 · 3/1 · 4/10 · 5/5~5/6 · 5/15 · 6/6 · 8/15 · 9/16~9/18 · 10/1 · 10/3 · 10/9 · 12/25</div>
+      <div class="holrow"><b>2025</b> 1/1 · 1/27~1/30 · 3/1 · 3/3 · 5/5~5/6 · 6/3 · 6/6 · 8/15 · 10/3 · 10/5~10/9 · 12/25</div>
+      <div class="holrow"><b>2026</b> 1/1 · 2/16~2/18 · 3/1~3/2 · 5/1 · 5/5 · 5/24~5/25 · 6/3 · 6/6 · 7/17 · 8/15 · 8/17 · 9/24~9/26 · 10/3 · 10/5 · 10/9 · 12/25</div>
+      <div class="holrow"><b>2027</b> 1/1 · 2/6~2/9 · 3/1 · 5/1 · 5/3 · 5/5 · 5/13 · 6/6 · 7/17 · 7/19 · 8/15~8/16 · 9/14~9/16 · 10/3~10/4 · 10/9 · 10/11 · 12/25 · 12/27</div>
+      <div class="holrow"><b>2028</b> 1/1 · 1/26~1/28 · 3/1 · 4/12 · 5/1~5/2 · 5/5 · 6/6 · 7/17 · 8/15 · 10/2~10/5 · 10/9 · 12/25</div>
+      <div class="holrow"><b>2029</b> 1/1 · 2/12~2/14 · 3/1 · 5/1 · 5/5 · 5/7 · 5/20~5/21 · 6/6 · 7/17 · 8/15 · 9/21~9/24 · 10/3 · 10/9 · 12/25</div>
+      <div class="holrow"><b>2030</b> 1/1 · 2/2~2/5 · 3/1 · 5/1 · 5/5~5/6 · 5/9 · 6/5 · 6/6 · 7/17 · 8/15 · 9/11~9/13 · 10/3 · 10/9 · 12/25</div>
+      <div style="margin-top:5px">「관공서의 공휴일에 관한 규정」 기준으로 대체공휴일·임시공휴일·임기만료 선거일을 포함했습니다. 2030년 이후 날짜는 주말만 순연에 반영하고 공휴일은 반영하지 않았어요. 임시공휴일은 정부 지정에 따라 달라질 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>상속포기 3개월을 놓쳤다면 — 법정단순승인과 특별한정승인(민법 제1019조 제3항·제1026조)</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>3개월이 지나면</b> — 기한 안에 포기나 한정승인을 하지 않으면 단순승인한 것으로 봅니다(민법 제1026조 제1항 제1호). 채무도 함께 상속받을 수 있습니다.</li>
+        <li><b>예외 — 특별한정승인</b> — 상속채무가 상속재산을 초과한다는 사실을 중대한 과실 없이 3개월 안에 알지 못했다면, 그 사실을 안 날부터 3개월 이내에 한정승인을 신청할 수 있습니다(민법 제1019조 제3항).</li>
+        <li><b>필요한 자료</b> — 언제 채무초과 사실을 알았는지, 그전에 몰랐는지, 채무·재산을 확인한 자료를 함께 살핍니다. 채권자 통지서, 소송 서류, 금융조회 결과를 보관하고 서둘러 법률 상담을 받으세요.</li>
+        <li><b>재산 처분 주의</b> — 상속재산을 처분하면 법정단순승인으로 볼 수 있습니다(민법 제1026조). 예금 인출이나 재산 처분 전에 확인하세요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/법령/가족관계의등록등에관한법률" target="_blank" rel="noopener">국가법령정보센터 · 가족관계의 등록 등에 관한 법률</a> · <a href="https://www.law.go.kr/법령/가족관계의등록등에관한규칙" target="_blank" rel="noopener">가족관계의 등록 등에 관한 규칙</a> · <a href="https://www.law.go.kr/법령/민법" target="_blank" rel="noopener">민법</a> · <a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener">국민연금법</a> · <a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법</a> · <a href="https://www.law.go.kr/법령/자동차등록령" target="_blank" rel="noopener">자동차등록령</a> · <a href="https://www.law.go.kr/법령/관공서의공휴일에관한규정" target="_blank" rel="noopener">관공서의 공휴일에 관한 규정</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7722" target="_blank" rel="noopener">국세청 · 상속세 신고기한</a> · <a href="https://www.gov.kr/portal/service/serviceInfo/174100000001" target="_blank" rel="noopener">정부24 · 사망신고</a> · <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=17400000001" target="_blank" rel="noopener">정부24 · 안심상속 원스톱 서비스</a> · <a href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131703" target="_blank" rel="noopener">행정안전부 · 안심상속 2년 확대</a> · <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=255&ccfNo=1&cciNo=1&cnpClsNo=1" target="_blank" rel="noopener">찾기 쉬운 생활법령 · 상속</a> — 기준일 2026-12-23
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 2026-12-23 기준 가족관계등록법 제84조·제85조·제86조·제121조·제122조, 가족관계의 등록 등에 관한 규칙 제50조·별표 3, 민법 제157조·제160조·제161조·제997조·제1019조·제1026조, 국세청·지방세법 제20조·자동차등록령 제26조, 행정안전부 안심상속 원스톱 서비스 개정(2026-12-30 시행)과 티1 해설 글(2026-12-23 공개)을 바탕으로 한 일반 안내입니다. 실제 기한은 상속인 지위, 사망 사실을 안 날짜, 외국 주소 여부, 재산 처분 여부에 따라 달라질 수 있으므로 기한이 임박했거나 이미 지났다면 관할 행정기관·가정법원 또는 법률 전문가에게 확인하세요. 이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../separation-certificate-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">📮 이직확인서 10일 기한 계산기</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../welfare-denial-appeal-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧾 복지급여 탈락 이의신청 체크리스트 (통지 90일)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/resident-registration-family-certificate-online-issuance" data-post="https://lifetipslab.tistory.com/entry/resident-registration-family-certificate-online-issuance" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 주민등록등본·가족관계증명서 인터넷 무료 발급 — 정부24 vs 대법원(PDF 저장법)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/seal-certificate-vs-signature-confirmation-free-guide" data-post="https://lifetipslab.tistory.com/entry/seal-certificate-vs-signature-confirmation-free-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 인감증명서와 본인서명사실확인서 차이 및 무료 발급 방법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027" data-post="https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 1개월·3개월·6개월, 사망신고와 상속 기한 날짜 계산법</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027" target="_blank" rel="noopener">
+    <b>라이프 팁스 랩 — 1개월·3개월·6개월, 사망신고와 상속 기한 날짜 계산법 →</b>
+    <span>사망신고 1개월·상속포기 3개월·상속세 6개월의 기산점 차이, 지연 구간별 과태료, 안심상속 원스톱 2년(2026-12-30 시행), 상속포기 3개월을 놓쳤을 때의 특별한정승인까지 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>사망신고는 사망한 날부터 1개월인가요, 안 날부터 1개월인가요?</dt>
+      <dd>신고의무자가 사망 사실을 안 날부터 1개월 이내예요(가족관계등록법 제84조). 첫날(안 날)은 넣지 않고 다음 날부터 세어(민법 제157조) 3월 12일에 알았다면 4월 12일이 만료일이고, 그날이 토요일·일요일·공휴일이면 다음 날로 순연돼요(제161조).</dd>
+      <dt>사망신고를 늦으면 과태료가 얼마인가요?</dt>
+      <dd>정당한 사유 없이 기한을 넘기면 5만 원 이하의 과태료가 부과될 수 있어요(가족관계등록법 제122조). 규칙 별표 3 기준금액은 7일 미만 1만 원, 7일 이상 1개월 미만 2만 원, 1개월 이상 3개월 미만 3만 원, 3개월 이상 6개월 미만 4만 원, 6개월 이상 5만 원이에요. 사유서를 첨부하면 기준금액의 2분의 1까지 경감될 수 있어요(규칙 제50조 제6항).</dd>
+      <dt>상속포기·한정승인 3개월은 언제부터 세나요?</dt>
+      <dd>상속개시가 있었음을 안 날부터예요(민법 제1019조). 사망신고일이나 가족관계등록부를 정리한 날이 기준이 아니고, 사망신고를 늦게 했다고 3개월이 자동 연장되지도 않아요.</dd>
+      <dt>사망신고를 늦게 하면 상속포기 3개월도 늘어나나요?</dt>
+      <dd>아니에요. 사망신고는 &#x27;사망 사실을 안 날&#x27;부터, 상속포기·한정승인은 &#x27;상속개시가 있었음을 안 날&#x27;부터 따로 세요. 두 날짜가 보통 같아도 사망신고를 미뤘다고 기한이 연장되지 않아요.</dd>
+      <dt>상속세·취득세·자동차 이전등록 6개월은 언제부터 세나요?</dt>
+      <dd>사망한 달의 말일부터 6개월이에요. 3월 12일에 사망했다면 3월 31일부터 세어 9월 30일이 만료일이에요. 피상속인이나 상속인이 외국에 주소를 둔 경우 상속세·상속취득세는 9개월 기준을 확인하세요.</dd>
+      <dt>안심상속 원스톱 서비스 신청기한은 얼마나 되나요?</dt>
+      <dd>2026년 12월 30일부터 사망일이 속한 달의 말일부터 2년 이내로 늘어나요. 기존에는 1년이었어요. 신청 대상도 실제 상속인이 된 4순위(사망자의 4촌 이내 방계혈족)까지 넓어져요.</dd>
+      <dt>마지막 날이 토요일·공휴일이면 다음 날까지 할 수 있나요?</dt>
+      <dd>민법 제161조에 따라 기간의 말일이 토요일이나 공휴일이면 다음 날로 만료돼요. 다만 마지막 날까지 기다리지 말고 법원 접수 시간과 제출 방식을 미리 확인해 여유 있게 내세요.</dd>
+      <dt>상속포기 3개월을 놓쳤는데 방법이 없나요?</dt>
+      <dd>상속채무가 상속재산을 초과한다는 사실을 중대한 과실 없이 3개월 안에 몰랐다면, 그 사실을 안 날부터 3개월 이내에 한정승인(특별한정승인)을 신청할 수 있어요(민법 제1019조 제3항). 언제 몰랐는지와 자료를 함께 살피므로 서류를 보관하고 서둘러 상담하세요.</dd>
+      <dt>고인의 예금을 장례비로 인출해도 되나요?</dt>
+      <dd>상속재산을 처분하면 법정단순승인으로 볼 수 있어요(민법 제1026조). 다만 인출 목적과 사용처에 따라 판단이 달라질 수 있으니 예금을 인출하거나 재산을 처분하기 전에 법률 전문가에게 확인하세요.</dd>
+      <dt>국민연금 수급자가 사망하면 국민연금공단에도 따로 신고해야 하나요?</dt>
+      <dd>국민연금법 제121조에 따라 사망 사실을 안 날부터 1개월 이내에 공단에 신고하는 것이 원칙이에요. 같은 기간 안에 가족관계등록법상 사망신고를 했다면 별도로 신고하지 않아도 돼요.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/법령/가족관계의등록등에관한법률" target="_blank" rel="noopener">국가법령정보센터 · 가족관계의 등록 등에 관한 법률</a> · <a href="https://www.law.go.kr/법령/가족관계의등록등에관한규칙" target="_blank" rel="noopener">가족관계의 등록 등에 관한 규칙(제50조·별표 3)</a> · <a href="https://www.law.go.kr/법령/민법" target="_blank" rel="noopener">민법</a> · <a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener">국민연금법 제121조</a> · <a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법 제20조</a> · <a href="https://www.law.go.kr/법령/자동차등록령" target="_blank" rel="noopener">자동차등록령 제26조</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7722" target="_blank" rel="noopener">국세청 · 상속세 신고기한</a> · <a href="https://www.gov.kr/portal/service/serviceInfo/174100000001" target="_blank" rel="noopener">정부24 · 사망신고</a> · <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=17400000001" target="_blank" rel="noopener">정부24 · 안심상속 원스톱 서비스</a> · <a href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131703" target="_blank" rel="noopener">행정안전부 · 안심상속 2년 확대</a> · <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=255&ccfNo=1&cciNo=1&cnpClsNo=1" target="_blank" rel="noopener">찾기 쉬운 생활법령정보 · 상속</a> · <a href="https://www.law.go.kr/법령/관공서의공휴일에관한규정" target="_blank" rel="noopener">관공서의 공휴일에 관한 규정</a> — 기준일 2026-12-23</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"death-inheritance-deadlines-2026",site:"https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/",cardNote:"참고용 계산 결과입니다. 2026-12-23 기준 가족관계등록법 제84조·제122조, 민법 제157·160·161·1019조, 국세청·지방세법 제20조·자동차등록령 제26조, 행정안전부 안심상속 2년 개정에 따른 일반적인 계산이며, 실제 기한은 사망 사실을 안 날·상속인 지위·외국 주소 여부 등에 따라 달라질 수 있습니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-23: 사망신고·상속 기한 계산기 (티1 lifetipslab, 기준일 2026-12-23) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/';
+  var POST_URL='https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027';
+  var NAME='사망신고·상속 기한 계산기';
+
+/*PURE_START*/
+  var WD=['일','월','화','수','목','금','토'];
+  var HOL_RAW='2024-01-01:신정,2024-02-09:설날 연휴,2024-02-10:설날,2024-02-11:설날 연휴,2024-02-12:대체공휴일(설날),2024-03-01:삼일절,2024-04-10:국회의원선거일,2024-05-05:어린이날,2024-05-06:대체공휴일(어린이날),2024-05-15:부처님오신날,2024-06-06:현충일,2024-08-15:광복절,2024-09-16:추석 연휴,2024-09-17:추석,2024-09-18:추석 연휴,2024-10-01:국군의 날(임시공휴일),2024-10-03:개천절,2024-10-09:한글날,2024-12-25:기독탄신일,2025-01-01:신정,2025-01-27:임시공휴일,2025-01-28:설날 연휴,2025-01-29:설날,2025-01-30:설날 연휴,2025-03-01:삼일절,2025-03-03:대체공휴일(삼일절),2025-05-05:어린이날·부처님오신날,2025-05-06:대체공휴일,2025-06-03:대통령선거일,2025-06-06:현충일,2025-08-15:광복절,2025-10-03:개천절,2025-10-05:추석 연휴,2025-10-06:추석,2025-10-07:추석 연휴,2025-10-08:대체공휴일(추석),2025-10-09:한글날,2025-12-25:기독탄신일,2026-01-01:신정,2026-02-16:설날 연휴,2026-02-17:설날,2026-02-18:설날 연휴,2026-03-01:삼일절,2026-03-02:대체공휴일(삼일절),2026-05-01:노동절,2026-05-05:어린이날,2026-05-24:부처님오신날,2026-05-25:대체공휴일(부처님오신날),2026-06-03:전국동시지방선거일,2026-06-06:현충일,2026-07-17:제헌절,2026-08-15:광복절,2026-08-17:대체공휴일(광복절),2026-09-24:추석 연휴,2026-09-25:추석,2026-09-26:추석 연휴,2026-10-03:개천절,2026-10-05:대체공휴일(개천절),2026-10-09:한글날,2026-12-25:기독탄신일,2027-01-01:신정,2027-02-06:설날 연휴,2027-02-07:설날,2027-02-08:설날 연휴,2027-02-09:대체공휴일(설날),2027-03-01:삼일절,2027-05-01:노동절,2027-05-03:대체공휴일(노동절),2027-05-05:어린이날,2027-05-13:부처님오신날,2027-06-06:현충일,2027-07-17:제헌절,2027-07-19:대체공휴일(제헌절),2027-08-15:광복절,2027-08-16:대체공휴일(광복절),2027-09-14:추석 연휴,2027-09-15:추석,2027-09-16:추석 연휴,2027-10-03:개천절,2027-10-04:대체공휴일(개천절),2027-10-09:한글날,2027-10-11:대체공휴일(한글날),2027-12-25:기독탄신일,2027-12-27:대체공휴일(기독탄신일),2028-01-01:신정,2028-01-26:설날 연휴,2028-01-27:설날,2028-01-28:설날 연휴,2028-03-01:삼일절,2028-04-12:국회의원선거일,2028-05-01:노동절,2028-05-02:부처님오신날,2028-05-05:어린이날,2028-06-06:현충일,2028-07-17:제헌절,2028-08-15:광복절,2028-10-02:추석 연휴,2028-10-03:추석·개천절,2028-10-04:추석 연휴,2028-10-05:대체공휴일(개천절),2028-10-09:한글날,2028-12-25:기독탄신일,2029-01-01:신정,2029-02-12:설날 연휴,2029-02-13:설날,2029-02-14:설날 연휴,2029-03-01:삼일절,2029-05-01:노동절,2029-05-05:어린이날,2029-05-07:대체공휴일(어린이날),2029-05-20:부처님오신날,2029-05-21:대체공휴일(부처님오신날),2029-06-06:현충일,2029-07-17:제헌절,2029-08-15:광복절,2029-09-21:추석 연휴,2029-09-22:추석,2029-09-23:추석 연휴,2029-09-24:대체공휴일(추석),2029-10-03:개천절,2029-10-09:한글날,2029-12-25:기독탄신일,2030-01-01:신정,2030-02-02:설날 연휴,2030-02-03:설날,2030-02-04:설날 연휴,2030-02-05:대체공휴일(설날),2030-03-01:삼일절,2030-05-01:노동절,2030-05-05:어린이날,2030-05-06:대체공휴일(어린이날),2030-05-09:부처님오신날,2030-06-05:전국동시지방선거일,2030-06-06:현충일,2030-07-17:제헌절,2030-08-15:광복절,2030-09-11:추석 연휴,2030-09-12:추석,2030-09-13:추석 연휴,2030-10-03:개천절,2030-10-09:한글날,2030-12-25:기독탄신일';
+  var HOL={};
+  (function(){
+    var parts=HOL_RAW.split(','), i;
+    for(i=0;i<parts.length;i++){
+      var idx=parts[i].indexOf(':');
+      if(idx>0) HOL[parts[i].slice(0,idx)]=parts[i].slice(idx+1)||'공휴일';
+    }
+  })();
+  var HOL_MIN_YEAR=2024, HOL_MAX_YEAR=2030;
+  var ANTI_START=new Date(Date.UTC(2026,11,30));
+  var FINE_LABELS=['7일 미만','7일 이상 1개월 미만','1개월 이상 3개월 미만','3개월 이상 6개월 미만','6개월 이상'];
+  var FINE_AMOUNTS=[10000,20000,30000,40000,50000];
+
+  function p2(n){ return (n<10?'0':'')+n; }
+  function parseYmd(s){
+    if(!s) return null;
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    var dt=new Date(Date.UTC(y, mo-1, d));
+    if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+    return dt;
+  }
+  function ymd(dt){ return dt.getUTCFullYear()+'-'+p2(dt.getUTCMonth()+1)+'-'+p2(dt.getUTCDate()); }
+  function fmtK(dt){ return ymd(dt)+'('+WD[dt.getUTCDay()]+')'; }
+  function addDays(dt,n){ return new Date(dt.getTime()+n*86400000); }
+  function addMonths(dt,m){
+    var y=dt.getUTCFullYear(), mo=dt.getUTCMonth()+m, d=dt.getUTCDate();
+    var last=new Date(Date.UTC(y, mo+1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, mo, Math.min(d,last)));
+  }
+  function monthEnd(dt){ return new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth()+1, 0)); }
+  function diffDays(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+  function offReason(dt){
+    var w=dt.getUTCDay();
+    if(w===0) return '일요일';
+    if(w===6) return '토요일';
+    if(HOL[ymd(dt)]) return '공휴일('+HOL[ymd(dt)]+')';
+    return '';
+  }
+  function rollTo(dt){
+    var d=dt, i=0, reasons=[];
+    while(i<20){
+      var r=offReason(d);
+      if(!r) break;
+      reasons.push(r);
+      d=addDays(d,1); i++;
+    }
+    return {date:d, rolled:reasons.length>0, reasonTxt:reasons.join(' → '), steps:reasons.length};
+  }
+  function manWon(n){ n=Math.round(Number(n)||0); return (n>=10000 && n%10000===0) ? ((n/10000)+'만 원') : (n.toLocaleString('ko-KR')+'원'); }
+  function ddShort(n){ return n>0 ? ('D-'+n) : (n===0 ? '오늘 마감' : ('지남 '+(-n)+'일')); }
+  function ddFull(n){ return n>0 ? ('D-'+n+' · 남은 '+n+'일') : (n===0 ? '오늘 마감 (D-0)' : ('기한 지남 — '+(-n)+'일 경과')); }
+  function inHolidayRange(dt){ var y=dt.getUTCFullYear(); return y>=HOL_MIN_YEAR && y<=HOL_MAX_YEAR; }
+
+  function computeCore(inp){
+    inp=inp||{};
+    var dod=parseYmd(inp.dod);
+    var ref=parseYmd(inp.refDate);
+    if(!ref){ var now=new Date(); ref=new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); }
+    if(!dod){
+      return {ok:false, ref:ymd(ref), hlK:'사망일을 입력하세요', hlV:'사망일을 입력하세요', hlB:'사망일을 선택하면 4가지 기한을 계산합니다.'};
+    }
+    var knowDeath=parseYmd(inp.knowDeath)||dod;
+    var knowInherit=parseYmd(inp.knowInherit)||knowDeath;
+    var foreign=(inp.foreign==='yes');
+
+    var me=monthEnd(dod);
+    var r1=rollTo(addMonths(knowDeath,1));   var d1=r1.date;
+    var r2=rollTo(addMonths(knowInherit,3)); var d2=r2.date;
+    var taxMonths=foreign?9:6;
+    var r3=rollTo(addMonths(me,taxMonths));  var d3=r3.date;
+    var r3b=rollTo(addMonths(me,6));         var d3b=r3b.date;
+    var r4=rollTo(addMonths(me,24));         var d4=r4.date;
+    var r4b=rollTo(addMonths(me,12));        var d4b=r4b.date;
+
+    var s1=diffDays(ref,d1), s2=diffDays(ref,d2), s3=diffDays(ref,d3), s3b=diffDays(ref,d3b), s4=diffDays(ref,d4), s4b=diffDays(ref,d4b);
+
+    /* 사망신고 지연 과태료 (가족관계등록법 제122조 · 규칙 별표 3) */
+    var late=(s1<0), lateDays=late?(-s1):0, fineIdx=-1, fineAmt=0;
+    if(late){
+      if(ref < addDays(d1,7)) fineIdx=0;
+      else if(ref < addMonths(d1,1)) fineIdx=1;
+      else if(ref < addMonths(d1,3)) fineIdx=2;
+      else if(ref < addMonths(d1,6)) fineIdx=3;
+      else fineIdx=4;
+      fineAmt=FINE_AMOUNTS[fineIdx];
+    }
+
+    /* 안심상속 원스톱 — 2026-12-30 시행부터 2년(종전 1년) */
+    var antiState;
+    if(ref < ANTI_START){ antiState=(ref<=d4b)?'old_valid':'old_passed'; }
+    else { antiState=(ref<=d4)?'new_valid':'expired'; }
+
+    /* 가장 급한 기한 */
+    var cands=[];
+    if(s1>=0) cands.push({name:'사망신고', date:d1, days:s1});
+    if(s2>=0) cands.push({name:'상속포기·한정승인', date:d2, days:s2});
+    if(foreign && s3b>=0) cands.push({name:'자동차 상속 이전등록', date:d3b, days:s3b});
+    if(s3>=0) cands.push({name:'상속세·취득세', date:d3, days:s3});
+    if(s4>=0) cands.push({name:'안심상속 원스톱', date:d4, days:s4});
+    cands.sort(function(a,b){ return a.days-b.days; });
+
+    var hlK, hlV, hlB;
+    if(late){
+      hlK='사망신고 기한 지남';
+      hlV='지연 '+lateDays+'일 · 과태료 기준 '+manWon(fineAmt);
+      hlB='사망신고 만료 '+fmtK(d1)+' → 기준일 '+fmtK(ref)+' 신고 시 지연 '+lateDays+'일('+FINE_LABELS[fineIdx]+')'
+        + (cands.length ? (' · 다음 기한: '+cands[0].name+' '+fmtK(cands[0].date)+' (D-'+cands[0].days+')') : ' · 다른 기한도 모두 지났어요');
+    } else {
+      hlK='가장 급한 기한';
+      var u=cands[0];
+      hlV=u.name+' '+(u.days===0?'오늘 마감':'D-'+u.days)+' · '+fmtK(u.date);
+      hlB='사망신고 '+fmtK(d1)+' · 상속포기·한정승인 '+fmtK(d2)+' · 상속세·취득세 '+fmtK(d3)+' · 안심상속 '+fmtK(d4)+' (2년 기준)';
+    }
+
+    /* 카드 */
+    var cardAV=late ? ('지연 '+lateDays+'일') : ddShort(s1);
+    var cardAS=fmtK(d1)+(r1.rolled?(' · '+r1.reasonTxt+' 순연'):' · 순연 없음')+(late?(' · 과태료 '+manWon(fineAmt)):'');
+    var cardBV=ddShort(s2);
+    var cardBS=fmtK(d2)+(r2.rolled?(' · '+r2.reasonTxt+' 순연'):' · 순연 없음');
+    var cardCV=ddShort(s3);
+    var cardCS=fmtK(d3)+' · 사망월 말일+'+taxMonths+'개월'+(foreign?' (외국 주소)':' · 자동차 동일');
+    var cardDV=ddShort(s4);
+    var cardDS=fmtK(d4)+' · 사망월 말일+2년'+(r4.rolled?(' · '+r4.reasonTxt+' 순연'):'')+(antiState==='old_valid'?(' · 시행 전 1년 '+fmtK(d4b)):'');
+
+    /* 경고 */
+    var warns=[];
+    if(late) warns.push('사망신고 기한('+fmtK(d1)+')을 '+lateDays+'일 넘겼어요. 지금 신고하면 별표 3 기준 '+manWon(fineAmt)+'('+FINE_LABELS[fineIdx]+') 구간이고, 정당한 사유가 없으면 부과될 수 있어요. 사유서를 첨부하면 기준금액의 1/2까지 경감될 수 있어요(규칙 제50조 제6항).');
+    if(s2<0) warns.push('상속포기·한정승인 3개월('+fmtK(d2)+')이 지났어요. 기한 안에 하지 않으면 법정단순승인(민법 제1026조)으로 볼 수 있어요. 상속채무가 상속재산을 초과한다는 사실을 중대한 과실 없이 몰랐다면 특별한정승인(민법 제1019조 제3항)을 검토하세요.');
+    else if(s2<=14) warns.push('상속포기·한정승인 기한이 '+s2+'일 남았어요('+fmtK(d2)+'). 마지막 날까지 기다리지 말고 가정법원 접수 시간과 제출 방식을 미리 확인하세요.');
+    if(s3<0) warns.push('상속세·상속취득세 '+(foreign?9:6)+'개월 기한('+fmtK(d3)+')이 지났어요. 무신고·납부지연 가산세가 붙을 수 있으니 국세청·지자체에 서둘러 상담하세요.');
+    if(antiState==='old_valid') warns.push('안심상속 원스톱 신청기한은 2026-12-30부터 2년으로 늘어나요. 기준일 '+fmtK(ref)+' 지금 신청하면 종전 1년 기준('+fmtK(d4b)+')이 적용되고, 2026-12-30 이후에는 2년 기준('+fmtK(d4)+')을 적용받을 수 있어요.');
+    if(antiState==='old_passed') warns.push('기준일 '+fmtK(ref)+'에는 종전 1년 기준('+fmtK(d4b)+')이 이미 지났어요. 2026-12-30 시행 후 2년 기준('+fmtK(d4)+')으로 신청할 수 있는지 관할 읍·면·동에 확인하세요.');
+    if(antiState==='expired') warns.push('안심상속 원스톱 2년 기준('+fmtK(d4)+')도 지났어요. 금융거래·세금·토지 등은 기관별로 따로 조회·확인해야 해요.');
+    if(foreign) warns.push('외국에 주소를 둔 상속인·피상속인이 있으면 상속세·상속취득세는 9개월 기준이 적용될 수 있어요. 자동차 상속 이전등록은 6개월('+fmtK(d3b)+') 기준으로 표시했어요.');
+    if(knowDeath<dod) warns.push('사망 사실을 안 날('+fmtK(knowDeath)+')이 사망일보다 앞서요. 보통 사망일과 같거나 그 이후예요.');
+    if(dod>ref) warns.push('사망일('+fmtK(dod)+')이 기준일('+fmtK(ref)+')보다 뒤예요. 사망일을 확인하세요.');
+    if(!late && s1<=7) warns.push('사망신고 기한이 '+(s1===0?'오늘':(s1+'일 남았어요'))+'('+fmtK(d1)+'). 사망진단서(검안서)와 신분증을 챙겨 사망지·매장지·화장지 관할 읍·면·동에 방문 또는 우편으로 신고하세요.');
+    var outY=false, ylist=[dod, knowDeath, knowInherit, ref, d1, d2, d3, d3b, d4, d4b], yi;
+    for(yi=0;yi<ylist.length;yi++){ if(!inHolidayRange(ylist[yi])) outY=true; }
+    if(outY) warns.push('공휴일 표는 2024~2030년까지만 반영돼 있어요. 이 범위를 벗어난 날짜는 주말만 순연에 반영했어요.');
+
+    /* 표 행 */
+    var rows=[];
+    function sec(t){ rows.push({sec:t}); }
+    function row(k,v){ rows.push({k:k, v:v}); }
+    sec('① 사망신고 — 1개월 (가족관계등록법 제84조)');
+    row('기산점', '사망 사실을 안 날 '+fmtK(knowDeath)+(ymd(knowDeath)===ymd(dod)?' (사망일과 같음)':''));
+    row('기한 계산', '초일 불산입(민법 제157조) → '+fmtK(addMonths(knowDeath,1))+(r1.rolled?(' → '+r1.reasonTxt+' 순연(제161조)'):' — 순연 없음'));
+    row('실제 마감', '<b>'+fmtK(d1)+'</b> · '+ddFull(s1));
+    if(late){
+      row('과태료', '지연 '+lateDays+'일 → <b>'+FINE_LABELS[fineIdx]+' · 기준 '+manWon(fineAmt)+'</b> (제122조·별표 3)');
+    } else {
+      row('과태료', '기한 내 — 지연 없음 (지연 7일 미만 1만 원 ~ 6개월 이상 5만 원)');
+    }
+    sec('② 상속포기·한정승인 — 3개월 (민법 제1019조)');
+    row('기산점', '상속개시를 안 날 '+fmtK(knowInherit)+(ymd(knowInherit)===ymd(knowDeath)?' (사망 사실을 안 날과 같음)':''));
+    row('기한 계산', fmtK(addMonths(knowInherit,3))+(r2.rolled?(' → '+r2.reasonTxt+' 순연'):' — 순연 없음')+' · 3개월');
+    row('실제 마감', '<b>'+fmtK(d2)+'</b> · '+ddFull(s2));
+    row('놓치면', '기한 안에 포기·한정승인을 하지 않으면 법정단순승인(민법 제1026조) — 상속채무 초과를 중대한 과실 없이 몰랐다면 특별한정승인(제1019조 제3항) 검토');
+    sec('③ 상속세·상속취득세·자동차 이전등록 — '+(foreign?'6·9':'6')+'개월');
+    row('기준일', '사망한 달의 말일 '+fmtK(me));
+    row('상속세', fmtK(d3)+' · '+ddFull(s3)+' · '+taxMonths+'개월'+(foreign?' (외국 주소 9개월)':'')+' — 국세청');
+    row('상속취득세', fmtK(d3)+' · '+ddFull(s3)+' · '+taxMonths+'개월 — 지방세법 제20조');
+    row('자동차', fmtK(d3b)+' · '+ddFull(s3b)+' · 6개월 — 자동차등록령 제26조');
+    row('외국 주소', foreign?'있음 — 상속세·상속취득세 9개월 기준으로 표시':'해당 없음 — 외국에 주소를 둔 상속인·피상속인이 있으면 9개월 기준 확인');
+    sec('④ 안심상속 원스톱 서비스 — 2년 (2026-12-30 시행)');
+    row('기산점', '사망한 달의 말일 '+fmtK(me));
+    row('2년 기준', fmtK(addMonths(me,24))+(r4.rolled?(' → '+r4.reasonTxt+' 순연'):' — 순연 없음')+' → <b>'+fmtK(d4)+'</b> · '+ddFull(s4));
+    row('종전 1년', fmtK(addMonths(me,12))+(r4b.rolled?(' → '+r4b.reasonTxt+' 순연'):' — 순연 없음')+' → '+fmtK(d4b));
+    if(antiState==='old_valid'){
+      row('적용 시점', '기준일 '+fmtK(ref)+'은 시행 전 — 지금 신청하면 종전 1년 기준('+fmtK(d4b)+' · D-'+s4b+'). 2026-12-30 이후 신청분부터 2년 기준('+fmtK(d4)+').');
+    } else if(antiState==='old_passed'){
+      row('적용 시점', '기준일 '+fmtK(ref)+'은 시행 전이고 종전 1년 기준('+fmtK(d4b)+')은 지났어요. 2026-12-30 시행 후 2년 기준('+fmtK(d4)+') 신청 가능 여부를 확인하세요.');
+    } else if(antiState==='new_valid'){
+      row('적용 시점', '2026-12-30 시행 이후 — 2년 기준('+fmtK(d4)+') 적용');
+    } else {
+      row('적용 시점', '2년 기준('+fmtK(d4)+')도 지났어요');
+    }
+
+    return {
+      ok:true,
+      dod:ymd(dod), knowDeath:ymd(knowDeath), knowInherit:ymd(knowInherit), ref:ymd(ref), foreign:foreign,
+      monthEnd:ymd(me),
+      d1:ymd(d1), d1raw:ymd(addMonths(knowDeath,1)), d1rolled:r1.rolled, d1reason:r1.reasonTxt,
+      d2:ymd(d2), d2raw:ymd(addMonths(knowInherit,3)), d2rolled:r2.rolled, d2reason:r2.reasonTxt,
+      d3:ymd(d3), d3raw:ymd(addMonths(me,taxMonths)), d3rolled:r3.rolled, d3reason:r3.reasonTxt, taxMonths:taxMonths,
+      d3b:ymd(d3b), d3braw:ymd(addMonths(me,6)), d3brolled:r3b.rolled, d3breason:r3b.reasonTxt,
+      d4:ymd(d4), d4raw:ymd(addMonths(me,24)), d4rolled:r4.rolled, d4reason:r4.reasonTxt,
+      d4b:ymd(d4b),
+      days1:s1, days2:s2, days3:s3, days3b:s3b, days4:s4, days4b:s4b,
+      late:late, lateDays:lateDays, fineIdx:fineIdx, fineAmt:fineAmt,
+      antiState:antiState,
+      hlK:hlK, hlV:hlV, hlB:hlB,
+      cardAV:cardAV, cardAS:cardAS, cardBV:cardBV, cardBS:cardBS, cardCV:cardCV, cardCS:cardCS, cardDV:cardDV, cardDS:cardDS,
+      rows:rows, warns:warns,
+      outOfHolidayRange:outY
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setCard(cardId, valId, subId, rv, rs, late){
+    setTxt(valId, rv); setTxt(subId, rs);
+    var c=$(cardId); if(c){ if(late) c.classList.add('late'); else c.classList.remove('late'); }
+  }
+
+  function render(){
+    var inp={
+      dod: $('dod') ? $('dod').value : '',
+      knowDeath: $('knowDeath') ? $('knowDeath').value : '',
+      knowInherit: $('knowInherit') ? $('knowInherit').value : '',
+      refDate: $('refDate') ? $('refDate').value : '',
+      foreign: $('foreign') ? $('foreign').value : 'no'
+    };
+    var r=computeCore(inp);
+    var wb=$('warnBox');
+
+    if(!r.ok){
+      setTxt('hlK', r.hlK); setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+      setCard('cardA','cardAv','cardAs','-','',false); setCard('cardB','cardBv','cardBs','-','',false);
+      setCard('cardC','cardCv','cardCs','-','',false); setCard('cardD','cardDv','cardDs','-','',false);
+      if($('cmpBody')) $('cmpBody').innerHTML='<tr><td colspan="2">사망일을 선택하면 4가지 기한을 계산합니다.</td></tr>';
+      if($('fineBody')) $('fineBody').innerHTML='';
+      if($('fineNote')) $('fineNote').textContent='';
+      if($('tipLine')) $('tipLine').innerHTML='<b>사망일</b>과 <b>사망 사실을 안 날</b>을 넣으면 사망신고 1개월·상속포기 3개월·상속세 6개월·안심상속 2년 마감일을 계산합니다.';
+      if(wb){ wb.hidden=true; wb.innerHTML=''; }
+      if($('cond')) $('cond').innerHTML='';
+      if($('refNote')) $('refNote').innerHTML='<b>기준일 2026-12-23</b> · 사망일을 입력하면 계산이 시작됩니다.';
+      window.__cwCalc={ready:false, ok:false};
+      window.__cwSummary=function(){ return []; };
+      return;
+    }
+
+    setTxt('hlK', r.hlK); setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setCard('cardA','cardAv','cardAs', r.cardAV, r.cardAS, r.late || r.days1<0);
+    setCard('cardB','cardBv','cardBs', r.cardBV, r.cardBS, r.days2<0);
+    setCard('cardC','cardCv','cardCs', r.cardCV, r.cardCS, r.days3<0);
+    setCard('cardD','cardDv','cardDs', r.cardDV, r.cardDS, (r.antiState==='expired')||(r.antiState==='old_passed'));
+
+    if(wb){
+      if(r.warns.length){
+        wb.hidden=false;
+        var wh=[], i;
+        for(i=0;i<r.warns.length;i++) wh.push('<span class="wb">주의</span>'+r.warns[i]);
+        wb.innerHTML=wh.join('<br>');
+      } else { wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    /* 표 */
+    var tb='', j;
+    for(j=0;j<r.rows.length;j++){
+      var rr=r.rows[j];
+      if(rr.sec) tb+='<tr class="sech"><td colspan="2">'+rr.sec+'</td></tr>';
+      else tb+='<tr><th scope="row">'+rr.k+'</th><td>'+rr.v+'</td></tr>';
+    }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    /* 과태료 구간표 */
+    var fb='', b;
+    for(b=0;b<5;b++){
+      var on=(r.fineIdx===b);
+      fb+='<tr'+(on?' class="on"':'')+'><td>'+FINE_LABELS[b]+'</td><td>'+manWon(FINE_AMOUNTS[b])+'</td><td>'+(on?'← 현재':'')+'</td></tr>';
+    }
+    if($('fineBody')) $('fineBody').innerHTML=fb;
+    if($('fineNote')){
+      if(r.late){
+        $('fineNote').innerHTML='<b>현재 구간: '+FINE_LABELS[r.fineIdx]+' · 기준 '+manWon(r.fineAmt)+'</b> — 기한 '+r.d1+' 다음 날부터 기준일 '+r.ref+'까지 지연 '+r.lateDays+'일로 계산했어요. 실제 부과·감경 여부는 접수기관이 판단합니다. 규칙 제50조 제6항에 따라 위반행위의 동기와 결과를 참작해 기준금액의 2분의 1까지 경감할 수 있고(위반 사유서 첨부), 제121조(이행 최고 불응)는 2만~10만 원으로 따로 최고가 있어야 문제됩니다.';
+      } else {
+        $('fineNote').innerHTML='<b>현재 구간: 해당 없음 — 기한 내</b> (기한 '+r.d1+', D-'+r.days1+'). 지연기간은 신고기한 다음 날부터 기준일까지로 계산했습니다. 규칙 제50조 제6항에 따라 기준금액의 2분의 1까지 경감할 수 있고(위반 사유서 첨부), 제121조(이행 최고 불응)는 별도입니다.';
+      }
+    }
+
+    /* 팁 */
+    var tip;
+    if(r.late){
+      tip='<b>사망신고 지연 '+r.lateDays+'일.</b> 과태료 기준 '+manWon(r.fineAmt)+'('+FINE_LABELS[r.fineIdx]+'). 기한은 '+r.d1+'이에요.';
+    } else {
+      tip='<b>'+r.hlV+'</b> — 사망신고 '+r.d1+' · 상속포기·한정승인 '+r.d2+' · 상속세·취득세 '+r.d3+' · 안심상속 '+r.d4+' (2년 기준).';
+    }
+    if($('tipLine')) $('tipLine').innerHTML=tip;
+
+    /* 설명 */
+    var c1=[];
+    c1.push('<b>계산 원칙</b> 첫날(안 날)은 세지 않고(민법 제157조) 다음 날부터 셉니다. 월 단위 기간은 마지막 달의 같은 날짜에 끝나고(제160조), 마지막 날이 토요일·일요일·공휴일이면 다음 날로 순연합니다(제161조).');
+    c1.push('<b>공휴일</b> 「관공서의 공휴일에 관한 규정」 기준 2024~2030년 공휴일·대체공휴일·임기만료 선거일을 반영했고, 임시공휴일은 지정 시 달라질 수 있습니다.');
+    c1.push('<b>기준일</b> '+r.ref+' — 사망한 달의 말일은 '+r.monthEnd+'이고, D-day는 기준일 기준입니다.');
+    if($('cond')) $('cond').innerHTML=c1.join(' ');
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-23 · 가족관계등록법 제84조·제122조 · 민법 제157·160·161·1019조 · 국세청·지방세법 제20조·자동차등록령 제26조 · 안심상속 2년(2026-12-30 시행)</b> · 지금 입력: 사망 '+r.dod+' · 인지 '+r.knowDeath+' → '+r.hlV+'.';
+    }
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(r.dod===pv.dod && r.knowDeath===pv.knowDeath && r.knowInherit===(pv.knowInherit||pv.knowDeath) &&
+             r.ref===pv.refDate && (r.foreign?'yes':'no')===pv.foreign);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, ok:true,
+      dod:r.dod, knowDeath:r.knowDeath, knowInherit:r.knowInherit, ref:r.ref, foreign:r.foreign, monthEnd:r.monthEnd,
+      d1:r.d1, d1raw:r.d1raw, d1rolled:r.d1rolled, d1reason:r.d1reason,
+      d2:r.d2, d2raw:r.d2raw, d2rolled:r.d2rolled, d2reason:r.d2reason,
+      d3:r.d3, d3raw:r.d3raw, d3rolled:r.d3rolled, d3reason:r.d3reason, taxMonths:r.taxMonths,
+      d3b:r.d3b, d3braw:r.d3braw, d3brolled:r.d3brolled, d3breason:r.d3breason,
+      d4:r.d4, d4raw:r.d4raw, d4rolled:r.d4rolled, d4reason:r.d4reason, d4b:r.d4b,
+      days1:r.days1, days2:r.days2, days3:r.days3, days3b:r.days3b, days4:r.days4, days4b:r.days4b,
+      late:r.late, lateDays:r.lateDays, fineIdx:r.fineIdx, fineAmt:r.fineAmt, fineLabel:(r.fineIdx>=0?FINE_LABELS[r.fineIdx]:''),
+      antiState:r.antiState,
+      hlK:r.hlK, hlV:r.hlV, hlB:r.hlB,
+      cardAV:r.cardAV, cardAS:r.cardAS, cardBV:r.cardBV, cardBS:r.cardBS, cardCV:r.cardCV, cardCS:r.cardCS, cardDV:r.cardDV, cardDS:r.cardDS,
+      warns:r.warns.slice(), outOfHolidayRange:r.outOfHolidayRange
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='사망 '+c.dod+' · 인지 '+c.knowDeath+' · 기준일 '+c.ref;
+      var l2=c.hlV;
+      var l3='사망신고 '+c.d1+' · 상속포기 '+c.d2+' · 상속세·취득세 '+c.d3+' · 안심상속 '+c.d4;
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{dod:'2027-03-12', knowDeath:'2027-03-12', knowInherit:'', refDate:'2027-03-12', foreign:'no'},
+      p2:{dod:'2026-12-10', knowDeath:'2026-12-10', knowInherit:'', refDate:'2026-12-23', foreign:'no'},
+      p3:{dod:'2026-09-25', knowDeath:'2026-09-25', knowInherit:'', refDate:'2026-12-23', foreign:'no'},
+      p4:{dod:'2026-11-15', knowDeath:'2026-11-15', knowInherit:'', refDate:'2026-12-23', foreign:'no'}
+    };
+  }
+
+  function applyPreset(p){
+    $('dod').value=p.dod; $('knowDeath').value=p.knowDeath; $('knowInherit').value=p.knowInherit||'';
+    $('refDate').value=p.refDate; $('foreign').value=p.foreign||'no';
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-23 기준 · 가족관계등록법 제84조·제122조 · 민법 제157·160·161·1019조]'];
+      lines.push('내 조건: 사망 '+c.dod+' · 사망 사실을 안 날 '+c.knowDeath+' · 상속개시를 안 날 '+c.knowInherit+' · 기준일 '+c.ref+(c.foreign?' · 외국 주소 있음':''));
+      lines.push('① 사망신고 마감: '+c.d1+' ('+(c.late?('지연 '+c.lateDays+'일 · 과태료 기준 '+manWon(c.fineAmt)):('D-'+c.days1))+(c.d1rolled?' · '+c.d1reason+' 순연':'')+')');
+      lines.push('② 상속포기·한정승인 마감: '+c.d2+' ('+(c.days2>=0?('D-'+c.days2):('지남 '+(-c.days2)+'일'))+(c.d2rolled?' · '+c.d2reason+' 순연':'')+')');
+      lines.push('③ 상속세·상속취득세 마감: '+c.d3+' ('+(c.days3>=0?('D-'+c.days3):('지남 '+(-c.days3)+'일'))+', '+c.taxMonths+'개월) · 자동차 이전등록: '+c.d3b);
+      lines.push('④ 안심상속 원스톱 마감: '+c.d4+' (2년 기준 · '+(c.antiState==='old_valid'?('시행 전 1년 기준 '+c.d4b):('D-'+c.days4))+')');
+      lines.push('판정: '+c.hlV+' — '+c.hlB);
+      lines.push('※ 2026-12-23 기준 일반 안내이며, 실제 기한은 상속인 지위·사망 사실을 안 날짜·외국 주소 여부에 따라 달라질 수 있습니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    function _w(n){ return Math.max(0, Math.round(Number(n)||0)).toLocaleString('ko-KR') + '원'; }
+    function _dd(n){ return n>0 ? ('D-'+n) : (n===0 ? 'D-0(오늘 마감)' : (''+(-n)+'일 지남')); }
+    R.push(['내 조건', '사망일', c.dod]);
+    R.push(['내 조건', '사망 사실을 안 날', c.knowDeath]);
+    R.push(['내 조건', '상속개시를 안 날', c.knowInherit]);
+    R.push(['내 조건', '기준일(신고·신청 예정일)', c.ref]);
+    R.push(['내 조건', '외국 주소 상속인·피상속인', c.foreign ? '있음 — 상속세·취득세 9개월 기준' : '없음 — 원칙 6개월 기준']);
+    R.push(['결과', '① 사망신고(1개월) 실제 마감', c.d1 + ' · ' + (c.late ? ('지연 ' + c.lateDays + '일') : _dd(c.days1)) + (c.d1rolled ? (' (' + c.d1reason + ' 순연)') : '')]);
+    R.push(['결과', '사망신고 지연 과태료 기준(제122조·별표 3)', c.late ? (c.fineLabel + ' · ' + _w(c.fineAmt)) : '기한 내 — 해당 없음']);
+    R.push(['결과', '② 상속포기·한정승인(3개월) 실제 마감', c.d2 + ' · ' + _dd(c.days2) + (c.d2rolled ? (' (' + c.d2reason + ' 순연)') : '')]);
+    R.push(['결과', '③ 상속세·상속취득세 실제 마감', c.d3 + ' · ' + _dd(c.days3) + ' · ' + c.taxMonths + '개월']);
+    R.push(['결과', '자동차 상속 이전등록(6개월) 실제 마감', c.d3b + ' · ' + _dd(c.days3b)]);
+    R.push(['결과', '④ 안심상속 원스톱(2년 기준) 실제 마감', c.d4 + ' · ' + _dd(c.days4) + (c.antiState === 'old_valid' ? (' (시행 전 1년 기준 ' + c.d4b + ')') : '')]);
+    R.push(['결과', '가장 급한 기한', c.hlV + ' — ' + c.hlB]);
+    R.push(['안내', '공통 기준', '가족관계등록법 제84조·제122조, 가족관계의 등록 등에 관한 규칙 제50조·별표 3, 민법 제157조·제160조·제161조·제1019조·제1026조, 국세청 상속세 신고기한, 지방세법 제20조, 자동차등록령 제26조, 행정안전부 안심상속 2년 개정(2026-12-30 시행) — 기준일 2026-12-23']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/death-inheritance-deadlines-2026/';
+  var POST=m.POST||'https://lifetipslab.tistory.com/entry/death-report-inheritance-renunciation-tax-deadlines-2027';
+  var NAME=m.NAME||'사망신고·상속 기한 계산기';
+  var POSTTEXT='1개월·3개월·6개월, 사망신고와 상속 기한 날짜 계산법';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
