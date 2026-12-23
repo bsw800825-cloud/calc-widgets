@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VT Reedle Shot 50–1300 Schedule &amp; Conflict Checker</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "VT Reedle Shot 50 to 1300 Schedule & Conflict Checker",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Check safe spacing, same-day conflict exclusions, beauty device warnings, and post-procedure holds across VT Reedle Shot 50, 100, 300, 700, 1000, and 1300."
+}
+</script>
+<style>
+  :root {
+    --card: #ffffff;
+    --navy: #1e1b4b;
+    --accent: #7c3aed;
+    --accent-soft: #f5f3ff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --stop: #b91c1c;
+    --stop-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(30, 27, 75, 0.06);
+  }
+  .hdr { background: linear-gradient(135deg, #312e81 0%, #7c3aed 100%); color: #fff; padding: 18px 22px; }
+  .hdr-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #ede9fe; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .sec-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 7px; margin-bottom: 14px; }
+  .tbtn {
+    border: 1.5px solid var(--border); background: #f8fafc; color: var(--text);
+    padding: 8px 6px; border-radius: 10px; cursor: pointer; text-align: center;
+    font-size: 13px; font-weight: 700; transition: all .12s;
+  }
+  .tbtn small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .tbtn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--navy); }
+  .tbtn.active small { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .chk {
+    display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+    border: 1px solid var(--border); border-radius: 9px; background: #f8fafc;
+    font-size: 12.2px; cursor: pointer;
+  }
+  .chk input { margin-top: 2px; accent-color: var(--accent); }
+  .status {
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+    border: 1.5px solid var(--ok); background: var(--ok-soft);
+  }
+  .status.warn { border-color: #f59e0b; background: var(--warn-soft); }
+  .status.stop { border-color: #ef4444; background: var(--stop-soft); }
+  .status-title { font-size: 14.5px; font-weight: 800; color: var(--ok); }
+  .status.warn .status-title { color: var(--warn); }
+  .status.stop .status-title { color: var(--stop); }
+  .status-body { font-size: 12.6px; margin-top: 4px; color: var(--text); }
+  .status-body ul { margin: 6px 0 0 18px; }
+  .status-body li { margin-bottom: 3px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin-bottom: 14px; }
+  .kpi { border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; background: #f8fafc; }
+  .kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi-val { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+  .day { border: 1px solid var(--border); border-radius: 9px; padding: 7px 4px; text-align: center; background: #f8fafc; }
+  .day .dname { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .day .dval { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-top: 3px; min-height: 28px; display: flex; align-items: center; justify-content: center; }
+  .day.hi { background: var(--accent-soft); border-color: #c4b5fd; }
+  .day.hi .dval { color: var(--accent); }
+  .day.rest { background: #fff; color: var(--muted); }
+  .day.rest .dval { font-weight: 500; color: var(--muted); }
+  .day.block { background: var(--stop-soft); border-color: #fecaca; }
+  .day.block .dval { color: var(--stop); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 8px; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot { font-size: 11px; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .embed-panel { display: none; margin-top: 10px; background: #f1f5f9; padding: 8px 10px; border-radius: 8px; font-size: 11px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .embed-panel.show { display: block; }
+  @media (max-width: 560px) { .week { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">VT CICA REEDLE™ Tiers</span>
+      <span class="badge">Cosmetic Guidance Only</span>
+    </div>
+    <h1>VT Reedle Shot 50–1300 Schedule &amp; Conflict Checker</h1>
+    <p>Select your bottles and current routine to check same-day exclusions, recovery spacing, and device/procedure holds.</p>
+  </div>
+  <div class="body">
+    <div class="sec-lbl">1. Select all VT Reedle Shot tiers you plan to use</div>
+    <div class="tiers" id="tierGrid">
+      <button class="tbtn" data-tier="50" type="button">Shot 50<small>Mild · Daily</small></button>
+      <button class="tbtn active" data-tier="100" type="button">Shot 100<small>95,000* · 50 mL</small></button>
+      <button class="tbtn" data-tier="300" type="button">Shot 300<small>237,500 · 50 mL</small></button>
+      <button class="tbtn" data-tier="700" type="button">Shot 700<small>570,000 · 30 mL</small></button>
+      <button class="tbtn" data-tier="1000" type="button">Shot 1000<small>15 mL Intensive</small></button>
+      <button class="tbtn" data-tier="1300" type="button">Shot 1300<small>8 mL Spot Only</small></button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="exp">Skin Experience &amp; Sensitivity</label>
+        <select id="exp">
+          <option value="new">Beginner / Sensitive (start slow)</option>
+          <option value="mid" selected>Intermediate (used 100 comfortably)</option>
+          <option value="adv">Experienced (acclimated to 300+)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sameDay">Trying to layer 2+ tiers same night?</label>
+        <select id="sameDay">
+          <option value="no" selected>No — separate nights only</option>
+          <option value="yes">Yes — planning to stack same day</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sec-lbl">2. Check any active risk factors in your routine tonight</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="chkDevice" /><span>Using LED, RF, EMS, microcurrent, or ultrasound beauty device</span></label>
+      <label class="chk"><input type="checkbox" id="chkProc" /><span>Recent laser, peel, or microneedling clinic procedure</span></label>
+      <label class="chk"><input type="checkbox" id="chkWound" /><span>Broken skin, active oozing acne, sunburn, or peeling irritation</span></label>
+      <label class="chk"><input type="checkbox" id="chkActive" /><span>Strong retinoid / AHA / BHA / high-% Vitamin C tonight</span></label>
+    </div>
+
+    <div class="status" id="statusBox">
+      <div class="status-title" id="statusTitle">OK — Safe to Space Across the Week</div>
+      <div class="status-body" id="statusBody"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-lbl">Primary Tier Cap</div>
+        <div class="kpi-val" id="kpiFreq">Up to Daily PM</div>
+        <div class="kpi-sub" id="kpiFreqSub">VT stated ceiling</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Minimum Rest Window</div>
+        <div class="kpi-val" id="kpiRest">0–2 Days</div>
+        <div class="kpi-sub" id="kpiRestSub">Adjust if stinging persists</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Disclosed Count</div>
+        <div class="kpi-val" id="kpiCount">95,000*</div>
+        <div class="kpi-sub" id="kpiBottle">50 mL standard bottle</div>
+      </div>
+    </div>
+
+    <div class="sec-lbl">3. Example 7-Day Pacing Plan (PM After Cleansing on Bare Skin)</div>
+    <div class="week" id="weekGrid"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="copyBtn" type="button">🔗 Copy Shareable Link</button>
+      <button class="btn" id="embedToggleBtn" type="button">Embed This Checker</button>
+      <button class="btn" id="resetBtn" type="button">Reset Defaults</button>
+    </div>
+    <div class="embed-panel" id="embedPanel">&lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/vt-reedle-shot-schedule-checker/" width="100%" height="640" style="border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+    <div class="foot">
+      <span>*95,000 count appears on U.S. listings for Shot 100; 237,500 &amp; 570,000 are disclosed for 300 &amp; 700.</span>
+      <span>Follow your regional bottle label · Not medical advice</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const META = {
+    50:   { label: 'Shot 50',   freq: 'Daily AM / PM', rest: 'None (mildest)', count: 'Not published', bottle: '50 mL mild tier' },
+    100:  { label: 'Shot 100',  freq: 'Up to Daily PM', rest: '0–2 Days (new)', count: '95,000*', bottle: '50 mL standard bottle' },
+    300:  { label: 'Shot 300',  freq: 'Every 3 Days',   rest: '2 Rest Nights', count: '237,500 shots', bottle: '50 mL intensive bottle' },
+    700:  { label: 'Shot 700',  freq: 'Every 7 Days',   rest: '6 Rest Nights', count: '570,000 shots', bottle: '30 mL weekly bottle' },
+    1000: { label: 'Shot 1000', freq: 'Weekly / Rare',  rest: '6+ Rest Nights', count: 'Not published', bottle: '15 mL small intensive' },
+    1300: { label: 'Shot 1300', freq: 'Spot · Rare',    rest: '1–3 Days (3–4d tingle)', count: 'Ultra-high', bottle: '8 mL applicator spot' }
+  };
+
+  let selected = new Set([100]);
+
+  function update() {
+    const tiers = Array.from(selected).sort((a,b) => a - b);
+    const highest = tiers.length ? tiers[tiers.length - 1] : null;
+    const exp = $('exp').value;
+    const sameDay = $('sameDay').value === 'yes';
+    const hasDevice = $('chkDevice').checked;
+    const hasProc = $('chkProc').checked;
+    const hasWound = $('chkWound').checked;
+    const hasActive = $('chkActive').checked;
+
+    const stops = [];
+    const warns = [];
+
+    if (hasWound) stops.push('STOP: Do not apply any Reedle Shot tier to broken, wounded, sunburned, or actively inflamed skin.');
+    if (hasProc) stops.push('STOP: Pause Reedle Shot immediately after laser, chemical peel, or microneedling treatments until cleared by your clinic.');
+    if (hasDevice) stops.push('STOP: VT explicitly advises against combining Reedle Shot with LED, RF, EMS, microcurrent, or ultrasound beauty devices (heat/light irritation risk).');
+    if (sameDay && tiers.length >= 2) {
+      const has300 = selected.has(300), has100 = selected.has(100), has700 = selected.has(700);
+      if ((has300 && (has100 || has700)) || tiers.some(t => t >= 300)) {
+        stops.push('DO NOT STACK: VT states Shot 300 must not be layered with 100 or 700 on the same day, and strong tiers (700/1000/1300) should never be stacked together.');
+      } else {
+        warns.push('Avoid stacking multiple tiers on one night when starting out — stick to one bottle per evening.');
+      }
+    }
+    if (!tiers.length) warns.push('Select at least one VT Reedle Shot tier above to generate a pacing plan.');
+    if (highest === 1300 && exp !== 'adv') warns.push('Shot 1300 is labeled ONLY for users already accustomed to Reedle Shot, for targeted spot areas — not all-over use.');
+    if ((highest === 700 || highest === 1000) && exp === 'new') warns.push('Starting at Shot 700 or 1000 as a beginner raises stinging/barrier-disruption risk. Patch test and start at 50 or 100 first.');
+    if (hasActive) warns.push('Layering strong retinoids, AHA/BHA, or high-% Vitamin C on night 1 amplifies prickling and irritation. Separate actives onto recovery nights.');
+    if (highest === 100 && exp === 'new') warns.push('VT FAQ recommends beginners start Shot 100 at 2–3 evenings per week before moving to nightly use.');
+
+    const box = $('statusBox'), stTitle = $('statusTitle'), stBody = $('statusBody');
+    box.className = 'status';
+    if (stops.length) {
+      box.classList.add('stop');
+      stTitle.textContent = 'HOLD / STOP — Safety Conflict Detected';
+    } else if (warns.length) {
+      box.classList.add('warn');
+      stTitle.textContent = 'CAUTION — Adjust Frequency or Separate Actives';
+    } else {
+      stTitle.textContent = 'OK — Follow Spaced Ceiling Schedule';
+    }
+    const items = [...stops, ...warns];
+    stBody.innerHTML = items.length
+      ? '<ul>' + items.map(x => `<li>${x}</li>`).join('') + '</ul>'
+      : 'No rule conflicts selected. Always apply to clean, bare skin followed by hydrating barrier care, and step down if redness or stinging lingers.';
+
+    if (highest) {
+      const m = META[highest];
+      $('kpiFreq').textContent = (highest === 100 && exp === 'new') ? '2–3x / Week' : m.freq;
+      $('kpiFreqSub').textContent = `Ceiling for ${m.label}`;
+      $('kpiRest').textContent = m.rest;
+      $('kpiRestSub').textContent = highest >= 700 ? 'Never stack next night' : 'Scale back if redness lingers';
+      $('kpiCount').textContent = m.count;
+      $('kpiBottle').textContent = m.bottle;
+    } else {
+      $('kpiFreq').textContent = '—'; $('kpiFreqSub').textContent = 'Pick a tier';
+      $('kpiRest').textContent = '—'; $('kpiRestSub').textContent = '';
+      $('kpiCount').textContent = '—'; $('kpiBottle').textContent = '';
+    }
+
+    // Build 7-day plan
+    const plan = Array(7).fill('Barrier\nRest');
+    if (hasWound || hasProc || hasDevice) {
+      plan.fill('PAUSE\n(Hold)');
+    } else if (tiers.length) {
+      if (selected.has(1300)) plan[3] = '1300\n(Spot)';
+      else if (selected.has(1000)) plan[3] = '1000';
+      if (selected.has(700)) plan[selected.has(1000) || selected.has(1300) ? 6 : 3] = '700';
+      if (selected.has(300)) {
+        [1, 4].forEach(d => { if (plan[d].startsWith('Barrier')) plan[d] = '300'; });
+      }
+      if (selected.has(100)) {
+        if (exp === 'new') {
+          [0, 2, 5].forEach(d => { if (plan[d].startsWith('Barrier')) plan[d] = '100'; });
+        } else {
+          for (let d = 0; d < 7; d++) {
+            if (plan[d].startsWith('Barrier')) {
+              const prev = d > 0 ? plan[d-1] : '';
+              if (prev.includes('700') || prev.includes('1000') || prev.includes('1300')) continue;
+              plan[d] = '100';
+            }
+          }
+        }
+      }
+      if (selected.has(50)) {
+        for (let d = 0; d < 7; d++) {
+          if (plan[d].startsWith('Barrier')) {
+            const prev = d > 0 ? plan[d-1] : '';
+            if (prev.includes('1300')) continue;
+            plan[d] = '50 (Mild)';
+          }
+        }
+      }
+    }
+
+    $('weekGrid').innerHTML = plan.map((val, i) => {
+      const cls = val.startsWith('PAUSE') ? 'block' : (val.startsWith('Barrier') ? 'rest' : 'hi');
+      return `<div class="day ${cls}"><div class="dname">${DAYS[i]}</div><div class="dval">${val.replace('\n','<br>')}</div></div>`;
+    }).join('');
+
+    notifyHeight();
+  }
+
+  $('tierGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.tbtn');
+    if (!btn) return;
+    const t = Number(btn.dataset.tier);
+    if (selected.has(t)) selected.delete(t); else selected.add(t);
+    btn.classList.toggle('active', selected.has(t));
+    update();
+  });
+  ['exp','sameDay','chkDevice','chkProc','chkWound','chkActive'].forEach(id => $(id).addEventListener('change', update));
+  $('copyBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      t: Array.from(selected).sort((a,b)=>a-b).join(','),
+      e: $('exp').value, s: $('sameDay').value
+    });
+    navigator.clipboard?.writeText(location.origin + location.pathname + '?' + q.toString()).then(() => {
+      $('copyBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyBtn').textContent = '🔗 Copy Shareable Link', 1800);
+    });
+  });
+  $('embedToggleBtn').addEventListener('click', () => { $('embedPanel').classList.toggle('show'); notifyHeight(); });
+  $('resetBtn').addEventListener('click', () => {
+    selected = new Set([100]);
+    document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', Number(b.dataset.tier) === 100));
+    $('exp').value = 'mid'; $('sameDay').value = 'no';
+    ['chkDevice','chkProc','chkWound','chkActive'].forEach(id => $(id).checked = false);
+    update();
+  });
+
+  function notifyHeight() {
+    const h = $('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: '/en/vt-reedle-shot-schedule-checker/' }, '*');
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(notifyHeight).observe($('widgetRoot'));
+
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) {
+    const list = q.get('t').split(',').map(Number).filter(n => META[n]);
+    if (list.length) {
+      selected = new Set(list);
+      document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', selected.has(Number(b.dataset.tier))));
+    }
+  }
+  if (q.has('e') && ['new','mid','adv'].includes(q.get('e'))) $('exp').value = q.get('e');
+  if (q.has('s') && ['yes','no'].includes(q.get('s'))) $('sameDay').value = q.get('s');
+  update();
+})();
+</script>
+</body>
+</html>
