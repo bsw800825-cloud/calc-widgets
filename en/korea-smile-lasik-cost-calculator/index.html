@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Korea SMILE &amp; LASIK vs. U.S. Total Trip Cost Calculator</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Korea SMILE & LASIK vs. U.S. Total Trip Cost Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "description": "Compare total all-in costs of LASEK, LASIK, SMILE, SMILE Pro, and EVO ICL in Seoul (surgery + flights + hotel + exams + local follow-up) against U.S. both-eyes out-of-pocket quotes."
+}
+</script>
+<style>
+  :root {
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #0284c7;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --soft: #f0f9ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 18px 22px; }
+  .hdr-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; background: rgba(255,255,255,0.16); padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #e0f2fe; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pbtn {
+    border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+    font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .pbtn.active, .pbtn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+  .kpi.win { background: var(--ok-soft); border-color: #a7f3d0; }
+  .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi-val { font-size: 23px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .kpi.win .kpi-val { color: var(--ok); }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .note { background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e; border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
+  .tbl-wrap { overflow-x: auto; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.tot td { font-weight: 700; background: var(--soft); border-top: 2px solid #bae6fd; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--navy); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 8px; cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .foot { font-size: 11px; color: var(--muted); margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .embed-panel { display: none; margin-top: 10px; background: #f1f5f9; padding: 8px 10px; border-radius: 8px; font-size: 11px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .embed-panel.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">Both Eyes Compared</span>
+      <span class="badge">No VAT Refund (Ended Dec 2025)</span>
+    </div>
+    <h1>Korea SMILE &amp; LASIK vs. U.S. Total Trip Cost</h1>
+    <p>Add flights, hotel, pre-op exams, and a U.S. follow-up visit to see if flying to Seoul actually saves money.</p>
+  </div>
+  <div class="body">
+    <div class="presets">
+      <button class="pbtn active" data-proc="smile">Standard SMILE (LAX)</button>
+      <button class="pbtn" data-proc="smilepro">SMILE Pro (JFK)</button>
+      <button class="pbtn" data-proc="lasik">LASIK (LAX)</button>
+      <button class="pbtn" data-proc="icl">EVO ICL (JFK)</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="proc">Procedure (Both Eyes)</label>
+        <select id="proc">
+          <option value="smile" selected>Standard SMILE</option>
+          <option value="smilepro">SMILE Pro (VisuMax 800)</option>
+          <option value="lasik">LASIK / LASEK</option>
+          <option value="icl">EVO ICL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="seoulCost">Seoul Surgery (USD, both eyes)</label>
+        <input type="number" id="seoulCost" value="2000" min="500" max="10000" step="100" />
+      </div>
+      <div class="field">
+        <label for="usCost">U.S. Quote (USD, BOTH eyes)</label>
+        <input type="number" id="usCost" value="5900" min="1500" max="16000" step="100" />
+      </div>
+      <div class="field">
+        <label for="flight">Round-Trip Flight (USD)</label>
+        <input type="number" id="flight" value="956" min="0" max="5000" step="20" />
+      </div>
+      <div class="field">
+        <label for="nights">Seoul Hotel Nights</label>
+        <input type="number" id="nights" value="5" min="2" max="14" step="1" />
+      </div>
+      <div class="field">
+        <label for="hotelRate">Hotel / Night (USD)</label>
+        <input type="number" id="hotelRate" value="120" min="0" max="600" step="10" />
+      </div>
+      <div class="field">
+        <label for="localMeals">Food &amp; Transit / Day (USD)</label>
+        <input type="number" id="localMeals" value="55" min="0" max="300" step="5" />
+      </div>
+      <div class="field">
+        <label for="usFollowup">U.S. Return Check-Up + Exam ($)</label>
+        <input type="number" id="usFollowup" value="250" min="0" max="1000" step="25" />
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-lbl">Seoul All-In Trip Total</div>
+        <div class="kpi-val" id="seoulTotal">$0</div>
+        <div class="kpi-sub" id="seoulSub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">U.S. Surgery Alone (Both Eyes)</div>
+        <div class="kpi-val" id="usTotal">$0</div>
+        <div class="kpi-sub">Based on 2× per-eye quote</div>
+      </div>
+      <div class="kpi win" id="saveBox">
+        <div class="kpi-lbl" id="saveLbl">Estimated Net Savings</div>
+        <div class="kpi-val" id="saveVal">$0</div>
+        <div class="kpi-sub" id="saveSub"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Important Reality Check:</strong> Korea's 10% medical aesthetic VAT refund ended <strong>December 31, 2025</strong> (Restriction of Special Taxation Act Art. 107-3). Do <em>not</em> subtract a 10% refund. Always confirm pre-op exam fees, dry-eye eligibility, and touch-up terms in writing before booking flights.
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Cost Line Item (Illustrative USD)</th><th class="r">Seoul All-In</th><th class="r">U.S. Local</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">🔗 Copy Shareable Link</button>
+      <button class="btn" id="embedToggleBtn">&lt;/&gt; Embed</button>
+    </div>
+    <div class="embed-panel" id="embedPanel">
+      &lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/korea-smile-lasik-cost-calculator/" style="width:100%;height:740px;border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;
+    </div>
+    <div class="foot">
+      <span>Educational cost estimator only — not medical advice</span>
+      <span>USD estimates (~₩1,350–1,400/USD)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const presets = {
+    smile:    { proc: 'smile',    seoulCost: 2000, usCost: 5900, flight: 956,  nights: 5, hotelRate: 120, localMeals: 55, usFollowup: 250 },
+    smilepro: { proc: 'smilepro', seoulCost: 3100, usCost: 7000, flight: 1096, nights: 5, hotelRate: 140, localMeals: 60, usFollowup: 250 },
+    lasik:    { proc: 'lasik',    seoulCost: 1400, usCost: 4600, flight: 956,  nights: 5, hotelRate: 120, localMeals: 55, usFollowup: 250 },
+    icl:      { proc: 'icl',      seoulCost: 4200, usCost: 9900, flight: 1096, nights: 6, hotelRate: 140, localMeals: 60, usFollowup: 350 }
+  };
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+  function calc() {
+    const seoul = Math.max(0, +$('seoulCost').value || 0);
+    const us = Math.max(0, +$('usCost').value || 0);
+    const flight = Math.max(0, +$('flight').value || 0);
+    const nights = Math.max(0, +$('nights').value || 0);
+    const hotelRate = Math.max(0, +$('hotelRate').value || 0);
+    const localMeals = Math.max(0, +$('localMeals').value || 0);
+    const usFollowup = Math.max(0, +$('usFollowup').value || 0);
+
+    const hotel = nights * hotelRate;
+    const food = nights * localMeals;
+    const allIn = seoul + flight + hotel + food + usFollowup;
+    const diff = us - allIn;
+
+    $('seoulTotal').textContent = fmt(allIn);
+    $('seoulSub').textContent = `Surgery ${fmt(seoul)} + trip & exams ${fmt(allIn - seoul)}`;
+    $('usTotal').textContent = fmt(us);
+
+    const sb = $('saveBox');
+    if (diff >= 0) {
+      sb.className = 'kpi win';
+      $('saveLbl').textContent = 'Seoul Saves You';
+      $('saveVal').textContent = fmt(diff);
+      $('saveSub').textContent = `${Math.round((diff / Math.max(us, 1)) * 100)}% less than U.S. surgery alone`;
+    } else {
+      sb.className = 'kpi';
+      sb.style.background = '#fef2f2';
+      sb.style.borderColor = '#fecaca';
+      $('saveLbl').textContent = 'U.S. Is Cheaper By';
+      $('saveVal').textContent = fmt(-diff);
+      $('saveVal').style.color = '#dc2626';
+      $('saveSub').textContent = 'Local follow-up & travel tip the math';
+    }
+    if (diff >= 0) { sb.style.background = ''; sb.style.borderColor = ''; $('saveVal').style.color = ''; }
+
+    $('rows').innerHTML = `
+      <tr><td>Procedure (Both Eyes)</td><td class="r">${fmt(seoul)}</td><td class="r">${fmt(us)}</td></tr>
+      <tr><td>Round-Trip Airfare</td><td class="r">${fmt(flight)}</td><td class="r">$0</td></tr>
+      <tr><td>Hotel (${nights} nights × ${fmt(hotelRate)})</td><td class="r">${fmt(hotel)}</td><td class="r">$0</td></tr>
+      <tr><td>Food &amp; Local Transit (${nights} days)</td><td class="r">${fmt(food)}</td><td class="r">$0</td></tr>
+      <tr><td>Pre-Op Exam + U.S. Return Check-Up</td><td class="r">${fmt(usFollowup)}</td><td class="r">Usually incl.</td></tr>
+      <tr class="tot"><td>Estimated All-In Total</td><td class="r">${fmt(allIn)}</td><td class="r">${fmt(us)}</td></tr>
+    `;
+    notifyHeight();
+  }
+
+  document.querySelectorAll('.pbtn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const p = presets[b.dataset.proc];
+    Object.keys(p).forEach(k => $(k).value = p[k]);
+    calc();
+  }));
+  $('proc').addEventListener('change', () => {
+    const p = presets[$('proc').value];
+    if (p) { $('seoulCost').value = p.seoulCost; $('usCost').value = p.usCost; calc(); }
+  });
+  ['seoulCost','usCost','flight','nights','hotelRate','localMeals','usFollowup'].forEach(id => $(id).addEventListener('input', calc));
+  $('copyBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      p: $('proc').value, s: $('seoulCost').value, u: $('usCost').value,
+      f: $('flight').value, n: $('nights').value, h: $('hotelRate').value
+    });
+    navigator.clipboard?.writeText(location.origin + location.pathname + '?' + q.toString()).then(() => {
+      $('copyBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyBtn').textContent = '🔗 Copy Shareable Link', 1800);
+    });
+  });
+  $('embedToggleBtn').addEventListener('click', () => { $('embedPanel').classList.toggle('show'); notifyHeight(); });
+
+  function notifyHeight() {
+    const h = $('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: '/en/korea-smile-lasik-cost-calculator/' }, '*');
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(notifyHeight).observe($('widgetRoot'));
+
+  const q = new URLSearchParams(location.search);
+  if (q.has('p')) $('proc').value = q.get('p');
+  if (q.has('s')) $('seoulCost').value = q.get('s');
+  if (q.has('u')) $('usCost').value = q.get('u');
+  if (q.has('f')) $('flight').value = q.get('f');
+  if (q.has('n')) $('nights').value = q.get('n');
+  if (q.has('h')) $('hotelRate').value = q.get('h');
+  calc();
+})();
+</script>
+</body>
+</html>
