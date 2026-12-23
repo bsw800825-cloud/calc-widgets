@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>음주운전 면허 재취득 계산기 (결격기간 1~5년 · 특별교통안전 의무교육 12·16·48시간 · 방지장치 조건부 면허)</title>
+<meta name="description" content="음주운전 면허 재취득 계산기. 면허취소 결격기간 기산일과 위반 유형(도로교통법 제82조 제2항 — 단순 1회 1년, 2회 이상·음주 교통사고 2년, 음주 사고 유형 2회 이상 3년, 구호·신고 미이행 4년, 사망사고·구호·신고 위반 5년)을 넣으면 결격기간 종료일과 재취득 절차 시작 가능일, 최근 5년 음주운전 전력별 특별교통안전 의무교육 시간(12·16·48시간 및 회차), 2026-10-13 개정(법률 제22067호) 음주운전 방지장치 조건부 면허 대상 여부·부착기간·정기검사(6개월)를 계산합니다. 기준일 2026-12-23.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="음주운전 면허 재취득 계산기 (결격 1~5년·교육 12·16·48시간·방지장치 조건부 면허)">
+<meta property="og:description" content="결격기간 기산일과 위반 유형을 넣으면 결격기간 종료일·재취득 가능일, 특별교통안전 의무교육 시간, 2026-10-13 개정 음주운전 방지장치 조건부 면허 대상 여부와 부착기간·정기검사를 계산합니다.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="음주운전 면허 재취득 계산기">
+<meta name="twitter:description" content="결격기간 1~5년·재취득 가능일 · 특별교통안전 의무교육 12·16·48시간 · 조건부 면허(방지장치) 대상 여부·부착기간 · 정기검사 6개월 — 기준일 2026-12-23.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "음주운전 면허 재취득 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/",
+      "applicationCategory": "LegalServiceApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "음주운전 면허 재취득 계산기(도로교통법 제82조 제2항·제73조·제80조의2(법률 제22067호, 2026-10-13 개정)·제50조의3·제148조의3·제152조, 한국도로교통공단 안전운전 통합민원 안내). 면허취소 결격기간 기산일과 위반 유형(단순 음주 1회 1년, 음주운전·음주측정거부·측정방해 2회 이상 2년, 음주운전 교통사고 2년, 일정한 음주 사고 유형 2회 이상 3년, 교통법규 위반과 무관한 사상 후 구호·신고 미이행 4년, 음주운전 중 사망사고·구호·신고 의무 위반 5년)을 넣으면 ① 결격기간 종료일(기산일 + N년의 전일)과 재취득 절차 시작 가능일 ② 최근 5년 음주운전 전력별 특별교통안전 의무교육 시간 (1회 12시간 3회, 2회 16시간 4회, 3회 이상 48시간 12회) ③ 5년 이내 재위반·두 번째 위반 취소처분·무면허·국제운전면허증 동반 위반·부칙 적용례(2024-10-25 / 2025-06-04)·경과조치(2026-10-13 전 면허 발급)를 반영한 조건부 면허 대상 판정과 방지장치 부착기간(적용 결격기간과 동일, 결격기간 종료 다음 날부터)·정기검사(6개월) 안내를 계산합니다. 빠른 프리셋 3종, 결과 복사·내 조건 링크·시트/TSV·CSV·PNG 카드·Embed 코드를 지원합니다. 기준일 2026-12-23.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "결격 1~5년·교육 48시간, 음주운전 면허 재취득과 방지장치",
+        "url": "https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027",
+        "publisher": {
+          "@type": "Organization",
+          "name": "모빌리티 카 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "결격기간 기산일은 위반일인가요, 면허취소일인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "조항에 따라 위반한 날 또는 면허취소일이 기산일이에요. 도로교통법 제82조 제2항의 각 호가 기산점을 따로 정하고 있어서, 경찰의 운전면허 취소처분서에 적힌 결격기간과 종료일을 확인하는 게 가장 정확해요. 이 계산기는 처분서에 적힌 기산일을 그대로 넣는다고 보고 결격기간 N년의 전일을 종료일로 계산해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결격기간 종료일과 재취득 절차 시작일은 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 11월 1일이 기산일이고 결격기간이 1년이면 종료일은 2027년 10월 31일, 면허 취득 절차를 시작할 수 있는 날은 그다음 날인 2027년 11월 1일이에요. 결격기간 종료일까지는 운전면허를 취득할 수 없고, 종료 다음 날부터 절차를 진행할 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "음주운전으로 교통사고가 나면 결격기간이 무조건 5년인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니에요. 음주운전으로 교통사고를 일으킨 경우 원칙적으로 2년 기준이고, 제6호 나목·다목·마목에 해당하는 유형을 2회 이상 위반하면 제5호에 따라 3년이 적용될 수 있어요. 음주운전 중 사람을 사망하게 하거나 다치게 한 뒤 구호조치와 신고를 하지 않은 경우에 5년이 적용될 수 있으니 사망 여부, 구호조치, 신고 여부와 적용 조항을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결격기간 4년은 어떤 경우에 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반적인 음주운전 재범에 적용되는 기간이 아니에요. 도로교통법 제43조부터 제46조까지의 사유가 아닌 다른 사유로 사람을 사상한 뒤 필요한 조치와 신고를 하지 않은 경우에 적용되는 별도 규정이에요(제82조 제2항 제4호)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "특별교통안전 의무교육은 몇 시간이고 몇 회인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "최근 5년 동안의 음주운전 전력으로 나뉘어요. 1회면 12시간(3회, 회당 4시간), 2회면 16시간(4회, 회당 4시간), 3회 이상이면 48시간(12회, 회당 4시간, 기본 4회 + 음주심화 8회)이에요. 평생 누적 횟수가 아니라 마지막 적발일을 기준으로 한 최근 5년 전력이라는 점을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5년 이내에 두 번 적발되면 무조건 조건부 면허 대상인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니에요. 제44조 제1항·제2항·제5항을 위반한 날부터 5년 이내에 다시 같은 항을 위반한 사람 중 ① 두 번째 위반으로 운전면허 취소처분을 받은 사람 ② 두 번째 위반 당시 무면허운전(제43조) 또는 국제운전면허증 등(제96조 제3항)을 함께 위반한 사람이 대상이에요. 두 번째 위반 당시의 면허 상태와 취소처분 여부, 자동차등·노면전차 운전인지(개인형 이동장치 제외)까지 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 10월 13일 개정으로 무엇이 달라졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법률 제22067호가 제80조의2를 개정해 조건부 면허 적용 대상을 넓혔어요. 음주측정방해(제44조 제5항)와 두 번째 위반 당시 무면허운전·국제운전면허증 등 위반(제43조·제96조 제3항)이 추가됐고, 제80조의2 개정 규정은 공포한 날(2026년 10월 13일)부터 시행됐어요. 다만 부칙 제2조 적용례(2024년 10월 25일 이후 음주운전·측정거부, 2025년 6월 4일 이후 음주측정방해)와 제3조 경과조치(시행 전 면허 발급자는 종전 규정)를 함께 확인해야 해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "음주운전 방지장치는 얼마 동안 부착해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제80조의2 제2항에 따라 조건부 면허 발급 대상에게 적용되는 결격기간과 같은 기간 동안 부착하고, 결격기간이 종료된 다음 날부터 부착기간을 계산해요. 결격기간이 2년이면 부착기간도 2년이지만, 사고 등으로 결격기간이 3년이나 5년으로 정해지면 부착기간도 그에 맞춰 달라질 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정기검사와 운행기록 제출은 얼마나 자주 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정기검사는 6개월마다 받고, 운행기록은 연 2회 이상 시·도경찰청장에게 제출해야 해요(도로교통법 제50조의3 제6항). 미이행 시 500만 원 이하의 과태료가 부과될 수 있어요. 방지장치를 설치·등록한 뒤에도 정상 작동 여부 검사를 계속 받아야 해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "조건부 면허자가 방지장치가 없는 가족 차량을 운전하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안 돼요. 조건부 면허를 받은 사람이 직접 운전한다면 차량 소유자와 관계없이 방지장치가 설치·등록된 차량만 운전할 수 있어요. 미설치 차량을 운전하면 1년 이하의 징역 또는 300만 원 이하의 벌금 대상이 될 수 있어요(제152조 제1호의2). 다른 사람이 대신 호흡을 불어넣어 시동을 걸어 주는 행위도 제148조의3 제3항에 따라 처벌될 수 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-23 (티4 60호) 음주운전 면허 재취득 계산기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tipbox{margin-top:9px;padding:8px 10px;border:1px solid #cfe0ef;border-radius:8px;background:#eef5fb;font-size:11px;font-weight:700;color:#14304f;line-height:1.55;overflow-wrap:anywhere}
+  .tipbox b{color:#1e3a5f;font-weight:700}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #e3eaf3;background:#fff}
+  .cards4 .rc{padding:9px 9px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .cards4 .rc:last-child{border-right:0}
+  .cards4 .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .cards4 .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .cards4 .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .cards4 .rc.late .rv{color:#b45309}
+  .cards4 .rc.win{background:#eef4fb}
+  .cmpt tr.sech td{background:#eef4fb;color:#14304f;font-weight:700;font-size:10.5px;letter-spacing:-.1px}
+  .ftnote{padding:6px 10px 7px;font-size:10px;color:#64748b;line-height:1.55;border-top:1px solid #eef2f7;background:#fcfdfe;overflow-wrap:anywhere}
+  .fld[hidden]{display:none !important}
+  .cbox{margin-top:9px;padding:8px 10px 10px;border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe}
+  .cbox .lbl{font-size:11.5px;font-weight:700;color:#475569;line-height:1.45}
+  .cbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .cbox .grid2{margin-top:7px}
+  .cbox [hidden]{display:none !important}
+  .chklist{margin-top:7px;display:grid;gap:5px}
+  .chki{display:flex;align-items:flex-start;gap:6px;font-size:11px;font-weight:600;color:#334155;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .chki input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .chki .ct{display:block;min-width:0}
+  .chki em{display:block;font-style:normal;font-weight:400;color:#8194ab;font-size:10px;margin-top:1px}
+  .cmpt.edutbl thead th:first-child,.cmpt.edutbl tbody th{width:30%}
+  .cmpt.edutbl td:nth-child(3),.cmpt.edutbl thead th:nth-child(3){width:56px;text-align:right;white-space:nowrap;color:#94a3b8;font-weight:700}
+  .cmpt.edutbl thead th:nth-child(3){color:#475569}
+  .cmpt.edutbl tbody tr.on td{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt.edutbl tbody tr.on td:nth-child(3){color:#1e3a5f}
+  .cmpt.vtype thead th:first-child,.cmpt.vtype tbody th{width:46%}
+  .cmpt.vtype th,.cmpt.vtype td{text-align:left}
+  .cmpt.vtype thead th:nth-child(2),.cmpt.vtype td:nth-child(2){width:52px;text-align:center;white-space:nowrap;font-weight:700;color:#1e3a5f}
+  .cmpt.vtype thead th:nth-child(3),.cmpt.vtype td:nth-child(3){width:96px}
+  .cmpt.vtype tbody tr.on td{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt.vtype tbody tr.on td:nth-child(2){color:#1e3a5f}
+  .refbox a{color:#1e3a5f}
+  @media (max-width:560px){
+    .tipbox{font-size:10.5px}
+    .cards4{grid-template-columns:1fr 1fr}
+    .cards4 .rc{padding:8px 8px 8px}
+    .cards4 .rc:nth-child(2){border-right:0}
+    .cards4 .rc:nth-child(3),.cards4 .rc:nth-child(4){border-top:1px solid #e3eaf3}
+    .cards4 .rc .rv{font-size:15px}
+    .cards4 .rc .rk{font-size:10px}
+    .cbox .lbl{font-size:10.5px}
+    .chki{font-size:10.5px}
+    .cmpt.edutbl thead th:first-child,.cmpt.edutbl tbody th{width:26%}
+    .cmpt.edutbl th,.cmpt.edutbl td{font-size:9.5px;padding:4px 4px}
+    .cmpt.edutbl td:nth-child(3),.cmpt.edutbl thead th:nth-child(3){width:44px}
+    .cmpt.vtype thead th:first-child,.cmpt.vtype tbody th{width:44%}
+    .cmpt.vtype th,.cmpt.vtype td{font-size:9.5px;padding:4px 3px}
+    .cmpt.vtype thead th:nth-child(2),.cmpt.vtype td:nth-child(2){width:40px}
+    .cmpt.vtype thead th:nth-child(3),.cmpt.vtype td:nth-child(3){width:70px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>음주운전 면허 재취득 계산기</h1>
+    <div class="badge">기준일 2026.12.23 · 도로교통법 제82조·제73조·제80조의2(2026.10.13 개정) · 결격기간 1~5년 · 특별교통안전 의무교육 12·16·48시간 · 방지장치 조건부 면허</div>
+    <p class="sub"><b>결격기간 기산일</b>과 <b>위반 유형</b>을 넣으면 <b>결격기간 종료일·재취득 가능일</b>, <b>특별교통안전 의무교육 시간</b>, <b>음주운전 방지장치 조건부 면허</b> 대상 여부와 부착기간을 계산합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>본문 예시 — 2026-11-01 기산·단순 음주 1회 → 결격 1년(종료 2027-10-31)·재취득 2027-11-01·교육 12시간</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>5년 내 2회 이상 — 2026-12-01 기산 → 결격 2년·종료 2028-11-30·교육 16시간·조건부 면허(부착 2년)</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>음주사고 중대 유형 — 2026-12-15 기산 → 결격 5년·종료 2031-12-14·교육 48시간(12회)</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="baseDate">결격기간 기산일 <span class="hint">운전면허 취소처분서의 기산일</span></label>
+      <input type="date" id="baseDate" value="2026-11-01">
+    </div>
+    <div class="fld">
+      <label class="f" for="refDate">기준일 <span class="hint">비우면 오늘</span></label>
+      <input type="date" id="refDate" value="">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="violation">위반 유형 → 결격기간 <span class="hint">도로교통법 제82조 제2항 · 아래 표의 1~5년 기준</span></label>
+      <select id="violation">
+        <option value="first" selected>첫 음주운전 등 별도 가중 사유가 없는 면허취소 — 1년</option>
+        <option value="rep2">음주운전·음주측정거부·측정방해 2회 이상 — 2년</option>
+        <option value="acc2">음주운전으로 교통사고 발생 — 2년</option>
+        <option value="sacc3">일정한 음주 사고 유형을 2회 이상 위반 — 3년</option>
+        <option value="nolaw4">교통법규 위반과 직접 관련 없는 사유로 사람을 사상하고 구호·신고를 하지 않은 경우 — 4년</option>
+        <option value="death5">음주운전 중 사망사고 또는 인명피해 후 구호·신고 의무 위반 등 중대 유형 — 5년</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="eduCount">최근 5년 음주운전 전력 <span class="hint">마지막 적발일 기준 · 결격기간 유형과 별개 기준</span></label>
+      <select id="eduCount">
+        <option value="1" selected>1회 — 12시간 (3회, 회당 4시간)</option>
+        <option value="2">2회 — 16시간 (4회, 회당 4시간)</option>
+        <option value="3">3회 이상 — 48시간 (12회, 회당 4시간 · 기본 4회 + 음주심화 8회)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cbox" id="condBox">
+    <div class="lbl">조건부 면허(음주운전 방지장치) 대상 확인 <span class="hint">2026-10-13 개정 제80조의2 · 제44조 1·2·5항 5년 이내 재위반</span></div>
+    <div class="grid2">
+      <div class="fld wide">
+        <label class="f" for="secondYn">5년 이내 두 번째 위반이 있나요? <span class="hint">자동차등·노면전차 운전 한정, 개인형 이동장치 제외</span></label>
+        <select id="secondYn">
+          <option value="no" selected>없음 — 첫 위반 (조건부 면허 대상 아님)</option>
+          <option value="yes">있음 — 아래에 첫·두 번째 위반 정보 입력</option>
+        </select>
+      </div>
+    </div>
+    <div id="condFields" hidden>
+      <div class="grid2">
+        <div class="fld">
+          <label class="f" for="firstDate">첫 번째 위반일</label>
+          <input type="date" id="firstDate" value="">
+        </div>
+        <div class="fld">
+          <label class="f" for="secondDate">두 번째 위반일</label>
+          <input type="date" id="secondDate" value="">
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fld wide">
+          <label class="f" for="secondType">두 번째 위반 유형</label>
+          <select id="secondType">
+            <option value="44_1" selected>음주운전 (제44조 제1항)</option>
+            <option value="44_2">음주측정거부 (제44조 제2항)</option>
+            <option value="44_5">음주측정방해 (제44조 제5항)</option>
+          </select>
+        </div>
+      </div>
+      <div class="chklist">
+        <label class="chki"><input type="checkbox" id="secondCancel"><span class="ct">두 번째 위반으로 운전면허 취소처분을 받았어요<em>제80조의2 제1항 제1호 — 다시 한 위반으로 운전면허 취소처분</em></span></label>
+        <label class="chki"><input type="checkbox" id="secondNoLic"><span class="ct">두 번째 위반 당시 무면허운전(제43조) 또는 국제운전면허증 등(제96조 제3항)을 함께 위반했어요<em>제80조의2 제1항 제2호 — 2026-10-13 개정 신설</em></span></label>
+      </div>
+      <div class="grid2">
+        <div class="fld wide">
+          <label class="f" for="licWhen">2026-10-13 개정법 시행 전에 이미 운전면허를 발급받았나요? <span class="hint">부칙 제3조 경과조치 확인</span></label>
+          <select id="licWhen">
+            <option value="before" selected>예 — 시행 전 면허 발급 (종전 규정 적용)</option>
+            <option value="after">아니요 — 시행 후 발급 또는 신규</option>
+            <option value="unknown">모름 · 확인 필요</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">재취득 절차 시작 가능일까지</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="cards4">
+      <div class="rc" id="cardA">
+        <div class="rk">① 결격기간</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc" id="cardB">
+        <div class="rk">② 재취득 가능일</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc" id="cardC">
+        <div class="rk">③ 특별교통안전 의무교육</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+      <div class="rc" id="cardD">
+        <div class="rk">④ 조건부 면허(방지장치)</div>
+        <div class="rv" id="cardDv">-</div>
+        <div class="rs" id="cardDs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="음주운전 면허 재취득 계산 내역">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">내용 · 계산</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt edutbl" aria-label="최근 5년 음주운전 전력별 특별교통안전 의무교육 시간">
+        <thead>
+          <tr><th scope="col">최근 5년 전력</th><th scope="col">총 교육시간 · 회차</th><th scope="col">지금</th></tr>
+        </thead>
+        <tbody id="eduBody"></tbody>
+      </table>
+      <div class="ftnote" id="eduNote"></div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt vtype" aria-label="도로교통법 제82조 제2항 결격기간 유형별 기준">
+        <thead>
+          <tr><th scope="col">주요 위반 유형</th><th scope="col">결격기간</th><th scope="col">법적 기준</th></tr>
+        </thead>
+        <tbody id="vtypeBody"></tbody>
+      </table>
+      <div class="ftnote" id="vtypeNote"></div>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <details class="anote">
+    <summary>결격기간 유형별 기준과 기산일 — 도로교통법 제82조 제2항</summary>
+    <div class="ab">
+      <table>
+        <tr><th>주요 위반 유형</th><th>결격기간</th><th>법적 기준</th></tr>
+        <tr><td>첫 음주운전 등 별도 가중 사유가 없는 면허취소</td><td>1년</td><td>제82조 제2항 제7호 등</td></tr>
+        <tr><td>음주운전·음주측정거부·측정방해 2회 이상</td><td>2년</td><td>제6호 가목</td></tr>
+        <tr><td>음주운전으로 교통사고 발생</td><td>2년</td><td>제6호 나목 등</td></tr>
+        <tr><td>일정한 음주 사고 유형을 2회 이상 위반</td><td>3년</td><td>제5호 및 제6호 관련 규정</td></tr>
+        <tr><td>교통법규 위반과 직접 관련 없는 사유로 사람을 사상하고 구호·신고를 하지 않은 경우</td><td>4년</td><td>제4호</td></tr>
+        <tr><td>음주운전 중 사망사고 또는 인명피해 후 구호·신고 의무 위반 등 중대 유형</td><td>5년</td><td>제1호 단서 및 제3호</td></tr>
+      </table>
+      <ul class="step">
+        <li><b>4년 기준</b> — 일반적인 음주운전 재범에 적용되는 기간이 아니에요. 도로교통법 제43조부터 제46조까지의 사유가 아닌 다른 사유로 사람을 사상한 뒤 필요한 조치와 신고를 하지 않은 경우에 적용되는 별도 규정이에요.</li>
+        <li><b>음주운전 교통사고</b> — 원칙적으로 2년 기준을 확인하세요. 다만 제6호 나목·다목·마목에 해당하는 유형을 2회 이상 위반하면 제5호에 따라 3년이 적용될 수 있어요. 음주운전 중 사람을 사망하게 하거나, 다치게 한 뒤 구호조치와 신고를 하지 않은 경우에는 5년이 적용될 수 있고, 사고가 났다고 모두 5년이 되는 건 아니니 사망 여부, 구호조치, 신고 여부와 적용 조항을 확인하세요.</li>
+        <li><b>기산일</b> — 결격기간의 기산일도 모든 사건이 면허취소일은 아니에요. 조항에 따라 위반한 날 또는 면허취소일이 기산일이에요. 경찰의 운전면허 취소처분서에 적힌 결격기간과 종료일을 확인하는 게 가장 정확해요.</li>
+        <li><b>다른 기준</b> — 음주운전 재범에 따른 2년 결격기간과 조건부 면허의 '5년 이내 재위반' 요건은 서로 다른 기준이에요. 결격기간이 2년이라고 반드시 5년 이내 재범 요건을 충족하는 것도 아니고, 조건부 면허 적용 여부를 결격기간만으로 판단할 수도 없어요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>음주운전 방지장치 조건부 면허 — 제80조의2 · 2026-10-13 개정(법률 제22067호)과 부칙</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>제도 시행</b> — 음주운전 방지장치 부착 조건부 운전면허는 2024년 10월 25일부터 시행된 제도예요. 시동을 걸기 전에 호흡을 측정해서 법정 기준 이상의 알코올이 감지되면 시동이 걸리지 않게 하는 장치를 차량에 설치해요.</li>
+        <li><b>2026-10-13 개정</b> — 2026년 10월 13일 공포된 법률 제22067호가 도로교통법 제80조의2를 개정해 적용 대상을 넓혔어요. 제80조의2 개정 규정은 공포한 날부터 시행해요(개정법 전체는 공포 후 6개월이 경과한 날부터 시행).</li>
+        <li><b>대상(제1항)</b> — 제44조 제1항(음주운전)·제2항(음주측정거부)·제5항(음주측정방해)을 위반한 날부터 5년 이내에 다시 같은 항을 위반한 사람 중 ① 두 번째 위반으로 운전면허 취소처분을 받은 사람 ② 두 번째 위반 당시 무면허운전(제43조) 또는 국제운전면허증 등 관련 운전금지 규정(제96조 제3항)을 함께 위반한 사람. 자동차등 또는 노면전차 운전이 대상이고, 개인형 이동장치 운전은 이 조항의 대상에서 빠져요.</li>
+        <li><b>적용례(부칙 제2조)</b> — 첫 번째 위반 이후 5년 이내에 다시 위반한 사건 중 두 번째 위반이 2024년 10월 25일 이후의 음주운전·음주측정거부, 또는 2025년 6월 4일 이후의 음주측정방해에 해당하면 개정 규정이 적용될 수 있어요.</li>
+        <li><b>경과조치(부칙 제3조)</b> — 부칙 제2조에도 불구하고 이 법 시행 전에 운전면허를 발급받은 사람에 대해서는 종전 규정에 따라요. 그래서 과거 사건에 개정 규정이 적용되는지는 첫 번째 위반일, 두 번째 위반일, 면허 발급 여부를 함께 확인해야 해요.</li>
+        <li><b>부착기간(제2항)</b> — 음주운전 방지장치는 제82조 제2항 제1호부터 제9호까지에 따라 조건부 면허 발급 대상에게 적용되는 운전면허 결격기간과 같은 기간 동안 부착하고, 결격기간이 종료된 다음 날부터 부착기간을 산정해요. 결격기간이 2년이면 부착기간도 2년이지만, 사고 등으로 결격기간이 3년이나 5년으로 정해지면 부착기간도 그에 맞춰 달라질 수 있어요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>특별교통안전 의무교육 시간표와 예약 방법 — 도로교통법 제73조</summary>
+    <div class="ab">
+      <table>
+        <tr><th>최근 5년 음주운전 전력</th><th>총 교육시간</th><th>교육 회차</th></tr>
+        <tr><td>1회</td><td>12시간</td><td>3회, 회당 4시간</td></tr>
+        <tr><td>2회</td><td>16시간</td><td>4회, 회당 4시간</td></tr>
+        <tr><td>3회 이상 과정 대상</td><td>48시간</td><td>12회, 회당 4시간(기본 4회 + 음주심화 8회)</td></tr>
+      </table>
+      <ul class="step">
+        <li>음주운전으로 운전면허 정지·취소 등 처분을 받은 사람은 도로교통법 제73조에 따른 특별교통안전 의무교육 대상이 될 수 있어요. 교육시간은 최근 5년 동안의 음주운전 전력으로 나뉘는데, 평생 누적 횟수가 아니라 마지막 적발일을 기준으로 한 최근 5년 전력이에요.</li>
+        <li>과거에 여러 번 적발됐더라도 그중 일부가 최근 5년 범위 밖이면 교육 대상 구분이 달라질 수 있어요.</li>
+        <li>교육은 한국도로교통공단 안전운전 통합민원에서 대상자 확인, 교육장과 날짜 선택, 예약 순서로 진행해요. 면허취소자는 경찰서에 출석해 취소처분 집행 여부를 확인하고 면허증을 반납한 뒤 교육을 받을 수 있으니, 예약 전에 경찰서와 공단 안내를 확인하세요.</li>
+        <li>3회자의 음주심화 과정은 교육장 선택과 예약 조건이 따로 적용될 수 있으니 회차별 예약 안내를 보세요. 결격기간이 끝나는 날에 맞춰 교육을 시작하면 예약 일정 때문에 재취득이 늦어질 수 있으니 미리 일정을 확인하는 게 좋아요.</li>
+        <li>조건부 면허 대상자는 일반 음주운전 의무교육과 별도로 음주운전 방지장치 교육도 이수해야 해요. 공단 안내상 이 교육은 1시간이고 수강료는 8,000원이며, 교통안전 교육센터에서 온라인으로 진행해요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>음주운전 방지장치 설치·등록·정기검사와 위반 시 책임 — 제50조의3·제148조의3·제152조</summary>
+    <div class="ab">
+      <table>
+        <tr><th>항목</th><th>기준·비용</th><th>위반 시 법적 책임</th></tr>
+        <tr><td>장치 설치·등록</td><td>대상 차량에 기준에 맞게 설치하고 등록</td><td>미설치 차량 운전은 1년 이하 징역 또는 300만 원 이하 벌금(제152조 제1호의2)</td></tr>
+        <tr><td>장치 해체·조작</td><td>정비 등 법령상 허용 사유 외 금지</td><td>3년 이하 징역 또는 3,000만 원 이하 벌금(제148조의3 제1항)</td></tr>
+        <tr><td>장치가 훼손된 사실을 알고 운전</td><td>정상 작동 여부 확인 필요</td><td>1년 이하 징역 또는 300만 원 이하 벌금(같은 조 제2항)</td></tr>
+        <tr><td>운행기록 제출·정상 작동 검사</td><td>연 2회 이상 운행기록 제출, 정기 검사(6개월마다)</td><td>미이행 시 500만 원 이하 과태료</td></tr>
+        <tr><td>장치 구입·설치비</td><td>법정 전국 공통 정액 없음</td><td>장치·차량·설치업체별 견적 확인</td></tr>
+      </table>
+      <ul class="step">
+        <li>미설치 차량 운전은 도로교통법 제152조 제1호의2, 장치 해체·조작은 제148조의3 제1항, 훼손된 사실을 알고 운전한 경우는 같은 조 제2항과 관련돼요. 다른 사람이 조건부 면허 운전자를 대신해 장치에 호흡을 불어넣어 시동을 걸어 주는 행위도 제148조의3 제3항에 따라 처벌될 수 있어요.</li>
+        <li>설치비는 법령에 전국 공통 금액이 없어서 장치 구입비와 차량별 설치비를 확정 금액처럼 말할 수 없어요. 설치업체와 공단 안내로 견적을 확인하세요.</li>
+        <li>설치 후에도 제50조의3과 시행규칙에 따라 운행기록을 제출하고 정상 작동 여부 검사를 받아야 하고, 정기검사는 6개월마다예요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>결격기간 종료 후 면허 재취득 절차 6단계</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>특별교통안전 의무교육 이수</b> — 최근 5년 음주운전 전력에 따라 12시간·16시간·48시간 과정 중 본인에게 해당하는 교육을 예약하고 이수해요.</li>
+        <li><b>결격기간 종료 확인</b> — 면허취소 처분서에서 결격기간의 기산일과 종료일을 확인해요. 위반일 기준으로 계산하는 유형인지도 살펴요.</li>
+        <li><b>신체검사 및 시험 준비</b> — 운전면허시험에 필요한 신체검사나 적성검사를 받고, 면허 종류와 취소 사유에 맞는 응시 절차를 확인해요.</li>
+        <li><b>운전면허시험 응시</b> — 학과·기능·도로주행시험을 진행해요. 면제 여부와 응시 과목은 기존 면허 종류와 취소 사유에 따라 달라서 시험장에 확인해요.</li>
+        <li><b>조건부 면허 대상자 추가 교육</b> — 방지장치 교육 1시간을 따로 이수하고 조건부 면허 발급 절차를 진행해요.</li>
+        <li><b>장치 설치·등록</b> — 운전할 차량에 기준에 맞는 방지장치를 설치하고 등록해요. 등록된 장치가 설치된 차량만 운전할 수 있어요.</li>
+      </ul>
+      <div style="margin-top:5px">조건부 면허를 받은 사람은 장치가 설치되지 않았거나 기준에 맞지 않는 차량을 운전할 수 없어요. 본인 소유인지, 가족 차량인지, 회사 차량인지에 따른 예외는 없고, 운전하려는 차량에 장치가 설치·등록됐는지가 기준이에요. 대리운전을 이용해 조건부 면허자가 직접 운전하지 않는 경우와는 구분되지만, 직접 운전할 때는 차량 소유자와 관계없이 장치 요건을 지켜야 해요.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/법령/도로교통법" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법</a> · <a href="https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261013&amp;lsiSeq=291133" target="_blank" rel="noopener">2026-10-13 개정문(법률 제22067호)</a> · <a href="https://www.safedriving.or.kr/main.do" target="_blank" rel="noopener">한국도로교통공단 안전운전 통합민원</a> · <a href="https://www.safedriving.or.kr/spcTraSafeEdu/selectSpcTraSafeEduTrprConfirm.do" target="_blank" rel="noopener">특별교통안전교육 대상자 확인</a> · <a href="https://www.safedriving.or.kr/geGuide/selectGeGuide19.do" target="_blank" rel="noopener">음주운전 방지장치 교육</a> · <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=684&amp;ccfNo=1&amp;cciNo=1&amp;cnpClsNo=1" target="_blank" rel="noopener">찾기 쉬운 생활법령 · 운전면허</a> — 기준일 2026-12-23
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산기</b> · 2026-12-23 기준 도로교통법 제82조 제2항·제73조·제80조의2(법률 제22067호, 2026-10-13 개정 및 부칙)·제50조의3·제148조의3·제152조와 한국도로교통공단 안전운전 통합민원 안내, 티4 해설 글(2026-12-23 공개)을 바탕으로 한 일반 안내입니다. 실제 결격기간과 조건부 면허 적용 여부는 위반일, 면허취소일, 사고 내용, 과거 위반 전력, 면허 발급 시점과 경과조치에 따라 달라질 수 있으므로 운전면허 취소처분서와 관할 경찰서·한국도로교통공단 안내를 확인하세요. 이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="../bus-lane-violation-check-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🛣️ 버스전용차로 통행·위반 처분 판정기 (고속도로 9~12인승 6명 조건)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../car-inspection-deadline-check/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🚗 자동차 검사기한 계산기 (만료일·유예기간)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027" data-post="https://mobilitycarlab.tistory.com/entry/highway-city-bus-lane-9-seater-6-people-fine-penalty-2027" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 고속도로·시내 버스전용차로 통행 조건과 위반 금액</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/driving-license-penalty-points-40-121-cancellation-mileage-education" data-post="https://mobilitycarlab.tistory.com/entry/driving-license-penalty-points-40-121-cancellation-mileage-education" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 운전면허 벌점 40점 정지·소멸·마일리지 교육 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027" data-post="https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 결격 1~5년·교육 48시간, 음주운전 면허 재취득과 방지장치</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027" target="_blank" rel="noopener">
+    <b>모빌리티 카 랩 — 결격 1~5년·교육 48시간, 음주운전 면허 재취득과 방지장치 →</b>
+    <span>결격기간 1~5년의 위반 유형별 기준과 기산일, 특별교통안전 의무교육 12·16·48시간, 2026-10-13 개정 음주운전 방지장치 조건부 면허 대상·적용례·경과조치, 부착기간과 정기검사·처벌까지 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>결격기간 기산일은 위반일인가요, 면허취소일인가요?</dt>
+      <dd>조항에 따라 위반한 날 또는 면허취소일이 기산일이에요. 도로교통법 제82조 제2항의 각 호가 기산점을 따로 정하고 있어서, 경찰의 운전면허 취소처분서에 적힌 결격기간과 종료일을 확인하는 게 가장 정확해요. 이 계산기는 처분서에 적힌 기산일을 그대로 넣는다고 보고 결격기간 N년의 전일을 종료일로 계산해요.</dd>
+      <dt>결격기간 종료일과 재취득 절차 시작일은 어떻게 다른가요?</dt>
+      <dd>2026년 11월 1일이 기산일이고 결격기간이 1년이면 종료일은 2027년 10월 31일, 면허 취득 절차를 시작할 수 있는 날은 그다음 날인 2027년 11월 1일이에요. 결격기간 종료일까지는 운전면허를 취득할 수 없고, 종료 다음 날부터 절차를 진행할 수 있어요.</dd>
+      <dt>음주운전으로 교통사고가 나면 결격기간이 무조건 5년인가요?</dt>
+      <dd>아니에요. 음주운전으로 교통사고를 일으킨 경우 원칙적으로 2년 기준이고, 제6호 나목·다목·마목에 해당하는 유형을 2회 이상 위반하면 제5호에 따라 3년이 적용될 수 있어요. 음주운전 중 사람을 사망하게 하거나 다치게 한 뒤 구호조치와 신고를 하지 않은 경우에 5년이 적용될 수 있으니 사망 여부, 구호조치, 신고 여부와 적용 조항을 확인하세요.</dd>
+      <dt>결격기간 4년은 어떤 경우에 적용되나요?</dt>
+      <dd>일반적인 음주운전 재범에 적용되는 기간이 아니에요. 도로교통법 제43조부터 제46조까지의 사유가 아닌 다른 사유로 사람을 사상한 뒤 필요한 조치와 신고를 하지 않은 경우에 적용되는 별도 규정이에요(제82조 제2항 제4호).</dd>
+      <dt>특별교통안전 의무교육은 몇 시간이고 몇 회인가요?</dt>
+      <dd>최근 5년 동안의 음주운전 전력으로 나뉘어요. 1회면 12시간(3회, 회당 4시간), 2회면 16시간(4회, 회당 4시간), 3회 이상이면 48시간(12회, 회당 4시간, 기본 4회 + 음주심화 8회)이에요. 평생 누적 횟수가 아니라 마지막 적발일을 기준으로 한 최근 5년 전력이라는 점을 확인하세요.</dd>
+      <dt>5년 이내에 두 번 적발되면 무조건 조건부 면허 대상인가요?</dt>
+      <dd>아니에요. 제44조 제1항·제2항·제5항을 위반한 날부터 5년 이내에 다시 같은 항을 위반한 사람 중 ① 두 번째 위반으로 운전면허 취소처분을 받은 사람 ② 두 번째 위반 당시 무면허운전(제43조) 또는 국제운전면허증 등(제96조 제3항)을 함께 위반한 사람이 대상이에요. 두 번째 위반 당시의 면허 상태와 취소처분 여부, 자동차등·노면전차 운전인지(개인형 이동장치 제외)까지 확인하세요.</dd>
+      <dt>2026년 10월 13일 개정으로 무엇이 달라졌나요?</dt>
+      <dd>법률 제22067호가 제80조의2를 개정해 조건부 면허 적용 대상을 넓혔어요. 음주측정방해(제44조 제5항)와 두 번째 위반 당시 무면허운전·국제운전면허증 등 위반(제43조·제96조 제3항)이 추가됐고, 제80조의2 개정 규정은 공포한 날(2026년 10월 13일)부터 시행됐어요. 다만 부칙 제2조 적용례(2024년 10월 25일 이후 음주운전·측정거부, 2025년 6월 4일 이후 음주측정방해)와 제3조 경과조치(시행 전 면허 발급자는 종전 규정)를 함께 확인해야 해요.</dd>
+      <dt>음주운전 방지장치는 얼마 동안 부착해야 하나요?</dt>
+      <dd>제80조의2 제2항에 따라 조건부 면허 발급 대상에게 적용되는 결격기간과 같은 기간 동안 부착하고, 결격기간이 종료된 다음 날부터 부착기간을 계산해요. 결격기간이 2년이면 부착기간도 2년이지만, 사고 등으로 결격기간이 3년이나 5년으로 정해지면 부착기간도 그에 맞춰 달라질 수 있어요.</dd>
+      <dt>정기검사와 운행기록 제출은 얼마나 자주 해야 하나요?</dt>
+      <dd>정기검사는 6개월마다 받고, 운행기록은 연 2회 이상 시·도경찰청장에게 제출해야 해요(도로교통법 제50조의3 제6항). 미이행 시 500만 원 이하의 과태료가 부과될 수 있어요. 방지장치를 설치·등록한 뒤에도 정상 작동 여부 검사를 계속 받아야 해요.</dd>
+      <dt>조건부 면허자가 방지장치가 없는 가족 차량을 운전하면 어떻게 되나요?</dt>
+      <dd>안 돼요. 조건부 면허를 받은 사람이 직접 운전한다면 차량 소유자와 관계없이 방지장치가 설치·등록된 차량만 운전할 수 있어요. 미설치 차량을 운전하면 1년 이하의 징역 또는 300만 원 이하의 벌금 대상이 될 수 있어요(제152조 제1호의2). 다른 사람이 대신 호흡을 불어넣어 시동을 걸어 주는 행위도 제148조의3 제3항에 따라 처벌될 수 있어요.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/법령/도로교통법" target="_blank" rel="noopener">국가법령정보센터 · 도로교통법</a> · <a href="https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261013&amp;lsiSeq=291133" target="_blank" rel="noopener">2026-10-13 개정문(법률 제22067호)</a> · <a href="https://www.safedriving.or.kr/main.do" target="_blank" rel="noopener">한국도로교통공단 안전운전 통합민원</a> · <a href="https://www.safedriving.or.kr/spcTraSafeEdu/selectSpcTraSafeEduTrprConfirm.do" target="_blank" rel="noopener">특별교통안전교육 대상자 확인</a> · <a href="https://www.safedriving.or.kr/geGuide/selectGeGuide19.do" target="_blank" rel="noopener">음주운전 방지장치 교육</a> · <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=684&amp;ccfNo=1&amp;cciNo=1&amp;cnpClsNo=1" target="_blank" rel="noopener">찾기 쉬운 생활법령 · 운전면허</a> — 기준일 2026-12-23</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"drunk-driving-reacquisition-2026",site:"https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/",cardNote:"참고용 계산 결과입니다. 2026-12-23 기준 도로교통법 제82조 제2항·제73조·제80조의2(2026-10-13 개정 및 부칙)·제50조의3에 따른 일반적인 계산이며, 실제 결격기간과 조건부 면허 적용 여부는 운전면허 취소처분서의 기산일·적용 조항, 사고 내용, 과거 위반 전력, 면허 발급 시점에 따라 달라질 수 있습니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var fL=wrapLines(mc,(POST?'원문 ':'')+(POST||SITE),W-2*PAD,F_F,2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b';
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8';
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-23: 음주운전 면허 재취득 계산기 (티4 mobilitycarlab 60호, 기준일 2026-12-23) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/';
+  var POST_URL='https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027';
+  var NAME='음주운전 면허 재취득 계산기';
+
+/*PURE_START*/
+  var WD=['일','월','화','수','목','금','토'];
+  var VTYPES=[{"key": "first", "years": 1, "label": "첫 음주운전 등 별도 가중 사유가 없는 면허취소", "short": "단순 음주 1회", "basis": "제82조 제2항 제7호 등"}, {"key": "rep2", "years": 2, "label": "음주운전·음주측정거부·측정방해 2회 이상", "short": "5년 내 2회 이상", "basis": "제6호 가목"}, {"key": "acc2", "years": 2, "label": "음주운전으로 교통사고 발생", "short": "음주 교통사고", "basis": "제6호 나목 등"}, {"key": "sacc3", "years": 3, "label": "일정한 음주 사고 유형을 2회 이상 위반", "short": "음주 사고 유형 2회 이상", "basis": "제5호 및 제6호 관련 규정"}, {"key": "nolaw4", "years": 4, "label": "교통법규 위반과 직접 관련 없는 사유로 사람을 사상하고 구호·신고를 하지 않은 경우", "short": "사상 후 구호·신고 미이행", "basis": "제4호"}, {"key": "death5", "years": 5, "label": "음주운전 중 사망사고 또는 인명피해 후 구호·신고 의무 위반 등 중대 유형", "short": "사망사고·구호·신고 위반", "basis": "제1호 단서 및 제3호"}];
+  var EDUTIERS=[{"n": 1, "label": "1회", "hours": 12, "sessions": 3, "desc": "3회, 회당 4시간", "opt": "1회 — 12시간 (3회, 회당 4시간)"}, {"n": 2, "label": "2회", "hours": 16, "sessions": 4, "desc": "4회, 회당 4시간", "opt": "2회 — 16시간 (4회, 회당 4시간)"}, {"n": 3, "label": "3회 이상", "hours": 48, "sessions": 12, "desc": "12회, 회당 4시간 (기본 4회 + 음주심화 8회)", "opt": "3회 이상 — 48시간 (12회, 회당 4시간 · 기본 4회 + 음주심화 8회)"}];
+  var APPLIC_1_2='2024-10-25', APPLIC_5='2025-06-04', REVISION_DATE='2026-10-13';
+
+  function p2(n){ return (n<10?'0':'')+n; }
+  function parseYmd(s){
+    if(!s) return null;
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    var dt=new Date(Date.UTC(y, mo-1, d));
+    if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+    return dt;
+  }
+  function ymd(dt){ return dt.getUTCFullYear()+'-'+p2(dt.getUTCMonth()+1)+'-'+p2(dt.getUTCDate()); }
+  function fmtK(dt){ return ymd(dt)+'('+WD[dt.getUTCDay()]+')'; }
+  function addDays(dt,n){ return new Date(dt.getTime()+n*86400000); }
+  function addMonths(dt,m){
+    var y=dt.getUTCFullYear(), mo=dt.getUTCMonth()+m, d=dt.getUTCDate();
+    var last=new Date(Date.UTC(y, mo+1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, mo, Math.min(d,last)));
+  }
+  function addYears(dt,n){ return addMonths(dt, 12*n); }
+  function diffDays(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+  function ddShort(n){ return n>0 ? ('D-'+n) : (n===0 ? '오늘부터' : ('지남 '+(-n)+'일')); }
+
+  function vtypeOf(key){
+    for(var i=0;i<VTYPES.length;i++){ if(VTYPES[i].key===key) return VTYPES[i]; }
+    return VTYPES[0];
+  }
+  function eduOf(n){
+    n=Number(n)||1;
+    for(var i=0;i<EDUTIERS.length;i++){ if(EDUTIERS[i].n===n) return EDUTIERS[i]; }
+    return EDUTIERS[0];
+  }
+  function yearOf(s){ var d=parseYmd(s); return d?d.getUTCFullYear():0; }
+
+  function computeCore(inp){
+    inp=inp||{};
+    var base=parseYmd(inp.baseDate);
+    var ref=parseYmd(inp.refDate);
+    if(!ref){ var now=new Date(); ref=new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); }
+    if(!base){
+      return {ok:false, ref:ymd(ref), hlK:'결격기간 기산일을 입력하세요', hlV:'결격기간 기산일을 입력하세요',
+              hlB:'운전면허 취소처분서에 적힌 기산일을 선택하면 결격기간과 재취득 시점을 계산합니다.'};
+    }
+
+    var vt=vtypeOf(inp.violation);
+    var years=vt.years;
+    var startDate=addYears(base, years);          /* 재취득 절차 시작 가능일 = 기산일 + N년 */
+    var endDate=addDays(startDate, -1);           /* 결격기간 종료일 = 기산일 + N년의 전일 */
+    var daysToEnd=diffDays(ref, endDate);
+    var daysToStart=diffDays(ref, startDate);
+    var phase=(ref<=endDate) ? 'in_period' : 'available';
+
+    var edu=eduOf(inp.eduCount);
+
+    /* ── 조건부 면허(제80조의2) 판정 ── */
+    var secondYn=(inp.secondYn==='yes');
+    var first=parseYmd(inp.firstDate), second=parseYmd(inp.secondDate);
+    var secondType=inp.secondType||'44_1';
+    var secondCancel=!!inp.secondCancel, secondNoLic=!!inp.secondNoLic;
+    var licWhen=inp.licWhen||'unknown';
+    var applicFrom=(secondType==='44_5')?APPLIC_5:APPLIC_1_2;
+    var cond={status:'', label:'', short:'', basis:'', target:null,
+              within5:null, limit5:'', applicFrom:applicFrom, applicOk:null,
+              attachYears:0, attachStart:'', attachEnd:'', firstDate:'', secondDate:'', secondType:secondType};
+
+    if(!secondYn){
+      cond.status='na_none'; cond.label='대상 아님'; cond.target=false;
+      cond.short='5년 이내 재위반 없음';
+      cond.basis='첫 위반 — 제80조의2 제1항은 제44조 제1항·제2항·제5항을 위반한 날부터 5년 이내에 다시 같은 항을 위반한 사람을 대상으로 하므로 조건부 면허 대상이 아니에요.';
+    }else if(!first || !second){
+      cond.status='need_date'; cond.label='확인 필요'; cond.target=null;
+      cond.short='첫·두 번째 위반일 입력';
+      cond.basis='첫 번째 위반일과 두 번째 위반일을 입력하면 5년 이내 재위반 여부와 부칙 적용례 시점을 판정합니다.';
+    }else if(second < first){
+      cond.status='bad_order'; cond.label='확인 필요'; cond.target=null;
+      cond.short='두 번째 위반일이 먼저';
+      cond.basis='두 번째 위반일이 첫 번째 위반일보다 앞서요. 날짜를 바꿔 입력하세요.';
+    }else{
+      var limit5=addDays(addYears(first,5), -1);
+      cond.within5=(second<=limit5);
+      cond.limit5=ymd(limit5);
+      cond.firstDate=ymd(first); cond.secondDate=ymd(second);
+      if(!cond.within5){
+        cond.status='na_outside'; cond.label='대상 아님'; cond.target=false;
+        cond.short='두 번째 위반이 5년 지남';
+        cond.basis='첫 위반일 '+ymd(first)+'부터 5년 이내(~'+ymd(limit5)+')의 재위반이 아니므로 조건부 면허 대상이 아니에요.';
+      }else if(!secondCancel && !secondNoLic){
+        cond.status='na_noreq'; cond.label='대상 아님'; cond.target=false;
+        cond.short='취소처분·무면허 요건 없음';
+        cond.basis='5년 이내 재위반이지만, 두 번째 위반으로 운전면허 취소처분을 받았거나 당시 무면허운전(제43조)·국제운전면허증 등(제96조 제3항)을 함께 위반한 경우에만 조건부 면허 대상이에요.';
+      }else{
+        var applicOk=(second >= parseYmd(applicFrom));
+        cond.applicOk=applicOk;
+        if(!applicOk){
+          cond.status='na_early'; cond.label='대상 아님'; cond.target=false;
+          cond.short='적용례 기준일 '+applicFrom+' 이전';
+          cond.basis='두 번째 위반('+(secondType==='44_5'?'음주측정방해':'음주운전·음주측정거부')+' '+ymd(second)+')이 부칙 적용례 기준일 '+applicFrom+' 이후가 아니어서 개정 규정의 조건부 면허 대상으로 표시하지 않았어요. 구체적인 적용은 관할 경찰서에서 확인하세요.';
+        }else if(secondCancel){
+          cond.status='target_cancel'; cond.label='대상'; cond.target=true;
+          cond.short='두 번째 위반 취소처분';
+          cond.basis='제80조의2 제1항 제1호 — 5년 이내 재위반하고 두 번째 위반으로 운전면허 취소처분을 받은 사람. 자동차등·노면전차 운전이 대상이고 개인형 이동장치(PM) 운전은 제외돼요.';
+        }else if(licWhen==='before'){
+          cond.status='check_before'; cond.label='확인 필요'; cond.target=null;
+          cond.short='경과조치 — 시행 전 면허 발급';
+          cond.basis='무면허운전·국제운전면허증 동반 위반은 2026-10-13 개정으로 신설된 제80조의2 제1항 제2호예요. 부칙 제3조는 이 법 시행 전에 운전면허를 발급받은 사람에게 종전 규정을 적용하도록 해서, 이 요건만으로는 자동 대상이 아니에요. 관할 경찰서에서 적용 여부를 확인하세요.';
+        }else if(licWhen==='after'){
+          cond.status='target_new'; cond.label='대상'; cond.target=true;
+          cond.short='무면허·국제면허 동반 (신설 호 2)';
+          cond.basis='제80조의2 제1항 제2호 — 두 번째 위반 당시 제43조(무면허운전) 또는 제96조 제3항(국제운전면허증 등)을 함께 위반한 사람(2026-10-13 개정 신설). 부칙 제2조 적용례 시점('+applicFrom+' 이후)도 충족해요.';
+        }else{
+          cond.status='check_unknown'; cond.label='확인 필요'; cond.target=null;
+          cond.short='면허 발급 시점 확인 필요';
+          cond.basis='무면허운전·국제운전면허증 동반 위반은 2026-10-13 신설 호 2에 해당하고, 부칙 제3조 경과조치로 시행 전에 면허를 발급받은 사람에게는 종전 규정이 적용돼요. 면허 발급 시점을 확인하세요.';
+        }
+      }
+    }
+    if(cond.target===true){
+      cond.attachYears=years;
+      cond.attachStart=ymd(startDate);
+      cond.attachEnd=ymd(addDays(addYears(startDate, years), -1));
+    }
+
+    /* ── 강조 문구 ── */
+    var hlK, hlV, hlB;
+    var condLabelShort=(cond.target===true?('대상(부착 '+years+'년)'):cond.label);
+    hlB='결격기간 '+years+'년 ('+ymd(base)+' ~ '+ymd(endDate)+') · 특별교통안전 의무교육 '+edu.hours+'시간('+edu.sessions+'회×4시간) · 조건부 면허 '+condLabelShort;
+    if(phase==='in_period'){
+      hlK='재취득 절차 시작 가능일까지';
+      hlV=fmtK(startDate)+' · D-'+daysToStart;
+    }else{
+      hlK='결격기간 종료 — 재취득 절차 시작 가능';
+      hlV=fmtK(startDate)+'부터 가능 · '+(daysToStart===0?'오늘부터':(-daysToStart)+'일 경과');
+    }
+
+    /* ── 카드 ── */
+    var cardAV=years+'년';
+    var cardAS=fmtK(base)+' ~ '+fmtK(endDate);
+    var cardBV, cardBS;
+    if(phase==='in_period'){
+      cardBV='D-'+daysToStart;
+      cardBS=fmtK(startDate)+'부터 재취득 절차 시작';
+    }else{
+      cardBV=(daysToStart===0)?'오늘부터 가능':'절차 가능';
+      cardBS=fmtK(startDate)+'부터'+(daysToStart<0?(' · '+(-daysToStart)+'일 경과'):'');
+    }
+    var cardCV=edu.hours+'시간 · '+edu.sessions+'회';
+    var cardCS='회당 4시간 · 최근 5년 '+edu.label+' 전력';
+    var cardDV, cardDS;
+    if(cond.target===true){
+      cardDV='대상 · 부착 '+years+'년';
+      cardDS='부착 '+cond.attachStart+' ~ '+cond.attachEnd+' · 6개월마다 정기검사';
+    }else if(cond.target===false){
+      cardDV='대상 아님';
+      cardDS=cond.short;
+    }else{
+      cardDV='확인 필요';
+      cardDS=cond.short;
+    }
+
+    /* ── 경고 ── */
+    var warns=[], i;
+    if(base > ref) warns.push('결격기간 기산일('+fmtK(base)+')이 기준일('+fmtK(ref)+')보다 뒤예요. 기준일을 확인하세요.');
+    if(secondYn && vt.key==='first') warns.push('5년 이내 두 번째 위반이 있으면 결격기간은 단순 1회(1년)가 아니라 2년(음주운전·음주측정거부·측정방해 2회 이상) 이상이 적용될 수 있어요. 운전면허 취소처분서의 결격기간을 확인하세요.');
+    if(cond.status==='target_cancel' || cond.status==='target_new'){
+      warns.push('조건부 면허 대상이에요. 결격기간이 끝나도 방지장치가 설치·등록된 차량만 운전할 수 있고, 부착기간은 적용 결격기간과 같은 '+years+'년('+cond.attachStart+' ~ '+cond.attachEnd+', 결격기간 종료 다음 날부터)이에요. 정기검사는 6개월마다, 운행기록은 연 2회 이상 제출해야 해요.');
+    }else if(cond.status==='check_before' || cond.status==='check_unknown' || cond.status==='need_date' || cond.status==='bad_order'){
+      warns.push(cond.basis);
+    }else if(cond.status==='na_early'){
+      warns.push(cond.basis);
+    }
+    if(phase==='available'){
+      warns.push('기준일 '+fmtK(ref)+' 현재 결격기간('+ymd(base)+' ~ '+ymd(endDate)+')이 끝났어요. 특별교통안전 의무교육 이수 내역과 신체검사·시험 절차를 확인하고 재취득 절차를 진행하세요.');
+    }
+
+    /* ── 표 행 ── */
+    var rows=[];
+    function sec(t){ rows.push({sec:t}); }
+    function row(k,v){ rows.push({k:k, v:v}); }
+
+    sec('① 결격기간 — 도로교통법 제82조 제2항');
+    row('위반 유형', vt.label);
+    row('법적 기준', vt.basis+' · 결격기간 <b>'+years+'년</b>');
+    row('기산일', fmtK(base)+' — 운전면허 취소처분서에 적힌 결격기간 기산일(위반일 또는 면허취소일)');
+    row('종료일', '<b>'+fmtK(endDate)+'</b> — 기산일 + '+years+'년의 전일');
+    row('재취득 가능일', (phase==='in_period'
+        ? ('<b>'+fmtK(startDate)+'</b> · D-'+daysToStart+' · 결격기간 종료 다음 날부터 재취득 절차 시작 가능')
+        : ('<b>'+fmtK(startDate)+'</b> · '+(daysToStart===0?'오늘부터 재취득 절차 시작 가능':(-daysToStart)+'일 경과 — 재취득 절차 시작 가능'))));
+    row('기준일', fmtK(ref)+' — D-day는 기준일 기준');
+
+    sec('② 특별교통안전 의무교육 — 도로교통법 제73조');
+    row('최근 5년 전력', edu.label+' — 마지막 적발일 기준 최근 5년 (평생 누적 아님)');
+    row('교육시간', '<b>'+edu.hours+'시간</b> · '+edu.sessions+'회 · 회당 4시간'+(edu.n===3?' (기본 4회 + 음주심화 8회)':''));
+    row('예약 방법', '한국도로교통공단 안전운전 통합민원 — 대상자 확인 → 교육장·날짜 선택 → 예약');
+    row('면허취소자', '경찰서 출석해 취소처분 집행 확인·면허증 반납 후 교육 가능');
+    row('방지장치 교육', cond.target===true
+        ? '대상자 추가 이수 — 1시간 · 수강료 8,000원 · 교통안전 교육센터 온라인'
+        : '조건부 면허 대상자에 한해 별도 1시간(수강료 8,000원) 추가');
+
+    sec('③ 조건부 면허(음주운전 방지장치) — 2026-10-13 개정 제80조의2');
+    row('판정', '<b>'+cond.label+'</b>'+(cond.target===true?' — 방지장치 부착 조건부 면허':'')+' · '+cond.short);
+    row('근거', cond.basis);
+    if(secondYn){
+      row('5년 이내 재위반', cond.within5===null
+          ? '첫·두 번째 위반일 입력 필요'
+          : (cond.within5 ? ('예 — '+cond.firstDate+' → '+cond.secondDate+' (5년 기준일 '+cond.limit5+' 이내)')
+                          : ('아니요 — 5년 기준일 '+cond.limit5+' 경과')));
+      row('적용례 시점', cond.applicOk===null ? '-'
+          : (cond.applicOk ? ('충족 — '+cond.applicFrom+' 이후 ('+(secondType==='44_5'?'음주측정방해':'음주운전·음주측정거부')+')')
+                           : ('미충족 — '+cond.applicFrom+' 이전')));
+      row('부착기간', cond.target===true
+          ? ('<b>'+cond.attachYears+'년</b> — '+fmtK(parseYmd(cond.attachStart))+' ~ '+fmtK(parseYmd(cond.attachEnd))+' (결격기간 종료 다음 날부터 · 제80조의2 제2항)')
+          : (cond.target===null ? '확인 후 결정 — 적용 결격기간과 같은 기간' : '해당 없음'));
+    }else{
+      row('부착기간', '해당 없음 — 5년 이내 재위반이 없으면 조건부 면허 대상이 아니에요');
+    }
+    row('정기검사·운행기록', '6개월마다 정상 작동 검사 · 연 2회 이상 운행기록 제출 — 미이행 시 500만 원 이하 과태료');
+    row('위반 시 책임', '미설치 차량 운전 1년 이하 징역 또는 300만 원 이하 벌금(제152조 제1호의2) · 해체·조작 3년 이하 징역 또는 3,000만 원 이하 벌금(제148조의3)');
+
+    sec('④ 재취득 절차 — 결격기간 종료 후');
+    row('진행 순서', '특별교통안전 의무교육 → 결격기간 종료 확인 → 신체검사 → 학과·기능·도로주행시험 → (조건부 면허 대상) 방지장치 교육 1시간 → 장치 설치·등록');
+
+    return {
+      ok:true, base:ymd(base), ref:ymd(ref), violation:vt.key, vtLabel:vt.label, vtShort:vt.short, basis:vt.basis, years:years,
+      endDate:ymd(endDate), startDate:ymd(startDate), daysToEnd:daysToEnd, daysToStart:daysToStart, phase:phase,
+      startText:(phase==='in_period' ? ('D-'+daysToStart) : (daysToStart===0 ? '오늘부터 재취득 절차 시작 가능' : (-daysToStart)+'일 경과 — 재취득 절차 시작 가능')),
+      eduCount:edu.n, eduLabel:edu.label, eduHours:edu.hours, eduSessions:edu.sessions, eduDesc:edu.desc,
+      secondYn:secondYn,
+      condStatus:cond.status, condLabel:cond.label, condShort:cond.short, condBasis:cond.basis, condTarget:cond.target,
+      within5:cond.within5, limit5:cond.limit5, applicFrom:cond.applicFrom, applicOk:cond.applicOk,
+      firstDate:cond.firstDate, secondDate:cond.secondDate, secondType:secondType,
+      attachYears:cond.attachYears, attachStart:cond.attachStart, attachEnd:cond.attachEnd,
+      hlK:hlK, hlV:hlV, hlB:hlB,
+      cardAV:cardAV, cardAS:cardAS, cardBV:cardBV, cardBS:cardBS, cardCV:cardCV, cardCS:cardCS, cardDV:cardDV, cardDS:cardDS,
+      rows:rows, warns:warns
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setCard(cardId, valId, subId, rv, rs, mode){
+    setTxt(valId, rv); setTxt(subId, rs);
+    var c=$(cardId); if(c){
+      c.classList.remove('late'); c.classList.remove('win');
+      if(mode==='late') c.classList.add('late');
+      else if(mode==='win') c.classList.add('win');
+    }
+  }
+
+  function render(){
+    var inp={
+      baseDate: $('baseDate') ? $('baseDate').value : '',
+      refDate: $('refDate') ? $('refDate').value : '',
+      violation: $('violation') ? $('violation').value : 'first',
+      eduCount: $('eduCount') ? $('eduCount').value : '1',
+      secondYn: $('secondYn') ? $('secondYn').value : 'no',
+      firstDate: $('firstDate') ? $('firstDate').value : '',
+      secondDate: $('secondDate') ? $('secondDate').value : '',
+      secondType: $('secondType') ? $('secondType').value : '44_1',
+      secondCancel: $('secondCancel') ? $('secondCancel').checked : false,
+      secondNoLic: $('secondNoLic') ? $('secondNoLic').checked : false,
+      licWhen: $('licWhen') ? $('licWhen').value : 'before'
+    };
+    var cf=$('condFields');
+    if(cf){ if(inp.secondYn==='yes') cf.hidden=false; else cf.hidden=true; }
+
+    var r=computeCore(inp);
+    var wb=$('warnBox');
+
+    if(!r.ok){
+      setTxt('hlK', r.hlK); setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+      setCard('cardA','cardAv','cardAs','-','',''); setCard('cardB','cardBv','cardBs','-','','');
+      setCard('cardC','cardCv','cardCs','-','',''); setCard('cardD','cardDv','cardDs','-','','');
+      if($('cmpBody')) $('cmpBody').innerHTML='<tr><td colspan="2">결격기간 기산일을 선택하면 결격기간과 재취득 시점을 계산합니다.</td></tr>';
+      if($('eduBody')) $('eduBody').innerHTML='';
+      if($('eduNote')) $('eduNote').textContent='';
+      if($('vtypeBody')) $('vtypeBody').innerHTML='';
+      if($('vtypeNote')) $('vtypeNote').textContent='';
+      if($('tipLine')) $('tipLine').innerHTML='<b>결격기간 기산일</b>과 <b>위반 유형</b>을 넣으면 결격기간 종료일·재취득 가능일·특별교통안전 의무교육 시간·조건부 면허 대상 여부를 계산합니다.';
+      if(wb){ wb.hidden=true; wb.innerHTML=''; }
+      if($('cond')) $('cond').innerHTML='';
+      if($('refNote')) $('refNote').innerHTML='<b>기준일 2026-12-23</b> · 결격기간 기산일을 입력하면 계산이 시작됩니다.';
+      window.__cwCalc={ready:false, ok:false};
+      window.__cwSummary=function(){ return []; };
+      return;
+    }
+
+    setTxt('hlK', r.hlK); setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    setCard('cardA','cardAv','cardAs', r.cardAV, r.cardAS, phaseMode(r.phase));
+    setCard('cardB','cardBv','cardBs', r.cardBV, r.cardBS, r.phase==='available' ? 'win' : '');
+    setCard('cardC','cardCv','cardCs', r.cardCV, r.cardCS, '');
+    setCard('cardD','cardDv','cardDs', r.cardDV, r.cardDS,
+      r.condTarget===true ? 'win' : (r.condTarget===null ? 'late' : ''));
+
+    if(wb){
+      if(r.warns.length){
+        wb.hidden=false;
+        var wh=[], i;
+        for(i=0;i<r.warns.length;i++) wh.push('<span class="wb">주의</span>'+r.warns[i]);
+        wb.innerHTML=wh.join('<br>');
+      } else { wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    /* 표 */
+    var tb='', j;
+    for(j=0;j<r.rows.length;j++){
+      var rr=r.rows[j];
+      if(rr.sec) tb+='<tr class="sech"><td colspan="2">'+rr.sec+'</td></tr>';
+      else tb+='<tr><th scope="row">'+rr.k+'</th><td>'+rr.v+'</td></tr>';
+    }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    /* 교육시간 표 */
+    var eb='', b;
+    for(b=0;b<EDUTIERS.length;b++){
+      var te=EDUTIERS[b], on=(r.eduCount===te.n);
+      eb+='<tr'+(on?' class="on"':'')+'><td>'+te.label+'</td><td><b>'+te.hours+'시간</b> · '+te.sessions+'회 · 회당 4시간'+(te.n===3?' <span style="color:#64748b">(기본 4회 + 음주심화 8회)</span>':'')+'</td><td>'+(on?'← 현재':'')+'</td></tr>';
+    }
+    if($('eduBody')) $('eduBody').innerHTML=eb;
+    if($('eduNote')){
+      $('eduNote').innerHTML='<b>현재 구간: 최근 5년 '+r.eduLabel+' 전력 · '+r.eduHours+'시간('+r.eduSessions+'회×4시간)</b> — 교육시간은 평생 누적이 아니라 마지막 적발일 기준 최근 5년 전력으로 나뉩니다. 조건부 면허 대상자는 방지장치 교육 1시간(수강료 8,000원, 온라인)을 별도로 이수합니다.';
+    }
+
+    /* 위반 유형 표 */
+    var vb='', v;
+    for(v=0;v<VTYPES.length;v++){
+      var tv=VTYPES[v], onv=(tv.key===r.violation);
+      vb+='<tr'+(onv?' class="on"':'')+'><td>'+tv.label+'</td><td>'+tv.years+'년</td><td>'+tv.basis+'</td></tr>';
+    }
+    if($('vtypeBody')) $('vtypeBody').innerHTML=vb;
+    if($('vtypeNote')){
+      $('vtypeNote').innerHTML='<b>현재 선택: '+r.vtLabel+' · '+r.years+'년 ('+r.basis+')</b> — 결격기간의 기산일은 조항에 따라 위반한 날 또는 면허취소일이에요. 경찰의 운전면허 취소처분서에 적힌 결격기간과 종료일을 확인하는 게 가장 정확해요. 4년 기준은 일반적인 음주운전 재범이 아니라 제43조~제46조 사유가 아닌 다른 사유로 사람을 사상하고 조치·신고를 하지 않은 경우에 적용되는 별도 규정이에요.';
+    }
+
+    /* 팁 */
+    var tip='<b>'+r.hlV+'</b> — 결격기간 '+r.years+'년(종료 '+r.endDate+') · 특별교통안전 의무교육 '+r.eduHours+'시간('+r.eduSessions+'회×4시간) · 조건부 면허 '+(r.condTarget===true?('대상(부착 '+r.attachYears+'년)'):r.condLabel)+'.';
+    if($('tipLine')) $('tipLine').innerHTML=tip;
+
+    /* 설명 */
+    var c1=[];
+    c1.push('<b>계산 원칙</b> 결격기간은 기산일부터 N년의 전일까지입니다(예: 2026-11-01 기산 + 1년 → 종료 2027-10-31, 2027-11-01부터 절차 시작 가능). 결격기간 종료 다음 날이 재취득 절차 시작 가능일이에요.');
+    c1.push('<b>조건부 면허</b> 제80조의2는 제44조 제1항·제2항·제5항을 위반한 날부터 5년 이내에 다시 같은 항을 위반한 사람이 ① 두 번째 위반으로 운전면허 취소처분을 받았거나 ② 두 번째 위반 당시 무면허운전(제43조)·국제운전면허증 등(제96조 제3항)을 함께 위반한 경우 자동차등·노면전차 운전에 대해 조건부 면허를 받도록 합니다(개인형 이동장치 제외). 2026-10-13 개정(법률 제22067호)은 공포한 날부터 시행했고, 부칙 제2조 적용례(2024-10-25 / 2025-06-04)와 제3조 경과조치(시행 전 면허 발급자는 종전 규정)를 함께 확인해야 합니다.');
+    c1.push('<b>기준일</b> '+r.ref+' 기준 일반 안내이며, 실제 결격기간과 조건부 면허 적용 여부는 운전면허 취소처분서와 관할 경찰서에서 확인하세요.');
+    if($('cond')) $('cond').innerHTML=c1.join(' ');
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-23 · 도로교통법 제82조 제2항·제73조·제80조의2(2026-10-13 개정)·제50조의3 · 한국도로교통공단 안전운전 통합민원</b> · 지금 입력: 기산일 '+r.base+' · '+r.vtLabel+' → '+r.hlV+'.';
+    }
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(inp.baseDate===pv.baseDate && (inp.refDate||r.ref)===pv.refDate && inp.violation===pv.violation &&
+             String(inp.eduCount)===pv.eduCount && inp.secondYn===pv.secondYn && inp.firstDate===pv.firstDate &&
+             inp.secondDate===pv.secondDate && inp.secondType===pv.secondType &&
+             !!inp.secondCancel===pv.secondCancel && !!inp.secondNoLic===pv.secondNoLic && inp.licWhen===pv.licWhen);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, ok:true,
+      base:r.base, ref:r.ref, violation:r.violation, vtLabel:r.vtLabel, vtShort:r.vtShort, basis:r.basis, years:r.years,
+      endDate:r.endDate, startDate:r.startDate, daysToEnd:r.daysToEnd, daysToStart:r.daysToStart, phase:r.phase, startText:r.startText,
+      eduCount:r.eduCount, eduLabel:r.eduLabel, eduHours:r.eduHours, eduSessions:r.eduSessions, eduDesc:r.eduDesc,
+      secondYn:r.secondYn,
+      condStatus:r.condStatus, condLabel:r.condLabel, condShort:r.condShort, condBasis:r.condBasis, condTarget:r.condTarget,
+      within5:r.within5, limit5:r.limit5, applicFrom:r.applicFrom, applicOk:r.applicOk,
+      firstDate:r.firstDate, secondDate:r.secondDate, secondType:r.secondType,
+      attachYears:r.attachYears, attachStart:r.attachStart, attachEnd:r.attachEnd,
+      hlK:r.hlK, hlV:r.hlV, hlB:r.hlB,
+      cardAV:r.cardAV, cardAS:r.cardAS, cardBV:r.cardBV, cardBS:r.cardBS, cardCV:r.cardCV, cardCS:r.cardCS, cardDV:r.cardDV, cardDS:r.cardDS,
+      warns:r.warns.slice()
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1='기산일 '+c.base+' · '+c.vtLabel+' ('+c.years+'년) · 기준일 '+c.ref;
+      var l2='재취득 가능일 '+c.startDate+' ('+(c.phase==='in_period'?('D-'+c.daysToStart):'절차 가능')+')';
+      var l3='특별교통안전 의무교육 '+c.eduHours+'시간('+c.eduSessions+'회) · 조건부 면허 '+c.condLabel+(c.condTarget===true?(' (부착 '+c.attachYears+'년)'):'');
+      return [l1,l2,l3];
+    };
+  }
+
+  function phaseMode(p){ return p==='in_period' ? '' : 'win'; }
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{baseDate:'2026-11-01', refDate:'2026-12-23', violation:'first', eduCount:'1', secondYn:'no',
+          firstDate:'', secondDate:'', secondType:'44_1', secondCancel:false, secondNoLic:false, licWhen:'before'},
+      p2:{baseDate:'2026-12-01', refDate:'2026-12-23', violation:'rep2', eduCount:'2', secondYn:'yes',
+          firstDate:'2022-03-05', secondDate:'2026-12-01', secondType:'44_1', secondCancel:true, secondNoLic:false, licWhen:'before'},
+      p3:{baseDate:'2026-12-15', refDate:'2026-12-23', violation:'death5', eduCount:'3', secondYn:'no',
+          firstDate:'', secondDate:'', secondType:'44_1', secondCancel:false, secondNoLic:false, licWhen:'before'}
+    };
+  }
+
+  function applyPreset(p){
+    $('baseDate').value=p.baseDate; $('refDate').value=p.refDate||'';
+    $('violation').value=p.violation; $('eduCount').value=String(p.eduCount);
+    $('secondYn').value=p.secondYn;
+    $('firstDate').value=p.firstDate||''; $('secondDate').value=p.secondDate||'';
+    $('secondType').value=p.secondType; $('secondCancel').checked=!!p.secondCancel;
+    $('secondNoLic').checked=!!p.secondNoLic; $('licWhen').value=p.licWhen||'before';
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-23 기준 · 도로교통법 제82조 제2항·제73조·제80조의2(2026-10-13 개정)]'];
+      lines.push('내 조건: 기산일 '+c.base+' · 위반 유형 '+c.vtLabel+' ('+c.years+'년) · 최근 5년 전력 '+c.eduLabel+' · 기준일 '+c.ref);
+      lines.push('① 결격기간: '+c.years+'년 ('+c.base+' ~ '+c.endDate+' 종료) → 재취득 절차 시작 가능일 '+c.startDate+' ('+(c.phase==='in_period'?('D-'+c.daysToStart):c.startText)+')');
+      lines.push('② 특별교통안전 의무교육: '+c.eduHours+'시간 · '+c.eduSessions+'회 · 회당 4시간 (최근 5년 '+c.eduLabel+' 전력)');
+      lines.push('③ 조건부 면허(방지장치): '+c.condLabel+' — '+c.condShort+(c.condTarget===true?(' · 부착기간 '+c.attachYears+'년 ('+c.attachStart+' ~ '+c.attachEnd+')'):''));
+      lines.push('판정: '+c.hlV+' — '+c.hlB);
+      lines.push('※ 2026-12-23 기준 일반 안내이며, 실제 결격기간과 조건부 면허 적용 여부는 운전면허 취소처분서와 관할 경찰서에서 확인하세요.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '결격기간 기산일', c.base]);
+    R.push(['내 조건', '기준일', c.ref]);
+    R.push(['내 조건', '위반 유형', c.vtLabel + ' — ' + c.years + '년 (' + c.basis + ')']);
+    R.push(['내 조건', '최근 5년 음주운전 전력', c.eduLabel + ' — ' + c.eduHours + '시간 / ' + c.eduSessions + '회']);
+    R.push(['내 조건', '5년 이내 두 번째 위반', c.secondYn ? ('있음 — ' + (c.firstDate || '-') + ' → ' + (c.secondDate || '-')) : '없음 (첫 위반)']);
+    R.push(['결과', '① 결격기간', c.years + '년']);
+    R.push(['결과', '① 결격기간 종료일', c.endDate]);
+    R.push(['결과', '① 재취득 절차 시작 가능일', c.startDate + ' · ' + (c.phase === 'in_period' ? ('D-' + c.daysToStart) : c.startText)]);
+    R.push(['결과', '② 특별교통안전 의무교육', c.eduHours + '시간 · ' + c.eduSessions + '회 · 회당 4시간']);
+    R.push(['결과', '③ 조건부 면허 판정', c.condLabel + ' — ' + c.condShort]);
+    R.push(['결과', '③ 방지장치 부착기간', c.condTarget === true ? (c.attachYears + '년 · ' + c.attachStart + ' ~ ' + c.attachEnd) : (c.condTarget === null ? '확인 후 결정' : '해당 없음')]);
+    R.push(['안내', '정기검사·운행기록', '6개월마다 정상 작동 검사 · 연 2회 이상 운행기록 제출 — 미이행 시 500만 원 이하 과태료']);
+    R.push(['안내', '공통 기준', '도로교통법 제82조 제2항·제73조·제80조의2(법률 제22067호, 2026-10-13 개정 및 부칙)·제50조의3·제148조의3·제152조 — 기준일 2026-12-23']);
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/drunk-driving-reacquisition-2026/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/entry/drunk-driving-license-disqualification-education-interlock-2027';
+  var NAME=m.NAME||'음주운전 면허 재취득 계산기';
+  var POSTTEXT='결격 1~5년·교육 48시간, 음주운전 면허 재취득과 방지장치';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
