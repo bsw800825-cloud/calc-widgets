@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027 AI Coding Seat ROI &amp; Billing Trap Calculator</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 AI Coding Seat ROI & Billing Trap Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "description": "Compare monthly team costs across GitHub Copilot Business/Enterprise, Cursor (Grok Build) Teams, and Claude Code Team plans including overage credits, third-party token surcharges, and API-key traps."
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --navy: #0f172a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    color: var(--text);
+    line-height: 1.5;
+    padding: 4px;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .hdr {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 18px 22px;
+  }
+  .hdr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .hdr h1 { font-size: 19px; font-weight: 700; margin-top: 6px; }
+  .hdr p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+  .body { padding: 18px 22px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+  }
+  .checks label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .res-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fff;
+    position: relative;
+  }
+  .res-card.best {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+  }
+  .res-card .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--ok);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .res-card .name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .res-card .total { font-size: 24px; font-weight: 800; color: var(--navy); margin: 3px 0; }
+  .res-card .sub { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .bar-wrap { margin-bottom: 14px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .bar-lbl { width: 135px; font-weight: 600; color: var(--navy); flex-shrink: 0; }
+  .bar-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .25s ease; }
+  .bar-val { width: 76px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .alerts {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .alerts.warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e; }
+  .alerts.danger { background: var(--danger-soft); border: 1px solid #fecaca; color: #991b1b; }
+  .alerts.ok { background: var(--ok-soft); border: 1px solid #a7f3d0; color: #065f46; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: #1d4ed8; }
+  .foot {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .embed-panel {
+    display: none;
+    margin-top: 10px;
+    background: #f1f5f9;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .embed-panel.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap" id="widgetRoot">
+  <div class="hdr">
+    <div class="hdr-top">
+      <span class="badge">Dec 2026 Verified Pricing</span>
+      <span class="badge">Interactive Estimator</span>
+    </div>
+    <h1>2027 AI Coding Seat Cost &amp; Billing Trap Calculator</h1>
+    <p>Compare GitHub Copilot Business, Cursor (now Grok Build) Teams, and Claude Code Team — including overages and hidden charges.</p>
+  </div>
+
+  <div class="body">
+    <div class="presets">
+      <button class="preset-btn active" data-preset="standard">10 Devs · Standard</button>
+      <button class="preset-btn" data-preset="mixed">10 Devs · 7 Light / 3 Heavy</button>
+      <button class="preset-btn" data-preset="overage">Heavy Agentic (+Overages)</button>
+      <button class="preset-btn" data-preset="apikey">Env-Var Billing Trap</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="lightSeats">Light / Standard Developers</label>
+        <input type="number" id="lightSeats" min="0" max="200" value="10" />
+      </div>
+      <div class="field">
+        <label for="heavySeats">Heavy Agentic Developers</label>
+        <input type="number" id="heavySeats" min="0" max="200" value="0" />
+      </div>
+      <div class="field">
+        <label for="extraCredits">Copilot Extra Credits / mo (org total)</label>
+        <input type="number" id="extraCredits" min="0" step="1000" value="0" />
+      </div>
+      <div class="field">
+        <label for="thirdPartyM">Cursor 3rd-Party Tokens (M / mo, team)</label>
+        <input type="number" id="thirdPartyM" min="0" step="10" value="0" />
+      </div>
+      <div class="field">
+        <label for="thirdPartyApi">Est. 3rd-Party API Rate ($ / 1M blended)</label>
+        <input type="number" id="thirdPartyApi" min="0" step="0.5" value="3.0" />
+      </div>
+      <div class="field">
+        <label for="claudeBilling">Claude Team Billing Cycle</label>
+        <select id="claudeBilling">
+          <option value="monthly">Monthly ($25 Std / $125 Prem)</option>
+          <option value="annual">Annual equiv. ($20 Std / $100 Prem)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="copilotPaidOn" checked /> Copilot paid overage ON (default)</label>
+      <label><input type="checkbox" id="claudeKeyTrap" /> Accidentally set <code>ANTHROPIC_API_KEY</code></label>
+      <label><input type="checkbox" id="cursorByok" /> Cursor uses own API keys (still +$0.25/M)</label>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="bar-wrap" id="bars"></div>
+
+    <div class="alerts ok" id="alertBox"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">🔗 Copy Result Link</button>
+      <button class="btn" id="pngBtn">🖼️ Save Summary PNG</button>
+      <button class="btn" id="icsBtn">📅 30-Day Audit Reminder</button>
+      <button class="btn" id="embedToggleBtn">&lt;/&gt; Embed</button>
+    </div>
+
+    <div class="embed-panel" id="embedPanel">
+      &lt;iframe src="https://bsw800825-cloud.github.io/calc-widgets/en/ai-coding-seat-roi-2027/" style="width:100%;height:760px;border:0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;
+    </div>
+
+    <div class="foot">
+      <span>Sources: GitHub Docs · Grok Build (Cursor) Docs · Anthropic Help Center</span>
+      <span>USD list price before tax · Last verified Dec 2026</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const presets = {
+    standard: { light: 10, heavy: 0, extra: 0, tpM: 0, tpApi: 3.0, claude: 'monthly', copOn: true, keyTrap: false, byok: false },
+    mixed:    { light: 7,  heavy: 3, extra: 0, tpM: 0, tpApi: 3.0, claude: 'annual',  copOn: true, keyTrap: false, byok: false },
+    overage:  { light: 6,  heavy: 4, extra: 16000, tpM: 100, tpApi: 3.0, claude: 'monthly', copOn: true, keyTrap: false, byok: false },
+    apikey:   { light: 10, heavy: 0, extra: 0, tpM: 50, tpApi: 3.0, claude: 'monthly', copOn: true, keyTrap: true, byok: true }
+  };
+
+  function applyQuery() {
+    const p = new URLSearchParams(location.search);
+    if (p.has('light')) $('lightSeats').value = p.get('light');
+    if (p.has('heavy')) $('heavySeats').value = p.get('heavy');
+    if (p.has('extra')) $('extraCredits').value = p.get('extra');
+    if (p.has('tpm')) $('thirdPartyM').value = p.get('tpm');
+    if (p.has('cb')) $('claudeBilling').value = p.get('cb');
+    if (p.get('trap') === '1') $('claudeKeyTrap').checked = true;
+  }
+
+  function calc() {
+    const light = Math.max(0, parseInt($('lightSeats').value || 0, 10));
+    const heavy = Math.max(0, parseInt($('heavySeats').value || 0, 10));
+    const totalSeats = Math.max(1, light + heavy);
+    const extraCredits = Math.max(0, parseFloat($('extraCredits').value || 0));
+    const tpM = Math.max(0, parseFloat($('thirdPartyM').value || 0));
+    const tpApi = Math.max(0, parseFloat($('thirdPartyApi').value || 0));
+    const annual = $('claudeBilling').value === 'annual';
+    const copOn = $('copilotPaidOn').checked;
+    const keyTrap = $('claudeKeyTrap').checked;
+    const byok = $('cursorByok').checked;
+
+    // GitHub Copilot Business ($19/seat, pooled 1,900 credits/user, $0.01/credit overage)
+    const copBase = totalSeats * 19;
+    const copPool = totalSeats * 1900;
+    const copOverage = copOn ? extraCredits * 0.01 : 0;
+    const copTotal = copBase + copOverage;
+
+    // Cursor (now Grok Build) Teams ($30 Premium / $100 Super, per-user pool, +$0.25/M 3rd party)
+    const curBase = light * 30 + heavy * 100;
+    const curPlatformFee = tpM * 0.25;
+    const curApiCost = tpM * tpApi; // billed at API list price (even if BYOK paid elsewhere, team pays API)
+    const curTotal = curBase + curPlatformFee + curApiCost;
+
+    // Claude Code Team ($25/$125 monthly, $20/$100 annual)
+    const clStdPrice = annual ? 20 : 25;
+    const clPremPrice = annual ? 100 : 125;
+    const clBase = light * clStdPrice + heavy * clPremPrice;
+    const clApiTrap = keyTrap ? totalSeats * 12 * 20 : 0; // $12/dev/day * 20 workdays example
+    const clTotal = clBase + clApiTrap;
+
+    return {
+      light, heavy, totalSeats, extraCredits, tpM, tpApi, annual, copOn, keyTrap, byok,
+      copBase, copPool, copOverage, copTotal,
+      curBase, curPlatformFee, curApiCost, curTotal,
+      clBase, clApiTrap, clTotal
+    };
+  }
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString();
+  }
+
+  function render() {
+    const r = calc();
+    const list = [
+      { key: 'cop', name: 'GitHub Copilot Business', total: r.copTotal, sub: `Base ${fmt(r.copBase)} · Pool ${r.copPool.toLocaleString()} credits${r.copOverage > 0 ? ` + ${fmt(r.copOverage)} overage` : ''}${!r.copOn ? ' (cap enforced)' : ''}`, color: '#059669' },
+      { key: 'cur', name: 'Cursor (Grok Build) Teams', total: r.curTotal, sub: `Base ${fmt(r.curBase)} (${r.light}×$30 + ${r.heavy}×$100)${r.tpM > 0 ? ` + ${fmt(r.curApiCost)} API + $${r.curPlatformFee.toFixed(2)} fee` : ''}`, color: '#2563eb' },
+      { key: 'cl', name: `Claude Code Team (${r.annual ? 'Annual' : 'Monthly'})`, total: r.clTotal, sub: `Base ${fmt(r.clBase)}${r.clApiTrap > 0 ? ` + ${fmt(r.clApiTrap)} API-key trap` : ''}`, color: '#7c3aed' }
+    ];
+    const minTotal = Math.min(...list.map(x => x.total));
+    const maxTotal = Math.max(1, ...list.map(x => x.total));
+
+    $('cards').innerHTML = list.map(x => {
+      const isBest = x.total === minTotal;
+      return `<div class="res-card ${isBest ? 'best' : ''}">
+        ${isBest ? '<span class="tag">Lowest Est. Bill</span>' : ''}
+        <div class="name">${x.name}</div>
+        <div class="total">${fmt(x.total)}<span style="font-size:12px;font-weight:500;color:#64748b;">/mo</span></div>
+        <div class="sub">${x.sub}</div>
+      </div>`;
+    }).join('');
+
+    $('bars').innerHTML = list.map(x => {
+      const pct = Math.max(4, Math.round((x.total / maxTotal) * 100));
+      return `<div class="bar-row">
+        <div class="bar-lbl">${x.name.split(' ')[0]} ${x.name.split(' ')[1]}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${x.color};"></div></div>
+        <div class="bar-val">${fmt(x.total)}</div>
+      </div>`;
+    }).join('');
+
+    const notes = [];
+    let cls = 'ok';
+    if (r.keyTrap) {
+      cls = 'danger';
+      notes.push(`⚠️ <strong>Claude API-Key Trap Active:</strong> Setting <code>ANTHROPIC_API_KEY</code> overrides seats and adds an illustrative ${fmt(r.clApiTrap)}/mo ($12/day × 20 days × ${r.totalSeats} devs). Run <code>/status</code> to verify.`);
+    }
+    if (r.copOn && r.extraCredits > 0) {
+      if (cls !== 'danger') cls = 'warn';
+      notes.push(`⚠️ <strong>Copilot Overage Active:</strong> Paid usage is ON by default. ${r.extraCredits.toLocaleString()} extra credits add ${fmt(r.copOverage)}/mo above your pooled ${r.copPool.toLocaleString()}.`);
+    }
+    if (r.tpM > 0) {
+      if (cls === 'ok') cls = 'warn';
+      notes.push(`⚠️ <strong>Cursor 3rd-Party Rate:</strong> ${r.tpM}M eligible tokens incur $${r.curPlatformFee.toFixed(2)} platform fee ($0.25/M)${r.byok ? ' — even with your own API keys' : ''} plus ~${fmt(r.curApiCost)} model API list price.`);
+    }
+    if (!notes.length) {
+      notes.push(`✅ <strong>Clean Baseline:</strong> No active overage triggers. Remember: Copilot pools credits across all ${r.totalSeats} seats, while Cursor Teams allocates per user and Claude API credits never cover Claude Code.`);
+    }
+    $('alertBox').className = 'alerts ' + cls;
+    $('alertBox').innerHTML = notes.join('<br>');
+    notifyHeight();
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = presets[btn.dataset.preset];
+      $('lightSeats').value = p.light;
+      $('heavySeats').value = p.heavy;
+      $('extraCredits').value = p.extra;
+      $('thirdPartyM').value = p.tpM;
+      $('thirdPartyApi').value = p.tpApi;
+      $('claudeBilling').value = p.claude;
+      $('copilotPaidOn').checked = p.copOn;
+      $('claudeKeyTrap').checked = p.keyTrap;
+      $('cursorByok').checked = p.byok;
+      render();
+    });
+  });
+
+  ['lightSeats','heavySeats','extraCredits','thirdPartyM','thirdPartyApi','claudeBilling','copilotPaidOn','claudeKeyTrap','cursorByok'].forEach(id => {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      light: $('lightSeats').value,
+      heavy: $('heavySeats').value,
+      extra: $('extraCredits').value,
+      tpm: $('thirdPartyM').value,
+      cb: $('claudeBilling').value,
+      trap: $('claudeKeyTrap').checked ? '1' : '0'
+    });
+    navigator.clipboard?.writeText(location.origin + location.pathname + '?' + q.toString()).then(() => {
+      $('copyBtn').textContent = '✓ Link Copied!';
+      setTimeout(() => $('copyBtn').textContent = '🔗 Copy Result Link', 1800);
+    });
+  });
+
+  $('icsBtn').addEventListener('click', () => {
+    const r = calc();
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    const dt = d.toISOString().slice(0,10).replace(/-/g,'');
+    const ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Useful Living Lab//AI Coding Audit//EN',
+      'BEGIN:VEVENT',`UID:ai-coding-audit-${dt}@usefullivinglab`,`DTSTART;VALUE=DATE:${dt}`,
+      'SUMMARY:30-Day AI Coding Seat & Billing Trap Audit',
+      `DESCRIPTION:Check Copilot paid-usage cap, Cursor 3rd-party token spend, and ANTHROPIC_API_KEY env vars. Est: Copilot ${fmt(r.copTotal)}, Cursor ${fmt(r.curTotal)}, Claude ${fmt(r.clTotal)}.`,
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `ai-coding-seat-audit-${dt}.ics`;
+    a.click();
+  });
+
+  $('pngBtn').addEventListener('click', () => {
+    const r = calc();
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 420;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,900,110);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('2027 AI Coding Seat Cost Summary', 40, 50);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '17px sans-serif';
+    ctx.fillText(`${r.totalSeats} Developers (${r.light} Light / ${r.heavy} Heavy) · Verified Dec 2026`, 40, 82);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0,110,900,310);
+    ctx.fillStyle = '#059669'; ctx.font = 'bold 26px sans-serif';
+    ctx.fillText(`GitHub Copilot Business: ${fmt(r.copTotal)}/mo`, 40, 175);
+    ctx.fillStyle = '#2563eb';
+    ctx.fillText(`Cursor (Grok Build) Teams: ${fmt(r.curTotal)}/mo`, 40, 230);
+    ctx.fillStyle = '#7c3aed';
+    ctx.fillText(`Claude Code Team (${r.annual ? 'Annual' : 'Monthly'}): ${fmt(r.clTotal)}/mo`, 40, 285);
+    ctx.fillStyle = '#64748b'; ctx.font = '15px sans-serif';
+    ctx.fillText('Smart Productivity & AI Tools · bsw800825-cloud.github.io/calc-widgets/en/ai-coding-seat-roi-2027/', 40, 380);
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = '2027-ai-coding-seat-roi.png';
+    a.click();
+  });
+
+  $('embedToggleBtn').addEventListener('click', () => {
+    $('embedPanel').classList.toggle('show');
+    notifyHeight();
+  });
+
+  function notifyHeight() {
+    const h = $('widgetRoot').offsetHeight + 16;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: '/en/ai-coding-seat-roi-2027/' }, '*');
+    }
+  }
+  if (window.ResizeObserver) new ResizeObserver(notifyHeight).observe($('widgetRoot'));
+
+  applyQuery();
+  render();
+})();
+</script>
+</body>
+</html>
