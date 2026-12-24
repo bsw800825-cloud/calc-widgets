@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Spotify Memberships vs. Apple Podcasts Fee &amp; Churn Calculator (2027)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--sp:#15803d;--sp-bg:#f0fdf4;--ap:#1d4ed8;--ap-bg:#eff6ff;--accent:#7c3aed;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+  .wrap{max-width:740px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .badge{display:inline-block;background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  h1{font-size:18px;margin:0 0 4px;line-height:1.3}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px}
+  input,select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+  .check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#334155;margin-bottom:12px}
+  .check input{width:auto}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(max-width:520px){.cards{grid-template-columns:1fr}}
+  .res{border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+  .res.sp{background:var(--sp-bg);border-color:#bbf7d0}
+  .res.ap{background:var(--ap-bg);border-color:#bfdbfe}
+  .res .lbl{font-size:12px;font-weight:700;margin-bottom:4px}
+  .res.sp .lbl{color:var(--sp)}
+  .res.ap .lbl{color:var(--ap)}
+  .big{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+  .meta{font-size:12px;color:#334155}
+  .verdict{background:#0f172a;color:#fff;border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:10px}
+  .verdict strong{color:#c4b5fd}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:320px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#f1f5f9;font-weight:700;color:#334155}
+  .foot{font-size:11px;color:#64748b;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <span class="badge">Updated Dec 2026 · Official Terms</span>
+  <h1>Spotify Memberships vs. Apple Podcasts Calculator</h1>
+  <p class="sub">Compare Oct 20, 2026 Spotify Memberships (10% all-in) vs. Apple Podcasts (30% Y1 / 15% Y2+ + $19.99/yr) with churn &amp; tax rules.</p>
+
+  <div class="grid">
+    <div>
+      <label for="price">Monthly price (USD)</label>
+      <input id="price" type="number" min="0.99" step="0.50" value="4.99">
+    </div>
+    <div>
+      <label for="subs">Starting paid subscribers</label>
+      <input id="subs" type="number" min="1" step="10" value="100">
+    </div>
+    <div>
+      <label for="churn">Monthly churn rate (%)</label>
+      <input id="churn" type="number" min="0" max="40" step="0.5" value="3">
+    </div>
+    <div>
+      <label for="taxMode">Buyer tax mode</label>
+      <select id="taxMode">
+        <option value="none">No tax deducted from price (0%)</option>
+        <option value="vat21">Inclusive VAT example (21%)</option>
+        <option value="excl8">Exclusive US sales tax (+8% on top)</option>
+      </select>
+    </div>
+    <div>
+      <label for="spMode">Spotify subscriber type</label>
+      <select id="spMode">
+        <option value="new">New Memberships (10% all-in)</option>
+        <option value="legacy">Legacy migrated (5.5% + 1.2% FX est.)</option>
+      </select>
+    </div>
+    <div>
+      <label for="apProg">Apple annual program fee</label>
+      <select id="apProg">
+        <option value="19.99">US — $19.99/yr</option>
+        <option value="0">Exclude annual fee ($0)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="res sp">
+      <div class="lbl">Spotify Memberships · Year 1 Cumul.</div>
+      <div class="big" id="spCumul">$0</div>
+      <div class="meta" id="spMeta">Month 1: $0 · Month 13: $0</div>
+    </div>
+    <div class="res ap">
+      <div class="lbl">Apple Podcasts · Year 1 Cumul.</div>
+      <div class="big" id="apCumul">$0</div>
+      <div class="meta" id="apMeta">Month 1: $0 · Month 13: $0</div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict">Calculating…</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Spotify</th><th>Apple</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="foot">Estimates only, before income tax. Spotify Oct 20, 2026 fee schedule: 10% all-in (legacy 5.5% + 0.8–1.6% FX). Apple Podcasts: 70% Y1 / 85% after 12 consecutive paid months. Tax examples illustrate inclusive VAT vs. exclusive sales tax.</div>
+</div>
+
+<script>
+(function(){
+  const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const els = ['price','subs','churn','taxMode','spMode','apProg'].reduce((o,id)=>{o[id]=document.getElementById(id);return o;},{});
+
+  function calc(){
+    const price = Math.max(0.01, parseFloat(els.price.value)||4.99);
+    const subs = Math.max(1, parseInt(els.subs.value,10)||100);
+    const churn = Math.min(0.95, Math.max(0, (parseFloat(els.churn.value)||0)/100));
+    const taxMode = els.taxMode.value;
+    const spShare = els.spMode.value === 'legacy' ? (1 - 0.055 - 0.012) : 0.90;
+    const apFeeYr = parseFloat(els.apProg.value)||0;
+    const apFeeMo = apFeeYr / 12;
+
+    const netBase = taxMode === 'vat21' ? price / 1.21 : price;
+    const spPerSub = netBase * spShare;
+    const apY1Sub = netBase * 0.70;
+    const apY2Sub = netBase * 0.85;
+
+    let spCumul = 0, apCumul = -apFeeYr;
+    let active = subs;
+    for(let m=1; m<=12; m++){
+      spCumul += active * spPerSub;
+      apCumul += active * apY1Sub;
+      active *= (1 - churn);
+    }
+    const m1Sp = subs * spPerSub;
+    const m1Ap = subs * apY1Sub - apFeeMo;
+    const m13Subs = subs * Math.pow(1 - churn, 12);
+    const m13Sp = m13Subs * spPerSub;
+    const m13Ap = m13Subs * apY2Sub - apFeeMo;
+    const diff12 = spCumul - apCumul;
+    const winner = diff12 >= 0 ? 'Spotify Memberships' : 'Apple Podcasts';
+
+    document.getElementById('spCumul').textContent = fmt(spCumul);
+    document.getElementById('apCumul').textContent = fmt(apCumul);
+    document.getElementById('spMeta').textContent = `Month 1: ${fmt(m1Sp)} · Month 13: ${fmt(m13Sp)}/mo`;
+    document.getElementById('apMeta').textContent = `Month 1: ${fmt(m1Ap)} · Month 13: ${fmt(m13Ap)}/mo`;
+    document.getElementById('verdict').innerHTML = `12-Month Net Winner: <strong>${winner}</strong> by <strong>${fmt(Math.abs(diff12))}</strong> (${Math.round(m13Subs)} of ${subs} subscribers retained in month 13).`;
+
+    const taxLabel = taxMode === 'vat21' ? 'After 21% inclusive VAT' : (taxMode === 'excl8' ? 'Price + 8% excl. tax' : 'Pre-tax price');
+    document.getElementById('rows').innerHTML = [
+      [`Net base (${taxLabel})`, fmt(netBase), fmt(netBase)],
+      ['Per-sub payout (Year 1)', fmt(spPerSub), fmt(apY1Sub)],
+      ['Per-sub payout (Month 13+)', fmt(spPerSub), fmt(apY2Sub)],
+      ['Month 13 active subs', `${m13Subs.toFixed(1)}`, `${m13Subs.toFixed(1)}`],
+      ['Month 13 run rate', fmt(m13Sp)+'/mo', fmt(m13Ap)+'/mo'],
+      ['12-Month cumulative net', fmt(spCumul), fmt(apCumul)],
+    ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+    sendHeight();
+  }
+
+  function sendHeight(){
+    const h = document.getElementById('app').offsetHeight + 28;
+    window.parent && window.parent.postMessage({type:'calc-widget-resize', height:h, path:location.pathname}, '*');
+  }
+
+  Object.values(els).forEach(el=>{el.addEventListener('input',calc);el.addEventListener('change',calc);});
+  window.addEventListener('load', ()=>{calc(); setTimeout(sendHeight,200);});
+  window.addEventListener('resize', sendHeight);
+  calc();
+})();
+</script>
+</body>
+</html>
