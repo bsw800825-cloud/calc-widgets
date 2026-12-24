@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T06:15:48+09:00",
+  "updated_at": "2026-12-25T07:54:43+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1304,6 +1304,23 @@
       "primary_source_url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025381033",
       "last_verified": "2026-12-24",
       "next_review_date": null
+    },
+    {
+      "id": "child-allowance-2027-boundary",
+      "title": "2027년 아동수당 1월 경계 · 2017년생 특례 계산기",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/child-allowance-2027-boundary/",
+      "article_url": "https://lifetipslab.tistory.com/entry/child-allowance-2027-jan-21-auto-payment-60-day-application",
+      "effective_date": "2027-01-21",
+      "status": "confirmed",
+      "legal_basis": "「아동수당법」(법률 제22101호, 2027-01-21 시행) 제4조(지급 연령·월 10만 원·비수도권·인구감소지역 추가 지원), 제6조 삭제(지급 신청 조항 폐지), 제10조, 부칙 제2조·제3조(시행일 전 출생아 종전 규정·출생일 포함 60일 이내 신청 시 출생월 소급), 「아동수당법」(법률 제21489호) 부칙 제2조(지급 연령 단계 확대·2017년생 2026~2029년 매년 1~12월 전액 특례), 보건복지부 보도참고자료(2026-10-01 복지급여 신청주의 개선·2026-12-03 2027년 예산)",
+      "key_changes": [
+        "2027-01-21 이후 출생아동은 아동수당 지급 신청 절차 폐지 — 지자체가 출생신고 자료를 확인해 출생월부터 지급, 2027-01-20 이하 출생아는 종전 규정에 따라 출생일 포함 60일 이내 직접 신청해야 출생월부터 소급, 2027년 지급 연령 10세 미만·2017년생은 2029년까지 1~12월 전액 특례, 월 10만 원 + 비수도권·인구감소지역 추가(월 2만 원 범위·지역사랑상품권 월 1만 원 상당)"
+      ],
+      "primary_source_url": "http://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20270121&lsiSeq=291247&urlMode=lsInfoP",
+      "last_verified": "2026-12-25",
+      "next_review_date": "2027-01-21"
     }
   ]
 }
