@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T08:11:58+09:00",
+  "updated_at": "2026-12-25T08:26:20+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1336,6 +1336,23 @@
         "2027-01-01부터 고용보험 적용 제외 기준이 주 15시간(월 소정근로시간 60시간)에서 월 보수 소득기준(시행령 입법예고안 월 80만 원·공포 전)으로 전환 — 소득기준 미만이어도 일용근로자(제10조② 1호)·3개월 이상 계속근로(2호)·두 곳 이상 동시 고용 보수 합산 신청(3호)·기존 가입자 경과조치(부칙 제2조)는 가입, 주 15시간 기준은 주휴수당·연차·퇴직금 요건으로는 별도 유지"
       ],
       "primary_source_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95/(20270101,21473,20260317)",
+      "last_verified": "2026-12-25",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "hybrid-individual-consumption-tax-2026",
+      "title": "하이브리드차 개별소비세 감면 12월 31일 반출 경계 계산기 (70만 원 → 실감면 100만 1,000원)",
+      "channel": "티4",
+      "category": "자동차",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/hybrid-individual-consumption-tax-2026/",
+      "article_url": "https://mobilitycarlab.tistory.com/entry/hybrid-individual-consumption-tax-exemption-end-2026-release-date",
+      "effective_date": "2026-12-31",
+      "status": "sunset",
+      "legal_basis": "「조세특례제한법」(법률 제22159호, 2026-12-22 타법개정·2027-01-01 시행) 제109조(친환경자동차 등에 대한 개별소비세 감면 — 하이브리드 70만 원 한도는 2026-12-31 제조장·보세구역 반출분까지, 제5항 전기차 2027년 200만 원·2028년 100만 원, 제8항 수소전기차 2027년 300만 원·2028년 150만 원), 「개별소비세법」 제1조, 「교육세법」 제5조(개별소비세의 30%), 「부가가치세법」 제29조·제30조, 재정경제부 「2026년 세제개편안」, 기획예산처·재정경제부 보도설명자료(2026-11-26)",
+      "key_changes": [
+        "하이브리드차 개별소비세 감면(70만 원 한도)이 2026-12-31 제조장(국산)·보세구역(수입) 반출분까지만 적용되고 2027-01-01 반출분부터 종료 — 개별소비세 70만 원과 교육세 30%·부가가치세 연동분까지 합쳐 최대 100만 1,000원 부담 증가, 계약일·등록일이 아니라 반출일 기준(2026년 반출 재고차는 2027년 등록해도 감면), 전기차 한도 2027년 200만 원·2028년 100만 원, 수소전기차 2027년 300만 원·2028년 150만 원"
+      ],
+      "primary_source_url": "https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&joNo=010900&lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&mode=11",
       "last_verified": "2026-12-25",
       "next_review_date": "2027-01-01"
     }
