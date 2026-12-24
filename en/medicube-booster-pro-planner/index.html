@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Medicube Booster Pro vs. X2 Weekly Planner</title>
+<style>
+  :root{
+    --bg:#ffffff;--surface:#faf7f9;--line:#e8dfe4;--ink:#231b20;--muted:#685b62;
+    --accent:#b83b6e;--accent-soft:#fcebf2;--ok:#1c6e4b;--ok-bg:#eaf7f0;
+    --warn:#9a5a00;--warn-bg:#fff5e5;--danger:#9e2230;--danger-bg:#fdecef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:740px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}
+  h2{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
+  .sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .field{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#3c2f36}
+  select{width:100%;padding:8px 10px;border:1px solid #d7cad1;border-radius:8px;font-size:13px;background:#fff;color:var(--ink)}
+  .checks{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #d7cad1;border-radius:999px;font-size:12px;background:#fff;cursor:pointer;user-select:none}
+  .chip input{margin:0;accent-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+  @media(max-width:520px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .kpi .v{font-size:18px;font-weight:800;color:var(--accent);margin-top:2px}
+  .kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .alert{border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:10px;border:1px solid transparent}
+  .alert.ok{background:var(--ok-bg);color:var(--ok);border-color:#c6e9d5}
+  .alert.warn{background:var(--warn-bg);color:var(--warn);border-color:#f3d7a8}
+  .alert.danger{background:var(--danger-bg);color:var(--danger);border-color:#f1c2c8}
+  .order{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px}
+  .order strong{color:var(--accent)}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+  table{width:100%;min-width:500px;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid #f0e8ec;text-align:left;vertical-align:top}
+  th{background:#f7eff3;font-size:11.5px;color:#4a3b43;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.rest{background:#eef1f4;color:#4b5563}
+  .note{margin-top:10px;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="root">
+  <h2>Booster Pro vs. X2 Weekly Intensity &amp; Layering Planner</h2>
+  <p class="sub">Pick your model, skin tolerance, and active ingredients to generate a safe weekly schedule based on Medicube's official mode limits.</p>
+
+  <div class="grid">
+    <div class="field">
+      <label for="model">Device Model</label>
+      <select id="model">
+        <option value="pro">Booster Pro (4 Modes · Levels 1–5)</option>
+        <option value="x2" selected>Booster Pro X2™ (7-in-1 · Levels 1–6)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="exp">Skin Tolerance &amp; Experience</label>
+      <select id="exp">
+        <option value="sensitive" selected>Beginner / Sensitive Skin</option>
+        <option value="normal">Adapted / Normal Skin</option>
+        <option value="experienced">Experienced (4+ Weeks)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="goal">Primary Routine Focus</label>
+      <select id="goal">
+        <option value="glow" selected>Glow &amp; Hydration Absorption</option>
+        <option value="pores">Texture &amp; Pore Prep</option>
+        <option value="lift">Contouring &amp; Firmness</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Pairing Products in Today's Routine</label>
+      <div class="checks">
+        <label class="chip"><input type="checkbox" id="cRetinol"> Retinol / Retinal</label>
+        <label class="chip"><input type="checkbox" id="cAcids"> AHA / BHA / PHA</label>
+        <label class="chip"><input type="checkbox" id="cVitc"> High-Dose Vit C</label>
+        <label class="chip"><input type="checkbox" id="cGelMask"> Gel Mask</label>
+        <label class="chip"><input type="checkbox" id="cSheetMask" checked> Essence Sheet Mask</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Safe Start Level</div><div class="v" id="kLevel">Lv 1</div><div class="n" id="kLevelNote">of 6 max (X2 dual-head)</div></div>
+    <div class="kpi"><div class="k">Air Shot Cap</div><div class="v" id="kAir">2× / wk</div><div class="n">Clean, dry skin only</div></div>
+    <div class="kpi"><div class="k">Session Length</div><div class="v" id="kTime">5–10 min</div><div class="n" id="kTimeNote">Rest 2 nights/wk</div></div>
+  </div>
+
+  <div id="alertBox" class="alert ok"></div>
+  <div class="order" id="orderBox"></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Modes &amp; Official Order</th>
+          <th>Level</th>
+          <th>Skin Prep / Note</th>
+        </tr>
+      </thead>
+      <tbody id="schedBody"></tbody>
+    </table>
+  </div>
+
+  <p class="note">Reference: Official Medicube US Booster Pro / Booster Pro X2 usage limits (Air Shot 2–3×/week on dry skin; skincare modes 1–3×/day, 5–10 min; Mask Mode on essence-rich sheet masks only; Dual/AI customization via AGE-R App). Cosmetic guidance only—not medical advice.</p>
+</div>
+
+<script>
+(function(){
+  const els = ['model','exp','goal','cRetinol','cAcids','cVitc','cGelMask','cSheetMask'].map(id => document.getElementById(id));
+
+  function update(){
+    const isX2 = document.getElementById('model').value === 'x2';
+    const exp = document.getElementById('exp').value;
+    const goal = document.getElementById('goal').value;
+    const retinol = document.getElementById('cRetinol').checked;
+    const acids = document.getElementById('cAcids').checked;
+    const vitc = document.getElementById('cVitc').checked;
+    const gel = document.getElementById('cGelMask').checked;
+    const sheet = document.getElementById('cSheetMask').checked;
+
+    const maxLv = isX2 ? 6 : 5;
+    let startLv = exp === 'sensitive' ? 1 : exp === 'normal' ? (isX2 ? 2 : 2) : (isX2 ? 4 : 3);
+    if (retinol || acids || vitc) startLv = Math.min(startLv, 1);
+
+    const airCap = exp === 'experienced' ? 3 : 2;
+    const levelLabel = `Lv ${startLv}`;
+    document.getElementById('kLevel').textContent = levelLabel;
+    document.getElementById('kLevelNote').textContent = `of ${maxLv} max (${isX2 ? 'X2 dual-head' : 'standard head'})`;
+    document.getElementById('kAir').textContent = `${airCap}× / wk`;
+    document.getElementById('kTime').textContent = exp === 'sensitive' ? '5 min' : '5–10 min';
+    document.getElementById('kTimeNote').textContent = exp === 'experienced' ? 'Rest 1–2 nights/wk' : 'Rest 2–3 nights/wk';
+
+    // Alerts
+    const warnings = [];
+    let sev = 'ok';
+    if (gel && isX2) {
+      warnings.push('Do NOT pair Mask Mode with a gel mask—Medicube recommends essence-rich sheet masks so the dual-head glides smoothly.');
+      sev = 'danger';
+    }
+    if ((retinol || acids || vitc) && exp === 'sensitive') {
+      warnings.push('Active-ingredient caution: AHA/BHA/PHA, retinol, and high-concentration vitamin C should be introduced gradually. Hold at Level 1 or separate them from device nights until skin adjusts.');
+      sev = sev === 'danger' ? 'danger' : 'warn';
+    } else if (retinol || acids || vitc) {
+      warnings.push('Use lower intensity (Level 1 recommended) on nights with retinol, exfoliating acids, or high-dose vitamin C—never stack Air Shot on top of active acids.');
+      sev = sev === 'danger' ? 'danger' : 'warn';
+    }
+    if (!warnings.length) {
+      warnings.push('Clean pairing detected: hydrating serums, PDRN/collagen creams, and essence-rich sheet masks pair safely with your selected modes.');
+    }
+    const alertBox = document.getElementById('alertBox');
+    alertBox.className = `alert ${sev}`;
+    alertBox.textContent = warnings.join(' ');
+
+    // Order strip
+    const seq = isX2
+      ? ['Air Shot X2 (dry skin, 2–3×/wk)', 'Booster X2 (serum)', 'MC X2 (cream)', 'Derma Shot X2 (cream)', 'Dual X2 (app-custom)', ...(sheet ? ['Mask Mode (sheet mask, 1×/day)'] : [])]
+      : ['Air Shot (dry skin, 2–3×/wk)', 'Booster (serum)', 'MC (cream)', 'Derma Shot (cream)'];
+    document.getElementById('orderBox').innerHTML = `<strong>Official Order:</strong> ${seq.join(' → ')}${isX2 ? ' <span style="color:#685b62">(AI &amp; custom Dual modes require AGE-R App)</span>' : ''}`;
+
+    // 7-day plan
+    const mName = (b) => isX2 ? `${b} X2` : b;
+    const rows = [
+      {d:'Mon', m: `${mName('Air Shot')} → ${mName('Booster')}`, l: startLv, n: (acids||retinol) ? 'Clean dry skin; skip acids tonight' : 'Dry skin for Air Shot, then hydrating serum'},
+      {d:'Tue', m: goal === 'lift' ? `${mName('MC')} → ${mName('Derma Shot')}` : (isX2 && sheet ? `Mask Mode + ${mName('Booster')}` : `${mName('Booster')} + ${mName('MC')}`), l: Math.min(maxLv, startLv + (exp==='experienced'?1:0)), n: isX2 && sheet && goal!=='lift' ? 'Over essence-rich sheet mask (not gel)' : 'Apply serum/cream before contact'},
+      {d:'Wed', m: 'REST', l: 0, n: (retinol||acids) ? 'Good night for retinol/acids without device' : 'Barrier recovery night'},
+      {d:'Thu', m: `${mName('Air Shot')} → ${mName('Booster')}`, l: startLv, n: 'Second dry-skin prep of the week'},
+      {d:'Fri', m: isX2 ? `Dual Mode (${goal==='lift'?'MC+Derma':'Booster+MC'})` : `${mName('MC')} → ${mName('Derma Shot')}`, l: Math.min(maxLv, startLv + (exp==='experienced'?1:0)), n: isX2 ? 'Customize Dual Mode inside AGE-R App' : 'Cream layer for smooth upward glide'},
+      {d:'Sat', m: airCap === 3 ? `${mName('Air Shot')} → ${mName('Booster')}` : (isX2 && sheet ? `Mask Mode` : `${mName('Booster')}`), l: startLv, n: airCap === 3 ? '3rd & final Air Shot allowed this week' : 'Light hydration maintenance'},
+      {d:'Sun', m: 'REST', l: 0, n: 'Check skin sensitivity before increasing level'}
+    ];
+
+    document.getElementById('schedBody').innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.d}</strong></td>
+        <td>${r.m === 'REST' ? '<span class="tag rest">Rest Day</span>' : `<span class="tag">${r.m}</span>`}</td>
+        <td>${r.l === 0 ? '—' : `Lv ${r.l}`}</td>
+        <td>${r.n}</td>
+      </tr>
+    `).join('');
+
+    sendHeight();
+  }
+
+  function sendHeight(){
+    const h = document.getElementById('root').scrollHeight + 28;
+    window.parent.postMessage({type:'calc-widget-resize', path:location.pathname, height:h}, '*');
+  }
+
+  els.forEach(el => el.addEventListener('change', update));
+  window.addEventListener('load', () => { update(); setTimeout(sendHeight, 150); });
+  window.addEventListener('resize', sendHeight);
+  update();
+})();
+</script>
+</body>
+</html>
