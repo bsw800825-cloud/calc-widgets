@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Notion vs. Obsidian vs. Craft (2027) Cost &amp; AI Credit Calculator</title>
+<style>
+  :root{--bg:#ffffff;--card:#f8fafc;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#5b21b6;--accent-soft:#ede9fe;--win:#065f46;--win-bg:#ecfdf5;}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  body{margin:0;padding:12px;background:var(--bg);color:var(--text);}
+  .wrap{max-width:740px;margin:0 auto;border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--bg);box-shadow:0 2px 10px rgba(15,23,42,.05);}
+  h2{margin:0 0 4px;font-size:18px;line-height:1.3;}
+  .sub{margin:0 0 14px;font-size:12.5px;color:var(--muted);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;}
+  select,input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:#fff;color:var(--text);}
+  .toggles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding:10px 12px;background:var(--card);border-radius:10px;border:1px solid #e2e8f0;font-size:12.5px;}
+  .toggles label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;color:var(--text);cursor:pointer;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+  .c{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;position:relative;}
+  .c.best{border-color:#10b981;background:var(--win-bg);}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;color:var(--win);background:#d1fae5;padding:2px 7px;border-radius:99px;margin-bottom:6px;}
+  .c h3{margin:0 0 6px;font-size:15px;}
+  .price{font-size:22px;font-weight:800;margin:2px 0;}
+  .yr{font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .detail{font-size:11.8px;color:var(--muted);line-height:1.45;border-top:1px dashed #cbd5e1;padding-top:7px;}
+  .note{margin-top:12px;font-size:11px;color:#64748b;line-height:1.45;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h2>Notion vs. Obsidian vs. Craft (2027) Cost Calculator</h2>
+  <p class="sub">Compare annual vs. monthly total ownership costs using official late-2026 vendor pricing (USD, before tax).</p>
+
+  <div class="grid">
+    <div>
+      <label for="seats">Active Seats / Users</label>
+      <input id="seats" type="number" min="1" max="100" value="1">
+    </div>
+    <div>
+      <label for="billing">Billing Cycle</label>
+      <select id="billing">
+        <option value="annual" selected>Annual Billing</option>
+        <option value="monthly">Monthly Billing</option>
+      </select>
+    </div>
+    <div>
+      <label for="notionTier">Notion Plan</label>
+      <select id="notionTier">
+        <option value="free">Free ($0)</option>
+        <option value="plus">Plus ($10/$12 seat)</option>
+        <option value="business" selected>Business + AI ($20/$24 seat)</option>
+      </select>
+    </div>
+    <div>
+      <label for="aiExtra">Extra Notion AI Credits (×1,000/mo)</label>
+      <input id="aiExtra" type="number" min="0" max="50" value="0">
+    </div>
+    <div>
+      <label for="obsSync">Obsidian Sync Tier</label>
+      <select id="obsSync">
+        <option value="none">None ($0 — local / DIY)</option>
+        <option value="standard" selected>Sync Standard ($4/$5 user)</option>
+        <option value="plus">Sync Plus ($8/$10 user)</option>
+      </select>
+    </div>
+    <div>
+      <label for="obsPub">Obsidian Publish Sites</label>
+      <input id="obsPub" type="number" min="0" max="10" value="0">
+    </div>
+  </div>
+
+  <div class="toggles">
+    <label><input type="checkbox" id="obsComm"> Include optional Obsidian Commercial License ($50/user/yr)</label>
+    <label><input type="checkbox" id="craftFamily"> Use Craft Family plan ($9/mo up to 6 accounts)</label>
+    <label><input type="checkbox" id="craftStudent"> Eligible student (Craft Plus free)</label>
+  </div>
+
+  <div class="cards" id="out"></div>
+  <p class="note">Sources: notion.com/pricing, obsidian.md/pricing, craft.do (verified Dec 2026). Notion Business includes 1,500 Standard &amp; 500 Select AI credits/member/mo (no rollover); extra credits billed at $10 per 1,000. Obsidian app is free for commercial use since 2025; the $50/user/yr license is optional support.</p>
+</div>
+
+<script>
+const fmt = n => '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+  const seats = Math.max(1, parseInt(document.getElementById('seats').value)||1);
+  const annual = document.getElementById('billing').value === 'annual';
+  const nTier = document.getElementById('notionTier').value;
+  const aiExtra = Math.max(0, parseInt(document.getElementById('aiExtra').value)||0);
+  const oSync = document.getElementById('obsSync').value;
+  const oPub = Math.max(0, parseInt(document.getElementById('obsPub').value)||0);
+  const oComm = document.getElementById('obsComm').checked;
+  const cFam = document.getElementById('craftFamily').checked;
+  const cStu = document.getElementById('craftStudent').checked;
+
+  // Notion
+  let nRate = 0;
+  if(nTier==='plus') nRate = annual ? 10 : 12;
+  if(nTier==='business') nRate = annual ? 20 : 24;
+  const nAiCost = (nTier==='business') ? aiExtra * 10 : 0;
+  const nMo = seats * nRate + nAiCost;
+  const nYr = nMo * 12;
+  const nNote = nTier==='free' ? 'Free personal tier (10 guests, 5 MB uploads, 7-day history).' :
+    nTier==='business' ? `${seats} seat(s) × $${nRate} + $${nAiCost} extra AI credits/mo. No read-only seats.` :
+    `${seats} seat(s) × $${nRate}/mo. No read-only seats; Notion AI requires Business.`;
+
+  // Obsidian
+  const syncRate = oSync==='none' ? 0 : (oSync==='standard' ? (annual?4:5) : (annual?8:10));
+  const pubRate = annual ? 8 : 10;
+  const commYr = oComm ? seats * 50 : 0;
+  const oYr = seats * syncRate * 12 + oPub * pubRate * 12 + commYr;
+  const oMo = oYr / 12;
+  const oNote = `${seats} user(s) × $${syncRate} Sync + ${oPub} site(s) × $${pubRate} Publish` + (oComm ? ` + $${commYr}/yr optional license.` : '. App is $0 (commercial included).');
+
+  // Craft
+  let cMo = 0, cNote = '';
+  if(cStu && seats===1){
+    cMo = 0;
+    cNote = 'Eligible student gets Craft Plus free (solo account).';
+  } else if(cFam && seats<=6){
+    cMo = 9;
+    cNote = `Craft Family flat $9/mo covers up to 6 accounts (${seats} active).`;
+  } else {
+    const cRate = annual ? 8 : 10;
+    cMo = seats * cRate;
+    cNote = `${seats} account(s) × $${cRate}/mo (${annual?'annual $96/yr':'monthly billing'}). Free Starter caps at 1,500 blocks.`;
+  }
+  const cYr = cMo * 12;
+
+  const items = [
+    {name:'Notion', mo:nMo, yr:nYr, note:nNote},
+    {name:'Obsidian', mo:oMo, yr:oYr, note:oNote},
+    {name:'Craft', mo:cMo, yr:cYr, note:cNote}
+  ];
+  const minYr = Math.min(...items.map(x=>x.yr));
+  document.getElementById('out').innerHTML = items.map(x=>`
+    <div class="c ${x.yr===minYr?'best':''}">
+      ${x.yr===minYr?'<span class="badge">Lowest Total Cost</span>':''}
+      <h3>${x.name}</h3>
+      <div class="price">${fmt(x.mo)}<span style="font-size:12px;font-weight:500;color:#64748b">/mo</span></div>
+      <div class="yr">${fmt(x.yr)} / year</div>
+      <div class="detail">${x.note}</div>
+    </div>
+  `).join('');
+  sendHeight();
+}
+function sendHeight(){
+  const h = document.getElementById('app').offsetHeight + 28;
+  parent.postMessage({type:'calc-widget-height', height:h}, '*');
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+window.addEventListener('load',()=>{calc();setTimeout(sendHeight,150);});
+calc();
+</script>
+</body>
+</html>
