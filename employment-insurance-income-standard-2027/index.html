@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 고용보험 가입 기준 계산기 — 월 80만 원·3개월·두 곳 합산 판정 (주 15시간 알바)</title>
+<meta name="description" content="2027년 1월 1일부터 바뀌는 고용보험 가입 기준(월 보수 소득기준 입법예고안 80만 원)을 판정하는 계산기입니다. 월 보수(비과세 제외), 주 소정근로시간, 계속근로 기간(개월), 일용근로자 여부, 2027-01-01 전 가입 이력, 타 사업장 월 보수 합계를 넣으면 가입 여부(6갈래), 근거 조문, 근로자 월 보험료(현행 0.9%·인상안 1.0% 공포 전), 사업주 부담 참고, 3개월 도달일, 2027 최저임금 주 15시간(월 69.7만 원) 참고를 계산합니다. 기준일 2026-12-25.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027년 고용보험 가입 기준 계산기 — 월 80만 원·3개월·두 곳 합산">
+<meta property="og:description" content="월 보수·근로시간·계속근로·일용·가입 이력·두 곳 합산을 넣으면 2027년 고용보험 가입 여부를 판정합니다. 소득기준 80만 원은 시행령 입법예고안 · 공포 전 · 기준일 2026-12-25.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027년 고용보험 가입 기준 계산기 — 월 80만 원·3개월·두 곳 합산">
+<meta name="twitter:description" content="2027-01-01 시행 고용보험법 제10조·제18조① 단서 · 소득기준 80만 원 입법예고안·공포 전 · 3개월 이상·일용·합산 신청·경과조치 6갈래 판정 · 보험료 0.9%/1.0% 병기 · 기준일 2026-12-25.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027년 고용보험 가입 기준 판정 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "2027년 1월 1일부터 바뀌는 고용보험 가입 기준(월 보수 소득기준 입법예고안 80만 원)을 판정하는 계산기. 월 보수(비과세 제외), 주 소정근로시간, 계속근로 기간(개월), 일용근로자 여부, 2027-01-01 전 가입 이력, 타 사업장 월 보수 합계, 보수 합산 신청 여부를 입력하면 가입 여부, 근거 조문, 근로자 월 보험료(현행 0.9%·인상안 1.0% 공포 전), 사업주 부담 참고, 3개월 도달일, 최저임금 참고를 계산합니다. 기준일 2026-12-25.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "월 80만 원·3개월·두 곳 합산, 2027년 고용보험 가입 기준과 주 15시간 알바",
+        "url": "https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions",
+        "publisher": {
+          "@type": "Organization",
+          "name": "노무 법률 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년부터 고용보험 가입 기준이 어떻게 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일부터는 주 소정근로시간(주 15시간)이 아니라 월 보수가 대통령령으로 정하는 소득기준(입법예고안 월 80만 원) 미만인지로 판정합니다. 소득기준 미만이어도 일용근로자, 3개월 이상 계속 근로자, 두 곳 보수 합산 신청자는 가입됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 80만 원은 확정된 금액인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호, 2026-07-10 입법예고)의 금액으로 2026-12-25 기준 공포 전입니다. 공포되면 금액이 달라질 수 있어 이 계산기에서는 소득기준을 직접 수정할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 80만 원 미만이어도 가입되는 경우가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. ① 일용근로자(제10조② 1호), ② 해당 사업에서 3개월 이상 계속 근로를 제공하는 근로자(제10조② 2호), ③ 둘 이상 사업에 동시 고용되어 같은 기간 보수 합산이 소득기준 이상이고 보수 합산을 신청한 근로자(제10조② 3호)는 가입됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만 알바도 가입되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년부터는 주 15시간 미만이어도 월 보수가 소득기준(입법예고안 80만 원) 이상이면 가입 대상입니다. 반대로 주 15시간 이상이라도 월 보수가 소득기준 미만이고 예외에 해당하지 않으면 적용 제외가 될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년에 이미 고용보험에 가입돼 있으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 전에 피보험자격을 취득한 근로자는 새 기준에 미달하게 되어도 최초 이직 전까지 종전 규정에 따른 자격이 유지됩니다(부칙 제2조). 다만 이직 후 재입사하면 경과조치가 적용되지 않아 새 기준으로 다시 판정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "두 곳에서 일하면 보수를 합산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "둘 이상 사업에 동시에 고용되어 있고 같은 기간 보수 합계가 소득기준 이상이면 보수 합산을 신청할 수 있고, 신청하면 모든 사업에서 피보험자격을 취득합니다(제10조② 3호, 제18조① 단서). 합산 신청 기한은 입법예고안 기준 대상 달의 다음 달 1일부터 3개월이 되는 달의 말일까지입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "고용보험료는 얼마나 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실업급여 보험료율은 현행 1.8%(노사 각 0.9%)입니다. 2.0%(노사 각 1.0%) 인상안은 별도 시행령 입법예고안(공고 제2026-450호)으로 2026-12-25 기준 공포 전이며, 월 보수 90만 원이면 근로자 부담이 8,100원에서 9,000원으로 900원 늘어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 최저임금 주 15시간 알바는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 최저임금 시급 10,700원 × 주 15시간 × 4.345주 ≈ 월 69.7만 원으로 소득기준 80만 원 미만입니다. 그래서 최저임금 수준의 주 15시간 알바는 3개월 이상 계속 근로하지 않으면 2027년에 적용 제외가 될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이직 후 다시 입사하면 경과조치가 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 경과조치는 2027년 1월 1일 전 취득자가 이직하지 않고 계속 근로하는 경우에만 적용됩니다. 이직 후 재입사하면 새 기준으로 다시 판정합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-25 (티3 78호) 2027년 고용보험 가입 기준 월 보수 소득기준 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .hero .badge b{color:#fff}
+  .pillbadge{display:inline-block;font-size:9.5px;font-weight:700;color:#64748b;background:#eef2f7;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;vertical-align:1px;margin-right:4px;letter-spacing:-0.1px}
+  .pillbadge.warnb{color:#8a5a12;background:#fdf6e7;border-color:#f0dfb8}
+  .refbox a{color:#1e3a5f}
+  .refbox table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td{border-bottom:0}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:104px}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.two2 tbody tr.final td{background:#f2f7fb}
+  .cmpt.two2 tbody tr.final td b{color:#1e3a5f}
+  .exccta{display:block;padding:7px 12px;border-bottom:1px solid #e3eaf3;background:#f8fafc;text-decoration:none;color:#1e3a5f;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:-0.15px;overflow-wrap:anywhere}
+  .exccta:hover{background:#eef4fb}
+  .exccta .tag{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#476176;background:#e7eef6;border:1px solid #c9d8e8;border-radius:4px;padding:1px 5px;vertical-align:1.5px;letter-spacing:.1px}
+  .anote .ab ul.step{margin:5px 0 0 14px;padding:0}
+  .anote .ab ul.step li{margin:2px 0}
+  .anote .ab table.cmptx{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .anote .ab table.cmptx th,.anote .ab table.cmptx td{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .anote .ab table.cmptx th{color:#1e3a5f;font-weight:700}
+  .cmpt.threecol thead th:first-child,.cmpt.threecol tbody th{width:96px}
+  .cmpt.threecol td:nth-child(2),.cmpt.threecol td:nth-child(3){text-align:right;white-space:nowrap}
+  .cmpt.threecol thead th:nth-child(2),.cmpt.threecol thead th:nth-child(3){text-align:right}
+  @media (max-width:560px){
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:84px}
+    .refbox table{font-size:9.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>2027년 고용보험 가입 기준 계산기 — 월 80만 원·3개월·두 곳 합산</h1>
+    <div class="badge">기준일 2026.12.25 · <b>월 80만 원은 시행령 입법예고안 · 공포 전</b> · 고용보험법 [시행 2027.1.1., 법률 제21473호] · 실업급여 0.9%(현행) / 1.0%(인상안·공포 전)</div>
+    <p class="sub"><b>월 보수(비과세 제외)</b>, <b>주 소정근로시간</b>, <b>계속근로 기간</b>, <b>일용근로자 여부</b>, <b>2027-01-01 전 가입 이력</b>, <b>타 사업장 월 보수 합계</b>를 넣으면 <b>2027년 고용보험 가입 여부(6갈래)</b>, <b>근거 조문</b>, <b>근로자 월 보험료(0.9% 현행 · 1.0% 인상안 공포 전)</b>, <b>사업주 부담 참고</b>, <b>3개월 도달일</b>을 계산합니다.</p>
+  </div>
+
+  <div class="warn2"><b>공포 전</b> · 소득기준 월 80만 원은 고용보험법 시행령 개정안 제3조(고용노동부 공고 제2026-357호, 2026-07-10 입법예고) 기준이며 2026-12-25 현재 공포 전입니다. 실업급여 1.8%→2.0%(노사 각 0.9%→1.0%) 인상안도 별도 시행령 입법예고안(공고 제2026-450호, 공포 전)입니다.</div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>주 12h · 월 90만 → 월 80만 이상 가입, 근로자 보험료 8,100원</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>주 15h · 월 69.7만(최저임금) 1개월 → 제외, 3개월 도달 2027-03-01</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>두 곳 각 50만 + 합산 신청 → 합산 100만, 모든 사업장 가입</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="wage">월 보수 (만 원) <span class="hint">비과세 제외 · 제2조 5호 · 예: 90</span></label>
+      <input type="number" id="wage" inputmode="decimal" min="0" max="100000" step="0.1" value="90">
+    </div>
+    <div class="fld">
+      <label class="f" for="std">소득기준 (만 원) <span class="hint">시행령 입법예고안 80만 원 · 수정 가능</span></label>
+      <input type="number" id="std" inputmode="decimal" min="1" max="1000" step="1" value="80">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="hours">주 소정근로시간 (시간) <span class="hint">2026 현행은 15시간 기준 · 2027은 참고</span></label>
+      <input type="number" id="hours" inputmode="decimal" min="0" max="168" step="0.5" value="12">
+    </div>
+    <div class="fld">
+      <label class="f" for="months">이 사업장 계속근로 기간 (개월) <span class="hint">3개월 이상이면 가입(제10조② 2호)</span></label>
+      <input type="number" id="months" inputmode="numeric" min="0" max="600" step="1" value="1">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="hireDate">입사일 (선택) <span class="hint">3개월 도달일 계산용</span></label>
+      <input type="date" id="hireDate" value="2026-12-01" min="1900-01-01" max="2100-12-31">
+    </div>
+    <div class="fld">
+      <label class="f" for="daily">일용근로자 여부 <span class="hint">제10조② 1호</span></label>
+      <select id="daily">
+        <option value="no" selected>아니요 — 일반 근로자</option>
+        <option value="yes">예 — 일용근로자 (가입)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="prior">2027-01-01 전 가입 이력 <span class="hint">경과조치(부칙 제2조) 판정</span></label>
+      <select id="prior">
+        <option value="none" selected>없음 — 2027년 첫 가입</option>
+        <option value="keep">있음 · 계속 근무 (경과조치)</option>
+        <option value="rehire">있음 · 이직 후 재입사 (재판정)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="otherWage">타 사업장 월 보수 합계 (만 원) <span class="hint">선택 · 두 곳 동시 고용</span></label>
+      <input type="number" id="otherWage" inputmode="decimal" min="0" max="100000" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="combine">보수 합산 신청 여부 <span class="hint">제10조② 3호 · 제18조① 단서</span></label>
+      <select id="combine">
+        <option value="no" selected>신청 안 함 (해당 없음 포함)</option>
+        <option value="yes">신청함 — 모든 사업장 가입</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="regime">제도 기준 <span class="hint">2027 개편 / 2026 현행 비교</span></label>
+      <select id="regime">
+        <option value="2027" selected>2027 개편 — 월 보수 소득기준</option>
+        <option value="2026">2026 현행 — 주 15시간 기준</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tipbox" id="tipLine"></div>
+
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">2027년 고용보험 가입 판정 · 기준일 2026-12-25</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <a class="exccta" id="excCta" href="https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions" target="_blank" rel="noopener"><span class="tag">예외 확인</span>3개월 이상·일용근로자·두 곳 합산·경과조치 4가지 예외 기준은 원문 확인 →</a>
+
+    <div class="cards3">
+      <div class="rc win">
+        <div class="rk">2027년 가입 판정</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">근로자 월 보험료</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">3개월 도달일</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="2027년 고용보험 가입 판정과 보험료 계산 내역">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">판정 · 금액</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <div class="refbox" id="minWageBox"></div>
+
+  <details class="anote" open>
+    <summary>2027년 가입 판정 6갈래 — 조건과 근거 조문</summary>
+    <div class="ab">
+      <table class="cmptx">
+        <tr><th>갈래</th><th>조건</th><th>결과 · 근거</th></tr>
+        <tr><td>① 월 보수 ≥ 소득기준</td><td>월 보수 80만 원 이상</td><td>가입 — 제10조① 2호(반대해석)</td></tr>
+        <tr><td>② 3개월 이상 계속 근로</td><td>보수가 기준 미만이어도 이 사업에서 3개월 이상</td><td>가입 — 제10조② 2호</td></tr>
+        <tr><td>③ 일용근로자</td><td>일용근로자</td><td>가입 — 제10조② 1호</td></tr>
+        <tr><td>④ 두 곳 합산 신청</td><td>같은 기간 보수 합산 ≥ 소득기준 + 보수 합산 신청</td><td>모든 사업장 가입 — 제10조② 3호 · 제18조① 단서</td></tr>
+        <tr><td>⑤ 기존 가입자 경과조치</td><td>2027-01-01 전 피보험자격 취득 후 계속 근무</td><td>최초 이직 전까지 유지 — 부칙 제2조</td></tr>
+        <tr><td>⑥ 그 밖</td><td>보수 &lt; 소득기준, 3개월 미만, 합산 미신청</td><td>적용 제외 — 제10조① 2호</td></tr>
+      </table>
+      <div style="margin-top:5px">제10조① 2호는 "보수가 대통령령으로 정하는 소득기준 미만인 근로자"를 적용 제외로 두면서, <b>피보험자격 취득 후 이직하지 않은 상태에서 보수가 소득기준 미만이 된 근로자는 제외</b>합니다. 즉 한 번 가입한 뒤 보수가 줄어도 자격이 유지됩니다.</div>
+      <div style="margin-top:5px">보수는 「소득세법」 제20조 근로소득에서 대통령령으로 정하는 금품(비과세 소득 등)을 뺀 금액입니다(제2조 5호).</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>2026년 현행 vs 2027년 개편 — 주 15시간에서 월 보수로</summary>
+    <div class="ab">
+      <table class="cmptx">
+        <tr><th>구분</th><th>2026년 현행</th><th>2027년 개편 (2027-01-01 시행)</th></tr>
+        <tr><td>기준</td><td>주 소정근로시간 15시간</td><td>월 보수 소득기준 (입법예고안 80만 원)</td></tr>
+        <tr><td>15시간 미만</td><td>적용 제외 (초단시간)</td><td>월 보수가 소득기준 이상이면 가입</td></tr>
+        <tr><td>예외</td><td>1개월 미만 일용 등</td><td>일용근로자 · 3개월 이상 계속 근로 · 두 곳 합산 신청 · 기존 가입자 경과조치</td></tr>
+        <tr><td>근거</td><td>고용보험법 시행령(주 15시간)</td><td>고용보험법 제10조·제18조① 단서(법률 제21473호), 부칙 제1조 단서</td></tr>
+      </table>
+      <div style="margin-top:5px">고용보험법 [시행 2027. 1. 1.] 제10조·제18조① 단서만 2027-01-01 시행이고, 구직급여 보수 기준(제45조 등)은 2028-01-01 시행입니다(부칙 제1조 단서).</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>보험료율 — 현행 0.9% · 인상안 1.0%(공포 전) · 사업주 부담</summary>
+    <div class="ab">
+      <table class="cmptx">
+        <tr><th>구분</th><th>실업급여</th><th>고용안정·직능</th><th>합계(참고)</th></tr>
+        <tr><td>근로자 (현행)</td><td>0.9%</td><td>없음</td><td>0.9%</td></tr>
+        <tr><td>근로자 (인상안 · 공포 전)</td><td>1.0%</td><td>없음</td><td>1.0%</td></tr>
+        <tr><td>사업주 · 150명 미만</td><td>0.9%</td><td>0.25%</td><td>1.15%</td></tr>
+        <tr><td>사업주 · 150명 이상 우선지원</td><td>0.9%</td><td>0.45%</td><td>1.35%</td></tr>
+        <tr><td>사업주 · 150~1,000명</td><td>0.9%</td><td>0.65%</td><td>1.55%</td></tr>
+        <tr><td>사업주 · 1,000명 이상·국가</td><td>0.9%</td><td>0.85%</td><td>1.75%</td></tr>
+      </table>
+      <div style="margin-top:5px">실업급여 보험료율 1.8%→2.0%(노사 각 0.9%→1.0%)는 별도 시행령 입법예고안(공고 제2026-450호, 공포 전)이며, 현행 시행령 제12조는 1천분의 18입니다. 인상안이 시행되면 사업주 실업급여 부담도 0.9%→1.0%로 함께 오릅니다.</div>
+      <div style="margin-top:5px">2027-01-01부터 사업주는 매월 보수를 신고합니다(고용산재보험료징수법 제16조의10, 국세청 소득자료 제출로 갈음 가능). 2026년 보수총액은 2027-03-15까지 별도 신고합니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>3개월 도달일·최저임금·보수 합산 신청 기한 계산법</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>3개월 도달일</b> = 입사일 + 3개월 (말일에 입사했다면 도달월의 말일)</li>
+        <li><b>2027 최저임금</b> = 시급 10,700원 × 주 15시간 × 4.345주 ≈ 월 69.7만 원 → 소득기준 80만 원 미만</li>
+        <li><b>주 15시간으로 80만 원</b>을 채우려면 시급 약 12,270원 (800,000 ÷ (15 × 4.345))</li>
+        <li><b>보수 합산 신청 기한</b>(입법예고안 제3조의3①) = 대상이 되는 달의 다음 달 1일부터 3개월이 되는 달의 말일까지</li>
+      </ul>
+      <div style="margin-top:5px">월 보수 신고는 사업주가 매월 하며(고용산재보험료징수법 제16조의10), 근로자가 보수 합산을 신청하면 모든 사업장에서 피보험자격을 취득합니다(제18조① 단서).</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/LSW/lsInfoP.do?efYd=20270101&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&amp;lsiSeq=0" target="_blank" rel="noopener">국가법령정보센터 · 고용보험법 [시행 2027.1.1., 법률 제21473호]</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95/(20270101,21473,20260317)" target="_blank" rel="noopener">고용보험법 조문</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&amp;efYd=20270101&amp;lsiSeq=284449" target="_blank" rel="noopener">제정·개정문</a> · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19649" target="_blank" rel="noopener">고용노동부 2026-07-10 입법예고</a> · <a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&amp;lawSeq=87538&amp;lawType=TYPE5&amp;mid=a10104010000" target="_blank" rel="noopener">법제처 입법예고(공고 제2026-357호)</a> · <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19866" target="_blank" rel="noopener">고용노동부 2026-09-01 고용보험 제도개편 방안</a>
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산</b> · 2026-12-25 기준 고용보험법 [시행 2027.1.1., 법률 제21473호]과 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호)에 따른 일반 안내입니다. 소득기준 월 80만 원과 실업급여 보험료율 1.0%는 공포 전 입법예고안이라 확정된 금액이 아니고, 실제 피보험자격 취득 여부는 사업장의 신고와 근로복지공단의 확인에 따르니 고용노동부·근로복지공단(1350)에 확인하세요.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/unemployment-benefits-180-days-voluntary-resignation-guide" data-post="https://lawproplab.tistory.com/entry/unemployment-benefits-180-days-voluntary-resignation-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 실업급여 180일·자발적 퇴사 기준 정리</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/2026-weekly-holiday-pay-conditions-calculation-exceptions" data-post="https://lawproplab.tistory.com/entry/2026-weekly-holiday-pay-conditions-calculation-exceptions" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 2026 주휴수당 조건·주 15시간 기준 계산</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/part-time-job-severance-pay-condition-calculation" data-post="https://lawproplab.tistory.com/entry/part-time-job-severance-pay-condition-calculation" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 알바 퇴직금 조건과 계산 방법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions" data-post="https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 월 80만 원·3개월·두 곳 합산, 2027년 고용보험 가입 기준과 주 15시간 알바</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://bsw800825-cloud.github.io/calc-widgets/map/" target="_blank" rel="noopener">
+      <span class="nl">계산기 전체</span>
+      <span class="nt">🧮 생활 계산기 지도 — 전체 계산기 목록</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions" target="_blank" rel="noopener">
+    <b>노무 법률 랩 — 월 80만 원·3개월·두 곳 합산, 2027년 고용보험 가입 기준과 주 15시간 알바 →</b>
+    <span>2027년 1월 1일 시행 고용보험법 제10조·제18조① 단서와 부칙 제2조 경과조치, 3개월 이상 계속 근로·일용근로자·두 곳 보수 합산 신청·기존 가입자 유지의 네 예외, 월 보수 80만 원 입법예고안과 최저임금 주 15시간 알바, 실업급여 보험료율 0.9%·인상안 1.0%까지 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2027년부터 고용보험 가입 기준이 어떻게 바뀌나요?</dt>
+      <dd>2027년 1월 1일부터는 주 소정근로시간(주 15시간)이 아니라 월 보수가 대통령령으로 정하는 소득기준(입법예고안 월 80만 원) 미만인지로 판정합니다. 소득기준 미만이어도 일용근로자, 3개월 이상 계속 근로자, 두 곳 보수 합산 신청자는 가입됩니다.</dd>
+      <dt>월 80만 원은 확정된 금액인가요?</dt>
+      <dd>아니요. 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호, 2026-07-10 입법예고)의 금액으로 2026-12-25 기준 공포 전입니다. 공포되면 금액이 달라질 수 있어 이 계산기에서는 소득기준을 직접 수정할 수 있습니다.</dd>
+      <dt>월 80만 원 미만이어도 가입되는 경우가 있나요?</dt>
+      <dd>네. ① 일용근로자(제10조② 1호), ② 해당 사업에서 3개월 이상 계속 근로를 제공하는 근로자(제10조② 2호), ③ 둘 이상 사업에 동시 고용되어 같은 기간 보수 합산이 소득기준 이상이고 보수 합산을 신청한 근로자(제10조② 3호)는 가입됩니다.</dd>
+      <dt>주 15시간 미만 알바도 가입되나요?</dt>
+      <dd>2027년부터는 주 15시간 미만이어도 월 보수가 소득기준(입법예고안 80만 원) 이상이면 가입 대상입니다. 반대로 주 15시간 이상이라도 월 보수가 소득기준 미만이고 예외에 해당하지 않으면 적용 제외가 될 수 있습니다.</dd>
+      <dt>2026년에 이미 고용보험에 가입돼 있으면 어떻게 되나요?</dt>
+      <dd>2027년 1월 1일 전에 피보험자격을 취득한 근로자는 새 기준에 미달하게 되어도 최초 이직 전까지 종전 규정에 따른 자격이 유지됩니다(부칙 제2조). 다만 이직 후 재입사하면 경과조치가 적용되지 않아 새 기준으로 다시 판정합니다.</dd>
+      <dt>두 곳에서 일하면 보수를 합산할 수 있나요?</dt>
+      <dd>둘 이상 사업에 동시에 고용되어 있고 같은 기간 보수 합계가 소득기준 이상이면 보수 합산을 신청할 수 있고, 신청하면 모든 사업에서 피보험자격을 취득합니다(제10조② 3호, 제18조① 단서). 합산 신청 기한은 입법예고안 기준 대상 달의 다음 달 1일부터 3개월이 되는 달의 말일까지입니다.</dd>
+      <dt>고용보험료는 얼마나 오르나요?</dt>
+      <dd>실업급여 보험료율은 현행 1.8%(노사 각 0.9%)입니다. 2.0%(노사 각 1.0%) 인상안은 별도 시행령 입법예고안(공고 제2026-450호)으로 2026-12-25 기준 공포 전이며, 월 보수 90만 원이면 근로자 부담이 8,100원에서 9,000원으로 900원 늘어납니다.</dd>
+      <dt>2027년 최저임금 주 15시간 알바는 어떻게 되나요?</dt>
+      <dd>2027년 최저임금 시급 10,700원 × 주 15시간 × 4.345주 ≈ 월 69.7만 원으로 소득기준 80만 원 미만입니다. 그래서 최저임금 수준의 주 15시간 알바는 3개월 이상 계속 근로하지 않으면 2027년에 적용 제외가 될 수 있습니다.</dd>
+      <dt>이직 후 다시 입사하면 경과조치가 적용되나요?</dt>
+      <dd>아니요. 경과조치는 2027년 1월 1일 전 취득자가 이직하지 않고 계속 근로하는 경우에만 적용됩니다. 이직 후 재입사하면 새 기준으로 다시 판정합니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/LSW/lsInfoP.do?efYd=20270101&lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95&lsiSeq=0" target="_blank" rel="noopener">국가법령정보센터 · 고용보험법 [시행 2027.1.1., 법률 제21473호]</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95/(20270101,21473,20260317)" target="_blank" rel="noopener">고용보험법 제10조·제18조</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&efYd=20270101&lsiSeq=284449" target="_blank" rel="noopener">고용보험법 제정·개정문</a> · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19649" target="_blank" rel="noopener">고용노동부 보도자료 2026-07-10</a> · <a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&lawSeq=87538&lawType=TYPE5&mid=a10104010000" target="_blank" rel="noopener">법제처 입법예고 고용보험법 시행령 개정안(공고 제2026-357호)</a> · <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19866" target="_blank" rel="noopener">고용노동부 보도자료 2026-09-01</a> · 기준일 2026-12-25.</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"employment-insurance-income-standard-2027",site:"https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/",cardNote:"참고용 계산입니다. 2026-12-25 기준 고용보험법 [시행 2027.1.1., 법률 제21473호]과 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호)에 따른 것이며, 소득기준 월 80만 원과 보험료율 1.0%는 공포 전 입법예고안입니다. 실제 피보험자격은 근로복지공단의 확인에 따릅니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var MAP=m.MAP||'';
+    function noScheme(u){ return String(u||'').replace(/^https?:\/\//,''); }
+    var srcTxt=(POST?'원문 '+noScheme(POST):'계산기 '+noScheme(SITE))+(MAP?'  ·  계산기 지도 '+noScheme(MAP):'');
+    var F_SRC=F_F, srcW=0;
+    mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width;
+    while(F_SRC>9.5&&srcW>W-2*PAD){ F_SRC=Math.round((F_SRC-0.5)*10)/10; mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width; }
+    var fL=wrapLines(mc,srcTxt,W-2*PAD,'500 '+F_SRC+'px '+FF,srcW<=W-2*PAD?1:2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b'; x.font='500 '+F_SRC+'px '+FF;
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    window.__cwCardMeta={srcText:srcTxt,srcFont:F_SRC,srcWidth:Math.round(srcW),maxWidth:W-2*PAD,srcLines:fL.length,srcLineText:fL.slice(),width:cv.width,height:cv.height,mapUrl:MAP};
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-25: 2027년 고용보험 가입 기준 계산기 (티3 lawproplab 78호, 기준일 2026-12-25) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/';
+  var POST_URL='https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions';
+  var MAP_URL='https://bsw800825-cloud.github.io/calc-widgets/map/';
+  var NAME='2027년 고용보험 가입 기준 판정 계산기';
+
+/*PURE_START*/
+  var STD_DEFAULT=80;          /* 만 원 — 시행령 입법예고안 (공고 제2026-357호) */
+  var RATE_NOW=0.009;          /* 근로자 실업급여 보험료율 현행 0.9% */
+  var RATE_UP=0.010;           /* 근로자 실업급여 보험료율 인상안 1.0% (공포 전) */
+  var EMP_SAFE=0.009;          /* 사업주 실업급여 0.9% */
+  var EMP_STAB=0.0025;         /* 사업주 고용안정·직능 150명 미만 0.25% */
+  var MIN_WAGE_2027=10700;     /* 2027 최저임금 시급 (원) */
+  var WEEKS=4.345;             /* 월 평균 주수 */
+  var HOURS_2026=15;           /* 2026 현행 주 소정근로시간 기준 */
+  var DOW=['일','월','화','수','목','금','토'];
+  var DAY_MS=86400000;
+
+  function round2(v){ return Math.round(v*100)/100; }
+  function numOf(v, max){
+    var s=String(v==null?'':v).replace(/[^0-9.]/g,'');
+    if(s===''||s==='.') return null;
+    var n=parseFloat(s);
+    if(!isFinite(n)) return null;
+    return Math.min(n, max||100000);
+  }
+  function fmtNum(n){
+    var neg=n<0; n=Math.abs(n);
+    var r=Math.round(n*100)/100;
+    var str=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):String(r);
+    var p=str.split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (neg?'-':'')+p.join('.');
+  }
+  function fmtWon(won){ return fmtNum(Math.round(won))+'원'; }
+  function fmtMan(v){ return fmtNum(round2(v))+'만 원'; }
+
+  function daysInMonth(y,m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function parseYMD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(y<1900||y>2100||mo<1||mo>12||d<1||d>daysInMonth(y,mo)) return null;
+    return {y:y, m:mo, d:d};
+  }
+  function utcOf(o){ return Date.UTC(o.y, o.m-1, o.d); }
+  function fmtDate(o){ return o.y+'-'+('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2); }
+  function dowOf(o){ return new Date(utcOf(o)).getUTCDay(); }
+  function addMonths(o,n){
+    var t=o.m+n, ty=o.y+Math.floor((t-1)/12), tm=((t-1)%12)+1;
+    return {y:ty, m:tm, d:Math.min(o.d, daysInMonth(ty,tm))};
+  }
+  function todayObj(){ var t=new Date(); return {y:t.getFullYear(), m:t.getMonth()+1, d:t.getDate()}; }
+  function daysBetween(a,b){ return Math.round((utcOf(b)-utcOf(a))/DAY_MS); }
+  function ddayText(d){
+    if(d===null||d===undefined) return '';
+    if(d>0) return 'D-'+d;
+    if(d===0) return 'D-DAY';
+    return 'D+'+Math.abs(d);
+  }
+
+  var CODE={
+    wage:{card:'가입 대상', basis:'제10조① 2호 (반대해석)'},
+    months:{card:'가입 대상', basis:'제10조② 2호'},
+    daily:{card:'가입 대상', basis:'제10조② 1호'},
+    combine:{card:'가입 대상', basis:'제10조② 3호 · 제18조① 단서'},
+    prior:{card:'가입 유지', basis:'부칙 제2조 (경과조치)'},
+    combine_possible:{card:'합산 신청 시 가입', basis:'제10조② 3호 · 제18조① 단서'},
+    excluded:{card:'적용 제외', basis:'제10조① 2호'},
+    old_hours:{card:'가입 대상', basis:'2026 현행 — 주 15시간 이상'},
+    old_excl:{card:'적용 제외', basis:'2026 현행 — 주 15시간 미만'}
+  };
+
+  function computeCore(inp){
+    var stdN=numOf(inp.std, 1000);
+    var std=(stdN===null||stdN<=0)?STD_DEFAULT:round2(stdN);
+    var stdEdited=Math.abs(std-STD_DEFAULT)>1e-9;
+    var wageN=numOf(inp.wage, 100000);
+    var wageBlank=(wageN===null);
+    var wage=wageBlank?0:round2(Math.max(0,wageN));
+    var otherN=numOf(inp.otherWage, 100000);
+    var other=(otherN===null)?0:round2(Math.max(0,otherN));
+    var hoursN=numOf(inp.hours, 168);
+    var hours=(hoursN===null)?0:round2(Math.max(0,hoursN));
+    var monthsN=numOf(inp.months, 600);
+    var months=(monthsN===null)?0:Math.floor(Math.max(0,monthsN));
+    var hire=parseYMD(inp.hireDate);
+    var daily=(inp.daily==='yes');
+    var prior=(inp.prior==='keep'||inp.prior==='rehire')?inp.prior:'none';
+    var combine=(inp.combine==='yes');
+    var regime=(inp.regime==='2026')?'2026':'2027';
+    var total=round2(wage+other);
+    var today=todayObj();
+
+    /* ---- 가입 판정 ---- */
+    var eligible=false, code='excluded', extra=[];
+    if(regime==='2026'){
+      if(hours>=HOURS_2026){ eligible=true; code='old_hours'; }
+      else { eligible=false; code='old_excl'; }
+    }else{
+      if(daily){ eligible=true; code='daily'; }
+      else if(wage>=std){ eligible=true; code='wage'; }
+      else if(prior==='keep'){ eligible=true; code='prior'; }
+      else if(months>=3){ eligible=true; code='months'; }
+      else if(other>0 && total>=std && combine){ eligible=true; code='combine'; }
+      else if(other>0 && total>=std && !combine){ eligible=false; code='combine_possible'; }
+      else { eligible=false; code='excluded'; }
+      /* 함께 해당하는 근거 */
+      if(daily) extra.push('제10조② 1호 — 일용근로자');
+      if(wage>=std) extra.push('제10조① 2호 — 월 보수 '+fmtMan(wage)+' ≥ 소득기준 '+fmtMan(std));
+      if(prior==='keep') extra.push('부칙 제2조 — 2027-01-01 전 가입자, 최초 이직 전까지 유지');
+      if(months>=3) extra.push('제10조② 2호 — 3개월 이상 계속 근로('+months+'개월)');
+      if(other>0 && total>=std) extra.push('제10조② 3호 — 두 곳 합산 '+fmtMan(total)+' ≥ '+fmtMan(std)+(combine?' · 합산 신청함 → 제18조① 단서 모든 사업장 취득':' · 합산 신청 필요'));
+    }
+    var C=CODE[code];
+
+    /* ---- 보험료 ---- */
+    var baseWon=wage*10000;
+    var feeNow=Math.round(baseWon*RATE_NOW);
+    var feeUp=Math.round(baseWon*RATE_UP);
+    var feeDiff=feeUp-feeNow;
+    var empNow=Math.round(baseWon*(EMP_SAFE+EMP_STAB));
+
+    /* ---- 3개월 도달일 ---- */
+    var reach=null, reachDday=null;
+    if(hire){ reach=addMonths(hire,3); reachDday=daysBetween(today, reach); }
+    var remainMonths=(months>=3)?0:(3-months);
+
+    /* ---- 최저임금 참고 ---- */
+    var minMonthRaw=hours*MIN_WAGE_2027*WEEKS;        /* 내 주 소정근로시간 기준 최저임금 월급 */
+    var minMonth15=15*MIN_WAGE_2027*WEEKS;            /* 주 15시간 기준 = 69.7만 원 */
+    var wageFor80=800000/(15*WEEKS);                  /* 주 15시간으로 80만 원을 채우는 시급 = 12,270원 */
+
+    /* ---- 헤드라인 ---- */
+    var hlV, hlB;
+    if(regime==='2026'){
+      if(eligible){ hlV='(2026 현행) 가입 대상 — 주 '+fmtNum(hours)+'시간 ≥ 15시간'; hlB='2026년까지는 주 소정근로시간 15시간 미만이면 고용보험 적용 제외(초단시간)입니다. 2027-01-01부터 월 보수 소득기준으로 바뀝니다.'; }
+      else { hlV='(2026 현행) 적용 제외 — 주 '+fmtNum(hours)+'시간 < 15시간'; hlB='2026년 현행 기준 주 소정근로시간 15시간 미만은 적용 제외입니다. 2027-01-01부터는 월 보수가 소득기준(입법예고안 80만 원) 이상이면 가입 대상이 됩니다.'; }
+    }else if(code==='daily'){
+      hlV='가입 대상 — 일용근로자'; hlB='일용근로자는 소득기준과 관계없이 고용보험 적용 대상입니다(제10조② 1호).';
+    }else if(code==='wage'){
+      hlV='가입 대상 — 월 보수 '+fmtMan(wage)+' ≥ 소득기준 '+fmtMan(std);
+      hlB='2027-01-01부터 고용보험은 주 15시간이 아니라 월 보수 소득기준으로 판정합니다. 가입 시 근로자 월 보험료는 '+fmtWon(feeNow)+'(0.9% 현행)입니다.';
+    }else if(code==='prior'){
+      hlV='가입 유지 — 2027-01-01 전 가입자 경과조치';
+      hlB='2027-01-01 전에 피보험자격을 취득한 근로자는 새 기준('+fmtMan(std)+')에 미달해도 최초 이직 전까지 종전 규정 자격이 유지됩니다(부칙 제2조).';
+    }else if(code==='months'){
+      hlV='가입 대상 — 3개월 이상 계속 근로';
+      hlB='월 보수 '+fmtMan(wage)+'이 소득기준 '+fmtMan(std)+' 미만이어도 이 사업에서 3개월 이상 계속 근로를 제공하면 적용됩니다(제10조② 2호).';
+    }else if(code==='combine'){
+      hlV='가입 대상 — 두 곳 합산 신청 (모든 사업장)';
+      hlB='두 곳 월 보수 합계 '+fmtMan(total)+' ≥ '+fmtMan(std)+' + 보수 합산 신청 → 모든 사업장에서 피보험자격을 취득합니다(제10조② 3호, 제18조① 단서).';
+    }else if(code==='combine_possible'){
+      hlV='합산 신청 시 가입 — 두 곳 합산 '+fmtMan(total)+' ≥ '+fmtMan(std);
+      hlB='보수 합산 신청을 해야 가입됩니다. 신청하지 않으면 이 사업장은 월 보수 '+fmtMan(wage)+' < 소득기준으로 적용 제외입니다.';
+    }else{
+      hlV='적용 제외 — 월 보수 '+fmtMan(wage)+' < 소득기준 '+fmtMan(std);
+      hlB='소득기준 미만이고 3개월 미만('+months+'개월)·일용 아님·합산 신청 없음이면 적용 제외입니다(제10조① 2호).'+(remainMonths>0?(' 3개월까지 '+remainMonths+'개월 남았습니다.'):'');
+    }
+
+    /* ---- 카드 ---- */
+    var cardAV=C.card;
+    var cardAS;
+    if(regime==='2026') cardAS='2026 현행 — 주 15시간 기준';
+    else if(code==='wage') cardAS='월 보수 ≥ 소득기준 — '+C.basis;
+    else if(code==='months') cardAS='3개월 이상 계속 근로 — '+C.basis;
+    else if(code==='daily') cardAS='일용근로자 — '+C.basis;
+    else if(code==='combine') cardAS='두 곳 합산 신청 — '+C.basis;
+    else if(code==='prior') cardAS='경과조치 — 최초 이직 전까지 (부칙 제2조)';
+    else if(code==='combine_possible') cardAS='합산 '+fmtMan(total)+' ≥ '+fmtMan(std)+' — 신청해야 가입';
+    else cardAS='월 보수 < 소득기준 — '+C.basis;
+
+    var cardBV=fmtWon(feeNow);
+    var cardBS='현행 0.9% · 인상안 1.0% '+fmtWon(feeUp)+' (+'+fmtWon(feeDiff)+')'+(eligible?'':' · 미가입이면 0원');
+
+    var cardCV, cardCS;
+    if(hire){
+      cardCV=fmtDate(reach);
+      cardCS='입사 '+fmtDate(hire)+' + 3개월 · '+ddayText(reachDday)+(months>=3?' · 이미 3개월 이상':'');
+    }else if(months>=3){
+      cardCV='도달'; cardCS='이미 3개월 이상 경과 ('+months+'개월)';
+    }else{
+      cardCV=remainMonths+'개월 남음'; cardCS='입사일을 넣으면 도달일을 계산합니다';
+    }
+
+    /* ---- 경고 ---- */
+    var warns=[];
+    if(stdEdited) warns.push('소득기준을 기본 80만 원 대신 '+fmtMan(std)+'으로 수정해 계산했습니다. 기본 80만 원은 시행령 입법예고안 금액입니다.');
+    warns.push('소득기준 월 80만 원은 고용보험법 시행령 개정안 제3조(고용노동부 공고 제2026-357호, 2026-07-10 입법예고) 기준이며 2026-12-25 현재 공포 전입니다. 공포 시 금액이 바뀔 수 있습니다.');
+    warns.push('실업급여 보험료율 1.0%(근로자)는 별도 시행령 입법예고안(공고 제2026-450호, 공포 전)이며, 현행 0.9%와 함께 표시했습니다.');
+    if(regime==='2026') warns.push('2026년 현행 기준(주 15시간)으로 표시했습니다 — 2027-01-01부터 월 보수 소득기준으로 개편됩니다.');
+    if(regime==='2027' && prior==='rehire') warns.push('2027-01-01 전 가입자였더라도 이직 후 재입사하면 경과조치가 적용되지 않아 새 기준으로 다시 판정합니다.');
+    if(regime==='2027' && prior==='keep' && wage<std) warns.push('2027-01-01 전 가입자는 새 기준 미달이어도 최초 이직 전까지 종전 규정 자격이 유지됩니다(부칙 제2조).');
+    if(regime==='2027' && code==='excluded' && remainMonths>0) warns.push('3개월 이상 계속 근로하면 가입 대상이 됩니다(제10조② 2호) — 현재 '+months+'개월, '+remainMonths+'개월 남음.');
+    if(regime==='2027' && other>0 && total<std) warns.push('두 곳 월 보수 합계 '+fmtMan(total)+'이 소득기준 '+fmtMan(std)+' 미만이라 보수 합산 신청으로도 가입되지 않습니다.');
+    if(regime==='2027' && code==='combine_possible') warns.push('다른 사업장 보수 합계가 기준 이상이지만 보수 합산 신청을 하지 않으면 가입되지 않습니다. 합산 신청 기한(입법예고안 제3조의3①)은 대상이 되는 달의 다음 달 1일부터 3개월이 되는 달의 말일까지입니다.');
+    if(regime==='2027' && wage>=std && hours<15) warns.push('주 15시간 미만이어도 2027년부터는 월 보수가 소득기준 이상이면 가입 대상입니다(2026년 현행은 15시간 미만 제외).');
+    if(wageBlank) warns.push('월 보수가 비어 있어 0원으로 계산했습니다. 비과세 소득을 뺀 월 보수를 만 원 단위로 입력하세요.');
+    warns.push('가입 후 보수가 소득기준 미만으로 줄어도 이직하지 않는 한 자격이 유지됩니다(제10조① 2호 괄호). 보수는 소득세법 제20조 근로소득에서 비과세 소득 등 대통령령으로 정하는 금품을 뺀 금액입니다(제2조 5호).');
+    if(regime==='2027') warns.push('2027-01-01부터 사업주는 매월 보수를 신고합니다(고용산재보험료징수법 제16조의10). 2026년 보수총액은 2027-03-15까지 별도 신고합니다.');
+    warns.push('참고용 판정이며 실제 피보험자격 취득 여부는 사업장의 신고와 근로복지공단의 확인에 따릅니다.');
+
+    /* ---- 한 줄 요약 ---- */
+    var tip='<b>'+(regime==='2026'?'2026 현행':'2027 개편')+'</b> · 월 보수 '+fmtMan(wage)+(other>0?(' + 타 사업장 '+fmtMan(other)+' = '+fmtMan(total)):'')+' · 주 '+fmtNum(hours)+'시간 · '+months+'개월 · 소득기준 '+fmtMan(std)+(stdEdited?'(수정)':'')+' → <b>'+C.card+'</b> — '+C.basis+' · 근로자 보험료 '+fmtWon(feeNow)+'(0.9%) / 인상안 '+fmtWon(feeUp)+'(1.0%, 공포 전)';
+
+    return {
+      regime:regime, std:std, stdDefault:STD_DEFAULT, stdEdited:stdEdited,
+      wage:wage, wageBlank:wageBlank, other:other, total:total,
+      hours:hours, hoursBlank:(hoursN===null), months:months, monthsBlank:(monthsN===null),
+      hireDate:hire?fmtDate(hire):'', reachDate:reach?fmtDate(reach):'', reachDow:reach?dowOf(reach):-1, reachDday:reachDday,
+      remainMonths:remainMonths,
+      daily:daily, prior:prior, combine:combine,
+      eligible:eligible, code:code, card:C.card, basis:C.basis, extra:extra,
+      feeNow:feeNow, feeUp:feeUp, feeDiff:feeDiff, empNow:empNow,
+      minMonthRaw:minMonthRaw, minMonth15:minMonth15, wageFor80:wageFor80,
+      hlV:hlV, hlB:hlB, cardAV:cardAV, cardAS:cardAS, cardBV:cardBV, cardBS:cardBS, cardCV:cardCV, cardCS:cardCS,
+      tip:tip, warns:warns
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+
+  function render(){
+    var inp={
+      wage: $('wage') ? $('wage').value : '',
+      std: $('std') ? $('std').value : '',
+      hours: $('hours') ? $('hours').value : '',
+      months: $('months') ? $('months').value : '',
+      hireDate: $('hireDate') ? $('hireDate').value : '',
+      daily: $('daily') ? $('daily').value : 'no',
+      prior: $('prior') ? $('prior').value : 'none',
+      otherWage: $('otherWage') ? $('otherWage').value : '',
+      combine: $('combine') ? $('combine').value : 'no',
+      regime: $('regime') ? $('regime').value : '2027'
+    };
+    var r=computeCore(inp);
+
+    setTxt('hlV', r.hlV);
+    setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAV); setTxt('cardAs', r.cardAS);
+    setTxt('cardBv', r.cardBV); setTxt('cardBs', r.cardBS);
+    setTxt('cardCv', r.cardCV); setTxt('cardCs', r.cardCS);
+    if($('tipLine')) $('tipLine').innerHTML=r.tip;
+
+    var wb=$('warnBox');
+    if(wb){
+      if(r.warns && r.warns.length){
+        wb.hidden=false;
+        var wh=[], i;
+        for(i=0;i<r.warns.length;i++) wh.push('<span class="wb">주의</span>'+r.warns[i]);
+        wb.innerHTML=wh.join('<br>');
+      }else{ wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    var priorLabel=(r.prior==='keep')?'있음 · 계속 근무 (경과조치)':(r.prior==='rehire'?'있음 · 이직 후 재입사 (경과조치 없음)':'없음');
+
+    var rows=[];
+    rows.push(['제도 기준', r.regime==='2026'?'2026 현행 — 주 소정근로시간 15시간 기준':'2027 개편 — 고용보험법 [시행 2027.1.1.] 월 보수 소득기준']);
+    rows.push(['월 보수 (비과세 제외)', fmtMan(r.wage)+(r.other>0?(' + 타 사업장 '+fmtMan(r.other)+' = 합계 '+fmtMan(r.total)):'')]);
+    rows.push(['소득기준', fmtMan(r.std)+(r.stdEdited?' (직접 수정 — 기본 80만 원)':' — 시행령 입법예고안 · 공포 전')]);
+    rows.push(['주 소정근로시간', fmtNum(r.hours)+'시간'+(r.hours<15?' (주 15시간 미만)':'')]);
+    rows.push(['계속근로 기간', r.months+'개월'+(r.hireDate?(' · 입사 '+r.hireDate):'')+(r.months>=3?' (3개월 이상)':' (3개월 미만)')]);
+    rows.push(['일용근로자 여부', r.daily?'예 — 제10조② 1호':'아니요']);
+    rows.push(['2027-01-01 전 가입 이력', priorLabel]);
+    rows.push(['타 사업장 월 보수 합계', r.other>0?(fmtMan(r.other)+' · 합산 '+fmtMan(r.total)+(r.combine?' · 합산 신청함':' · 합산 신청 안 함')):'없음 — 단일 사업장']);
+    rows.push(['가입 판정', r.card+' — '+r.basis, true]);
+    rows.push(['근거 조문', (r.extra.length? r.extra.join(' / ') : (r.regime==='2026'?'2026 현행 시행령(주 15시간)':'제10조① 2호 — 보수 < 소득기준'))]);
+    rows.push(['근로자 월 보험료 (현행 0.9%)', fmtWon(r.feeNow)+(r.eligible?'':' — 미가입이면 0원')]);
+    rows.push(['근로자 월 보험료 (인상안 1.0%, 공포 전)', fmtWon(r.feeUp)+' (차액 +'+fmtWon(r.feeDiff)+')']);
+    rows.push(['사업주 부담 참고 (150명 미만)', '실업급여 0.9% + 고용안정·직능 0.25% = 1.15% → '+fmtWon(r.empNow)]);
+    var reachTxt;
+    if(r.reachDate) reachTxt=r.reachDate+' ('+DOW[r.reachDow]+'요일 · '+ddayText(r.reachDday)+' · 입사 '+r.hireDate+' + 3개월)';
+    else if(r.months>=3) reachTxt='이미 3개월 이상 경과 ('+r.months+'개월)';
+    else reachTxt='미입력 — 3개월까지 '+r.remainMonths+'개월 남음 (입사일을 넣으면 계산)';
+    rows.push(['3개월 도달일', reachTxt]);
+    rows.push(['2027 최저임금 주 15시간 참고', '10,700원 × 15시간 × 4.345주 ≈ '+fmtWon(r.minMonth15)+' (월 약 69.7만 원 · 소득기준 80만 원 미만)']);
+
+    var tb='', j;
+    for(j=0;j<rows.length;j++){ tb+='<tr'+(rows[j][2]?' class="final"':'')+'><th scope="row">'+rows[j][0]+'</th><td>'+rows[j][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    if($('cond')){
+      var c1=[];
+      c1.push('<b>계산 근거</b> '+r.regime+' 기준 · 월 보수 '+fmtNum(r.wage)+'만 원(비과세 제외) · 소득기준 '+fmtNum(r.std)+'만 원 · 주 '+fmtNum(r.hours)+'시간 · '+r.months+'개월 → <b>'+r.card+'</b>('+r.basis+') · 근로자 월 보험료 '+fmtNum(r.feeNow)+'원(0.9%) / 인상안 '+fmtNum(r.feeUp)+'원(1.0%, 공포 전).');
+      c1.push('<b>공통 기준</b> 고용보험법 [시행 2027.1.1., 법률 제21473호] 제10조·제18조① 단서·부칙 제2조, 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호, 입법예고) · 2026-12-25 기준.');
+      c1.push('<b>주의</b> 소득기준 80만 원과 보험료율 1.0%는 공포 전 입법예고안이며, 실제 피보험자격은 사업장 신고와 근로복지공단 확인에 따릅니다.');
+      $('cond').innerHTML=c1.join(' ');
+    }
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-25 · 고용보험법 제10조·제18조① 단서·부칙 제2조 기준</b> · 소득기준 '+fmtMan(r.std)+'은 시행령 입법예고안(공포 전) · 지금 입력: 월 보수 '+fmtMan(r.wage)+' · 주 '+fmtNum(r.hours)+'시간 · '+r.months+'개월 → '+r.hlV;
+    }
+
+    if($('minWageBox')){
+      var mw='<span class="pillbadge warnb">참고 배지</span><b>2027 최저임금 주 15시간 = 월 약 '+fmtMan(Math.round(r.minMonth15/1000)/10)+'</b> (10,700원 × 15시간 × 4.345주 = '+fmtWon(r.minMonth15)+') → 소득기준 80만 원 미만. '+
+        '주 15시간으로 80만 원을 채우려면 시급 약 '+fmtWon(Math.round(r.wageFor80/10)*10)+'. '+
+        '내 조건(주 '+fmtNum(r.hours)+'시간) 최저임금 월급은 '+fmtWon(r.minMonthRaw)+' (약 '+fmtMan(Math.round(r.minMonthRaw/1000)/10)+') — '+(r.minMonthRaw<800000?'80만 원 미만':'80만 원 이상')+'.';
+      $('minWageBox').innerHTML=mw;
+    }
+
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(r.wage===pv.wage && r.std===pv.std && r.hours===pv.hours && r.months===pv.months &&
+             r.hireDate===(pv.hireDate||'') && r.daily===pv.daily && r.prior===pv.prior && r.other===pv.other &&
+             r.combine===pv.combine && r.regime===pv.regime);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, regime:r.regime, std:r.std, stdEdited:r.stdEdited, wage:r.wage, other:r.other, total:r.total,
+      hours:r.hours, months:r.months, hireDate:r.hireDate, reachDate:r.reachDate, reachDday:r.reachDday, remainMonths:r.remainMonths,
+      daily:r.daily, prior:r.prior, combine:r.combine,
+      eligible:r.eligible, code:r.code, card:r.card, basis:r.basis, extra:r.extra.slice(),
+      feeNow:r.feeNow, feeUp:r.feeUp, feeDiff:r.feeDiff, empNow:r.empNow,
+      minMonthRaw:r.minMonthRaw, minMonth15:r.minMonth15, wageFor80:r.wageFor80,
+      hlV:r.hlV, hlB:r.hlB, cardAV:r.cardAV, cardAS:r.cardAS, cardBV:r.cardBV, cardBS:r.cardBS, cardCV:r.cardCV, cardCS:r.cardCS,
+      warns:r.warns.slice()
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1=(c.regime==='2026'?'2026 현행':'2027 개편')+' · 월 보수 '+fmtMan(c.wage)+(c.other>0?(' + '+fmtMan(c.other)):'')+' · 주 '+fmtNum(c.hours)+'시간 · '+c.months+'개월 · 소득기준 '+fmtMan(c.std);
+      var l2=c.card+' — '+c.basis+' (근로자 보험료 '+fmtWon(c.feeNow)+' / 인상안 '+fmtWon(c.feeUp)+', 공포 전)';
+      var l3=(c.reachDate?('3개월 도달일 '+c.reachDate+(c.reachDday!==null?(' ('+ddayText(c.reachDday)+')'):'')):(c.months>=3?'3개월 이상 경과':'3개월까지 '+c.remainMonths+'개월 남음'))+' · 최저임금 주 15시간 월 약 '+fmtMan(Math.round(c.minMonth15/1000)/10);
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,MAP:MAP_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{wage:90, std:80, hours:12, months:1, hireDate:'2026-12-01', daily:'no', prior:'none', other:0, combine:'no', regime:'2027'},
+      p2:{wage:69.7, std:80, hours:15, months:1, hireDate:'2026-12-01', daily:'no', prior:'none', other:0, combine:'no', regime:'2027'},
+      p3:{wage:50, std:80, hours:10, months:1, hireDate:'', daily:'no', prior:'none', other:50, combine:'yes', regime:'2027'}
+    };
+  }
+
+  function applyPreset(p){
+    $('wage').value=p.wage; $('std').value=p.std; $('hours').value=p.hours; $('months').value=p.months;
+    $('hireDate').value=p.hireDate||''; $('daily').value=p.daily; $('prior').value=p.prior;
+    $('otherWage').value=p.other; $('combine').value=p.combine; $('regime').value=p.regime;
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-25 기준 · 고용보험법 [시행 2027.1.1.] 제10조·제18조① 단서·부칙 제2조]'];
+      lines.push('내 조건: '+c.regime+' 기준 · 월 보수 '+c.wage+'만 원'+(c.other>0?(' + 타 사업장 '+c.other+'만 원 = '+c.total+'만 원'):'')+' · 주 '+c.hours+'시간 · '+c.months+'개월 · 소득기준 '+c.std+'만 원 · 일용 '+(c.daily?'예':'아니요')+' · 가입 이력 '+c.prior+' · 합산 신청 '+(c.combine?'예':'아니요'));
+      lines.push('결론: '+c.hlV+' — '+c.hlB);
+      lines.push('가입 판정: '+c.card+' ('+c.basis+')');
+      lines.push('근로자 월 보험료: 현행 0.9% '+c.feeNow+'원 / 인상안 1.0% '+c.feeUp+'원 (차액 +'+c.feeDiff+'원, 공포 전) / 사업주 부담 참고(150명 미만 1.15%): '+c.empNow+'원');
+      lines.push('3개월 도달일: '+(c.reachDate?c.reachDate:'미입력')+' / 2027 최저임금 주 15시간 월 약 '+(Math.round(c.minMonth15/10000*10)/10)+'만 원 (소득기준 80만 원 미만)');
+      lines.push('※ 2026-12-25 기준 일반 안내이며 소득기준 80만 원과 보험료율 1.0%는 시행령 입법예고안(공포 전)입니다. 실제 피보험자격은 근로복지공단 확인에 따릅니다.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){ ins[k].addEventListener('input',render); ins[k].addEventListener('change',render); }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '제도 기준', c.regime === '2026' ? '2026 현행 (주 15시간 기준)' : '2027 개편 (2027-01-01 시행 · 월 보수 소득기준)']);
+    R.push(['내 조건', '월 보수 (비과세 제외)', c.wage + '만 원' + (c.other > 0 ? (' + 타 사업장 ' + c.other + '만 원 = ' + c.total + '만 원') : '')]);
+    R.push(['내 조건', '소득기준', c.std + '만 원' + (c.stdEdited ? ' (직접 수정)' : ' (시행령 입법예고안 · 공포 전)')]);
+    R.push(['내 조건', '주 소정근로시간', c.hours + '시간']);
+    R.push(['내 조건', '계속근로 기간', c.months + '개월' + (c.hireDate ? (' · 입사 ' + c.hireDate) : '')]);
+    R.push(['내 조건', '일용근로자 여부', c.daily ? '예' : '아니요']);
+    R.push(['내 조건', '2027-01-01 전 가입 이력', c.prior === 'keep' ? '있음 · 계속 근무' : (c.prior === 'rehire' ? '있음 · 이직 후 재입사' : '없음')]);
+    R.push(['내 조건', '타 사업장 월 보수 합계', c.other + '만 원 · 보수 합산 신청 ' + (c.combine ? '함' : '안 함')]);
+    R.push(['결과', '가입 판정', c.card + ' — ' + c.basis]);
+    R.push(['결과', '근거 조문', c.extra.length ? c.extra.join(' / ') : '제10조① 2호 — 보수 < 소득기준']);
+    R.push(['결과', '근로자 월 보험료 (현행 0.9%)', c.feeNow + '원']);
+    R.push(['결과', '근로자 월 보험료 (인상안 1.0%, 공포 전)', c.feeUp + '원 (차액 +' + c.feeDiff + '원)']);
+    R.push(['결과', '사업주 부담 참고 (150명 미만 1.15%)', c.empNow + '원']);
+    R.push(['결과', '3개월 도달일', c.reachDate || (c.months >= 3 ? '이미 3개월 이상' : ('3개월까지 ' + c.remainMonths + '개월 남음'))]);
+    R.push(['참고', '2027 최저임금 주 15시간', '10,700원 × 15시간 × 4.345주 = ' + Math.round(c.minMonth15) + '원 (월 약 69.7만 원 · 소득기준 80만 원 미만)']);
+    R.push(['안내', '공통 기준', '2026-12-25 기준 고용보험법 [시행 2027.1.1., 법률 제21473호] 제10조·제18조① 단서·부칙 제2조, 고용보험법 시행령 개정안(고용노동부 공고 제2026-357호, 입법예고). 소득기준 80만 원과 보험료율 1.0%는 공포 전 입법예고안입니다.']);
+
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/employment-insurance-income-standard-2027/';
+  var POST=m.POST||'https://lawproplab.tistory.com/entry/employment-insurance-2027-800k-income-standard-4-exceptions';
+  var NAME=m.NAME||'2027년 고용보험 가입 기준 판정 계산기';
+  var POSTTEXT='월 80만 원·3개월·두 곳 합산, 2027년 고용보험 가입 기준과 주 15시간 알바';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
