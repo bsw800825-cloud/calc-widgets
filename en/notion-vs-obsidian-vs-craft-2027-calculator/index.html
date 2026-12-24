@@ -72,7 +72,8 @@
 
   <div class="toggles">
     <label><input type="checkbox" id="obsComm"> Include optional Obsidian Commercial License ($50/user/yr)</label>
-    <label><input type="checkbox" id="craftFamily"> Use Craft Family plan ($9/mo up to 6 accounts)</label>
+    <label><input type="checkbox" id="craftFamily"> Use Craft Family plan ($11.20/mo up to 6 accounts, personal)</label>
+    <label><input type="checkbox" id="craftTeam"> Use Craft Team plan ($3.80/$5 member, min 3)</label>
     <label><input type="checkbox" id="craftStudent"> Eligible student (Craft Plus free)</label>
   </div>
 
@@ -91,6 +92,7 @@ function calc(){
   const oPub = Math.max(0, parseInt(document.getElementById('obsPub').value)||0);
   const oComm = document.getElementById('obsComm').checked;
   const cFam = document.getElementById('craftFamily').checked;
+  const cTeam = document.getElementById('craftTeam').checked;
   const cStu = document.getElementById('craftStudent').checked;
 
   // Notion
@@ -112,18 +114,23 @@ function calc(){
   const oMo = oYr / 12;
   const oNote = `${seats} user(s) × $${syncRate} Sync + ${oPub} site(s) × $${pubRate} Publish` + (oComm ? ` + $${commYr}/yr optional license.` : '. App is $0 (commercial included).');
 
-  // Craft
+  // Craft (live craft.do/pricing Dec 2026)
   let cMo = 0, cNote = '';
   if(cStu && seats===1){
     cMo = 0;
-    cNote = 'Eligible student gets Craft Plus free (solo account).';
+    cNote = 'Eligible student gets Craft Plus free (solo account, annual verification).';
   } else if(cFam && seats<=6){
-    cMo = 9;
-    cNote = `Craft Family flat $9/mo covers up to 6 accounts (${seats} active).`;
+    cMo = 11.20;
+    cNote = `Craft Family flat $11.20/mo ($134.40/yr) covers up to 6 personal accounts (${seats} active).`;
+  } else if(cTeam || seats>=3){
+    const billSeats = Math.max(3, seats);
+    const tRate = annual ? 3.80 : 5.00;
+    cMo = billSeats * tRate;
+    cNote = `Craft Team: ${billSeats} seat(s) × $${tRate.toFixed(2)}/mo (min 3 members; ${annual?'annual':'monthly'}).`;
   } else {
-    const cRate = annual ? 8 : 10;
+    const cRate = annual ? 6 : 8;
     cMo = seats * cRate;
-    cNote = `${seats} account(s) × $${cRate}/mo (${annual?'annual $96/yr':'monthly billing'}). Free Starter caps at 1,500 blocks.`;
+    cNote = `${seats} Plus account(s) × $${cRate}/mo (${annual?'annual $72/yr':'monthly billing'}). Free Starter caps at 1,500 blocks.`;
   }
   const cYr = cMo * 12;
 
