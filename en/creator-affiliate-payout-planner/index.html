@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TikTok Shop vs. Amazon Influencer vs. YouTube Shopping Payout Planner</title>
+<style>
+  :root{--bg:#f6f8fb;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--accent:#0f766e;--accent-soft:#ccfbf1;--warn:#b45309;--warn-soft:#fef3c7;--tt:#111827;--amz:#d97706;--yt:#dc2626;}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--ink);}
+  .wrap{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 24px rgba(15,23,42,.05);}
+  h1{font-size:18px;margin:0 0 4px;line-height:1.3;}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.5;}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}}
+  .field{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .field label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#334155;margin-bottom:6px;}
+  .field label span{color:var(--accent);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  select,input[type=number]{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;color:var(--ink);}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;}
+  @media(max-width:620px){.cards{grid-template-columns:1fr;}}
+  .pcard{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;position:relative;}
+  .pcard.best{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;margin-bottom:6px;}
+  .b-tt{background:#e5e7eb;color:#111827;}
+  .b-amz{background:#fef3c7;color:#92400e;}
+  .b-yt{background:#fee2e2;color:#991b1b;}
+  .big{font-size:21px;font-weight:800;margin:2px 0;}
+  .meta{font-size:11.5px;color:var(--muted);line-height:1.45;}
+  .note{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:10px 12px;font-size:12px;color:#115e59;line-height:1.5;margin-top:10px;}
+  .warn{background:var(--warn-soft);border:1px solid #fde68a;border-radius:10px;padding:9px 12px;font-size:11.5px;color:var(--warn);line-height:1.45;margin-top:8px;}
+  .tbl-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;min-width:500px;border-collapse:collapse;font-size:12px;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+  th{background:#f8fafc;font-weight:700;color:#334155;}
+  tr:last-child td{border-bottom:none;}
+  .r{text-align:right;font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Creator Affiliate Payout &amp; Cash-Flow Lag Planner (2027)</h1>
+  <p class="sub">Compare net take-home after returns, TikTok carousel 60% adjustment, and when cash actually lands in your bank account. Seller/brand commission rates on TikTok &amp; YouTube vary per product and are user-editable.</p>
+
+  <div class="grid">
+    <div class="field">
+      <label>Monthly Gross Orders <span id="vOrders">100</span></label>
+      <input type="range" id="orders" min="10" max="500" step="5" value="100">
+    </div>
+    <div class="field">
+      <label>Average Item Price ($) <span id="vPrice">$60</span></label>
+      <input type="range" id="price" min="15" max="300" step="5" value="60">
+    </div>
+    <div class="field">
+      <label>Return / Refund Rate (%) <span id="vRet">8%</span></label>
+      <input type="range" id="ret" min="0" max="30" step="1" value="8">
+    </div>
+    <div class="field">
+      <label>Amazon Product Category</label>
+      <select id="amzCat">
+        <option value="0.10">Luxury Beauty (10.0%)</option>
+        <option value="0.05">Music / Handmade (5.0%)</option>
+        <option value="0.045" selected>Books / Kitchen / Auto (4.5%)</option>
+        <option value="0.04">Apparel / Amazon Devices (4.0%)</option>
+        <option value="0.03">Home / Beauty / Toys / Pets / Sports (3.0%)</option>
+        <option value="0.025">PC &amp; Components (2.5%)</option>
+        <option value="0.02">TV / Digital Video Games (2.0%)</option>
+        <option value="0.01">Grocery / Health &amp; Personal Care (1.0%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>TikTok Shop Seller Rate (%) <span id="vTtRate">10%</span></label>
+      <input type="range" id="ttRate" min="1" max="30" step="0.5" value="10">
+    </div>
+    <div class="field">
+      <label>TikTok Format</label>
+      <select id="ttFmt">
+        <option value="1" selected>Shoppable Video / LIVE (100% of rate)</option>
+        <option value="0.6">Shoppable Photo Carousel (60% of rate)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>YouTube Brand-Set Rate (%) <span id="vYtRate">8%</span></label>
+      <input type="range" id="ytRate" min="1" max="30" step="0.5" value="8">
+    </div>
+    <div class="field">
+      <label>Amazon Payout Method</label>
+      <select id="amzPay">
+        <option value="ach" selected>Direct Deposit / Gift Card ($10 min, $0 fee)</option>
+        <option value="check">Paper Check ($100 min, $15 fee)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Program</th>
+          <th class="r">Net Eligible Sales</th>
+          <th class="r">Effective Rate</th>
+          <th class="r">Net Payout</th>
+          <th>Cash Arrival Window</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="note" id="summary"></div>
+  <div class="warn">Important: TikTok Shop and YouTube Shopping do not publish average commission rates—adjust the sliders to match the exact seller/brand offer inside your dashboard. Amazon onsite video earnings go to a separate <strong>onamz</strong> store ID requiring its own tax and payment setup.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+  const orders=+$('orders').value, price=+$('price').value, ret=+$('ret').value/100;
+  const amzRate=+$('amzCat').value, ttRate=+$('ttRate').value/100, ttFmt=+$('ttFmt').value;
+  const ytRate=+$('ytRate').value/100, amzPay=$('amzPay').value;
+
+  $('vOrders').textContent=orders;
+  $('vPrice').textContent='$'+price;
+  $('vRet').textContent=Math.round(ret*100)+'%';
+  $('vTtRate').textContent=+$('ttRate').value+'%';
+  $('vYtRate').textContent=+$('ytRate').value+'%';
+
+  const gross=orders*price;
+  const netSales=gross*(1-ret);
+
+  const ttEff=ttRate*ttFmt;
+  const ttNet=netSales*ttEff;
+  const amzGrossCom=netSales*amzRate;
+  const amzNet=amzPay==='check' ? (amzGrossCom>=100 ? amzGrossCom-15 : 0) : amzGrossCom;
+  const amzHold=(amzPay==='ach' && amzGrossCom<10) || (amzPay==='check' && amzGrossCom<100);
+  const ytNet=netSales*ytRate;
+
+  const items=[
+    {id:'tt',name:'TikTok Shop Affiliate',badge:'b-tt',tag:'Fastest Payout',net:ttNet,eff:ttEff*100,lag:'~15–31 days post-delivery',min:'After refund window closes',extra:ttFmt===0.6?'Photo carousel pays 60% of video rate':'Video/LIVE full rate'},
+    {id:'amz',name:'Amazon Influencer',badge:'b-amz',tag:'Fixed Category Card',net:amzNet,eff:(amzNet/Math.max(netSales,1))*100,lag:'~60 days after month-end',min:amzHold?'Below payout min — rolls over':(amzPay==='check'?'$15 check fee applied':'$10 min met'),extra:'Separate onamz ID for onsite'},
+    {id:'yt',name:'YouTube Shopping Affiliate',badge:'b-yt',tag:'YPP 500+ Subs',net:ytNet,eff:ytRate*100,lag:'Per Studio/AdSense schedule',min:'Brand-set product rate',extra:'Excludes Music / Made-for-Kids'}
+  ];
+  const bestNet=Math.max(...items.map(x=>x.net));
+  $('cards').innerHTML=items.map(x=>`
+    <div class="pcard ${x.net===bestNet?'best':''}">
+      <span class="badge ${x.badge}">${x.tag}</span>
+      <div style="font-size:13px;font-weight:700;">${x.name}</div>
+      <div class="big">${fmt(x.net)}</div>
+      <div class="meta">Eff. ${x.eff.toFixed(2)}% · ${x.lag}<br>${x.min} · ${x.extra}</div>
+    </div>`).join('');
+
+  $('tbody').innerHTML=items.map(x=>`
+    <tr>
+      <td><strong>${x.name}</strong></td>
+      <td class="r">${fmt(netSales)}</td>
+      <td class="r">${x.eff.toFixed(2)}%</td>
+      <td class="r"><strong>${fmt(x.net)}</strong></td>
+      <td>${x.lag}</td>
+    </tr>`).join('');
+
+  const top=items.reduce((a,b)=>b.net>a.net?b:a);
+  const lagGap=Math.max(0,ttNet-amzNet);
+  $('summary').innerHTML=`At <strong>${orders} orders × $${price}</strong> (${fmt(gross)} gross, <strong>${Math.round(ret*100)}% returns</strong> = ${fmt(netSales)} net eligible sales), <strong>${top.name}</strong> produces the highest modeled take-home at <strong>${fmt(top.net)}</strong>. Cash-flow note: TikTok Shop settles up to <strong>~30–45 days faster</strong> than Amazon Influencer’s ~60-day month-end cycle${lagGap>0?` (and nets ${fmt(lagGap)} more on these inputs)`:''}.`;
+}
+['orders','price','ret','amzCat','ttRate','ttFmt','ytRate','amzPay'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
