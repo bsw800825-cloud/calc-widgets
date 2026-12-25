@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 대상포진 백신 실부담·예방률 비교 계산기 (생백신 스카이조스터 vs 사백신 싱그릭스 · 지자체 지원)</title>
+<meta name="description" content="2027년 대상포진 백신의 실제 본인부담과 연령별 예방률을 비교하는 계산기입니다. 연령대(50~59·60~69·70세 이상), 면역저하 여부, 과거 접종 이력, 지자체 지원(서울 강북구 2027·충북 음성군 2027·서울 강남구 2026 참고·경기 수원시 2026 참고·수급·차상위·지원 없음·직접 입력), 병원 1회 가격(스카이조스터·싱그릭스)을 넣으면 생백신(스카이조스터 1회)과 사백신(싱그릭스 2회)의 최종 본인부담, 두 백신 차액, 예방률(69.8%·64%·38% vs 96.6%·97.4%·91.3%)과 예방률 1%p당 추가 비용, 면역저하 생백신 금기·기접종 지자체 지원 제외 경고를 계산합니다. 2027 국가예방접종(NIP) 미포함 · 기준일 2026-12-25.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 대상포진 백신 실부담·예방률 비교 계산기 (스카이조스터 1회 vs 싱그릭스 2회)">
+<meta property="og:description" content="지자체 지원(강북구·음성군 2027, 강남구·수원시 2026 참고)과 병원 가격을 넣으면 생백신과 싱그릭스의 최종 본인부담·차액·연령별 예방률을 비교합니다. 면역저하 생백신 금기·기접종 지원 제외 경고 · 기준일 2026-12-25.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 대상포진 백신 실부담·예방률 비교 계산기">
+<meta name="twitter:description" content="생백신(스카이조스터 1회) vs 사백신(싱그릭스 2회) · 지자체 지원 반영 · 예방률 69.8%/64%/38% vs 96.6%/97.4%/91.3% · 면역저하 생백신 금기 경고 · 2027 NIP 미포함 · 기준일 2026-12-25.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 대상포진 백신 실부담·예방률 비교 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/",
+      "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "2027년 대상포진 백신(생백신 스카이조스터 1회 vs 사백신 싱그릭스 2회)의 실부담·예방률 비교 계산기. 연령대, 면역저하 여부, 과거 접종 이력, 지자체 지원 프리셋(강북구 2027·음성군 2027·강남구 2026 참고·수원시 2026 참고·수급·차상위·지원 없음·직접 입력), 병원 1회 가격을 입력하면 최종 본인부담, 두 백신 차액, 연령별 예방률과 격차, 예방률 1%p당 추가 비용, 면역저하 생백신 금기·기접종 지자체 지원 제외 경고를 계산합니다. 2027 국가예방접종(NIP) 미포함 · 기준일 2026-12-25.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "2027년 대상포진 예방접종 15만 원 vs 50만 원, 홀수년생 무료 지원과 싱그릭스 가격 비교",
+        "url": "https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide",
+        "publisher": {
+          "@type": "Organization",
+          "name": "케어 메디컬 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 대상포진 백신은 국가예방접종(NIP)이라 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 2027년 국가예방접종(NIP)에 대상포진 백신은 포함되지 않아 전액 본인부담이 원칙입니다. 다만 서울 강북구·충북 음성군처럼 2027년부터 지자체 지원 사업을 시행하는 곳이 있어, 거주지와 출생연도, 접종 이력에 따라 본인부담이 크게 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생백신(스카이조스터)과 사백신(싱그릭스)은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "생백신은 약독화 생바이러스 백신으로 1회 접종으로 끝나고, 사백신(재조합 백신)인 싱그릭스는 2회(1차 후 2~6개월 간격) 접종합니다. 이 계산기에 반영한 연령별 예방률 참고값은 생백신 69.8%·64%·38%, 싱그릭스 96.6%·97.4%·91.3%(50~59·60~69·70세 이상)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "면역저하자는 생백신을 맞을 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 생백신은 살아 있는 바이러스를 약화시킨 백신이라 항암 치료 중, 장기이식 후 면역억제제 복용, 면역저하 상태에서는 접종이 금기입니다. 이 경우 사백신(싱그릭스)만 가능하므로 접종 전 주치의와 상의해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "과거에 대상포진 백신을 맞았으면 지자체 지원을 받을 수 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 강북구·강남구·수원시·음성군 모두 과거 대상포진 예방접종 이력(자비 접종 포함)이 있으면 지원 대상에서 제외합니다. 접종 기록은 예방접종 통합관리시스템에서 조회되므로, 기억이 불확실하면 접종 전 보건소에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서울 강북구 2027년 지원은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일부터 예산 소진 시까지 65세 이상(1962-12-31 이전 출생) 강북구민에게 생백신 무료 또는 유전자재조합백신(싱그릭스) 1회 93,610원 지원 중 하나를 지원합니다. 1차 접종비의 차액과 2차 접종비는 본인부담이고, 지정 위탁의료기관 131곳에서 주민등록등본·신분증을 지참하고 접종합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "충북 음성군 2027년 지원은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일부터 대상포진 무료 접종 연령을 기존 65세 이상에서 60세 이상(1967-12-31 이전 출생)으로 확대합니다. 지정 위탁의료기관에서 생백신을 1회 무료로 접종하며(보건소 접종 불가), 사백신은 지원하지 않아 2회 모두 전액 본인부담입니다. 과거 접종자·백신 금기자는 제외됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "싱그릭스는 두 번 다 맞아야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 싱그릭스는 2회 접종(1차 후 2~6개월 간격)이 원칙입니다. 지자체 지원이 1회에 한정되면(예: 강북구 93,610원 1회 지원) 2차 접종비는 전액 본인부담이므로, 이 계산기는 2회 총액에서 지원액을 빼서 보여줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "병원 가격은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건강보험심사평가원 비급여 진료비용 공개 2026년 중앙값 기준 스카이조스터 1회 약 150,000원, 싱그릭스 1회 약 250,000원(2회 총 약 500,000원)입니다. 비급여라 의료기관마다 다르니 슬라이더나 직접 입력으로 실제 가격을 넣어 계산하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경기 수원시는 누가 지원받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수원시는 65세 이상 시민 중 출생연도 격년제로 지원합니다(2026년 짝수 출생연도, 2027년 홀수 출생연도). 생백신 백신비를 지원하고 접종 시행비 19,610원을 본인부담하며(수급·차상위 무료), 사백신은 생백신 금기자에 한해 1회 지원합니다. 2027년 공고를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서울 강남구 지원은 2027년에도 유지되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기의 강남구 수치는 2026년 기준(65세 이상 1961-12-31 이전 출생, 생백신 일반 19,610원·취약계층 무료, 사백신 1회당 최대 5만 원씩 2회 지원)입니다. 2026-12-25 기준 2027년 공고는 확인되지 않았으니 강남구청 공고를 다시 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지자체 지원은 예산이 떨어지면 끝나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 강북구·수원시·강남구 모두 예산 소진 시까지 운영하므로 조기 마감될 수 있습니다. 방문 전 지정 위탁의료기관에 재고와 접종 가능 여부를 전화로 확인하고, 신분증·필요 서류를 챙기세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-25 (티5 80호) 2027 대상포진 백신 실부담·예방률 비교 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .pillbadge{display:inline-block;font-size:9.5px;font-weight:700;color:#64748b;background:#eef2f7;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;vertical-align:1px;margin-right:4px;letter-spacing:-0.1px}
+  input[type=text]{display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;font-size:13px;font-family:inherit;color:#111827;background:#fff;-webkit-appearance:none;appearance:none;border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums}
+  input[type=text]:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+  .placenote{margin-top:4px;font-size:9.5px;color:#6b7d93;line-height:1.5;overflow-wrap:anywhere}
+  .sliderow{display:grid;grid-template-columns:1fr 96px;gap:6px;align-items:center;margin-top:4px}
+  .sliderow input[type=range]{width:100%;margin:0;accent-color:#1e3a5f;height:18px}
+  .sliderow input[type=text]{margin-top:0;text-align:right}
+  .cbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #cfe0ef;border-radius:8px;background:#f4f9fe}
+  .cbox[hidden]{display:none !important}
+  .cbox .cboxh{font-size:11px;font-weight:700;color:#1e3a5f;line-height:1.45}
+  .cbox .cboxh span{font-weight:400;color:#8fa2b8;font-size:10px;margin-left:3px}
+  .refbox a{color:#1e3a5f}
+  .refbox table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td{border-bottom:0}
+  .exccta{display:block;padding:7px 12px;border-bottom:1px solid #e3eaf3;background:#f8fafc;text-decoration:none;color:#1e3a5f;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:-0.15px;overflow-wrap:anywhere}
+  .exccta:hover{background:#eef4fb}
+  .exccta .tag{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#476176;background:#e7eef6;border:1px solid #c9d8e8;border-radius:4px;padding:1px 5px;vertical-align:1.5px;letter-spacing:.1px}
+  .vsgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px 10px 0;background:#fff}
+  .vsc{min-width:0;display:flex;flex-direction:column;border:1px solid #dbe4ee;border-radius:10px;padding:8px 9px 8px;background:#f8fbfe}
+  .vsc.win{background:#eef4fb;border-color:#b9cfe6}
+  .vsc.off{background:#f8fafc;border-style:dashed}
+  .vsc .vsk{font-size:10px;font-weight:700;color:#64748b;line-height:1.35}
+  .vsc .vsk b{color:#1e3a5f;font-weight:700}
+  .vsc .vsv{margin-top:2px;font-size:19px;font-weight:700;color:#14304f;letter-spacing:-.5px;line-height:1.2;overflow-wrap:anywhere}
+  .vsc.off .vsv{color:#94a3b8;font-size:15px}
+  .vsc .vsr{margin-top:4px;align-self:flex-start;font-size:10px;font-weight:700;color:#1e3a5f;background:#dfeafa;border-radius:10px;padding:1px 7px;line-height:1.55}
+  .vsc.off .vsr{background:#eef2f7;color:#64748b}
+  .vsc .vss{margin-top:4px;font-size:10px;color:#475569;line-height:1.45;overflow-wrap:anywhere}
+  .vsc .vsn{margin-top:2px;font-size:9.5px;color:#8494a8;line-height:1.45;overflow-wrap:anywhere}
+  .vsdiff{margin:8px 10px 0;padding:7px 10px;border-radius:8px;background:#16304d;color:#fff;font-size:11px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .vsdiff b{color:#ffe2a0;font-weight:700}
+  .tips{margin:7px 10px 0;display:flex;flex-direction:column;gap:4px}
+  .tiprow{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;font-weight:600;color:#475569;line-height:1.5;overflow-wrap:anywhere}
+  .tiprow .tp{flex:none;display:inline-block;margin-top:1px;border-radius:4px;padding:0 5px;font-size:9.5px;font-weight:700;color:#fff;line-height:1.6}
+  .tp.warn{background:#b45309}
+  .tp.tip{background:#1e3a5f}
+  .tp.ok{background:#1c6b3c}
+  .result .warn{margin:8px 10px 0}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.two2 tbody tr.final td{background:#f2f7fb}
+  .cmpt.two2 tbody tr.final td b{color:#1e3a5f}
+  .anote .ab ul.step{margin:5px 0 0 14px;padding:0}
+  .anote .ab ul.step li{margin:2px 0}
+  .anote .ab table.cmptx{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .anote .ab table.cmptx th,.anote .ab table.cmptx td{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .anote .ab table.cmptx th{color:#1e3a5f;font-weight:700}
+  .anote .ab table.cmptx td.num,.anote .ab table.cmptx th.num{text-align:right;white-space:nowrap}
+  @media (max-width:560px){
+    input[type=text]{font-size:12.5px;padding:6px 7px}
+    .sliderow{grid-template-columns:1fr 78px;gap:5px}
+    .vsc .vsv{font-size:17px}
+    .vsc .vsk{font-size:9.5px}
+    .vsdiff{font-size:10.5px}
+    .tiprow{font-size:10px}
+    .cbox .cboxh{font-size:10px}
+    .refbox table{font-size:9.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>2027 대상포진 백신 실부담·예방률 비교 계산기</h1>
+    <div class="badge">기준일 2026.12.25 · 2027 국가예방접종(NIP) 미포함 · 지자체별 상이</div>
+    <p class="sub"><b>생백신(스카이조스터 1회) vs 사백신(싱그릭스 2회)</b> · 지자체 지원 반영 — 연령대, 면역저하 여부, 과거 접종 이력, 지자체 지원, 병원 1회 가격을 넣으면 두 백신의 <b>최종 본인부담</b>, <b>연령별 예방률</b>, <b>차액</b>을 나란히 비교합니다.</p>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>강북구 70세 일반 → 생백신 0원 · 싱그릭스 406,390원</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>지원 없는 55세 → 생백신 15만 vs 싱그릭스 50만</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>강남구 65세(2026 참고) → 생백신 19,610원 · 싱그릭스 40만</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="age">연령대 <span class="hint">예방률 생백신 / 싱그릭스</span></label>
+      <select id="age">
+        <option value="50">50~59세 (69.8% / 96.6%)</option>
+        <option value="60">60~69세 (64% / 97.4%)</option>
+        <option value="70" selected>70세 이상 (38% / 91.3%)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="immune">면역저하 여부 <span class="hint">생백신 금기 자동 판정</span></label>
+      <select id="immune">
+        <option value="normal" selected>일반</option>
+        <option value="immuno">면역저하 · 항암 · 이식 등</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="history">과거 대상포진 백신 접종 이력 <span class="hint">있으면 지자체 지원 제외</span></label>
+      <select id="history">
+        <option value="none" selected>없음</option>
+        <option value="yes">있음 (이미 접종)</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="place">지자체 지원 <span class="hint">2027 공고 · 2026 참고</span></label>
+      <select id="place">
+        <option value="none">지원 없음 (전액 자비)</option>
+        <option value="gangbuk" selected>서울 강북구 — 2027 공고</option>
+        <option value="eumseong">충북 음성군 — 2027 공고</option>
+        <option value="gangnam">서울 강남구 — 2026 참고</option>
+        <option value="suwon">경기 수원시 — 2026 참고</option>
+        <option value="welfare">수급·차상위 — 생백신 무료 가정</option>
+        <option value="custom">직접 입력</option>
+      </select>
+    </div>
+  </div>
+  <div class="placenote" id="placeNote"></div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="skyPrice">스카이조스터 1회 가격 (원) <span class="hint">심평원 2026 중앙값 150,000원</span></label>
+      <div class="sliderow">
+        <input type="range" id="skyR" min="50000" max="400000" step="5000" value="150000" aria-label="스카이조스터 1회 가격 슬라이더">
+        <input type="text" id="skyPrice" inputmode="numeric" value="150000" aria-label="스카이조스터 1회 가격 직접 입력">
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="shingPrice">싱그릭스 1회 가격 (원) <span class="hint">2회 총액 자동 계산 · 중앙값 250,000원</span></label>
+      <div class="sliderow">
+        <input type="range" id="shingR" min="100000" max="500000" step="5000" value="250000" aria-label="싱그릭스 1회 가격 슬라이더">
+        <input type="text" id="shingPrice" inputmode="numeric" value="250000" aria-label="싱그릭스 1회 가격 직접 입력">
+      </div>
+    </div>
+  </div>
+
+  <div class="cbox" id="customBox" hidden>
+    <div class="cboxh">직접 입력 <span>지자체 공고를 보고 채우세요 · 지원 없으면 0</span></div>
+    <div class="grid2">
+      <div class="fld">
+        <label class="f" for="cLiveMode">생백신 입력 방식</label>
+        <select id="cLiveMode">
+          <option value="sup" selected>지원액 입력 (병원가에서 차감)</option>
+          <option value="pay">본인부담 입력 (무료 = 0)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label class="f" for="cLiveAmt" id="cLiveAmtLab">생백신 본인부담 (원)</label>
+        <input type="text" id="cLiveAmt" inputmode="numeric" value="0">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="fld">
+        <label class="f" for="cShingSup">사백신 회당 지원액 (원) <span class="hint">지원 없으면 0</span></label>
+        <input type="text" id="cShingSup" inputmode="numeric" value="0">
+      </div>
+      <div class="fld">
+        <label class="f" for="cShingTimes">사백신 지원 횟수</label>
+        <select id="cShingTimes">
+          <option value="1" selected>1회 지원</option>
+          <option value="2">2회 지원</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">2027 대상포진 백신 실부담 비교 · 기준일 2026-12-25</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <a class="exccta" id="excCta" href="https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide" target="_blank" rel="noopener"><span class="tag">원문 확인</span>2027 지자체 지원 공고·기접종 제외·면역저하 생백신 금기는 원문 확인 →</a>
+
+    <div class="vsgrid">
+      <div class="vsc" id="vscLive">
+        <div class="vsk">생백신 <b>스카이조스터</b> 1회</div>
+        <div class="vsv" id="vsLivePay">-</div>
+        <div class="vsr" id="vsLiveRate">예방률 -</div>
+        <div class="vss" id="vsLiveSub"></div>
+        <div class="vsn" id="vsLiveNote"></div>
+      </div>
+      <div class="vsc win" id="vscShing">
+        <div class="vsk">사백신 <b>싱그릭스</b> 2회 총액</div>
+        <div class="vsv" id="vsShingPay">-</div>
+        <div class="vsr" id="vsShingRate">예방률 -</div>
+        <div class="vss" id="vsShingSub"></div>
+        <div class="vsn" id="vsShingNote"></div>
+      </div>
+    </div>
+    <div class="vsdiff" id="vsDiff">-</div>
+    <div class="tips" id="tipLine"></div>
+    <div class="warn" id="warnBox" hidden></div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="2027 대상포진 백신 실부담 상세 계산">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">내 조건 · 계산 결과</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <div class="refbox" id="refTable">
+    <b>연령대별 예방률 참고값 — 생백신(스카이조스터 1회) vs 사백신(싱그릭스 2회)</b>
+    <table>
+      <tr><th>연령대</th><th class="num">생백신</th><th class="num">싱그릭스</th><th class="num">격차</th></tr>
+      <tr><td>50~59세</td><td class="num">69.8%</td><td class="num">96.6%</td><td class="num">26.8%p</td></tr>
+      <tr><td>60~69세</td><td class="num">64%</td><td class="num">97.4%</td><td class="num">33.4%p</td></tr>
+      <tr><td>70세 이상</td><td class="num">38%</td><td class="num">91.3%</td><td class="num">53.3%p</td></tr>
+    </table>
+    <div style="margin-top:4px">연령대별 임상 예방률 참고값입니다. 개인별 효과는 기저질환·접종 시기 등에 따라 다를 수 있습니다.</div>
+  </div>
+
+  <div class="refbox" id="refLocal">
+    <b>지자체 지원 요약 (2026-12-25 기준 확인된 공고)</b>
+    <table>
+      <tr><th>지자체</th><th>대상</th><th>생백신</th><th>사백신(싱그릭스)</th></tr>
+      <tr><td>서울 강북구<br>(2027 공고)</td><td>65세 이상<br>(1962-12-31 이전 출생)</td><td>무료</td><td>1회 93,610원 지원<br>(1차 차액·2차 본인부담)</td></tr>
+      <tr><td>충북 음성군<br>(2027 시행)</td><td>60세 이상<br>(1967-12-31 이전 출생)</td><td>1회 무료</td><td>지원 없음</td></tr>
+      <tr><td>서울 강남구<br>(2026 참고)</td><td>65세 이상<br>(1961-12-31 이전 출생)</td><td>일반 19,610원<br>취약계층 무료</td><td>1회당 5만 원 × 2회<br>(대상 구분 없음)</td></tr>
+      <tr><td>경기 수원시<br>(2026 참고)</td><td>65세 이상 · 격년제<br>(2026 짝수·2027 홀수)</td><td>시행비 19,610원<br>(수급·차상위 무료)</td><td>생백신 금기자 1회 한정</td></tr>
+    </table>
+    <div style="margin-top:4px">공통: 2027 국가예방접종(NIP) 미포함 · 과거 대상포진 백신 접종 이력자(자비 접종 포함) 제외 · 생백신·사백신 중 1종 선택 · 예산 소진 시 조기 종료. 강남구·수원시 수치는 2026년 기준이므로 2027년 공고를 다시 확인하세요.</div>
+  </div>
+
+  <details class="anote" open>
+    <summary>생백신(스카이조스터) vs 사백신(싱그릭스) 한눈에</summary>
+    <div class="ab">
+      <table class="cmptx">
+        <tr><th>구분</th><th>생백신 — 스카이조스터</th><th>사백신 — 싱그릭스</th></tr>
+        <tr><td>백신 종류</td><td>약독화 생바이러스 백신</td><td>유전자재조합(사백신)</td></tr>
+        <tr><td>접종 횟수</td><td>1회로 완료</td><td>2회 (1차 후 2~6개월 간격)</td></tr>
+        <tr><td>예방률 참고값<br>(50~59 / 60~69 / 70+)</td><td>69.8% / 64% / 38%</td><td>96.6% / 97.4% / 91.3%</td></tr>
+        <tr><td>면역저하·항암·이식</td><td><b>접종 금기</b></td><td>접종 가능</td></tr>
+        <tr><td>2026년 심평원 중앙값</td><td>1회 150,000원</td><td>1회 250,000원 (2회 500,000원)</td></tr>
+        <tr><td>지자체 지원 경향</td><td>무료 또는 시행비만 본인부담(19,610원)</td><td>회당 일부 지원(예: 강북구 93,610원 1회, 강남구 5만×2회)</td></tr>
+      </table>
+      <div style="margin-top:5px">질병관리청은 사백신(재조합)이 생백신보다 예방 효과가 높다고 안내합니다. 다만 생백신은 1회로 끝나고 지자체 지원으로 0원이 되는 경우가 많아, 비용과 예방률 사이의 선택이 갈립니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>지자체 지원 조건 — 2027 공고와 2026 참고 수치</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>서울 강북구 (2027)</b> — 2027-01-01 ~ 예산 소진 시까지 · 65세 이상(1962-12-31 이전 출생) 강북구민 · 과거 접종자(자비 포함) 제외 · 생백신 무료 또는 재조합백신 1회 93,610원 지원 중 <b>1종 선택</b> · 1차 차액·2차 접종비 본인부담 · 지정 위탁의료기관 131곳 · 주민등록등본·신분증 (강북구청 공지 2026-12-16).</li>
+        <li><b>충북 음성군 (2027)</b> — 2027-01-01부터 대상 연령을 65세 이상 → <b>60세 이상(1967-12-31 이전 출생)</b>으로 확대 · 지정 위탁의료기관에서 생백신 1회 무료(보건소 접종 불가) · 사백신 지원 없음 · 기접종자·백신 금기자 제외 (음성군 2026-12-10 발표, 조례 제3211호 2027-01-01 시행).</li>
+        <li><b>서울 강남구 (2026 참고)</b> — 65세 이상(1961-12-31 이전 출생) 강남구민 · 생백신 일반 구민 19,610원(취약계층 무료) · 사백신 1회당 최대 5만 원 × 2회 지원(대상 구분 없음) · 접종 이력자 제외 (강남구청 2026-03-03).</li>
+        <li><b>경기 수원시 (2026 참고)</b> — 65세 이상 중 출생연도 <b>격년제</b>(2026년 짝수 · 2027년 홀수 출생연도) · 생백신 백신비 지원, 접종 시행비 19,610원 본인부담(수급·차상위 무료) · 사백신은 생백신 금기자에 한해 1회 지원(생백신 단가 수준) · 접종 이력자 제외.</li>
+      </ul>
+      <div style="margin-top:5px">그 밖의 지자체는 대상 연령·지원 금액·소득 기준이 제각각입니다. 거주지 보건소 공고를 확인하고, 이 계산기의 <b>직접 입력</b>에서 생백신 본인부담(또는 지원액)과 사백신 회당 지원액·횟수를 넣으면 같은 방식으로 비교할 수 있습니다.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>계산 방법 — 병원 가격은 비급여, 지원은 공고 그대로</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>생백신 본인부담</b> = 지자체 공고의 본인부담금(무료 0원 · 강남·수원 19,610원 고정 · 지원 없음이면 병원가 그대로).</li>
+        <li><b>싱그릭스 본인부담</b> = 1회 가격 × 2회 − (회당 지원액 × 지원 횟수). 예: 강북구 → 250,000 × 2 − 93,610 × 1 = 406,390원.</li>
+        <li><b>두 백신 차액</b> = 싱그릭스 본인부담 − 생백신 본인부담. <b>예방률 1%p당 추가 비용</b> = 차액 ÷ 연령대별 예방률 격차.</li>
+        <li><b>지원 제외</b> — 과거 접종 이력이 있거나 지자체 대상 연령이 아니면(확실히 해당 없는 연령대) 지원을 0으로 두고 병원가 전액 본인부담으로 계산합니다.</li>
+        <li><b>면역저하</b> — 생백신은 접종 금기로 표시하고, 비용 비교 대신 싱그릭스 2회 본인부담을 안내합니다.</li>
+      </ul>
+      <div style="margin-top:5px">병원 가격은 비급여라 의료기관마다 다릅니다. 기본값 150,000원(스카이조스터 1회)·250,000원(싱그릭스 1회)은 건강보험심사평가원 비급여 진료비용 공개 2026년 중앙값 참고값이며, 슬라이더나 직접 입력으로 실제 가격을 넣어 계산하세요.</div>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://gangbuk.go.kr:18000/health/bbs/B0000208/view.do?menuNo=400125&amp;nttId=187875&amp;pageIndex=" target="_blank" rel="noopener">강북구청 공지 2026-12-16 · 2027년 대상포진 예방접종 지원 안내</a> · <a href="https://www.gangbuk.go.kr:18000/health/main/contents.do?menuNo=400208" target="_blank" rel="noopener">강북구 어르신 예방접종 안내</a> · <a href="https://www.newsis.com/view/NISX20261210_0003903122" target="_blank" rel="noopener">뉴시스 2026-12-10 · 음성군 60세 이상 무료 접종</a> · <a href="https://www.joongdo.co.kr/web/view.php?key=20261210010003522" target="_blank" rel="noopener">중도일보 2026-12-10</a> · <a href="https://www.gangnam.go.kr/board/cardnews/1192/view.do?mid=ID01_0306" target="_blank" rel="noopener">강남구청 카드뉴스 2026-03-03</a> · <a href="https://clinic.ppfk.or.kr/clinic/gyeonggi/notice/449" target="_blank" rel="noopener">수원시 대상포진 예방접종 지원사업 안내 2026-02-02</a> · <a href="https://nip.kdca.go.kr/" target="_blank" rel="noopener">질병관리청 예방접종도우미</a> · <a href="https://www.hira.or.kr/" target="_blank" rel="noopener">건강보험심사평가원 비급여 진료비용 정보</a>
+  </div>
+
+  <div class="disc">
+    <b>참고용 계산</b> · 2026-12-25 기준 지자체 공고(강북구 2026-12-16 · 음성군 2027-01-01 시행 · 강남구 2026-03-03 · 수원시 2026)와 심평원 비급여 진료비용 공개 2026년 중앙값, 연령대별 임상 예방률 참고값에 따른 일반 안내입니다. 2027 대상포진 백신은 국가예방접종(NIP)에 포함되지 않았고, 실제 대상·지원 금액·본인부담은 지자체 공고·의료기관 가격·예산 소진 여부에 따라 달라지니 접종 전 보건소와 의료기관에 확인하세요. 접종 가능 여부(면역저하 생백신 금기 등)는 의료진과 상담하세요.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/2026-2027-free-flu-pneumococcal-vaccine-guide" data-post="https://caremedicallab.tistory.com/entry/2026-2027-free-flu-pneumococcal-vaccine-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 2026-2027절기 독감·폐렴구균 무료 예방접종 총정리 (65세·어린이·임신부)</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../hira-bill-check-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🏥 심평원 진료비 확인요청 대상·서류 자가진단기</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="../national-health-screening-2026/" target="_blank" rel="noopener">
+      <span class="nl">다음으로 많이 쓰는 계산기</span>
+      <span class="nt">🧾 2026 국가건강검진·암검진 대상 판정기</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/health-insurance-ceiling-refund-payment-application-guide" data-post="https://caremedicallab.tistory.com/entry/health-insurance-ceiling-refund-payment-application-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 본인부담상한제 초과금 환급 신청 방법</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide" data-post="https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 2027년 대상포진 예방접종 15만 원 vs 50만 원, 홀수년생 무료 지원과 싱그릭스 가격 비교</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://bsw800825-cloud.github.io/calc-widgets/map/" target="_blank" rel="noopener">
+      <span class="nl">계산기 전체</span>
+      <span class="nt">🧮 생활 계산기 지도 — 전체 계산기 목록</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide" target="_blank" rel="noopener">
+    <b>케어 메디컬 랩 — 2027년 대상포진 예방접종 15만 원 vs 50만 원, 홀수년생 무료 지원과 싱그릭스 가격 비교 →</b>
+    <span>2027년 서울 강북구·충북 음성군의 대상포진 지원 공고, 2026년 강남구·수원시(겨년제) 참고 수치, 생백신과 싱그릭스의 본인부담·예방률 차이, 면역저하자 생백신 금기와 기접종 지원 제외까지 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2027년 대상포진 백신은 국가예방접종(NIP)이라 무료인가요?</dt>
+      <dd>아니요. 2027년 국가예방접종(NIP)에 대상포진 백신은 포함되지 않아 전액 본인부담이 원칙입니다. 다만 서울 강북구·충북 음성군처럼 2027년부터 지자체 지원 사업을 시행하는 곳이 있어, 거주지와 출생연도, 접종 이력에 따라 본인부담이 크게 달라집니다.</dd>
+      <dt>생백신(스카이조스터)과 사백신(싱그릭스)은 무엇이 다른가요?</dt>
+      <dd>생백신은 약독화 생바이러스 백신으로 1회 접종으로 끝나고, 사백신(재조합 백신)인 싱그릭스는 2회(1차 후 2~6개월 간격) 접종합니다. 이 계산기에 반영한 연령별 예방률 참고값은 생백신 69.8%·64%·38%, 싱그릭스 96.6%·97.4%·91.3%(50~59·60~69·70세 이상)입니다.</dd>
+      <dt>면역저하자는 생백신을 맞을 수 없나요?</dt>
+      <dd>네. 생백신은 살아 있는 바이러스를 약화시킨 백신이라 항암 치료 중, 장기이식 후 면역억제제 복용, 면역저하 상태에서는 접종이 금기입니다. 이 경우 사백신(싱그릭스)만 가능하므로 접종 전 주치의와 상의해야 합니다.</dd>
+      <dt>과거에 대상포진 백신을 맞았으면 지자체 지원을 받을 수 없나요?</dt>
+      <dd>네. 강북구·강남구·수원시·음성군 모두 과거 대상포진 예방접종 이력(자비 접종 포함)이 있으면 지원 대상에서 제외합니다. 접종 기록은 예방접종 통합관리시스템에서 조회되므로, 기억이 불확실하면 접종 전 보건소에서 확인하세요.</dd>
+      <dt>서울 강북구 2027년 지원은 어떻게 되나요?</dt>
+      <dd>2027년 1월 1일부터 예산 소진 시까지 65세 이상(1962-12-31 이전 출생) 강북구민에게 생백신 무료 또는 유전자재조합백신(싱그릭스) 1회 93,610원 지원 중 하나를 지원합니다. 1차 접종비의 차액과 2차 접종비는 본인부담이고, 지정 위탁의료기관 131곳에서 주민등록등본·신분증을 지참하고 접종합니다.</dd>
+      <dt>충북 음성군 2027년 지원은 어떻게 되나요?</dt>
+      <dd>2027년 1월 1일부터 대상포진 무료 접종 연령을 기존 65세 이상에서 60세 이상(1967-12-31 이전 출생)으로 확대합니다. 지정 위탁의료기관에서 생백신을 1회 무료로 접종하며(보건소 접종 불가), 사백신은 지원하지 않아 2회 모두 전액 본인부담입니다. 과거 접종자·백신 금기자는 제외됩니다.</dd>
+      <dt>싱그릭스는 두 번 다 맞아야 하나요?</dt>
+      <dd>네. 싱그릭스는 2회 접종(1차 후 2~6개월 간격)이 원칙입니다. 지자체 지원이 1회에 한정되면(예: 강북구 93,610원 1회 지원) 2차 접종비는 전액 본인부담이므로, 이 계산기는 2회 총액에서 지원액을 빼서 보여줍니다.</dd>
+      <dt>병원 가격은 얼마인가요?</dt>
+      <dd>건강보험심사평가원 비급여 진료비용 공개 2026년 중앙값 기준 스카이조스터 1회 약 150,000원, 싱그릭스 1회 약 250,000원(2회 총 약 500,000원)입니다. 비급여라 의료기관마다 다르니 슬라이더나 직접 입력으로 실제 가격을 넣어 계산하세요.</dd>
+      <dt>경기 수원시는 누가 지원받을 수 있나요?</dt>
+      <dd>수원시는 65세 이상 시민 중 출생연도 격년제로 지원합니다(2026년 짝수 출생연도, 2027년 홀수 출생연도). 생백신 백신비를 지원하고 접종 시행비 19,610원을 본인부담하며(수급·차상위 무료), 사백신은 생백신 금기자에 한해 1회 지원합니다. 2027년 공고를 확인하세요.</dd>
+      <dt>서울 강남구 지원은 2027년에도 유지되나요?</dt>
+      <dd>이 계산기의 강남구 수치는 2026년 기준(65세 이상 1961-12-31 이전 출생, 생백신 일반 19,610원·취약계층 무료, 사백신 1회당 최대 5만 원씩 2회 지원)입니다. 2026-12-25 기준 2027년 공고는 확인되지 않았으니 강남구청 공고를 다시 확인하세요.</dd>
+      <dt>지자체 지원은 예산이 떨어지면 끝나나요?</dt>
+      <dd>네. 강북구·수원시·강남구 모두 예산 소진 시까지 운영하므로 조기 마감될 수 있습니다. 방문 전 지정 위탁의료기관에 재고와 접종 가능 여부를 전화로 확인하고, 신분증·필요 서류를 챙기세요.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://gangbuk.go.kr:18000/health/bbs/B0000208/view.do?menuNo=400125&nttId=187875&pageIndex=" target="_blank" rel="noopener">강북구청 공지 2026-12-16 · 2027년 대상포진 예방접종 지원 안내</a> · <a href="https://www.gangbuk.go.kr:18000/health/main/contents.do?menuNo=400208" target="_blank" rel="noopener">강북구 어르신 예방접종 안내</a> · <a href="https://www.newsis.com/view/NISX20261210_0003903122" target="_blank" rel="noopener">뉴시스 2026-12-10 · 음성군 60세 이상 무료 접종</a> · <a href="https://www.joongdo.co.kr/web/view.php?key=20261210010003522" target="_blank" rel="noopener">중도일보 2026-12-10</a> · <a href="https://www.gangnam.go.kr/board/cardnews/1192/view.do?mid=ID01_0306" target="_blank" rel="noopener">강남구청 카드뉴스 2026-03-03</a> · <a href="https://clinic.ppfk.or.kr/clinic/gyeonggi/notice/449" target="_blank" rel="noopener">수원시 대상포진 예방접종 지원사업 안내 2026-02-02</a> · <a href="https://nip.kdca.go.kr/" target="_blank" rel="noopener">질병관리청 예방접종도우미</a> · <a href="https://www.hira.or.kr/" target="_blank" rel="noopener">건강보험심사평가원 비급여 진료비용 정보</a> · 기준일 2026-12-25.</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"shingles-vaccine-cost-2027",site:"https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/",cardNote:"참고용 계산입니다. 2026-12-25 기준 지자체 공고(강북구 2026-12-16·음성군 2027-01-01 시행·강남구 2026-03-03·수원시 2026)와 심평원 비급여 진료비용 공개 2026년 중앙값, 연령대별 임상 예방률 참고값에 따른 것이며, 실제 본인부담은 지자체 공고·의료기관 가격·예산 소진 여부에 따라 달라집니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var MAP=m.MAP||'';
+    function noScheme(u){ return String(u||'').replace(/^https?:\/\//,''); }
+    var srcTxt=(POST?'원문 '+noScheme(POST):'계산기 '+noScheme(SITE))+(MAP?'  ·  계산기 지도 '+noScheme(MAP):'');
+    var F_SRC=F_F, srcW=0;
+    mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width;
+    while(F_SRC>9.5&&srcW>W-2*PAD){ F_SRC=Math.round((F_SRC-0.5)*10)/10; mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width; }
+    var fL=wrapLines(mc,srcTxt,W-2*PAD,'500 '+F_SRC+'px '+FF,srcW<=W-2*PAD?1:2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b'; x.font='500 '+F_SRC+'px '+FF;
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    window.__cwCardMeta={srcText:srcTxt,srcFont:F_SRC,srcWidth:Math.round(srcW),maxWidth:W-2*PAD,srcLines:fL.length,srcLineText:fL.slice(),width:cv.width,height:cv.height,mapUrl:MAP};
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-25: 2027 대상포진 백신 실부담·예방률 비교 계산기 (티5 59호 caremedicallab 80호, 기준일 2026-12-25) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/';
+  var POST_URL='https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide';
+  var MAP_URL='https://bsw800825-cloud.github.io/calc-widgets/map/';
+  var NAME='2027 대상포진 백신 실부담·예방률 비교 계산기';
+
+/*PURE_START*/
+  var AGE={
+    '50':{key:'50', label:'50~59세', liveRate:69.8, deadRate:96.6},
+    '60':{key:'60', label:'60~69세', liveRate:64, deadRate:97.4},
+    '70':{key:'70', label:'70세 이상', liveRate:38, deadRate:91.3}
+  };
+  /* 지자체 지원 — live: 'full'(병원가 그대로) 또는 숫자(고정 본인부담) · shingPer × shingTimes */
+  var PLACES={
+    none:{key:'none', name:'지원 없음(전액 자비)', status:'지원 없음', live:'full', shingPer:0, shingTimes:0,
+      minAge:0, ageBasis:'',
+      note:'지자체 지원 없음 — 2027 대상포진 백신은 국가예방접종(NIP) 미포함, 생백신 1회·싱그릭스 2회 가격을 그대로 부담합니다.',
+      warns:[]},
+    gangbuk:{key:'gangbuk', name:'서울 강북구', status:'2027 공고', live:0, shingPer:93610, shingTimes:1,
+      minAge:65, ageBasis:'2027년 기준 65세 이상(1962-12-31 이전 출생)',
+      partialNote:'서울 강북구는 2027년 65세 이상(1962-12-31 이전 출생)만 대상 — 1963~1967년생은 해당되지 않습니다',
+      note:'2027-01-01~ 예산 소진 시까지 · 65세 이상(1962-12-31 이전 출생) 강북구민 · 과거 접종자(자비 포함) 제외 · 생백신 무료 또는 재조합백신 1회 93,610원 지원 중 1종 선택 · 지정 위탁의료기관 131곳 · 주민등록등본·신분증.',
+      warns:['생백신·재조합백신 중 1종 선택(1인 1회 지원) — 두 백신을 모두 지원받을 수는 없습니다.',
+             '예산 소진 시 조기 종료 — 방문 전 위탁의료기관 재고·가능 여부 확인(131곳).']},
+    eumseong:{key:'eumseong', name:'충북 음성군', status:'2027 공고', live:0, shingPer:0, shingTimes:0,
+      minAge:60, ageBasis:'2027년 기준 60세 이상(1967-12-31 이전 출생)',
+      partialNote:'충북 음성군은 2027년 60세 이상(1967-12-31 이전 출생)만 대상입니다',
+      note:'2027-01-01~ · 60세 이상(1967-12-31 이전 출생) 음성군민 · 생백신 1회 무료 · 과거 접종자·백신 금기자 제외 · 지정 위탁의료기관(보건소 접종 불가) · 신분증.',
+      warns:['예산·백신 소진 시 조기 종료 — 방문 전 지정 의료기관 재고 확인(보건소는 접종하지 않습니다).']},
+    gangnam:{key:'gangnam', name:'서울 강남구', status:'2026 참고', live:19610, shingPer:50000, shingTimes:2,
+      minAge:65, ageBasis:'2026년 기준 65세 이상(1961-12-31 이전 출생)',
+      partialNote:'서울 강남구는 2026년 기준 65세 이상(1961-12-31 이전 출생)만 대상 — 1962년생 이후는 2027년 공고를 확인하세요',
+      note:'2026년 3월 시행 기준 · 65세 이상(1961-12-31 이전 출생) 강남구민 · 접종 이력자 제외 · 생백신 일반 19,610원·취약계층 무료 / 사백신 1회당 최대 5만 원×2회 지원 · 2027년 공고 미확정.',
+      warns:['2026년 기준 참고 — 2027년 공고에서 지원 금액·대상이 바뀔 수 있습니다.',
+             '강남구 생백신 19,610원은 일반 구민 기준(취약계층 무료)입니다.']},
+    suwon:{key:'suwon', name:'경기 수원시', status:'2026 참고', live:19610, shingPer:0, shingTimes:0,
+      minAge:65, ageBasis:'2026년 기준 65세 이상 · 출생연도 격년제(2026년 짝수 · 2027년 홀수)',
+      partialNote:'수원시는 65세 이상 + 출생연도 격년제 — 2027년은 홀수 출생연도(예: 1957·1959·1961년생)만 대상입니다',
+      note:'2026년 기준 · 65세 이상 수원시민 중 출생연도 격년제(2026년 짝수 출생연도) · 접종 이력자 제외 · 생백신 백신비 지원·접종 시행비 19,610원 본인부담(수급·차상위 무료) · 사백신은 생백신 금기자에 한해 1회 지원 · 2027년 공고 미확정.',
+      warns:['2026년 기준 참고 — 수원시는 출생연도 격년제(2026년 짝수 · 2027년 홀수 출생연도)로 대상이 갈립니다. 2027년 공고를 확인하세요.',
+             '수원시 사백신은 생백신 금기자에 한해 1회 지원(생백신 지원 단가 수준) — 이 계산에는 지원 0원을 반영했습니다.']},
+    welfare:{key:'welfare', name:'수급·차상위', status:'가정', live:0, shingPer:0, shingTimes:0,
+      minAge:0, ageBasis:'',
+      note:'수급·차상위 생백신 무료 가정 — 실제 대상 연령·지원 내용은 거주 지자체 공고를 확인하세요(강남구는 사백신 5만×2회, 수원시는 생백신 금기자 한정 지원 등).',
+      warns:['수급·차상위 생백신 무료 가정입니다 — 사백신 차액 지원은 지자체마다 다릅니다.']}
+  };
+
+  function numOr(v,d){
+    var n=parseInt(String(v==null?'':v).replace(/[^0-9]/g,''),10);
+    return isFinite(n)?n:d;
+  }
+  function clampNum(n,lo,hi){ return Math.max(lo, Math.min(hi, n)); }
+  function fmtNum(n){
+    var neg=n<0; var s=String(Math.round(Math.abs(n))); var p=[];
+    while(s.length>3){ p.unshift(s.slice(-3)); s=s.slice(0,-3); }
+    p.unshift(s);
+    return (neg?'-':'')+p.join(',');
+  }
+  function won(n){ return fmtNum(Math.round(n))+'원'; }
+  function fmtRate(r){ var v=Math.round(r*10)/10; return (v===Math.round(v)?String(Math.round(v)):String(v))+'%'; }
+
+  function eligibilityOf(P, ageKey){
+    if(P.key==='suwon'){
+      if(ageKey==='50') return {key:'no', text:'경기 수원시는 65세 이상 대상 — 50~59세는 지원 대상이 아닙니다'};
+      return {key:'partial', text:P.partialNote};
+    }
+    if(!P.minAge) return {key:'unknown', text:''};
+    if(P.minAge===65){
+      if(ageKey==='70') return {key:'yes', text:''};
+      if(ageKey==='60') return {key:'partial', text:P.partialNote};
+      return {key:'no', text:P.name+'은 '+P.ageBasis+' 대상 — 50~59세는 지원 대상이 아닙니다'};
+    }
+    if(P.minAge===60){
+      if(ageKey==='50') return {key:'no', text:P.name+'은 '+P.ageBasis+' 대상 — 50~59세(1968년 이후 출생)는 지원 대상이 아닙니다'};
+      return {key:'yes', text:''};
+    }
+    return {key:'unknown', text:''};
+  }
+
+  function computeCore(inp){
+    var ageKey=AGE[inp.age]?inp.age:'70';
+    var A=AGE[ageKey];
+    var gap=Math.round((A.deadRate-A.liveRate)*10)/10;
+    var immuneKey=(inp.immune==='immuno')?'immuno':'normal';
+    var liveBlocked=(immuneKey==='immuno');
+    var historyYes=(inp.history==='yes');
+    var placeKey=inp.place;
+    if(placeKey!=='custom' && !PLACES[placeKey]) placeKey='none';
+    var P=(placeKey==='custom')
+      ? {key:'custom', name:'직접 입력', status:'직접 입력', live:'full', shingPer:0, shingTimes:0, minAge:0, ageBasis:'', partialNote:'',
+         note:'직접 입력 — 생백신 본인부담(또는 지원액)과 사백신 회당 지원액·횟수를 아래에서 입력하세요. 지원 없음이면 모두 0.',
+         warns:[]}
+      : (PLACES[placeKey]||PLACES.none);
+
+    var skyPrice=clampNum(numOr(inp.skyPrice,150000),0,5000000);
+    var shingPrice=clampNum(numOr(inp.shingPrice,250000),0,5000000);
+    var shingRaw=shingPrice*2;
+
+    var elig=eligibilityOf(P, ageKey);
+
+    /* ---- 지원 산정 ---- */
+    var livePay, liveSup, shingPer, shingTimes, liveModeTxt;
+    var cAmt=0, cSup=0, cTimes=1, cMode='pay';
+    if(placeKey==='custom'){
+      cMode=(inp.cLiveMode==='sup')?'sup':'pay';
+      cAmt=clampNum(numOr(inp.cLiveAmt,0),0,5000000);
+      cSup=clampNum(numOr(inp.cShingSup,0),0,5000000);
+      cTimes=(String(inp.cShingTimes)==='2')?2:1;
+      if(cMode==='sup'){ liveSup=Math.min(skyPrice,cAmt); livePay=skyPrice-liveSup; liveModeTxt='customSup'; }
+      else{ livePay=Math.min(skyPrice,cAmt); liveSup=Math.max(0,skyPrice-livePay); liveModeTxt='customPay'; }
+      shingPer=cSup; shingTimes=cTimes;
+    }else{
+      if(P.live==='full'){ livePay=skyPrice; liveSup=0; liveModeTxt='full'; }
+      else{ livePay=Math.min(P.live, skyPrice); liveSup=Math.max(0,skyPrice-livePay); liveModeTxt='fixed'; }
+      shingPer=P.shingPer; shingTimes=P.shingTimes;
+    }
+
+    /* ---- 지원 제외: 과거 접종 이력 / 확실히 대상 연령 아님 ---- */
+    var historyExcl=historyYes;
+    var ageExcl=(elig.key==='no');
+    var excluded=(historyExcl||ageExcl);
+    var excludedReason=historyYes?'history':(ageExcl?'age':'');
+    if(excluded){
+      livePay=skyPrice; liveSup=0; liveModeTxt='full';
+      shingPer=0; shingTimes=0;
+    }
+
+    var shingSup=Math.min(shingRaw, shingPer*shingTimes);
+    var shingPay=shingRaw-shingSup;
+    var diff=shingPay-livePay;
+    var absDiff=Math.abs(diff);
+    var perPt=(gap>0)?Math.round(absDiff/gap):0;
+
+    /* ---- 카드 각주 ---- */
+    var liveNote, shingNote;
+    if(excluded){
+      liveNote=(historyYes?'접종 이력 — 지원 제외':'대상 연령 아님 — 지원 제외')+' · 병원가 전액';
+      shingNote=(historyYes?'접종 이력 — 지원 제외':'대상 연령 아님 — 지원 제외')+' · 2회 총액 전액';
+    }else if(liveModeTxt==='customSup'){
+      liveNote='병원가 '+won(skyPrice)+' − 지원 '+won(liveSup);
+    }else if(liveModeTxt==='customPay'){
+      liveNote='직접 입력 본인부담 (병원가 '+won(skyPrice)+')';
+    }else if(liveModeTxt==='full'){
+      liveNote='지원 없음 — 병원가 그대로';
+    }else if(livePay===0){
+      liveNote=(placeKey==='welfare')?'수급·차상위 무료 가정':'지자체 전액 지원 — 0원';
+    }else{
+      liveNote='본인부담 고정 · 병원가 '+won(skyPrice)+'과 무관';
+    }
+    if(excluded){
+      shingNote+=' '+won(shingRaw);
+    }else if(shingTimes>0){
+      shingNote='2회 '+won(shingRaw)+' − 지원 '+won(shingSup)+' ('+won(shingPer)+'×'+shingTimes+'회)';
+    }else{
+      shingNote='지원 없음 — 2회 총액 '+won(shingRaw);
+    }
+
+    /* ---- 상세 문구 ---- */
+    var liveDetail;
+    if(excluded) liveDetail='지원 제외 — 전액 자비';
+    else if(liveModeTxt==='full') liveDetail='지원 없음 — 병원가 그대로';
+    else if(liveModeTxt==='customPay') liveDetail='직접 입력 본인부담 '+won(livePay);
+    else if(liveModeTxt==='customSup') liveDetail='병원가 '+won(skyPrice)+' − 지원 '+won(liveSup);
+    else if(livePay===0) liveDetail=(P.key==='welfare')?'수급·차상위 생백신 무료 가정':'지자체 전액 지원(무료)';
+    else liveDetail='본인부담 고정(병원가 '+won(skyPrice)+'과 무관) · '+P.name+' '+P.status;
+
+    var shingDetail;
+    if(excluded) shingDetail='지원 제외 — 전액 자비';
+    else if(shingTimes>0) shingDetail=won(shingPer)+' × '+shingTimes+'회 = '+won(shingSup)+' ('+(P.key==='custom'?'직접 입력':(P.name+' '+P.status))+')';
+    else if(P.key==='none') shingDetail='지원 없음';
+    else if(P.key==='eumseong') shingDetail='지원 없음 — 음성군은 생백신만 지원';
+    else if(P.key==='suwon') shingDetail='생백신 금기자 1회 한정 지원(생백신 단가 수준) — 이 계산 반영 0원';
+    else if(P.key==='welfare') shingDetail='지원 없음 가정 — 지자체별 차액 지원 상이';
+    else shingDetail='지원 없음';
+
+    /* ---- 헤드라인 ---- */
+    var hlV, hlB;
+    if(liveBlocked){
+      hlV='면역저하 — 생백신 금기 · 싱그릭스 '+won(shingPay);
+      hlB='면역저하·항암·장기이식 등에서는 생백신(스카이조스터)을 접종할 수 없습니다. 싱그릭스 2회 '+won(shingRaw)+(shingSup>0?(' − 지원 '+won(shingSup)):'')+' = '+won(shingPay)+' · 예방률 '+fmtRate(A.deadRate);
+    }else{
+      hlV='생백신 '+won(livePay)+' vs 싱그릭스 '+won(shingPay);
+      if(diff>0) hlB='두 백신 차액 '+won(diff)+' (싱그릭스가 더 비쌈) · 예방률 생백신 '+fmtRate(A.liveRate)+' vs 싱그릭스 '+fmtRate(A.deadRate)+' (격차 '+gap+'%p) · 1%p당 '+won(perPt);
+      else if(diff<0) hlB='싱그릭스가 '+won(absDiff)+' 더 저렴 · 예방률 생백신 '+fmtRate(A.liveRate)+' vs 싱그릭스 '+fmtRate(A.deadRate)+' (격차 '+gap+'%p)';
+      else hlB='두 백신 본인부담 동일 · 예방률 생백신 '+fmtRate(A.liveRate)+' vs 싱그릭스 '+fmtRate(A.deadRate)+' (격차 '+gap+'%p)';
+    }
+    if(excluded){
+      hlB+=' · '+(historyYes?'과거 접종 이력으로 지자체 지원 제외(전액 자비)':'지원 대상 연령이 아니어서 전액 자비');
+    }
+
+    var vsDiffHtml;
+    if(liveBlocked) vsDiffHtml='생백신 금기 — 싱그릭스 2회 본인부담 <b>'+won(shingPay)+'</b> · 예방률 <b>'+fmtRate(A.deadRate)+'</b>';
+    else if(diff>0) vsDiffHtml='두 백신 차액 <b>'+won(diff)+'</b> (싱그릭스 선택 시 추가) · 예방률 격차 <b>'+gap+'%p</b> · 예방률 1%p당 <b>'+won(perPt)+'</b>';
+    else if(diff<0) vsDiffHtml='싱그릭스가 <b>'+won(absDiff)+'</b> 더 저렴 · 예방률 격차 <b>'+gap+'%p</b>';
+    else vsDiffHtml='두 백신 본인부담 동일 · 예방률 격차 <b>'+gap+'%p</b>';
+
+    /* ---- 추천/주의 한 줄 배지 ---- */
+    var badges=[];
+    if(liveBlocked) badges.push({t:'warn', s:'면역저하·항암·이식 등 — 생백신(스카이조스터) 접종 금기 → 싱그릭스(사백신)만 가능'});
+    if(historyYes) badges.push({t:'warn', s:'과거 대상포진 백신 접종 이력 있음 — 지자체 지원 대상에서 제외(전액 자비)'});
+    if(elig.key==='no') badges.push({t:'warn', s:elig.text+' — 전액 자비로 계산'});
+    else if(elig.key==='partial') badges.push({t:'warn', s:elig.text+' — 지원 대상에 해당할 때의 금액입니다'});
+    if(ageKey==='70') badges.push({t:'tip', s:'70세 이상 — 예방률 격차 '+gap+'%p (생백신 '+fmtRate(A.liveRate)+' vs 싱그릭스 '+fmtRate(A.deadRate)+')'});
+    else badges.push({t:'tip', s:A.label+' — 예방률 '+fmtRate(A.deadRate)+' vs '+fmtRate(A.liveRate)+' (격차 '+gap+'%p)'});
+    if(liveBlocked){
+      badges.push({t:'tip', s:'싱그릭스 2회 본인부담 '+won(shingPay)+' · 예방률 '+fmtRate(A.deadRate)});
+    }else if(diff>0){
+      if(livePay===0) badges.push({t:'tip', s:'생백신 무료(0원) — 싱그릭스 선택 시 '+won(diff)+'원 추가 부담'});
+      else badges.push({t:'tip', s:'차액 '+won(diff)+'원 부담 시 예방률 +'+gap+'%p (1%p당 '+won(perPt)+')'});
+    }else if(diff<0){
+      badges.push({t:'ok', s:'싱그릭스가 '+won(absDiff)+'원 더 저렴하고 예방률도 '+gap+'%p 높음'});
+    }else{
+      badges.push({t:'tip', s:'두 백신 본인부담 동일 — 예방률은 싱그릭스가 '+gap+'%p 높음'});
+    }
+
+    /* ---- 경고 ---- */
+    var warns=[], i;
+    if(excluded){
+      if(historyYes) warns.push('과거 대상포진 백신 접종 이력이 있어 지자체 지원 대상에서 제외됩니다(자비 접종 포함). 지원이 없는 조건(전액 자비)으로 계산했습니다.');
+      else warns.push('연령 조건: '+elig.text+' — 지자체 지원 없이(전액 자비) 계산했습니다.');
+    }
+    if(P.warns){ for(i=0;i<P.warns.length;i++) warns.push(P.warns[i]); }
+    if(placeKey==='custom'){
+      if(cMode==='pay' && cAmt>skyPrice) warns.push('생백신 본인부담이 병원가('+won(skyPrice)+')보다 큽니다 — 병원가를 확인하세요.');
+      if(cMode==='sup' && cAmt>skyPrice) warns.push('생백신 지원액이 병원가('+won(skyPrice)+')보다 커서 본인부담을 0원으로 처리했습니다.');
+    }
+    warns.push('2027 대상포진 백신은 국가예방접종(NIP)에 포함되지 않습니다 — 지자체 조례·공고에 따른 별도 지원이고 예산 소진 시 조기 종료될 수 있습니다.');
+    warns.push('병원 가격(비급여)은 의료기관마다 다르며, 스카이조스터 150,000원·싱그릭스 250,000원은 심평원 비급여 진료비용 공개 2026년 중앙값입니다. 예방률은 연령대별 임상 참고값이며 접종 여부는 의료진과 상담하세요.');
+    if(!liveBlocked) warns.push('면역저하·항암·장기이식 등이면 생백신(스카이조스터)은 접종 금기입니다 — 해당되면 "면역저하 여부"를 바꿔 확인하세요.');
+    warns.push('기준일 2026-12-25 — 강남구·수원시 수치는 2026년 기준 참고이며 2027년 공고에서 바뀔 수 있습니다.');
+
+    return {
+      valid:true, ageKey:ageKey, ageLabel:A.label, liveRate:A.liveRate, shingRate:A.deadRate, gap:gap,
+      immuneKey:immuneKey, liveBlocked:liveBlocked,
+      historyKey:historyYes?'yes':'none', historyYes:historyYes,
+      placeKey:placeKey, placeName:P.name, placeStatus:P.status, placeNote:P.note,
+      skyPrice:skyPrice, shingPrice:shingPrice, shingRaw:shingRaw,
+      livePay:livePay, liveSup:liveSup, liveMode:liveModeTxt, liveDetail:liveDetail, liveNote:liveNote,
+      shingPer:shingPer, shingTimes:shingTimes, shingSup:shingSup, shingPay:shingPay, shingDetail:shingDetail, shingNote:shingNote,
+      diff:diff, absDiff:absDiff, perPt:perPt,
+      eligKey:elig.key, eligText:elig.text,
+      excluded:excluded, excludedReason:excludedReason,
+      hlV:hlV, hlB:hlB, vsDiffHtml:vsDiffHtml, badges:badges, warns:warns
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+
+  function setCls(id,cls,on){ var e=$(id); if(!e) return; if(on) e.classList.add(cls); else e.classList.remove(cls); }
+
+  function syncSlider(sliderId,inputId,min,max){
+    var s=$(sliderId), v=numOr($(inputId).value,0);
+    if(!s) return;
+    s.value=Math.max(min,Math.min(max,v));
+  }
+
+  function render(){
+    var inp={
+      age: $('age') ? $('age').value : '70',
+      immune: $('immune') ? $('immune').value : 'normal',
+      history: $('history') ? $('history').value : 'none',
+      place: $('place') ? $('place').value : 'none',
+      skyPrice: $('skyPrice') ? $('skyPrice').value : '150000',
+      shingPrice: $('shingPrice') ? $('shingPrice').value : '250000',
+      cLiveMode: $('cLiveMode') ? $('cLiveMode').value : 'sup',
+      cLiveAmt: $('cLiveAmt') ? $('cLiveAmt').value : '0',
+      cShingSup: $('cShingSup') ? $('cShingSup').value : '0',
+      cShingTimes: $('cShingTimes') ? $('cShingTimes').value : '1'
+    };
+    var r=computeCore(inp);
+
+    /* 직접 입력 박스 표시 */
+    var cb=$('customBox');
+    if(cb){ if(inp.place==='custom') cb.hidden=false; else cb.hidden=true; }
+    if($('cLiveAmtLab')) $('cLiveAmtLab').textContent=(inp.cLiveMode==='sup')?'생백신 지원액 (원)':'생백신 본인부담 (원)';
+
+    setTxt('placeNote', r.placeNote);
+    setTxt('hlV', r.hlV);
+    setTxt('hlB', r.hlB);
+
+    /* 좌우 비교 카드 */
+    setCls('vscLive','off', r.liveBlocked);
+    if(r.liveBlocked){
+      setTxt('vsLivePay','접종 금기');
+      setTxt('vsLiveRate','예방률 '+fmtRate(r.liveRate)+' (참고)');
+      setTxt('vsLiveSub','면역저하·항암·이식 등 — 생백신 접종 불가');
+    }else{
+      setTxt('vsLivePay', won(r.livePay));
+      setTxt('vsLiveRate','예방률 '+fmtRate(r.liveRate));
+      setTxt('vsLiveSub','1회 접종으로 완료');
+    }
+    setTxt('vsLiveNote', r.liveNote);
+
+    setTxt('vsShingPay', won(r.shingPay));
+    setTxt('vsShingRate','예방률 '+fmtRate(r.shingRate));
+    setTxt('vsShingSub','2회 접종 (1차 후 2~6개월 간격)');
+    setTxt('vsShingNote', r.shingNote);
+
+    /* 이기는(저렴한) 카드 강조 */
+    var liveWin=(!r.liveBlocked) && (r.livePay < r.shingPay);
+    var shingWin=r.liveBlocked || (r.shingPay < r.livePay);
+    setCls('vscLive','win', liveWin);
+    setCls('vscShing','win', shingWin);
+
+    var vd=$('vsDiff'); if(vd) vd.innerHTML=r.vsDiffHtml;
+
+    var tl=$('tipLine');
+    if(tl){
+      var bh=[], i;
+      for(i=0;i<r.badges.length;i++){
+        bh.push('<div class="tiprow"><span class="tp '+r.badges[i].t+'">'+(r.badges[i].t==='warn'?'주의':(r.badges[i].t==='ok'?'우위':'정보'))+'</span><span>'+r.badges[i].s+'</span></div>');
+      }
+      tl.innerHTML=bh.join('');
+    }
+
+    var wb=$('warnBox');
+    if(wb){
+      if(r.warns && r.warns.length){
+        wb.hidden=false;
+        var wh=[];
+        for(i=0;i<r.warns.length;i++) wh.push('<span class="wb">주의</span>'+r.warns[i]);
+        wb.innerHTML=wh.join('<br>');
+      }else{ wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    /* 상세 표 */
+    var rows=[];
+    rows.push(['연령대', r.ageLabel+' — 생백신 예방률 '+fmtRate(r.liveRate)+' · 싱그릭스 '+fmtRate(r.shingRate)+' (격차 '+r.gap+'%p)']);
+    rows.push(['면역 상태', r.liveBlocked ? '면역저하·항암·이식 등 — 생백신(스카이조스터) 금기' : '일반 — 두 백신 모두 가능']);
+    rows.push(['접종 이력', r.historyYes ? '있음 — 지자체 지원 대상 제외(자비 접종 포함)' : '없음']);
+    rows.push(['지자체 지원', r.placeName+' ('+r.placeStatus+') — '+r.placeNote]);
+    rows.push(['병원 가격(비급여)', '스카이조스터 1회 '+won(r.skyPrice)+' · 싱그릭스 1회 '+won(r.shingPrice)+' (2회 총 '+won(r.shingRaw)+')']);
+    rows.push(['생백신(스카이조스터 1회)', (r.liveBlocked?'접종 금기 · 비용 참고 ':'')+won(r.livePay)+' — '+r.liveDetail]);
+    rows.push(['싱그릭스 지자체 지원', r.shingDetail+(r.shingTimes>0?' → '+won(r.shingSup):'')]);
+    rows.push(['싱그릭스 최종 본인부담', won(r.shingPay)+' (1회 '+won(r.shingPrice)+' × 2회 − 지원 '+won(r.shingSup)+')', true]);
+    rows.push(['두 백신 차액', r.diff>0 ? (won(r.diff)+' (싱그릭스가 더 비쌈)') : (r.diff<0 ? (won(r.absDiff)+' (싱그릭스가 더 저렴)') : '0원 (동일)'), true]);
+    rows.push(['예방률 1%p당 추가 비용', won(r.perPt)+' / %p'+(r.diff>0?' (차액 ÷ 예방률 격차 ' + r.gap + '%p)':'')]);
+    rows.push(['참고', '2027 국가예방접종(NIP) 미포함 · 지자체별 상이 · 기준일 2026-12-25']);
+
+    var tb='', j;
+    for(j=0;j<rows.length;j++){ tb+='<tr'+(rows[j][2]?' class="final"':'')+'><th scope="row">'+rows[j][0]+'</th><td>'+rows[j][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    if($('cond')){
+      var c1=[];
+      c1.push('<b>계산 근거</b> '+r.ageLabel+' · '+(r.liveBlocked?'면역저하(생백신 금기)':'일반')+' · 접종 이력 '+(r.historyYes?'있음(지원 제외)':'없음')+' · '+r.placeName+'('+r.placeStatus+') → 생백신 '+won(r.livePay)+', 싱그릭스 '+won(r.shingRaw)+(r.shingSup>0?(' − 지원 '+won(r.shingSup)):'')+' = '+won(r.shingPay)+' → 차액 '+won(r.absDiff)+' (예방률 격차 '+r.gap+'%p, 1%p당 '+won(r.perPt)+').');
+      c1.push('<b>공통 기준</b> 2027 대상포진 백신은 NIP 미포함 · 지자체 공고(강북구 2026-12-16 · 음성군 2027-01-01 시행 · 강남구 2026-03-03 · 수원시 2026) · 심평원 비급여 진료비용 공개 2026년 중앙값 · 연령대별 임상 예방률 참고값 (기준일 2026-12-25).');
+      c1.push('<b>주의</b> 비급여 병원가·지자체 공고·예산 소진 여부에 따라 실제 본인부담이 달라집니다. 접종 가능 여부(면역저하 생백신 금기 등)는 의료진과 상담하세요.');
+      $('cond').innerHTML=c1.join(' ');
+    }
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-25 · 2027 NIP 미포함 · 지자체별 상이</b> · 지금 입력: '+r.ageLabel+' · '+(r.liveBlocked?'면역저하·항암·이식 등':'일반')+' · 접종 이력 '+(r.historyYes?'있음':'없음')+' · '+r.placeName+' ('+r.placeStatus+') → '+r.hlV;
+    }
+
+    /* 프리셋 활성 표시 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){
+        onp=(r.ageKey===pv.age && r.immuneKey===pv.immune && r.historyKey===pv.history && r.placeKey===pv.place && r.skyPrice===pv.skyPrice && r.shingPrice===pv.shingPrice);
+      }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true,
+      ageKey:r.ageKey, ageLabel:r.ageLabel, liveRate:r.liveRate, shingRate:r.shingRate, gap:r.gap,
+      immuneKey:r.immuneKey, liveBlocked:r.liveBlocked,
+      historyKey:r.historyKey, historyYes:r.historyYes,
+      placeKey:r.placeKey, placeName:r.placeName, placeStatus:r.placeStatus,
+      skyPrice:r.skyPrice, shingPrice:r.shingPrice, shingRaw:r.shingRaw,
+      livePay:r.livePay, liveSup:r.liveSup, liveMode:r.liveMode,
+      shingPer:r.shingPer, shingTimes:r.shingTimes, shingSup:r.shingSup, shingPay:r.shingPay,
+      diff:r.diff, absDiff:r.absDiff, perPt:r.perPt,
+      eligKey:r.eligKey, excluded:r.excluded, excludedReason:r.excludedReason,
+      hlV:r.hlV, hlB:r.hlB,
+      badges:(r.badges||[]).map(function(b){ return b.t+': '+b.s; }),
+      warns:(r.warns||[]).slice()
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1=c.ageLabel+' · '+(c.liveBlocked?'면역저하':'일반')+' · 접종 이력 '+(c.historyYes?'있음':'없음')+' · '+c.placeName+' ('+c.placeStatus+')';
+      var l2=(c.liveBlocked?('면역저하 — 생백신 금기 · 싱그릭스 '+won(c.shingPay)):('생백신 '+won(c.livePay)+' vs 싱그릭스 '+won(c.shingPay)+' (차액 '+won(c.absDiff)+')'));
+      var l3='예방률 생백신 '+fmtRate(c.liveRate)+' vs 싱그릭스 '+fmtRate(c.shingRate)+' (격차 '+c.gap+'%p)'+(c.diff>0&&!c.liveBlocked?(' · 1%p당 '+won(c.perPt)):'');
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,MAP:MAP_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{age:'70', immune:'normal', history:'none', place:'gangbuk', skyPrice:150000, shingPrice:250000},
+      p2:{age:'50', immune:'normal', history:'none', place:'none', skyPrice:150000, shingPrice:250000},
+      p3:{age:'60', immune:'normal', history:'none', place:'gangnam', skyPrice:150000, shingPrice:250000}
+    };
+  }
+
+  function applyPreset(p){
+    $('age').value=p.age; $('immune').value=p.immune; $('history').value=p.history; $('place').value=p.place;
+    $('skyPrice').value=p.skyPrice; $('shingPrice').value=p.shingPrice;
+    syncSlider('skyR','skyPrice',50000,400000);
+    syncSlider('shingR','shingPrice',100000,500000);
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* 슬라이더 ↔ 직접 입력 동기화 */
+  function bindSlider(sliderId, inputId, min, max){
+    var s=$(sliderId), t=$(inputId); if(!s||!t) return;
+    s.addEventListener('input',function(){
+      t.value=s.value;
+      render();
+    });
+    t.addEventListener('input',function(){
+      var v=numOr(t.value,0);
+      s.value=Math.max(min,Math.min(max,v));
+      render();
+    });
+  }
+  bindSlider('skyR','skyPrice',50000,400000);
+  bindSlider('shingR','shingPrice',100000,500000);
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-25 기준 · 2027 NIP 미포함 · 지자체별 상이]'];
+      lines.push('내 조건: '+c.ageLabel+' · '+(c.liveBlocked?'면역저하·항암·이식 등':'일반')+' · 접종 이력 '+(c.historyYes?'있음':'없음')+' · '+c.placeName+' ('+c.placeStatus+') · 병원가 스카이조스터 '+won(c.skyPrice)+' / 싱그릭스 '+won(c.shingPrice));
+      lines.push('결론: '+c.hlV+' — '+c.hlB);
+      lines.push('생백신(스카이조스터 1회): '+(c.liveBlocked?'접종 금기 · 비용 참고 ':'')+won(c.livePay)+' / 예방률 '+fmtRate(c.liveRate));
+      lines.push('사백신(싱그릭스 2회): '+won(c.shingRaw)+' − 지원 '+won(c.shingSup)+' = '+won(c.shingPay)+' / 예방률 '+fmtRate(c.shingRate));
+      lines.push('두 백신 차액: '+won(c.absDiff)+' / 예방률 격차 '+c.gap+'%p / 예방률 1%p당 '+won(c.perPt));
+      lines.push('※ 2026-12-25 기준 참고용 계산입니다. 실제 본인부담·대상 여부는 지자체 공고와 의료기관 가격에 따르며, 접종 가능 여부는 의료진과 상담하세요.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var ins=document.querySelectorAll('.wrap input, .wrap select');
+  for(var k=0;k<ins.length;k++){
+    ins[k].addEventListener('input',render);
+    ins[k].addEventListener('change',render);
+  }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '연령대', c.ageLabel + ' (생백신 예방률 ' + c.liveRate + '% · 싱그릭스 ' + c.shingRate + '% · 격차 ' + c.gap + '%p)']);
+    R.push(['내 조건', '면역저하 여부', c.liveBlocked ? '면역저하·항암·이식 등 — 생백신 금기' : '일반']);
+    R.push(['내 조건', '과거 접종 이력', c.historyYes ? '있음 — 지자체 지원 제외' : '없음']);
+    R.push(['내 조건', '지자체 지원', c.placeName + ' (' + c.placeStatus + ')']);
+    R.push(['내 조건', '병원 가격', '스카이조스터 1회 ' + c.skyPrice + '원 · 싱그릭스 1회 ' + c.shingPrice + '원 (2회 ' + c.shingRaw + '원)']);
+    R.push(['결과', '생백신(스카이조스터 1회) 최종 본인부담', c.livePay + '원' + (c.liveBlocked ? ' (접종 금기)' : '') + ' · 예방률 ' + c.liveRate + '%']);
+    R.push(['결과', '싱그릭스 지자체 지원', c.shingTimes > 0 ? (c.shingPer + '원 × ' + c.shingTimes + '회 = ' + c.shingSup + '원') : '없음']);
+    R.push(['결과', '싱그릭스(2회) 최종 본인부담', c.shingPay + '원 · 예방률 ' + c.shingRate + '%']);
+    R.push(['결과', '두 백신 차액', c.absDiff + '원' + (c.diff > 0 ? ' (싱그릭스가 더 비쌈)' : (c.diff < 0 ? ' (싱그릭스가 더 저렴)' : ' (동일)'))]);
+    R.push(['결과', '예방률 1%p당 추가 비용', c.perPt + '원/%p']);
+    R.push(['결과', '결론', c.hlV + ' — ' + c.hlB]);
+    R.push(['안내', '공통 기준', '2026-12-25 기준 · 2027 국가예방접종(NIP) 미포함 · 지자체 공고(강북구 2026-12-16·음성군 2027-01-01 시행·강남구 2026-03-03·수원시 2026) · 심평원 비급여 진료비용 공개 2026년 중앙값 · 연령대별 임상 예방률 참고값. 실제 본인부담은 지자체 공고·의료기관 가격·예산 소진 여부에 따라 달라집니다.']);
+
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/shingles-vaccine-cost-2027/';
+  var POST=m.POST||'https://caremedicallab.tistory.com/entry/shingles-vaccine-2027-cost-shingrix-vs-skyzoster-guide';
+  var NAME=m.NAME||'2027 대상포진 백신 실부담·예방률 비교 계산기';
+  var POSTTEXT='2027년 대상포진 예방접종 15만 원 vs 50만 원, 홀수년생 무료 지원과 싱그릭스 가격 비교';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
