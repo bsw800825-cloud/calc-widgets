@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gemini Notebook vs. Claude Projects vs. Perplexity Projects Planner (2027)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--accent:#4f46e5;--soft:#eef2ff;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--warn:#b45309;--warnbg:#fef3c7;}
+  *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--ink);}
+  .wrap{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 24px rgba(15,23,42,.05);}
+  h1{font-size:18px;margin:0 0 4px;}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.5;}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}}
+  .field{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .field label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#334155;margin-bottom:6px;}
+  .field label span{color:var(--accent);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .checks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .chk{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;}
+  table{width:100%;min-width:540px;border-collapse:collapse;font-size:12px;}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f8fafc;font-weight:700;color:#334155;}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;}
+  .ok{background:var(--okbg);color:var(--ok);}
+  .bad{background:var(--badbg);color:var(--bad);}
+  .warn{background:var(--warnbg);color:var(--warn);}
+  .r{text-align:right;font-variant-numeric:tabular-nums;}
+  .verdict{background:var(--soft);border:1px solid #c7d2fe;border-radius:10px;padding:11px 13px;font-size:12.5px;color:#312e81;margin-top:12px;line-height:1.5;}
+  .foot{font-size:11px;color:#64748b;margin-top:8px;line-height:1.45;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Research Workspace Limit &amp; Annual Cost Planner (2027)</h1>
+  <p class="sub">Slide your document count per workspace and toggle must-have features to see the cheapest eligible plan across Gemini Notebook (formerly NotebookLM), Claude Projects, Perplexity Projects, and ChatGPT Projects.</p>
+
+  <div class="grid">
+    <div class="field">
+      <label>Files / Sources per Workspace <span id="vFiles">40</span></label>
+      <input type="range" id="files" min="5" max="600" step="5" value="40">
+    </div>
+    <div class="field">
+      <label>Paid Seats Needed <span id="vSeats">1</span></label>
+      <input type="range" id="seats" min="1" max="20" step="1" value="1">
+    </div>
+  </div>
+
+  <div class="checks">
+    <label class="chk"><input type="checkbox" id="needCite" checked> Strict inline source citations</label>
+    <label class="chk"><input type="checkbox" id="needWeb"> Live web search inside workspace</label>
+    <label class="chk"><input type="checkbox" id="needAudio"> Built-in Audio / Video Overviews</label>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Workspace Tool</th>
+          <th>Cheapest Eligible Tier</th>
+          <th class="r">Annual Cost (Total)</th>
+          <th>File Cap Status</th>
+          <th>Feature Fit</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+  <div class="foot">Pricing verified late-2026 published US tiers: Gemini Notebook ($0 / $4.99 Plus / $199.99 yr Pro / $99.99 mo Ultra 20TB / $199.99 mo Ultra 30TB), Claude Projects ($0 / $200 yr Pro), Perplexity Projects ($0 / $200 yr Pro; note older Spaces docs list 50 files Pro vs. newer Projects docs 10,000 files / 5 GB), ChatGPT Projects ($0 / $8 mo Go / $20 mo Plus / $200 mo Pro).</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+function run(){
+  const files=+$('files').value, seats=+$('seats').value;
+  const needCite=$('needCite').checked, needWeb=$('needWeb').checked, needAudio=$('needAudio').checked;
+  $('vFiles').textContent=files;
+  $('vSeats').textContent=seats;
+
+  // Gemini Notebook
+  let gmPlan='Free (50 sources)', gmYr=0;
+  if(files>50 && files<=100){gmPlan='Google AI Plus (100 sources)'; gmYr=4.99*12;}
+  else if(files>100 && files<=300){gmPlan='Google AI Pro (300 sources)'; gmYr=199.99;}
+  else if(files>300 && files<=500){gmPlan='Google AI Ultra 20TB (500 sources)'; gmYr=99.99*12;}
+  else if(files>500){gmPlan='Google AI Ultra 30TB (600 sources)'; gmYr=199.99*12;}
+  const gmMiss=[];
+  if(needWeb) gmMiss.push('Live web Q&A limited (uses web to discover sources)');
+  const gmFit=gmMiss.length?`<span class="pill warn">Partial</span> ${gmMiss.join('; ')}`:`<span class="pill ok">Full Match</span> Grounded citations + Studio audio`;
+
+  // Claude Projects
+  const clPlan=files>5?'Pro (30 MB/file, 10x RAG)':'Free (up to 5 projects)';
+  const clYr=files>5?200:0;
+  const clMiss=[];
+  if(needCite) clMiss.push('No inline per-sentence citations');
+  if(needAudio) clMiss.push('No Audio Overviews');
+  const clFit=clMiss.length?`<span class="pill warn">Gap</span> ${clMiss.join(' · ')}`:`<span class="pill ok">Match</span> Long-context drafting &amp; exports`;
+
+  // Perplexity Projects
+  const pxPlan=files>50?'Pro (check Spaces 50 vs Projects 10k doc!)':'Free Standard / Pro ($200/yr)';
+  const pxYr=files>50?200:0;
+  const pxCap=files>50?`<span class="pill warn">Verify in app</span> Projects doc: 10,000 / legacy Spaces: 50`:`<span class="pill ok">Within Cap</span>`;
+  const pxMiss=[];
+  if(needAudio) pxMiss.push('No Audio Overviews');
+  const pxFit=pxMiss.length?`<span class="pill warn">Gap</span> ${pxMiss.join(' · ')}`:`<span class="pill ok">Full Match</span> Files + live web citations`;
+
+  // ChatGPT Projects
+  let gpPlan='Free (5 files)', gpYr=0, gpCap='<span class="pill ok">Within Cap</span>';
+  if(files>5 && files<=25){gpPlan='Go ($8/mo) or Plus ($20/mo)'; gpYr=8*12;}
+  else if(files>25 && files<=40){gpPlan='Pro ($200/mo, 40 files)'; gpYr=200*12;}
+  else if(files>40){gpPlan='Exceeds 40-file cap'; gpYr=200*12; gpCap='<span class="pill bad">Over 40-file cap</span>';}
+  const gpMiss=[];
+  if(needCite) gpMiss.push('Blends general knowledge (not strict source-only)');
+  if(needAudio) gpMiss.push('No Audio Overviews');
+  const gpFit=gpMiss.length?`<span class="pill warn">Gap</span> ${gpMiss.join(' · ')}`:`<span class="pill ok">Match</span>`;
+
+  const rows=[
+    {name:'Gemini Notebook<br><small>(NotebookLM)</small>',plan:gmPlan,yr:gmYr*seats,cap:'<span class="pill ok">Within Cap</span>',fit:gmFit,full:gmMiss.length===0},
+    {name:'Claude Projects',plan:clPlan,yr:clYr*seats,cap:'<span class="pill ok">No fixed count</span> <small>(30MB/file)</small>',fit:clFit,full:clMiss.length===0},
+    {name:'Perplexity Projects<br><small>(Spaces)</small>',plan:pxPlan,yr:pxYr*seats,cap:pxCap,fit:pxFit,full:pxMiss.length===0},
+    {name:'ChatGPT Projects',plan:gpPlan,yr:gpYr*seats,cap:gpCap,fit:gpFit,full:gpMiss.length===0 && files<=40}
+  ];
+
+  $('tbody').innerHTML=rows.map(r=>`
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.plan}</td>
+      <td class="r"><strong>${fmt(r.yr)}/yr</strong></td>
+      <td>${r.cap}</td>
+      <td>${r.fit}</td>
+    </tr>`).join('');
+
+  const fullMatches=rows.filter(r=>r.full).sort((a,b)=>a.yr-b.yr);
+  if(fullMatches.length){
+    $('verdict').innerHTML=`For <strong>${files} files × ${seats} seat(s)</strong>, <strong>${fullMatches[0].name.replace(/<[^>]+>/g,' ')}</strong> is the lowest-cost full feature match at <strong>${fmt(fullMatches[0].yr)}/yr</strong> (${fullMatches[0].plan}).`;
+  } else {
+    $('verdict').innerHTML=`No single workspace satisfies all selected checkboxes without a compromise at <strong>${files} files</strong>. Pair <strong>Gemini Notebook</strong> (strict citations &amp; audio) with <strong>Perplexity</strong> (live web) or <strong>Claude</strong> (long-form drafting).`;
+  }
+}
+['files','seats','needCite','needWeb','needAudio'].forEach(id=>$(id).addEventListener('input',run));
+run();
+</script>
+</body>
+</html>
