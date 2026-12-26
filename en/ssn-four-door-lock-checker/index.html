@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>4-Door SSN Protection Matrix &amp; Renewal Tracker (2027)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{background:#f8fafc;color:#0f172a;padding:14px;line-height:1.45}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;max-width:720px;margin:0 auto;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+  .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
+  h2{font-size:17px;font-weight:800;color:#0f172a}
+  .badge{font-size:11px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .sub{font-size:12.5px;color:#475569;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(max-width:540px){.grid{grid-template-columns:1fr}}
+  .door{border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;background:#fcfdff;cursor:pointer;transition:.15s}
+  .door.on{border-color:#0284c7;background:#f0f9ff}
+  .door-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+  .door-title{font-size:13.5px;font-weight:700;color:#0f172a}
+  .pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e2e8f0;color:#475569}
+  .door.on .pill{background:#0284c7;color:#fff}
+  .door-meta{font-size:11.5px;color:#475569}
+  .door-meta b{color:#0f172a}
+  .scorebox{background:#0f172a;color:#fff;border-radius:12px;padding:13px 15px;margin-bottom:10px}
+  .score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .score-big{font-size:22px;font-weight:800}
+  .bar{height:8px;background:#334155;border-radius:999px;overflow:hidden;margin-bottom:8px}
+  .bar>div{height:100%;background:#38bdf8;transition:width .25s}
+  .gaps{font-size:12px;color:#e2e8f0}
+  .gaps span{display:inline-block;margin:2px 4px 0 0;padding:2px 7px;border-radius:6px;background:#1e293b}
+  .note{font-size:11.5px;color:#64748b;margin-top:8px}
+  .row-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:12px;color:#334155}
+  select{padding:5px 8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;background:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hd">
+    <div>
+      <h2>4-Door SSN Protection Matrix (2027)</h2>
+      <p class="sub">Tap each free government/bureau door you already locked to see remaining fraud gaps and renewal traps.</p>
+    </div>
+    <span class="badge">Free · Verified Dec 2026</span>
+  </div>
+
+  <div class="grid" id="doors">
+    <div class="door" data-key="everify" onclick="toggle('everify')">
+      <div class="door-top"><span class="door-title">1. E-Verify Self Lock</span><span class="pill" id="p-everify">OPEN</span></div>
+      <div class="door-meta"><b>Blocks:</b> Employment fraud (E-Verify)<br><b>Expiry:</b> 1 year (renew 30 days prior)<br><b>Cost:</b> Free · myE-Verify</div>
+    </div>
+    <div class="door" data-key="ssa" onclick="toggle('ssa')">
+      <div class="door-top"><span class="door-title">2. SSA Electronic Block</span><span class="pill" id="p-ssa">OPEN</span></div>
+      <div class="door-meta"><b>Blocks:</b> Online/auto-phone SSA access<br><b>Expiry:</b> Indefinite (call to lift)<br><b>Cost:</b> Free · 1-800-772-1213</div>
+    </div>
+    <div class="door" data-key="ippin" onclick="toggle('ippin')">
+      <div class="door-top"><span class="door-title">3. IRS IP PIN</span><span class="pill" id="p-ippin">OPEN</span></div>
+      <div class="door-meta"><b>Blocks:</b> Fraudulent federal tax returns<br><b>Expiry:</b> New 6-digit PIN every Jan<br><b>Cost:</b> Free · irs.gov</div>
+    </div>
+    <div class="door" data-key="freeze" onclick="toggle('freeze')">
+      <div class="door-top"><span class="door-title">4. 3-Bureau Credit Freeze</span><span class="pill" id="p-freeze">OPEN</span></div>
+      <div class="door-meta"><b>Blocks:</b> New credit cards &amp; loans<br><b>Expiry:</b> Until lifted per bureau<br><b>Cost:</b> Free · Eq / Ex / TU</div>
+    </div>
+  </div>
+
+  <div class="scorebox">
+    <div class="score-row">
+      <div>
+        <div style="font-size:11.5px;color:#94a3b8;font-weight:700;text-transform:uppercase">SSN Exposure Check</div>
+        <div class="score-big" id="scoreTxt">0 / 4 Doors Locked</div>
+      </div>
+      <div id="statusBadge" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ef4444;color:#fff">High Exposure</div>
+    </div>
+    <div class="bar"><div id="barFill" style="width:0%"></div></div>
+    <div class="gaps" id="gapList"></div>
+  </div>
+
+  <div class="row-sel">
+    <label for="plan"><b>Upcoming life event?</b></label>
+    <select id="plan" onchange="render()">
+      <option value="none">None planned soon</option>
+      <option value="job">Starting a new job (E-Verify)</option>
+      <option value="tax">Filing federal taxes (Jan–Apr)</option>
+      <option value="loan">Mortgage / car / credit card application</option>
+      <option value="retire">Checking earnings / applying for SSA benefits</option>
+    </select>
+  </div>
+  <p class="note" id="eventWarn"></p>
+  <p class="note">Reminder: Runs locally in your browser. Zero SSN or personal data is collected or transmitted.</p>
+</div>
+
+<script>
+const state = { everify: false, ssa: false, ippin: false, freeze: false };
+const GAPS = {
+  everify: 'Job / E-Verify fraud',
+  ssa: 'Online SSA record takeover',
+  ippin: 'Fake federal tax return',
+  freeze: 'New credit card / loan fraud'
+};
+const WARNS = {
+  none: 'Tip: Set a calendar reminder 11 months after E-Verify Self Lock and every January for your new IRS IP PIN.',
+  job: '⚠️ Unlock E-Verify Self Lock before your new employer runs onboarding verification—then re-lock after confirmation.',
+  tax: '⚠️ Retrieve your newly rotated 6-digit IRS IP PIN each January (online account or CP01A mail notice) before e-filing.',
+  loan: '⚠️ Ask the lender which bureau(s) they pull, then temporarily thaw Eq/Ex/TU freezes for those exact dates only.',
+  retire: '⚠️ If you enabled the SSA Electronic Block, you must call SSA (1-800-772-1213) and verify identity before using my Social Security online.'
+};
+
+function toggle(k){
+  state[k] = !state[k];
+  render();
+}
+function render(){
+  let locked = 0;
+  const openGaps = [];
+  for(const k of Object.keys(state)){
+    const el = document.querySelector(`.door[data-key="${k}"]`);
+    const pill = document.getElementById('p-'+k);
+    if(state[k]){
+      locked++;
+      el.classList.add('on');
+      pill.textContent = 'LOCKED';
+    } else {
+      el.classList.remove('on');
+      pill.textContent = 'OPEN';
+      openGaps.push(GAPS[k]);
+    }
+  }
+  document.getElementById('scoreTxt').textContent = `${locked} / 4 Doors Locked`;
+  document.getElementById('barFill').style.width = (locked*25)+'%';
+  const sb = document.getElementById('statusBadge');
+  if(locked===4){ sb.textContent='All 4 Locked'; sb.style.background='#10b981'; }
+  else if(locked>=2){ sb.textContent='Partial Cover'; sb.style.background='#f59e0b'; }
+  else { sb.textContent='High Exposure'; sb.style.background='#ef4444'; }
+
+  document.getElementById('gapList').innerHTML = openGaps.length
+    ? 'Still exposed to: ' + openGaps.map(g=>`<span>⚠ ${g}</span>`).join('')
+    : '<span>✅ Core 4 free doors covered. Watch E-Verify 1-year expiry &amp; Jan IP PIN rotation.</span>';
+
+  document.getElementById('eventWarn').textContent = WARNS[document.getElementById('plan').value];
+  reportHeight();
+}
+function reportHeight(){
+  const h = Math.ceil(document.documentElement.scrollHeight);
+  window.parent.postMessage({ type: 'calc-widget-resize', path: location.pathname, height: h }, '*');
+}
+window.addEventListener('load', () => { render(); setTimeout(reportHeight, 120); });
+window.addEventListener('resize', reportHeight);
+</script>
+</body>
+</html>
