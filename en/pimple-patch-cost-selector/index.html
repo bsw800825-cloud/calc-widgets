@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Korean Pimple Patch Cost-per-Patch &amp; Stage Selector (2027)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body{background:#f8fafc;color:#0f172a;padding:14px;line-height:1.45}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;max-width:720px;margin:0 auto;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+  .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+  h2{font-size:17px;font-weight:800;color:#0f172a}
+  .badge{font-size:11px;font-weight:700;color:#be185d;background:#fce7f3;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .sub{font-size:12.5px;color:#475569;margin-bottom:12px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .tab{border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer;text-align:center}
+  .tab.on{background:#be185d;border-color:#be185d;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(max-width:540px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+  select,input[type="number"],input[type="range"]{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:13px;background:#fff;color:#0f172a}
+  input[type="range"]{padding:0}
+  .out{background:#0f172a;color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .out-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .out-big{font-size:23px;font-weight:800;color:#f9a8d4}
+  .out-sub{font-size:13px;color:#cbd5e1;font-weight:600}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  @media(max-width:520px){.mini-grid{grid-template-columns:1fr}}
+  .mini{background:#1e293b;border-radius:9px;padding:9px 10px}
+  .mini .k{font-size:11px;color:#94a3b8}
+  .mini .v{font-size:14.5px;font-weight:800;color:#fff;margin-top:2px}
+  .stage-btn{border:1px solid #e2e8f0;background:#fcfdff;border-radius:10px;padding:10px 11px;text-align:left;cursor:pointer;transition:.15s}
+  .stage-btn.on{border-color:#be185d;background:#fdf2f8}
+  .stage-t{font-size:13px;font-weight:800;color:#0f172a;margin-bottom:2px}
+  .stage-d{font-size:11.5px;color:#475569}
+  .res{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:10px;padding:12px 13px;font-size:12.5px;color:#1e293b;line-height:1.5}
+  .res b{color:#9d174d}
+  .foot{font-size:11px;color:#64748b;margin-top:8px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hd">
+    <h2>Pimple Patch Cost &amp; Stage Selector</h2>
+    <span class="badge">2027 Verified</span>
+  </div>
+  <p class="sub">Compare true cost per patch (KRW &amp; approx. USD at ₩1,400/$1) and pick the right patch for your blemish stage.</p>
+
+  <div class="tabs">
+    <button class="tab on" id="tCalc" onclick="setTab('calc')">💰 Cost-per-Patch Calculator</button>
+    <button class="tab" id="tStage" onclick="setTab('stage')">🎯 Blemish Stage Selector</button>
+  </div>
+
+  <div id="paneCalc">
+    <div class="grid">
+      <div>
+        <label for="preset">Quick Product Preset (Late 2026 Prices)</label>
+        <select id="preset" onchange="applyPreset()">
+          <option value="custom">Custom / Enter your own box</option>
+          <option value="daiso_hc" selected>Daiso Madeca21 Relief (68ct · ₩2,000)</option>
+          <option value="oy_care_102">Olive Young Care Plus (102ct · ₩6,300)</option>
+          <option value="oy_care_324">Olive Young Care Plus Bulk (324ct · ₩17,900)</option>
+          <option value="oy_slim">Olive Young Care Plus Slim (112ct · ₩9,000)</option>
+          <option value="oy_fation">Fation Nosca9 Salicylic (102ct · ₩5,900)</option>
+          <option value="oy_cosrx">Olive Young COSRX 24ct (₩2,800)</option>
+          <option value="daiso_md">Daiso Mimorang Microdart (10ct · ₩3,000)</option>
+          <option value="oy_bioheal">Olive Young Bioheal BOH Microdart (12ct · ₩16,300)</option>
+          <option value="us_cosrx">U.S. COSRX 24ct ($6.99)</option>
+          <option value="us_mighty">U.S. Mighty Patch 36ct ($12.99)</option>
+          <option value="us_micro">U.S. Peach Slices Microdart 9ct ($9.00)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cur">Currency</label>
+        <select id="cur" onchange="calc()">
+          <option value="KRW" selected>KRW (₩) — Korea retail</option>
+          <option value="USD">USD ($) — U.S. retail</option>
+        </select>
+      </div>
+      <div>
+        <label for="price">Box Price</label>
+        <input id="price" type="number" step="0.01" min="0" value="2000" oninput="calc()">
+      </div>
+      <div>
+        <label for="count">Patches per Box</label>
+        <input id="count" type="number" step="1" min="1" value="68" oninput="calc()">
+      </div>
+      <div>
+        <label for="daily">Spots Treated per Day: <span id="dailyVal">2</span></label>
+        <input id="daily" type="range" min="1" max="8" value="2" oninput="calc()">
+      </div>
+      <div>
+        <label for="mdShare">Deep Bumps Needing Microdarts: <span id="mdVal">10%</span></label>
+        <input id="mdShare" type="range" min="0" max="50" step="5" value="10" oninput="calc()">
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="out-row">
+        <span class="out-big" id="unitOut">₩29 / patch</span>
+        <span class="out-sub" id="unitAlt">≈ $0.02 / patch</span>
+      </div>
+      <div class="mini-grid">
+        <div class="mini"><div class="k">Monthly (Selected Box)</div><div class="v" id="moBox">₩1,765</div></div>
+        <div class="mini"><div class="k">U.S. Mighty Patch Ref</div><div class="v" id="moUS">$21.65 / mo</div></div>
+        <div class="mini"><div class="k">Smart 90/10 Mix Est.*</div><div class="v" id="moMix">≈ $3.38 / mo</div></div>
+      </div>
+    </div>
+    <p class="foot">*Smart Mix uses selected box for everyday spots + Daiso Microdart (₩300/$0.21) for deep bumps at your slider ratio. Estimate uses ₩1,400 = $1.</p>
+  </div>
+
+  <div id="paneStage" class="hidden">
+    <div class="grid">
+      <button class="stage-btn on" id="st0" onclick="pickStage(0)">
+        <div class="stage-t">1. Surfaced / Opened Whiteheads</div>
+        <div class="stage-d">Fluid visible or gently drained</div>
+      </button>
+      <button class="stage-btn" id="st1" onclick="pickStage(1)">
+        <div class="stage-t">2. Deep, Red, Painful Bump</div>
+        <div class="stage-d">No head yet, tender under skin</div>
+      </button>
+      <button class="stage-btn" id="st2" onclick="pickStage(2)">
+        <div class="stage-t">3. Daytime Under Makeup</div>
+        <div class="stage-d">Want minimal glare / thin edge</div>
+      </button>
+      <button class="stage-btn" id="st3" onclick="pickStage(3)">
+        <div class="stage-t">4. Active Red Spot + Retinoid/BHA</div>
+        <div class="stage-d">Already using acids or prescriptions</div>
+      </button>
+    </div>
+    <div class="res" id="stageOut"></div>
+    <p class="foot">Educational skincare reference only — not medical advice. Stop use if redness or itching worsens.</p>
+  </div>
+</div>
+
+<script>
+const RATE = 1400;
+const PRESETS = {
+  daiso_hc: { cur:'KRW', price:2000, count:68 },
+  oy_care_102: { cur:'KRW', price:6300, count:102 },
+  oy_care_324: { cur:'KRW', price:17900, count:324 },
+  oy_slim: { cur:'KRW', price:9000, count:112 },
+  oy_fation: { cur:'KRW', price:5900, count:102 },
+  oy_cosrx: { cur:'KRW', price:2800, count:24 },
+  daiso_md: { cur:'KRW', price:3000, count:10 },
+  oy_bioheal: { cur:'KRW', price:16300, count:12 },
+  us_cosrx: { cur:'USD', price:6.99, count:24 },
+  us_mighty: { cur:'USD', price:12.99, count:36 },
+  us_micro: { cur:'USD', price:9.00, count:9 }
+};
+const STAGES = [
+  '<b>Best match: Plain Hydrocolloid (의약외품 / quasi-drug).</b><br>Absorbs fluid and keeps bacteria/fingers out overnight. Skip expensive microdarts here—they do not absorb drainage well.<br>Typical Korea cost: ₩29–₩62 ($0.02–$0.04) per patch.',
+  '<b>Best match: Dissolving Microdart / Microcone.</b><br>Tiny dissolving tips deliver soothing/active ingredients into early bumps before a head forms. Do <b>not</b> squeeze or apply to broken skin.<br>Typical Korea cost: ₩300–₩1,358 ($0.21–$0.97) per patch.',
+  '<b>Best match: Ultra-Thin Matte Hydrocolloid (0.1 mm beveled edge).</b><br>Note: "0.1 mm" usually measures only the tapered outer edge, not the thicker absorbent center (~0.37 mm). Reduces shine under light makeup.<br>Typical Korea cost: ₩80 ($0.06) per patch.',
+  '<b>Best match: Plain Hydrocolloid (No Added Acids).</b><br>Korean salicylic/cica cosmetic patches often omit exact active percentages and lack a U.S. FDA Drug Facts box. Stick to plain hydrocolloid to avoid stacking irritation over retinoids or BHA.'
+];
+
+function setTab(t){
+  document.getElementById('tCalc').classList.toggle('on', t==='calc');
+  document.getElementById('tStage').classList.toggle('on', t==='stage');
+  document.getElementById('paneCalc').classList.toggle('hidden', t!=='calc');
+  document.getElementById('paneStage').classList.toggle('hidden', t!=='stage');
+  resize();
+}
+function applyPreset(){
+  const k = document.getElementById('preset').value;
+  if(PRESETS[k]){
+    document.getElementById('cur').value = PRESETS[k].cur;
+    document.getElementById('price').value = PRESETS[k].price;
+    document.getElementById('count').value = PRESETS[k].count;
+  }
+  calc();
+}
+function calc(){
+  const cur = document.getElementById('cur').value;
+  const price = Math.max(0, parseFloat(document.getElementById('price').value)||0);
+  const count = Math.max(1, parseInt(document.getElementById('count').value,10)||1);
+  const daily = parseInt(document.getElementById('daily').value,10)||2;
+  const mdShare = parseInt(document.getElementById('mdShare').value,10)||0;
+  document.getElementById('dailyVal').textContent = daily;
+  document.getElementById('mdVal').textContent = mdShare + '%';
+
+  const unit = price / count;
+  const unitKRW = cur==='KRW' ? unit : unit * RATE;
+  const unitUSD = cur==='USD' ? unit : unit / RATE;
+  const moPatches = daily * 30;
+  const moKRW = unitKRW * moPatches;
+  const moUSD = unitUSD * moPatches;
+  const usRefUSD = (12.99 / 36) * moPatches;
+  const mixUSD = moPatches * ((1 - mdShare/100) * unitUSD + (mdShare/100) * (300/RATE));
+
+  document.getElementById('unitOut').textContent = cur==='KRW'
+    ? '₩' + Math.round(unit).toLocaleString() + ' / patch'
+    : '$' + unit.toFixed(2) + ' / patch';
+  document.getElementById('unitAlt').textContent = cur==='KRW'
+    ? '≈ $' + unitUSD.toFixed(2) + ' / patch'
+    : '≈ ₩' + Math.round(unitKRW).toLocaleString() + ' / patch';
+  document.getElementById('moBox').textContent = cur==='KRW'
+    ? '₩' + Math.round(moKRW).toLocaleString() + ' ($' + moUSD.toFixed(1) + ')'
+    : '$' + moUSD.toFixed(2) + ' / mo';
+  document.getElementById('moUS').textContent = '$' + usRefUSD.toFixed(2) + ' / mo';
+  document.getElementById('moMix').textContent = '≈ $' + mixUSD.toFixed(2) + ' / mo';
+  resize();
+}
+function pickStage(i){
+  for(let k=0;k<4;k++) document.getElementById('st'+k).classList.toggle('on', k===i);
+  document.getElementById('stageOut').innerHTML = STAGES[i];
+  resize();
+}
+function resize(){
+  const h = document.documentElement.scrollHeight;
+  try{ parent.postMessage({type:'calc-widget-resize', path:location.pathname, height:h}, '*'); }catch(e){}
+}
+pickStage(0);
+calc();
+window.addEventListener('load', resize);
+</script>
+</body>
+</html>
