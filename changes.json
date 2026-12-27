@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T21:25:09+09:00",
+  "updated_at": "2026-12-28T08:18:11+09:00",
   "site": "https://bsw800825-cloud.github.io/calc-widgets/",
   "maintainer": "생활 계산기 (배상원 · @baesangwon4)",
   "note": "공식 법령·고시 기반 참고용 인덱스; 확정/예상 상태를 구분 표기",
@@ -1388,6 +1388,23 @@
       ],
       "primary_source_url": "https://www.fsc.go.kr/no010101/88447",
       "last_verified": "2026-12-25",
+      "next_review_date": "2027-01-01"
+    },
+    {
+      "id": "foodvoucher-2027-amount-carryover",
+      "title": "2027년 농식품바우처 지원금·이월 계산기 (1인 5만 원~10인 이상 23만 3,000원·이월 20%)",
+      "channel": "티1",
+      "category": "복지",
+      "widget_url": "https://bsw800825-cloud.github.io/calc-widgets/foodvoucher-2027-amount-carryover/",
+      "article_url": "https://lifetipslab.tistory.com/entry/foodvoucher-2027-amount-carryover-20-percent",
+      "effective_date": "2027-01-01",
+      "status": "confirmed",
+      "legal_basis": "농림축산식품부 보도자료(2026-12-21) 「2027년 농식품 바우처, 지원금 늘리고 품목 넓혀, 든든한 먹거리 지원한다」 — 2027년 가구원 수별 월 지원단가표(1인 50,000원~10인 이상 233,000원, 2026년 대비 평균 25% 증액), 잔액 이월 한도 월 지원금의 20% 상향(2026년 10% 미만만 이월), 국산 수산물 품목 추가, 기존 이용 가구 자동 지급, 사업신청 2026-12-21~2027-12-10, 지원기간 2027-01-01~12-31, 예산 866억 원",
+      "key_changes": [
+        "2027년 농식품바우처 월 지원금 인상(1인 50,000원·2인 81,000원·3인 103,000원·4인 125,000원~10인 이상 233,000원, 2026년 대비 가구원 수별 24.1~25.0%·보도자료 평균 25%), 잔액 이월 한도 월 지원금의 10% 미만 → 20%까지 상향(4인 기준 월 25,000원), 국산 수산물(어류·패류·갑각류·해조류) 품목 추가, 2026년 기존 이용 가구 자동 지급, 18만여 가구·예산 866억 원(전년 대비 126억 원 증액) — 미시행 지역 7곳 보도·자동신청 처리 일정·소급 여부는 누리집 공지·지자체 공고 확인"
+      ],
+      "primary_source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794677",
+      "last_verified": "2026-12-26",
       "next_review_date": "2027-01-01"
     }
   ]
