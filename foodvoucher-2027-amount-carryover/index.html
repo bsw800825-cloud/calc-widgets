@@ -488,6 +488,15 @@
     .cmp26 .c26col{border-right:0;border-bottom:1px solid #eef2f7}
     .cmp26 .c26col:last-child{border-bottom:0}
   }
+
+  /* --- 2026-12-28 교정: 좁은 폭 표 헤더·셀 겹침 (M2) --- */
+  .refbox table.ptbl th.num{white-space:normal}
+  .anote .ab table.cmptx td.num,.anote .ab table.cmptx th.num{white-space:normal}
+  .faq dd{overflow-wrap:anywhere}
+  @media (max-width:360px){
+    .refbox table.ptbl th,.refbox table.ptbl td{font-size:9px;padding:3px 2px;letter-spacing:-.15px}
+    .anote .ab table.cmptx th,.anote .ab table.cmptx td{padding:3px 4px}
+  }
 </style>
 </head>
 
