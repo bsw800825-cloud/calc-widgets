@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기 (2026-12-17 시행·지원금 공고 전)</title>
+<meta name="description" content="2026년 12월 17일 시행된 자동차관리법 제34조④에 따라 안전성을 확인한 페달 오조작 방지장치로 튜닝하면 튜닝 승인과 튜닝검사를 받은 것으로 보는지 판정하는 계산기입니다. 장치 상태(안전성확인증 받은 장치/인증 여부 모름/인증 없는 장치), 차량 소유 형태(본인 차/리스·장기렌트/가족 명의), 내 차 연식, 정기검사 만료일을 넣으면 튜닝 승인·튜닝검사 면제 여부, 2027년 지원금 상태(법적 근거만 있음·공고 전), 정기검사 주기 그대로 안내, 리스·렌트 소유자 동의 경고를 보여줍니다. 기준일 2026-12-26.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기">
+<meta property="og:description" content="2026-12-17 시행 자동차관리법 제34조④ · 안전성확인증 받은 장치만 튜닝 승인·튜닝검사 면제 · 사후 승인·검사 없는 장치는 불법 튜닝 소지 · 2027년 지원금은 법적 근거만 있고 공고 전 · 정기검사 주기는 그대로 · 기준일 2026-12-26.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기">
+<meta name="twitter:description" content="2026-12-17 시행 · 안전성확인 장치만 면제 · 공단 안전성확인 30일(1회 연장) · 2027년 지원금 공고 전 · 정기검사 그대로 · 기준일 2026-12-26.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/",
+      "applicationCategory": "AutomotiveApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "2026-12-17 시행 자동차관리법 제34조④에 따라 안전성을 확인한 페달 오조작 방지장치로 튜닝하면 튜닝 승인과 튜닝검사를 받은 것으로 보는지 판정하는 계산기. 장치 상태, 차량 소유 형태, 차량 연식, 정기검사 만료일을 입력하면 면제/종전 절차/불법 튜닝 소지 판정, 2027년 지원금 상태(공고 전), 정기검사 주기 그대로 안내, 리스·렌트 소유자 동의 경고를 보여줍니다. 기준일 2026-12-26.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "12월 17일부터 페달 오조작 방지장치 튜닝 승인·검사 면제, 지원금은 아직 공고 전",
+        "url": "https://mobilitycarlab.tistory.com/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "카라이코노미 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 12월 17일부터 정확히 무엇이 달라졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차관리법 [시행 2026. 12. 17., 법률 제21817호] 제34조제4항이 신설되어, 튜닝을 승인하는 자(승인 권한을 위탁받은 자 포함)가 페달오조작방지장치 등 국토교통부령으로 정하는 장치에 대하여 안전성을 확인한 경우에는 해당 장치로 튜닝할 때 제34조제1항의 튜닝 승인과 제43조제1항제3호의 튜닝검사를 받은 것으로 봅니다. 같은 날 시행규칙 제56조의4~6도 함께 시행됐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "페달오조작방지장치는 무엇을 말하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차관리법 제2조 제4호의7(신설)이 \"운전자의 가속페달 오조작을 감지하여 의도하지 아니한 급가속을 제어하는 장치\"로 정의하고 있습니다. 안전성확인 대상은 국토교통부장관이 정하여 고시하는 튜닝장치이며, ① 자동차·부품의 기능을 저하·훼손하지 않을 것 ② 자동차안전기준·부품안전기준에 어긋나지 않을 것 ③ 튜닝 과정에서 안전도가 저하되지 않을 것 세 가지 기준(시행규칙 제56조의4)을 충족해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 장치를 달면 튜닝 승인과 튜닝검사를 면제받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한국교통안전공단의 안전성확인을 통과해 '튜닝장치 안전성확인증'(시행규칙 별지 제34호의7서식)이 발급된 장치입니다. 판매처·장착점이 이 확인증을 가진 장치인지 확인해 주는지가 핵심입니다. 안전성확인증이 없는 장치는 면제 대상이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 지원금은 얼마고 언제 신청하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-26 기준으로는 정해지지 않았습니다(공고 전). 자동차관리법 제34조의2제4항은 국토교통부장관이 예산의 범위에서 비용의 일부 또는 전부를 '지원할 수 있다'는 재량·근거 조항이고, 시행규칙 제56조의6제2항은 지원하려는 경우 지원 대상·지원 기간·지원 규모·신청 방법 등을 포함한 계획을 홈페이지에 공고하도록 정하고 있습니다. 국토교통부 홈페이지 공고를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인증 여부를 모르는 장치는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안전성확인이 됐는지 모르면 튜닝 승인·튜닝검사 면제를 기대할 수 없습니다. 종전처럼 튜닝 승인·튜닝검사 절차가 필요하므로, 판매처·장착점에 공단의 튜닝장치 안전성확인증 발급 여부를 확인하고 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr) 공지에서 확인한 뒤 장착하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인증 없는 장치를 달면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안전성을 확인하지 않은 장치는 자동차관리법 제34조제4항의 면제가 적용되지 않습니다. 튜닝 승인·튜닝검사 절차를 밟지 않고 장착하면 불법 튜닝에 해당할 수 있습니다. 2027년 지원금이 공고되더라도 안전성확인이 된 장치가 대상이 될 것으로 보이므로, 공단 확인증이 있는 제품을 고르세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정기검사도 면제되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 신설된 제34조제4항은 튜닝 승인(제34조제1항)과 튜닝검사(제43조제1항제3호)만 받은 것으로 보는 규정입니다. 자동차 정기검사 주기와 의무는 그대로이므로, 정기검사 만료일을 지키고 검사 때 불법 튜닝·구조변경 항목을 함께 확인받으세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리스차·장기렌트차인데 달아도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "등록상 소유자는 금융사·렌터카사이므로 소유자의 동의가 필요합니다. 무단으로 튜닝하면 원상복구·위약금 문제가 될 수 있으니, 장착 전에 소유자의 서면 동의를 받고 안전성확인증이 있는 장치인지 확인하세요. 가족 명의 차도 소유자 동의·동행이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "안전성확인은 어떻게 신청하고 얼마나 걸리나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시행규칙 제56조의5: 신청인이 별지 제34호의6서식 신청서에 장치의 제원·구조·형식 서류, 외관도, 사후관리계획서를 붙여 한국교통안전공단에 제출하면, 공단이 접수일부터 30일 이내에 안전성확인 여부를 결정합니다. 부득이한 경우 30일 범위에서 한 차례 연장할 수 있고, 적합하면 튜닝장치 안전성확인증을 발급합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2016년식 이전 차량도 같은 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동차관리법 제34조제4항은 차량 연식을 제한하지 않습니다. 연식은 튜닝 승인·튜닝검사 면제 요건이 아니며, 장치의 안전성확인 여부로만 판정합니다. 다만 2026년 보급사업(5차 공고)이 65세 이상 택시·소형 화물차 운수종사자 대상이었다는 보도가 있으므로, 지원금 대상은 2027년 공고를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 안전성확인을 받은 장치를 달았다면 따로 신고할 게 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제34조제4항은 안전성을 확인한 장치로 튜닝하면 승인·튜닝검사를 받은 것으로 보도록 정하고 있습니다. 다만 한국교통안전공단 튜닝안전확인부품 관리시스템에 2026-12-16 '튜닝안전확인부품 장착등록 절차변경 사전안내' 공지가 있으므로, 장착 후 등록 절차는 공단 시스템 공지를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년에 지원금을 받은 사람은 2027년에도 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 지원 대상·금액·신청 방법은 아직 공고 전이라 알 수 없습니다. 2026년 사업은 5차 공고(2026-10-26)까지 있었고, 65세 이상 택시·소형 화물차 운수종사자 대상(장비가액 40만 원 기준 법인 50%·개인 80%)이라는 보도가 있었지만 2027년에 그대로 적용된다고 단정할 수 없습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-26 (티4 84호) 페달 오조작 방지장치 튜닝 면제 판정 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .pillbadge{display:inline-block;font-size:9.5px;font-weight:700;color:#64748b;background:#eef2f7;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;vertical-align:1px;margin-right:4px;letter-spacing:-0.1px}
+  .thebs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 9px}
+  .thebs .tb{display:inline-block;font-size:9.5px;font-weight:700;color:#14304f;background:#e7eef6;border:1px solid #c9d8e8;border-radius:11px;padding:2px 8px;line-height:1.55;white-space:nowrap}
+  .thebs .tb.gray{color:#64748b;background:#eef2f7;border-color:#cbd5e1}
+  .refbox a{color:#1e3a5f}
+  .refbox table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td{border-bottom:0}
+  .refbox table.cmp2b td:nth-child(2){background:#fbfaf7}
+  .refbox table.cmp2b td:nth-child(3){background:#eef4fb}
+  .exccta{display:block;padding:7px 12px;border-bottom:1px solid #e3eaf3;background:#f8fafc;text-decoration:none;color:#1e3a5f;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:-0.15px;overflow-wrap:anywhere}
+  .exccta:hover{background:#eef4fb}
+  .exccta .tag{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#476176;background:#e7eef6;border:1px solid #c9d8e8;border-radius:4px;padding:1px 5px;vertical-align:1.5px;letter-spacing:.1px}
+  .vbox{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 10px 0;padding:9px 10px;border-radius:10px;border:1px solid #c9dcef;background:#eef4fb}
+  .vbox .vlab{flex:none;font-size:9.5px;font-weight:700;color:#476176;background:#dfe9f4;border-radius:4px;padding:1px 5px;line-height:1.55}
+  .vbox .vval{min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.3px;line-height:1.35;overflow-wrap:anywhere;color:#14304f}
+  .vbox.exempt{background:#eaf5ee;border-color:#a9d3b8}
+  .vbox.exempt .vlab{background:#cfe6d8;color:#14532d}
+  .vbox.exempt .vval{color:#14532d}
+  .vbox.need{background:#fdf6e7;border-color:#f0d3a8}
+  .vbox.need .vlab{background:#f5e3bd;color:#8a5a12}
+  .vbox.need .vval{color:#8a5a12}
+  .vbox.illegal{background:#fdecea;border-color:#f0b8b0}
+  .vbox.illegal .vlab{background:#f7cfc9;color:#8f1d14}
+  .vbox.illegal .vval{color:#8f1d14}
+  .vbox .vnote{flex:1 1 100%;font-size:10px;color:#5b6b80;line-height:1.5;overflow-wrap:anywhere}
+  .vbox .vnote b{color:#14304f;font-weight:700}
+  .cards3 .rc .rv{font-size:15.5px}
+  .subsidy{margin:8px 10px 0;border:1px solid #dbe4ee;border-radius:10px;background:#f8fbfe;overflow:hidden}
+  .subsidy .sh{padding:7px 10px;background:#f4f7fb;border-bottom:1px solid #e3eaf3;font-size:11px;font-weight:700;color:#1e3a5f;line-height:1.45;overflow-wrap:anywhere}
+  .subsidy .sh .pillbadge{vertical-align:1px;background:#e2e8f0;color:#475569}
+  .subsidy .sb{padding:7px 10px 8px;font-size:10.5px;color:#475569;line-height:1.6;overflow-wrap:anywhere}
+  .subsidy .sb b{color:#14304f;font-weight:700}
+  .ownbox{margin:8px 10px 0;padding:7px 10px;border-radius:8px;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere;background:#eef4fb;border:1px solid #c9dcef;color:#14304f}
+  .ownbox.bad{background:#fdecea;border-color:#f0b8b0;color:#8f1d14}
+  .ownbox.warn{background:#fdf6e7;border-color:#f0d3a8;color:#8a5a12}
+  .ownbox.ok{background:#eaf5ee;border-color:#bfdccb;color:#1c6b3c}
+  .ownbox b{font-weight:700}
+  .insp{margin:8px 10px 0;padding:7px 10px;border-radius:8px;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere;background:#f4f7fb;border:1px solid #e3eaf3;color:#475569}
+  .insp b{color:#14304f;font-weight:700}
+  .insp.bad{background:#fdf3e6;border-color:#f0d3a8;color:#8a5a12}
+  .result .warn{margin:8px 10px 0}
+  .traps{margin:9px 10px 0;border:1px solid #dbe4ee;border-radius:10px;background:#fff;overflow:hidden}
+  .traps .trh{padding:7px 10px;background:#f4f7fb;border-bottom:1px solid #e3eaf3;font-size:10.5px;font-weight:700;color:#1e3a5f;line-height:1.4}
+  .traps .trh span{font-weight:400;color:#8494a8;font-size:9.5px;margin-left:4px}
+  .traps .trap{padding:7px 10px;border-bottom:1px solid #eef2f7;font-size:10.5px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .traps .trap:last-child{border-bottom:0}
+  .traps .trap b{color:#14304f;font-weight:700}
+  .traps .tn{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#fff;background:#1e3a5f;border-radius:4px;padding:1px 5px;vertical-align:1px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:118px}
+  .cmpt.two2 tbody th{word-break:keep-all}
+  .cmpt.two2 tbody tr.final td{background:#f2f7fb}
+  .cmpt.two2 tbody tr.final td b{color:#1e3a5f}
+  .anote .ab table.cmptx{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .anote .ab table.cmptx th,.anote .ab table.cmptx td{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .anote .ab table.cmptx th{color:#1e3a5f;font-weight:700}
+  .anote .ab ul.step{margin:5px 0 0 14px;padding:0}
+  .anote .ab ul.step li{margin:2px 0}
+  @media (max-width:560px){
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .refbox table{font-size:9.5px}
+    .vbox .vval{font-size:13px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기</h1>
+    <div class="badge">기준일 2026.12.26 · 2026-12-17 시행 자동차관리법 제34조④ · 안전성확인 장치만 · 공고 전 · 정기검사 그대로 · 2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준</div>
+    <p class="sub"><b>장치 상태</b>(안전성확인증 받은 장치 / 인증 여부 모름 / 인증 없는 장치), <b>차량 소유 형태</b>, <b>내 차 연식</b>, <b>정기검사 만료일</b>을 넣으면 <b>튜닝 승인·튜닝검사 면제 여부</b>, <b>2027년 지원금 상태</b>, <b>정기검사 주기 그대로 안내</b>, <b>리스·렌트 소유자 동의 경고</b>를 보여줍니다.</p>
+  </div>
+
+  <div class="thebs" aria-label="페달 오조작 방지장치 튜닝 면제 핵심 기준">
+    <span class="tb">2026-12-17 시행</span>
+    <span class="tb">안전성확인 장치만</span>
+    <span class="tb">공고 전</span>
+    <span class="tb">정기검사 그대로</span>
+    <span class="tb gray">2027년 지원금은 법적 근거만 있음 · 국토교통부 공고 확인</span>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>2020년식 · 안전성확인증 받은 장치 · 본인 차 → 튜닝 승인·튜닝검사 면제</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>2016년식 이후 · 인증 여부 모름 · 본인 차 → 종전 승인·검사 필요</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>2015년식 이전 · 인증 없는 장치 · 리스·장기렌트 → 면제 대상 아님·불법 튜닝 소지</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="device">장치 상태 <span class="hint">안전성을 확인한 장치인지가 핵심</span></label>
+      <select id="device">
+        <option value="certified" selected>안전성확인증 받은 장치 — 공단 튜닝장치 안전성확인증</option>
+        <option value="unknown">인증 여부 모름 — 판매처·장착점이 확인해 주지 않음</option>
+        <option value="nocert">인증 없는 장치 — 안전성확인 안 된 제품</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="ownership">차량 소유 형태 <span class="hint">등록상 소유자에게 동의를 받아야 합니다</span></label>
+      <select id="ownership">
+        <option value="own" selected>본인 차 — 내 명의</option>
+        <option value="lease">리스·장기렌트 — 금융사·렌터카사 명의</option>
+        <option value="family">가족 명의 — 배우자·부모·자녀 등</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="fld">
+      <label class="f" for="modelYear">내 차 연식 <span class="hint">2016년식 이후 여부 · 면제 요건과는 무관</span></label>
+      <select id="modelYear">
+        <option value="after" selected>2016년식 이후 — 2016년~2026년 모델</option>
+        <option value="before">2015년식 이전 — 2015년~</option>
+      </select>
+    </div>
+    <div class="fld">
+      <label class="f" for="inspectDate">정기검사 만료일 (선택) <span class="hint">면제는 튜닝 승인·튜닝검사만 · 주기 그대로</span></label>
+      <input type="date" id="inspectDate" value="2027-06-30" min="1900-01-01" max="2100-12-31">
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k" id="hlK">페달 오조작 방지장치 튜닝 승인·튜닝검사 면제 판정 — 2026-12-17 시행 · 기준일 2026-12-26</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <a class="exccta" id="excCta" href="https://mobilitycarlab.tistory.com/" target="_blank" rel="noopener"><span class="tag">원문 확인</span>12월 17일부터 달라진 페달 오조작 방지장치 튜닝 — 인증 장치만 면제, 지원금은 공고 전, 정기검사는 그대로 →</a>
+
+    <div class="vbox" id="verdictBox">
+      <span class="vlab">판정 배지</span>
+      <span class="vval" id="verdictVal">-</span>
+      <span class="vnote" id="verdictNote"></span>
+    </div>
+
+    <div class="cards3">
+      <div class="rc win">
+        <div class="rk">튜닝 승인 · 튜닝검사</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">2027년 지원금 상태</div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">정기검사 주기</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="subsidy" id="subsidy">
+      <div class="sh"><span class="pillbadge">공고 전</span>2027년 지원금 — 법적 근거만 있음 · 공고 전 (지원 대상·금액·신청 방법 미정)</div>
+      <div class="sb">
+        <b>자동차관리법 제34조의2④</b>(신설): 국토교통부장관은 튜닝 항목 중 자동차의 안전성 확보에 필요하다고 인정하는 튜닝을 한 자동차소유자에게 <b>예산의 범위에서 그 비용의 일부 또는 전부를 지원할 수 있습니다</b>("지원할 수 있다"는 재량·근거 조항입니다). <b>시행규칙 제56조의6</b>: 지원 대상은 페달오조작방지장치를 설치한 튜닝이고, 국토교통부장관은 지원하려는 경우 <b>지원 대상·지원 기간·지원 규모·신청 방법</b> 등을 포함한 계획을 홈페이지에 공고해야 합니다.<br>
+        <b>2026-12-26 조회 기준</b>: 2027년 지원 계획 공고는 아직 게시되지 않았습니다. 한국교통안전공단 공지사항의 페달오조작 관련 최신 공고는 「2026년도 페달오조작 방지장치 보급사업 5차 공고」(2026-10-26)이며, 공단 튜닝안전확인부품 관리시스템에는 2026-10-26 「페달오조작방지장치(가칭) 튜닝장치 안전성 확인 신청 안내」, 2026-12-16 「튜닝안전확인부품 장착등록 절차변경 사전안내」가 게시돼 있습니다. 공고가 나오면 <b>국토교통부 홈페이지 공지</b>를 확인하세요.
+      </div>
+    </div>
+
+    <div class="insp" id="inspBox"></div>
+    <div class="ownbox" id="ownBox"></div>
+    <div class="warn" id="warnBox" hidden></div>
+
+    <div class="traps" id="traps">
+      <div class="trh">"지원금 받고 설치" 광고를 거르는 4칸 <span>2026-12-26 기준 확정 사실</span></div>
+      <div class="trap"><span class="tn">1</span><b>지원금은 아직 공고 전</b> — 법·시행규칙에 근거 조항과 공고 의무만 생겼을 뿐, 2027년 지원 대상·금액·신청 방법은 국토교통부 홈페이지 공고 전입니다. "2027년 지원금 확정"이라는 문구는 근거가 없습니다.</div>
+      <div class="trap"><span class="tn">2</span><b>인증 장치만 면제</b> — 안전성을 확인한 장치(공단 튜닝장치 안전성확인증 발급)로 튜닝해야 튜닝 승인·튜닝검사가 면제됩니다. 인증 없는 장치는 면제 대상이 아니고 불법 튜닝 소지가 있습니다.</div>
+      <div class="trap"><span class="tn">3</span><b>정기검사 주기는 그대로</b> — 면제는 튜닝 승인(제34조①)과 튜닝검사(제43조①제3호)만입니다. 정기검사 주기·의무는 달라지지 않습니다.</div>
+      <div class="trap"><span class="tn">4</span><b>안전성확인은 공단이 30일 내 결정</b> — 시행규칙 제56조의5: 공단 접수일부터 30일 이내 결정(부득이한 경우 30일 범위에서 한 차례 연장), 적합하면 튜닝장치 안전성확인증 발급.</div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="cmpt two2" aria-label="페달 오조작 방지장치 튜닝 면제 판정 내역">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">내 조건 · 판정</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <div class="refbox" id="verdictTable">
+    <b>장치 상태 3줄 판정표 (2026-12-26 기준)</b>
+    <table>
+      <tr><th>장치 상태</th><th>판정</th><th>해야 할 일</th></tr>
+      <tr><td>안전성확인증 받은 장치 (공단 발급)</td><td>튜닝 승인·튜닝검사 면제</td><td>튜닝장치 안전성확인증(별지 제34호의7서식) 확인 후 장착 — 승인·튜닝검사 없이 튜닝한 것으로 봄</td></tr>
+      <tr><td>인증 여부 모름</td><td>종전 승인·검사 필요</td><td>판매처·장착점에서 안전성확인증·공단 튜닝안전확인부품 관리시스템 공지 확인 후 장착</td></tr>
+      <tr><td>인증 없는 장치</td><td>면제 대상 아님·불법 튜닝 소지</td><td>장착 전 안전성확인 또는 종전 튜닝 승인·튜닝검사 절차 — 정기검사 때 불법 튜닝·구조변경 확인 대상</td></tr>
+    </table>
+  </div>
+
+  <div class="refbox" id="cmpTable">
+    <b>12월 16일까지 vs 12월 17일부터 — 자동차관리법 [시행 2026. 12. 17., 법률 제21817호]</b>
+    <table class="cmp2b">
+      <tr><th>항목</th><th>2026-12-16까지</th><th>2026-12-17부터</th></tr>
+      <tr><td>장치 정의</td><td>없음</td><td>제2조 제4호의7 신설 — 가속페달 오조작을 감지해 의도하지 않은 급가속을 제어하는 장치</td></tr>
+      <tr><td>튜닝 승인</td><td>튜닝 시 승인 필요</td><td>안전성을 확인한 장치로 튜닝하면 제34조① 승인을 받은 것으로 봄(제34조④ 신설)</td></tr>
+      <tr><td>튜닝검사</td><td>튜닝 시 검사 필요</td><td>같은 경우 제43조①제3호 튜닝검사를 받은 것으로 봄</td></tr>
+      <tr><td>비용 지원</td><td>근거 없음</td><td>제34조의2④ 신설 — 예산의 범위에서 비용의 일부·전부를 지원할 수 있음 · 공고 의무(제56조의6②) · 2027년 공고 전</td></tr>
+      <tr><td>인증 없는 장치</td><td>일반 튜닝 규정</td><td>달라진 것 없음 — 종전 튜닝 승인·튜닝검사 절차</td></tr>
+    </table>
+    <div style="margin-top:4px">자동차관리법 제34조④: 제1항에 따라 튜닝을 승인하는 자(제77조제8항에 따라 승인 권한을 위탁받은 자 포함)가 페달오조작방지장치 등 국토교통부령으로 정하는 장치에 대하여 안전성을 확인한 경우에는 해당 장치로 튜닝 시 제1항에 따른 승인 및 제43조제1항제3호에 따른 튜닝검사를 받은 것으로 봅니다.</div>
+  </div>
+
+  <div class="refbox" id="confirmNote">
+    <span class="pillbadge">확인 필요 · 보도 기준</span><b>2026년 보급사업 5차 공고(2026-10-26)</b>가 65세 이상 택시·소형 화물차 운수종사자 대상(장비가액 40만 원 기준 법인 50%·개인 80%)이라는 내용은 언론 보도(조달경제신문 2026-11-19 등) 기준입니다. <b>2027년 지원 대상·금액·신청 방법·자가용 포함 여부는 공고 전</b>이므로 2026년 조건이 그대로 적용된다고 쓰지 마세요. 안전성확인 통과 제품 목록은 한국교통안전공단 <b>튜닝안전확인부품 관리시스템(cartuning.kr)</b> 공지에서 확인하세요(특정 제품명·통과 건수는 2026-12-26 기준 미확인).
+  </div>
+
+  <details class="anote" open>
+    <summary>안전성확인 절차 — 공단 접수 → 30일 내 결정(1회 30일 연장) → 안전성확인증</summary>
+    <div class="ab">
+      <ul class="step">
+        <li><b>대상·기준 (시행규칙 제56조의4)</b>: 법 제34조④의 "페달오조작방지장치 등 국토교통부령으로 정하는 장치"는 자동차관리법 시행령 제8조② 각 호의 장치에 대한 튜닝용 장치로서 국토교통부장관이 정하여 고시하는 장치입니다. 기준 ① 자동차·부품의 기능을 저하·훼손하지 않을 것 ② 자동차안전기준·부품안전기준에 어긋나지 않을 것 ③ 튜닝 과정에서 안전도가 저하되지 않을 것. 세부사항은 고시.</li>
+        <li><b>신청 서류</b>: 별지 제34호의6서식 신청서에 장치의 제원·구조·형식 서류, 외관도, 사후관리계획서를 붙여 <b>한국교통안전공단</b>에 제출</li>
+        <li><b>처리 기간</b>: 접수일부터 <b>30일 이내</b> 안전성확인 여부 결정 — 부득이한 경우 <b>30일 범위에서 한 차례 연장</b></li>
+        <li><b>결과</b>: 적합하면 <b>튜닝장치 안전성확인증</b>(별지 제34호의7서식) 발급 → 이 장치로 튜닝하면 튜닝 승인·튜닝검사 면제</li>
+      </ul>
+      <div style="margin-top:5px">부칙: 별지 제25호서식(자동차제원표) 개정은 공포 후 3개월(2027-03-18) 시행.</div>
+    </div>
+  </details>
+
+  <details class="anote">
+    <summary>2026-12-26 조회 공단 공지 현황 — 2027년 지원 계획 공고 없음</summary>
+    <div class="ab">
+      <table class="cmptx">
+        <tr><th>기관·시스템</th><th>최신 페달오조작 관련 공지</th><th>날짜</th></tr>
+        <tr><td>한국교통안전공단 공지사항</td><td>2026년도 페달오조작 방지장치 보급사업 5차 공고</td><td>2026-10-26</td></tr>
+        <tr><td>튜닝안전확인부품 관리시스템(cartuning.kr)</td><td>페달오조작방지장치(가칭) 튜닝장치 안전성 확인 신청 안내</td><td>2026-10-26</td></tr>
+        <tr><td>튜닝안전확인부품 관리시스템(cartuning.kr)</td><td>튜닝안전확인부품 장착등록 절차변경 사전안내</td><td>2026-12-16</td></tr>
+        <tr><td>국토교통부 홈페이지</td><td>2027년 페달오조작방지장치 튜닝비용 지원 계획 공고 — 게시되지 않음</td><td>2026-12-26 조회</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95/(20261217,21817,20260616)" target="_blank" rel="noopener">자동차관리법 [시행 2026.12.17., 법률 제21817호]</a> · <a href="https://www.law.go.kr/lsRvsDocListP.do?chrClsCd=010102&amp;lsId=001747" target="_blank" rel="noopener">자동차관리법 개정문·개정이유</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/(1653,20261217)" target="_blank" rel="noopener">자동차관리법 시행규칙 [국토교통부령 제1653호]</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&amp;joNo=005604&amp;lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&amp;mode=11" target="_blank" rel="noopener">시행규칙 제56조의4</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&amp;joNo=005605&amp;lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&amp;mode=11" target="_blank" rel="noopener">제56조의5</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&amp;joNo=005606&amp;lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&amp;mode=11" target="_blank" rel="noopener">제56조의6</a> · <a href="https://www.cartuning.kr/tsc/com/gdnc/retrieveNtcn.do" target="_blank" rel="noopener">한국교통안전공단 튜닝안전확인부품 관리시스템 공지</a> · <a href="https://main.kotsa.or.kr/portal/bbs/notice_list.do?menuCode=05010100&amp;pageNumb=1&amp;sechCdtn=0&amp;sechKywd=%ED%8E%98%EB%8B%AC%EC%98%A4%EC%A1%B0%EC%9E%91&amp;userUsid=" target="_blank" rel="noopener">한국교통안전공단 공지사항</a>
+  </div>
+
+  <div class="disc">
+    <b>참고용 판정 · 2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준</b> · 자동차관리법 [시행 2026.12.17., 법률 제21817호] 제34조④·제34조의2④와 자동차관리법 시행규칙 [국토교통부령 제1653호] 제56조의4~6에 따른 일반 안내입니다. 2027년 지원금은 법적 근거만 있고 공고 전이며, 지원 대상·금액·신청 방법은 국토교통부 홈페이지 공고와 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr)에서 확인하세요. 리스·렌트 소유자 동의와 정기검사 주기는 별도로 차량 소유자·검사소·정비소 안내를 확인하세요.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/car-inspection-period-fine-online-reservation" data-post="https://mobilitycarlab.tistory.com/entry/car-inspection-period-fine-online-reservation" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 정기검사 기간·과태료·온라인 예약</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/entry/driving-license-renewal-aptitude-test-online-guide" data-post="https://mobilitycarlab.tistory.com/entry/driving-license-renewal-aptitude-test-online-guide" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 고령 운전자 면허 갱신·적성검사 주기</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://mobilitycarlab.tistory.com/" data-post="https://mobilitycarlab.tistory.com/" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 12월 17일부터 페달 오조작 방지장치 튜닝 승인·검사 면제, 지원금은 아직 공고 전</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://bsw800825-cloud.github.io/calc-widgets/map/" target="_blank" rel="noopener">
+      <span class="nl">계산기 전체</span>
+      <span class="nt">🧮 계산기 지도 — 전체 계산기 목록</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://mobilitycarlab.tistory.com/" target="_blank" rel="noopener">
+    <b>카라이코노미 랩 — 12월 17일부터 페달 오조작 방지장치 튜닝 승인·검사 면제, 지원금은 아직 공고 전 →</b>
+    <span>2026-12-17 시행 자동차관리법 제34조④·시행규칙 제56조의4~6으로 달라진 페달 오조작 방지장치 튜닝 승인·튜닝검사 면제, 안전성확인 절차(공단 30일), 아직 공고 전인 2027년 지원금, 정기검사는 그대로라는 점까지 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2026년 12월 17일부터 정확히 무엇이 달라졌나요?</dt>
+      <dd>자동차관리법 [시행 2026. 12. 17., 법률 제21817호] 제34조제4항이 신설되어, 튜닝을 승인하는 자(승인 권한을 위탁받은 자 포함)가 페달오조작방지장치 등 국토교통부령으로 정하는 장치에 대하여 안전성을 확인한 경우에는 해당 장치로 튜닝할 때 제34조제1항의 튜닝 승인과 제43조제1항제3호의 튜닝검사를 받은 것으로 봅니다. 같은 날 시행규칙 제56조의4~6도 함께 시행됐습니다.</dd>
+      <dt>페달오조작방지장치는 무엇을 말하나요?</dt>
+      <dd>자동차관리법 제2조 제4호의7(신설)이 &quot;운전자의 가속페달 오조작을 감지하여 의도하지 아니한 급가속을 제어하는 장치&quot;로 정의하고 있습니다. 안전성확인 대상은 국토교통부장관이 정하여 고시하는 튜닝장치이며, ① 자동차·부품의 기능을 저하·훼손하지 않을 것 ② 자동차안전기준·부품안전기준에 어긋나지 않을 것 ③ 튜닝 과정에서 안전도가 저하되지 않을 것 세 가지 기준(시행규칙 제56조의4)을 충족해야 합니다.</dd>
+      <dt>어떤 장치를 달면 튜닝 승인과 튜닝검사를 면제받나요?</dt>
+      <dd>한국교통안전공단의 안전성확인을 통과해 &#x27;튜닝장치 안전성확인증&#x27;(시행규칙 별지 제34호의7서식)이 발급된 장치입니다. 판매처·장착점이 이 확인증을 가진 장치인지 확인해 주는지가 핵심입니다. 안전성확인증이 없는 장치는 면제 대상이 아닙니다.</dd>
+      <dt>2027년 지원금은 얼마고 언제 신청하나요?</dt>
+      <dd>2026-12-26 기준으로는 정해지지 않았습니다(공고 전). 자동차관리법 제34조의2제4항은 국토교통부장관이 예산의 범위에서 비용의 일부 또는 전부를 &#x27;지원할 수 있다&#x27;는 재량·근거 조항이고, 시행규칙 제56조의6제2항은 지원하려는 경우 지원 대상·지원 기간·지원 규모·신청 방법 등을 포함한 계획을 홈페이지에 공고하도록 정하고 있습니다. 국토교통부 홈페이지 공고를 확인하세요.</dd>
+      <dt>인증 여부를 모르는 장치는 어떻게 되나요?</dt>
+      <dd>안전성확인이 됐는지 모르면 튜닝 승인·튜닝검사 면제를 기대할 수 없습니다. 종전처럼 튜닝 승인·튜닝검사 절차가 필요하므로, 판매처·장착점에 공단의 튜닝장치 안전성확인증 발급 여부를 확인하고 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr) 공지에서 확인한 뒤 장착하세요.</dd>
+      <dt>인증 없는 장치를 달면 어떻게 되나요?</dt>
+      <dd>안전성을 확인하지 않은 장치는 자동차관리법 제34조제4항의 면제가 적용되지 않습니다. 튜닝 승인·튜닝검사 절차를 밟지 않고 장착하면 불법 튜닝에 해당할 수 있습니다. 2027년 지원금이 공고되더라도 안전성확인이 된 장치가 대상이 될 것으로 보이므로, 공단 확인증이 있는 제품을 고르세요.</dd>
+      <dt>정기검사도 면제되나요?</dt>
+      <dd>아니요. 신설된 제34조제4항은 튜닝 승인(제34조제1항)과 튜닝검사(제43조제1항제3호)만 받은 것으로 보는 규정입니다. 자동차 정기검사 주기와 의무는 그대로이므로, 정기검사 만료일을 지키고 검사 때 불법 튜닝·구조변경 항목을 함께 확인받으세요.</dd>
+      <dt>리스차·장기렌트차인데 달아도 되나요?</dt>
+      <dd>등록상 소유자는 금융사·렌터카사이므로 소유자의 동의가 필요합니다. 무단으로 튜닝하면 원상복구·위약금 문제가 될 수 있으니, 장착 전에 소유자의 서면 동의를 받고 안전성확인증이 있는 장치인지 확인하세요. 가족 명의 차도 소유자 동의·동행이 필요합니다.</dd>
+      <dt>안전성확인은 어떻게 신청하고 얼마나 걸리나요?</dt>
+      <dd>시행규칙 제56조의5: 신청인이 별지 제34호의6서식 신청서에 장치의 제원·구조·형식 서류, 외관도, 사후관리계획서를 붙여 한국교통안전공단에 제출하면, 공단이 접수일부터 30일 이내에 안전성확인 여부를 결정합니다. 부득이한 경우 30일 범위에서 한 차례 연장할 수 있고, 적합하면 튜닝장치 안전성확인증을 발급합니다.</dd>
+      <dt>2016년식 이전 차량도 같은 기준인가요?</dt>
+      <dd>자동차관리법 제34조제4항은 차량 연식을 제한하지 않습니다. 연식은 튜닝 승인·튜닝검사 면제 요건이 아니며, 장치의 안전성확인 여부로만 판정합니다. 다만 2026년 보급사업(5차 공고)이 65세 이상 택시·소형 화물차 운수종사자 대상이었다는 보도가 있으므로, 지원금 대상은 2027년 공고를 확인하세요.</dd>
+      <dt>이미 안전성확인을 받은 장치를 달았다면 따로 신고할 게 있나요?</dt>
+      <dd>제34조제4항은 안전성을 확인한 장치로 튜닝하면 승인·튜닝검사를 받은 것으로 보도록 정하고 있습니다. 다만 한국교통안전공단 튜닝안전확인부품 관리시스템에 2026-12-16 &#x27;튜닝안전확인부품 장착등록 절차변경 사전안내&#x27; 공지가 있으므로, 장착 후 등록 절차는 공단 시스템 공지를 확인하세요.</dd>
+      <dt>2026년에 지원금을 받은 사람은 2027년에도 받을 수 있나요?</dt>
+      <dd>2027년 지원 대상·금액·신청 방법은 아직 공고 전이라 알 수 없습니다. 2026년 사업은 5차 공고(2026-10-26)까지 있었고, 65세 이상 택시·소형 화물차 운수종사자 대상(장비가액 40만 원 기준 법인 50%·개인 80%)이라는 보도가 있었지만 2027년에 그대로 적용된다고 단정할 수 없습니다.</dd>
+    </dl>
+    <p class="src">근거: <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95/(20261217,21817,20260616)" target="_blank" rel="noopener">국가법령정보센터 · 자동차관리법 [시행 2026.12.17., 법률 제21817호]</a> · <a href="https://www.law.go.kr/lsRvsDocListP.do?chrClsCd=010102&lsId=001747" target="_blank" rel="noopener">자동차관리법 개정문·개정이유</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/(1653,20261217)" target="_blank" rel="noopener">자동차관리법 시행규칙 [국토교통부령 제1653호]</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&joNo=005604&lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11" target="_blank" rel="noopener">제56조의4</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&joNo=005605&lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11" target="_blank" rel="noopener">제56조의5</a> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261217&joNo=005606&lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11" target="_blank" rel="noopener">제56조의6</a> · <a href="https://www.cartuning.kr/tsc/com/gdnc/retrieveNtcn.do" target="_blank" rel="noopener">한국교통안전공단 튜닝안전확인부품 관리시스템 공지</a> · <a href="https://main.kotsa.or.kr/portal/bbs/notice_list.do?menuCode=05010100&pageNumb=1&sechCdtn=0&sechKywd=%ED%8E%98%EB%8B%AC%EC%98%A4%EC%A1%B0%EC%9E%91&userUsid=" target="_blank" rel="noopener">한국교통안전공단 공지사항(페달오조작)</a> · 기준일 2026-12-26.</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"pedal-misoperation-device-exemption-check",site:"https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/",cardNote:"참고용 판정입니다. 2026-12-26 기준 자동차관리법 [시행 2026.12.17., 법률 제21817호] 제34조④·제34조의2④와 시행규칙 [국토교통부령 제1653호] 제56조의4~6, 한국교통안전공단 공지 기준입니다. 2027년 지원금은 공고 전입니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var MAP=m.MAP||'';
+    function noScheme(u){ return String(u||'').replace(/^https?:\/\//,''); }
+    var srcTxt=(POST?'원문 '+noScheme(POST):'계산기 '+noScheme(SITE))+(MAP?'  ·  계산기 지도 '+noScheme(MAP):'');
+    var F_SRC=F_F, srcW=0;
+    mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width;
+    while(F_SRC>9.5&&srcW>W-2*PAD){ F_SRC=Math.round((F_SRC-0.5)*10)/10; mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width; }
+    var fL=wrapLines(mc,srcTxt,W-2*PAD,'500 '+F_SRC+'px '+FF,srcW<=W-2*PAD?1:2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b'; x.font='500 '+F_SRC+'px '+FF;
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    window.__cwCardMeta={srcText:srcTxt,srcFont:F_SRC,srcWidth:Math.round(srcW),maxWidth:W-2*PAD,srcLines:fL.length,srcLineText:fL.slice(),width:cv.width,height:cv.height,mapUrl:MAP};
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-26: 페달 오조작 방지장치 튜닝 승인·튜닝검사 면제 판정 계산기 (티4 mobilitycarlab 61호, 기준일 2026-12-26) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/';
+  var POST_URL='https://mobilitycarlab.tistory.com/';
+  var MAP_URL='https://bsw800825-cloud.github.io/calc-widgets/map/';
+  var NAME='페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기';
+
+/*PURE_START*/
+  var EFFECTIVE={y:2026,m:12,d:17};   /* 자동차관리법 [시행 2026. 12. 17.] 제34조④ */
+  var DOW=['일','월','화','수','목','금','토'];
+  var DAY_MS=86400000;
+
+  function fmtNum(n){
+    var neg=n<0; n=Math.abs(n);
+    var r=Math.round(n*100)/100;
+    var str=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):String(r);
+    var p=str.split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (neg?'-':'')+p.join('.');
+  }
+  function daysInMonth(y,m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function parseYMD(s){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());
+    if(!m) return null;
+    var y=+m[1], mo=+m[2], d=+m[3];
+    if(y<1900||y>2100||mo<1||mo>12||d<1||d>daysInMonth(y,mo)) return null;
+    return {y:y, m:mo, d:d};
+  }
+  function utcOf(o){ return Date.UTC(o.y, o.m-1, o.d); }
+  function cmpDate(a,b){ return utcOf(a)-utcOf(b); }
+  function fmtDate(o){ return o.y+'-'+('0'+o.m).slice(-2)+'-'+('0'+o.d).slice(-2); }
+  function dowOf(o){ return new Date(utcOf(o)).getUTCDay(); }
+  function todayObj(){ var t=new Date(); return {y:t.getFullYear(), m:t.getMonth()+1, d:t.getDate()}; }
+  function daysBetween(a,b){ return Math.round((utcOf(b)-utcOf(a))/DAY_MS); }
+  function ddayText(d){
+    if(d===null||d===undefined) return '';
+    if(d>0) return 'D-'+d;
+    if(d===0) return 'D-DAY';
+    return 'D+'+Math.abs(d);
+  }
+
+  var DEVICE={
+    certified:{key:'certified', label:'안전성확인증 받은 장치', short:'안전성확인증 받은 장치(공단 튜닝장치 안전성확인증)'},
+    unknown:{key:'unknown', label:'인증 여부 모름', short:'인증 여부 모름(판매처·장착점 확인 전)'},
+    nocert:{key:'nocert', label:'인증 없는 장치', short:'인증 없는 장치(안전성확인 안 됨)'}
+  };
+  var OWN={
+    own:{key:'own', label:'본인 차'},
+    lease:{key:'lease', label:'리스·장기렌트'},
+    family:{key:'family', label:'가족 명의'}
+  };
+  var YEARLAB={
+    after:{key:'after', label:'2016년식 이후', short:'2016년식 이후(2016년~2026년 모델)'},
+    before:{key:'before', label:'2015년식 이전', short:'2015년식 이전(2015년~)'}
+  };
+
+  function computeCore(inp){
+    var devKey=DEVICE[inp.device]?inp.device:'certified';
+    var ownKey=OWN[inp.ownership]?inp.ownership:'own';
+    var yrKey=YEARLAB[inp.modelYear]?inp.modelYear:'after';
+    var D=DEVICE[devKey], O=OWN[ownKey], Y=YEARLAB[yrKey];
+    var exp=parseYMD(inp.inspectDate);
+    var expTxt=exp?fmtDate(exp):'';
+    var today=todayObj();
+    var dday=exp?daysBetween(today, exp):null;
+    var overdue=(dday!==null && dday<0);
+    var dueToday=(dday===0);
+
+    /* ---- 판정 ---- */
+    var verdictKey, verdictBadge, canExempt;
+    if(devKey==='certified'){
+      verdictKey='exempt';
+      verdictBadge='튜닝 승인·튜닝검사 면제';
+      canExempt=true;
+    }else if(devKey==='unknown'){
+      verdictKey='need';
+      verdictBadge='종전 승인·검사 필요';
+      canExempt=false;
+    }else{
+      verdictKey='illegal';
+      verdictBadge='면제 대상 아님·불법 튜닝 소지';
+      canExempt=false;
+    }
+
+    /* ---- 헤드라인 ---- */
+    var hlV, hlB;
+    if(verdictKey==='exempt'){
+      hlV='튜닝 승인·튜닝검사 면제 — 안전성확인증 받은 장치';
+      hlB='자동차관리법 제34조④(2026-12-17 시행): 튜닝을 승인하는 자가 안전성을 확인한 장치로 튜닝하면 제34조① 튜닝 승인과 제43조①제3호 튜닝검사를 받은 것으로 봅니다. '+O.label+' — '+(ownKey==='lease'?'소유자(금융사·렌터카사)의 서면 동의가 먼저입니다.':(ownKey==='family'?'등록상 소유자의 동의·동행이 필요합니다.':'소유자 동의 문제는 없습니다.'))+' 차량 연식은 면제 요건이 아닙니다('+Y.label+'). 정기검사 주기는 그대로이고, 2027년 지원금은 아직 공고 전입니다.';
+    }else if(verdictKey==='need'){
+      hlV='종전 승인·검사 필요 — 인증 여부 모름(안전성확인증 확인 전)';
+      hlB='안전성을 확인한 장치인지 모르면 제34조④ 면제를 기대할 수 없어 종전처럼 튜닝 승인·튜닝검사 절차가 필요합니다. 판매처·장착점에 공단의 튜닝장치 안전성확인증(별지 제34호의7서식) 발급 여부를 확인하고, 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr) 공지에서 확인하세요. '+O.label+' 기준'+((ownKey==='lease')?'으로 소유자(금융사·렌터카사) 동의도 먼저 받아야 합니다.':'.')+' 정기검사 주기는 그대로, 2027년 지원금은 공고 전입니다.';
+    }else{
+      hlV='면제 대상 아님·불법 튜닝 소지 — 인증 없는 장치';
+      hlB='안전성을 확인하지 않은 장치는 자동차관리법 제34조④ 면제가 적용되지 않습니다. 튜닝 승인·튜닝검사 절차를 밟지 않고 장착하면 불법 튜닝에 해당할 수 있습니다. 공단의 튜닝장치 안전성확인증이 있는 장치로 바꾸거나 종전 튜닝 승인·튜닝검사 절차를 밟으세요. '+O.label+' 기준'+((ownKey==='lease')?'으로 소유자(금융사·렌터카사) 동의도 필요합니다.':'.')+' 정기검사 주기는 그대로, 2027년 지원금은 공고 전입니다.';
+    }
+
+    /* ---- 판정 박스 ---- */
+    var verdictNote=(devKey==='certified'?'2026-12-17 시행 자동차관리법 제34조④ — 안전성을 확인한 장치로 튜닝 시 제34조① 승인·제43조①제3호 튜닝검사를 받은 것으로 봄':(devKey==='unknown'?'안전성확인증(별지 제34호의7서식) 확인 전까지는 종전 튜닝 승인·튜닝검사 절차':'안전성확인이 안 된 장치 — 튜닝 승인·튜닝검사 면제 없음'));
+    verdictNote+=' · 연식 무관('+Y.label+') · 정기검사 주기는 그대로';
+
+    /* ---- 3칸 카드 ---- */
+    var cardAV, cardAS;
+    if(verdictKey==='exempt'){ cardAV='승인·검사 면제'; cardAS='안전성확인증 받은 장치 · 제34조④(2026-12-17 시행) — 제34조① 승인·제43조①제3호 튜닝검사를 받은 것으로 봄'; }
+    else if(verdictKey==='need'){ cardAV='승인·검사 필요'; cardAS='인증 여부 모름 — 안전성확인증(공단 발급) 확인 전에는 종전 절차 · 판매처·장착점 확인'; }
+    else { cardAV='면제 대상 아님'; cardAS='인증 없는 장치 — 불법 튜닝 소지 · 안전성확인증 있는 장치로 교체 또는 종전 승인·검사 절차'; }
+
+    var cardBV='공고 전';
+    var cardBS='2027년 지원금: 법적 근거만 있음 — 제34조의2④(예산 범위에서 지원할 수 있다) · 제56조의6② 공고 의무 · 2026-12-26 기준 2027년 계획 공고 없음';
+
+    var cardCV='그대로';
+    var cardCS='면제는 튜닝 승인·튜닝검사만 — 정기검사 주기는 그대로'+(exp?(overdue?(' · 만료일 '+expTxt+' 지남('+ddayText(dday)+')'):(' · 만료일 '+expTxt+' ('+ddayText(dday)+')')):' · 정기검사 만료일 미입력');
+
+    /* ---- 정기검사 안내 ---- */
+    var inspCls='insp', inspTxt;
+    if(!exp){
+      inspTxt='<b>정기검사 주기 그대로</b> — 면제는 튜닝 승인·튜닝검사만이고 정기검사 주기·의무는 달라지지 않습니다. 정기검사 만료일을 입력하면 D-Day를 계산해 드립니다.';
+    }else if(overdue){
+      inspCls+=' bad';
+      inspTxt='<b>정기검사 만료일 '+expTxt+'('+DOW[dowOf(exp)]+') — 이미 '+Math.abs(dday)+'일 지났습니다('+ddayText(dday)+')</b> · 면제는 튜닝 승인·튜닝검사만이고 정기검사 주기는 그대로입니다. 만료일이 지나면 지연 과태료 대상이 될 수 있으니 바로 검사 예약하세요. 정기검사 때 불법 튜닝·구조변경 항목도 확인합니다.';
+    }else if(dueToday){
+      inspTxt='<b>정기검사 만료일 '+expTxt+'('+DOW[dowOf(exp)]+') — 오늘입니다(D-DAY)</b> · 면제는 튜닝 승인·튜닝검사만이고 정기검사 주기는 그대로입니다. 오늘 안에 정기검사를 받으세요. 정기검사 때 불법 튜닝·구조변경 항목도 확인합니다.';
+    }else{
+      inspTxt='<b>정기검사 만료일 '+expTxt+'('+DOW[dowOf(exp)]+') — '+ddayText(dday)+' ('+dday+'일 남음)</b> · 면제는 튜닝 승인·튜닝검사만이고 정기검사 주기·의무는 그대로입니다. 정기검사 때 불법 튜닝·구조변경 항목도 확인합니다.';
+    }
+
+    /* ---- 소유 형태 카드 ---- */
+    var ownCls='ownbox', ownTxt;
+    if(ownKey==='lease'){
+      ownCls+=' bad';
+      ownTxt='<b>리스·장기렌트 차 — 소유자 동의 경고</b> · 등록상 소유자는 금융사·렌터카사입니다. 장착 전에 소유자의 서면 동의를 받으세요. 무단으로 튜닝하면 원상복구·위약금 문제가 될 수 있고, 안전성확인증이 없는 장치는 불법 튜닝 소지까지 겹칩니다.';
+    }else if(ownKey==='family'){
+      ownCls+=' warn';
+      ownTxt='<b>가족 명의 차 — 소유자 동의 확인</b> · 등록상 소유자(가족)의 동의·동행이 필요합니다. 안전성확인증 확인과 튜닝 관련 절차는 소유자 명의로 진행하는 것이 안전합니다.';
+    }else{
+      ownCls+=' ok';
+      ownTxt='<b>본인 차 — 소유자 동의 문제 없음</b> · 이제 핵심은 장치가 공단의 안전성확인을 통과했는지(튜닝장치 안전성확인증)입니다. 2027년 지원금은 아직 공고 전입니다.';
+    }
+
+    /* ---- 경고 ---- */
+    var warns=[];
+    warns.push('차량 연식은 튜닝 승인·튜닝검사 면제 요건이 아닙니다('+Y.label+') — 자동차관리법 제34조제4항은 차령을 제한하지 않으며, 장치의 안전성확인 여부로만 판정합니다.');
+    if(devKey==='unknown') warns.push('인증 여부가 모호한 장치는 면제 대상인지 확정할 수 없습니다. 판매처·장착점에 공단의 튜닝장치 안전성확인증(별지 제34호의7서식) 발급 여부를 확인하고, 공단 튜닝안전확인부품 관리시스템(cartuning.kr) 공지에서 확인하세요.');
+    if(devKey==='nocert') warns.push('인증 없는 장치를 튜닝 승인·튜닝검사 없이 장착하면 불법 튜닝에 해당할 수 있습니다. 2027년 지원금이 공고되더라도 안전성확인이 된 장치가 대상이 될 것으로 보이므로, 공단 확인증이 있는 제품을 고르세요.');
+    if(devKey==='certified') warns.push('안전성확인증(별지 제34호의7서식)이 발급된 장치인지 확인하세요. 공단은 2026-12-16 "튜닝안전확인부품 장착등록 절차변경 사전안내"를 공지했으므로 장착 후 등록 절차는 cartuning.kr 공지를 확인하세요.');
+    if(ownKey==='lease') warns.push('리스·장기렌트 차는 소유자(금융사·렌터카사)의 동의가 필요합니다. 장착 전에 서면 동의를 받으세요.');
+    if(ownKey==='family') warns.push('가족 명의 차는 등록상 소유자의 동의·동행이 필요합니다.');
+    if(overdue) warns.push('정기검사 만료일('+expTxt+')이 이미 '+Math.abs(dday)+'일 지났습니다. 면제는 튜닝 승인·튜닝검사만이고 정기검사는 그대로이므로 바로 검사 예약하세요.');
+    warns.push('2027년 지원금은 법적 근거만 있고 공고 전입니다 — 자동차관리법 제34조의2④("지원할 수 있다")와 시행규칙 제56조의6② 공고 의무만 확인됐고, 2026-12-26 기준 2027년 지원 계획 공고는 없습니다(공단 최신 공고: 2026-10-26 5차).');
+    warns.push('2026년 보급사업 5차 공고가 65세 이상 택시·소형 화물차 운수종사자 대상(장비가액 40만 원 기준 법인 50%·개인 80%)이라는 내용은 보도 기준이며, 2027년 사업에 그대로 적용된다고 단정할 수 없습니다.');
+    warns.push('2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준입니다. 인증 제품 목록은 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr)에서 확인하세요.');
+
+    return {
+      device:devKey, deviceLabel:D.label, deviceShort:D.short,
+      ownership:ownKey, ownLabel:O.label,
+      modelYear:yrKey, yearLabel:Y.label, yearShort:Y.short,
+      inspectDate:expTxt, inspectDow:exp?dowOf(exp):-1, dday:dday, ddayTxt:ddayText(dday), overdue:overdue, dueToday:dueToday,
+      verdictKey:verdictKey, verdictBadge:verdictBadge, verdictNote:verdictNote, canExempt:canExempt,
+      hlV:hlV, hlB:hlB,
+      cardAV:cardAV, cardAS:cardAS, cardBV:cardBV, cardBS:cardBS, cardCV:cardCV, cardCS:cardCS,
+      inspCls:inspCls, inspTxt:inspTxt, ownCls:ownCls, ownTxt:ownTxt,
+      subsidyStatus:'공고 전', subsidyBasis:'법적 근거만 있음 · 공고 전',
+      warns:warns
+    };
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+
+  function render(){
+    var inp={
+      device: $('device')?$('device').value:'certified',
+      ownership: $('ownership')?$('ownership').value:'own',
+      modelYear: $('modelYear')?$('modelYear').value:'after',
+      inspectDate: $('inspectDate')?$('inspectDate').value:''
+    };
+    var r=computeCore(inp);
+
+    setTxt('hlV', r.hlV); setTxt('hlB', r.hlB);
+    var vb=$('verdictBox');
+    if(vb) vb.className='vbox '+(r.verdictKey==='exempt'?'exempt':(r.verdictKey==='need'?'need':'illegal'));
+    setTxt('verdictVal', r.verdictBadge);
+    if($('verdictNote')) $('verdictNote').innerHTML=r.verdictNote;
+    setTxt('cardAv', r.cardAV); setTxt('cardAs', r.cardAS);
+    setTxt('cardBv', r.cardBV); setTxt('cardBs', r.cardBS);
+    setTxt('cardCv', r.cardCV); setTxt('cardCs', r.cardCS);
+    if($('inspBox')){ $('inspBox').className=r.inspCls; $('inspBox').innerHTML=r.inspTxt; }
+    if($('ownBox')){ $('ownBox').className=r.ownCls; $('ownBox').innerHTML=r.ownTxt; }
+
+    var wb=$('warnBox');
+    if(wb){
+      if(r.warns && r.warns.length){
+        wb.hidden=false;
+        var wh=[], i;
+        for(i=0;i<r.warns.length;i++) wh.push('<span class="wb">주의</span>'+r.warns[i]);
+        wb.innerHTML=wh.join('<br>');
+      }else{ wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    var rows=[];
+    rows.push(['장치 상태', r.deviceShort]);
+    rows.push(['차량 소유 형태', r.ownLabel+(r.ownership==='lease'?' — 소유자(금융사·렌터카사) 동의 필요':(r.ownership==='family'?' — 등록상 소유자 동의·동행 필요':' — 소유자 동의 문제 없음'))]);
+    rows.push(['내 차 연식', r.yearShort+' — 면제 요건과 무관(법 조문에 차령 제한 없음)']);
+    rows.push(['적용 조문', '자동차관리법 [시행 2026. 12. 17., 법률 제21817호] 제34조④ — 안전성을 확인한 장치로 튜닝 시 제34조① 승인·제43조①제3호 튜닝검사를 받은 것으로 봄']);
+    rows.push(['튜닝 승인', r.canExempt?'면제 — 승인을 받은 것으로 봄':(r.verdictKey==='illegal'?'면제 없음 — 종전 승인 절차(미이행 시 불법 튜닝 소지)':'종전처럼 승인 필요')]);
+    rows.push(['튜닝검사', r.canExempt?'면제 — 검사를 받은 것으로 봄':'종전처럼 튜닝검사 필요']);
+    rows.push(['2027년 지원금', '법적 근거만 있음 · 공고 전 — 제34조의2④(예산의 범위에서 지원할 수 있다) · 제56조의6② 공고 의무 · 2026-12-26 기준 2027년 공고 없음']);
+    rows.push(['정기검사 주기', '그대로 — 면제는 튜닝 승인·튜닝검사만 · '+(r.inspectDate?('만료일 '+r.inspectDate+'('+DOW[r.inspectDow]+') '+r.ddayTxt+(r.overdue?' — 기간 경과':(r.dueToday?' — 오늘':''))):'만료일 미입력')]);
+    rows.push(['소유자 동의', r.ownership==='lease'?'필요 — 리스·장기렌트 소유자(금융사·렌터카사) 서면 동의':(r.ownership==='family'?'필요 — 가족 명의 등록상 소유자 동의·동행':'불필요 — 본인 차')]);
+    rows.push(['판정', r.hlV, true]);
+
+    var tb='', j;
+    for(j=0;j<rows.length;j++){ tb+='<tr'+(rows[j][2]?' class="final"':'')+'><th scope="row">'+rows[j][0]+'</th><td>'+rows[j][1]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    if($('cond')){
+      var c1=[];
+      c1.push('<b>판정 근거</b> 장치 상태 = '+r.deviceLabel+' → '+(r.canExempt?'안전성을 확인한 장치 → 제34조④ 튜닝 승인·튜닝검사 면제':'안전성확인이 확인되지 않음 → 면제 아님(종전 절차)')+' · 소유 형태 = '+r.ownLabel+' · 연식 = '+r.yearLabel+'(면제 요건 아님) · 정기검사 '+(r.inspectDate?(r.inspectDate+' '+r.ddayTxt):'미입력')+'.');
+      c1.push('<b>기준</b> 자동차관리법 [시행 2026. 12. 17., 법률 제21817호] 제2조 제4호의7·제34조④·제34조의2④ · 자동차관리법 시행규칙 [국토교통부령 제1653호] 제56조의4~6 · 2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준.');
+      c1.push('<b>지원금</b> 2027년 지원금은 법적 근거만 있고 공고 전입니다(지원 대상·금액·신청 방법 미정). 공고가 나오면 국토교통부 홈페이지 공지를 확인하세요.');
+      $('cond').innerHTML=c1.join(' ');
+    }
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-26 · 자동차관리법 [시행 2026. 12. 17., 법률 제21817호] 제34조④ · 시행규칙 제56조의4~6 · 공단 공지 기준</b> · 지금 입력: '+r.deviceLabel+' · '+r.ownLabel+' · '+r.yearLabel+(r.inspectDate?(' · 정기검사 '+r.inspectDate+'('+r.ddayTxt+')'):'')+' → '+r.hlV;
+    }
+
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset'), pj;
+    for(pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){ onp=(r.device===pv.device && r.ownership===pv.ownership && r.modelYear===pv.modelYear && r.inspectDate===(pv.inspectDate||'')); }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, device:r.device, deviceLabel:r.deviceLabel,
+      ownership:r.ownership, ownLabel:r.ownLabel,
+      modelYear:r.modelYear, yearLabel:r.yearLabel,
+      inspectDate:r.inspectDate, inspectDow:r.inspectDow, dday:r.dday, ddayTxt:r.ddayTxt, overdue:r.overdue, dueToday:r.dueToday,
+      verdictKey:r.verdictKey, verdictBadge:r.verdictBadge, canExempt:r.canExempt,
+      subsidyStatus:r.subsidyStatus, subsidyBasis:r.subsidyBasis,
+      periodicInspectionSame:true,
+      hlV:r.hlV, hlB:r.hlB,
+      cardAV:r.cardAV, cardAS:r.cardAS, cardBV:r.cardBV, cardBS:r.cardBS, cardCV:r.cardCV, cardCS:r.cardCS,
+      warns:r.warns.slice()
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1=(c.deviceLabel||'')+' · '+(c.ownLabel||'')+' · '+(c.yearLabel||'')+(c.inspectDate?(' · 정기검사 '+c.inspectDate+' ('+c.ddayTxt+')'):'');
+      var l2=(c.hlV||'');
+      var l3='2027년 지원금: 법적 근거만 있음 · 공고 전 · 정기검사 주기 그대로 · 소유 형태 '+(c.ownership==='lease'?'리스·장기렌트(소유자 동의 필요)':(c.ownership==='family'?'가족 명의(소유자 동의 필요)':'본인 차'));
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,MAP:MAP_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{device:'certified', ownership:'own', modelYear:'after', inspectDate:'2027-06-30'},
+      p2:{device:'unknown', ownership:'own', modelYear:'after', inspectDate:'2027-03-15'},
+      p3:{device:'nocert', ownership:'lease', modelYear:'before', inspectDate:''}
+    };
+  }
+
+  function applyPreset(p){
+    $('device').value=p.device; $('ownership').value=p.ownership;
+    $('modelYear').value=p.modelYear; $('inspectDate').value=p.inspectDate||'';
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-26 기준 · 자동차관리법 [시행 2026.12.17., 법률 제21817호] 제34조④ · 시행규칙 제56조의4~6]'];
+      lines.push('내 조건: '+c.deviceLabel+' · '+c.ownLabel+' · '+c.yearLabel+(c.inspectDate?(' · 정기검사 만료일 '+c.inspectDate+' ('+c.ddayTxt+')'):''));
+      lines.push('결론: '+c.hlV+' — '+c.hlB);
+      lines.push('2027년 지원금: 법적 근거만 있음 · 공고 전 (자동차관리법 제34조의2④ · 시행규칙 제56조의6② 공고 의무 · 2026-12-26 기준 2027년 공고 없음)');
+      lines.push('정기검사 주기: 그대로(면제는 튜닝 승인·튜닝검사만)'+(c.inspectDate?(' · 만료일 '+c.inspectDate+' '+c.ddayTxt):''));
+      lines.push('소유 형태: '+c.ownLabel+(c.ownership==='lease'?' — 소유자(금융사·렌터카사) 서면 동의 필요':(c.ownership==='family'?' — 등록상 소유자 동의·동행 필요':'')));
+      lines.push('※ 2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준 참고용 판정입니다. 인증 제품 목록은 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr)에서 확인하세요.');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var wrap=document.querySelector('.wrap');
+  if(wrap){
+    wrap.addEventListener('input',render);
+    wrap.addEventListener('change',render);
+  }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '장치 상태', c.deviceLabel]);
+    R.push(['내 조건', '차량 소유 형태', c.ownLabel]);
+    R.push(['내 조건', '내 차 연식', c.yearLabel]);
+    R.push(['내 조건', '정기검사 만료일', c.inspectDate ? (c.inspectDate + ' (' + c.ddayTxt + ')') : '미입력']);
+    R.push(['결과', '판정 배지', c.verdictBadge]);
+    R.push(['결과', '튜닝 승인', c.canExempt ? '면제 — 승인을 받은 것으로 봄' : (c.verdictKey === 'illegal' ? '면제 없음 — 불법 튜닝 소지' : '종전처럼 승인 필요')]);
+    R.push(['결과', '튜닝검사', c.canExempt ? '면제 — 검사를 받은 것으로 봄' : '종전처럼 튜닝검사 필요']);
+    R.push(['결과', '2027년 지원금 상태', '법적 근거만 있음 · 공고 전']);
+    R.push(['결과', '정기검사 주기', '그대로' + (c.inspectDate ? (' · 만료일 ' + c.inspectDate + ' ' + c.ddayTxt) : '')]);
+    R.push(['결과', '소유자 동의', c.ownership === 'lease' ? '리스·장기렌트 — 소유자(금융사·렌터카사) 서면 동의 필요' : (c.ownership === 'family' ? '가족 명의 — 등록상 소유자 동의·동행 필요' : '본인 차 — 불필요')]);
+    R.push(['안내', '요약', c.hlV]);
+    R.push(['안내', '공통 기준', '2026-12-26 기준 국가법령정보센터 원문·공단 공지 기준. 자동차관리법 [시행 2026.12.17., 법률 제21817호] 제34조④·제34조의2④, 시행규칙 [국토교통부령 제1653호] 제56조의4~6. 2027년 지원금은 공고 전. 연식은 면제 요건이 아님. 인증 제품 목록은 한국교통안전공단 튜닝안전확인부품 관리시스템(cartuning.kr)에서 확인.']);
+
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/pedal-misoperation-device-exemption-check/';
+  var POST=m.POST||'https://mobilitycarlab.tistory.com/';
+  var NAME=m.NAME||'페달 오조작 방지장치 튜닝 승인·검사 면제 판정 계산기';
+  var POSTTEXT='12월 17일부터 페달 오조작 방지장치 튜닝 승인·검사 면제, 지원금은 아직 공고 전';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
