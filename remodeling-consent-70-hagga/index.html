@@ -521,6 +521,15 @@
     .delbtn{width:22px;height:22px;font-size:10px}
     .bench .bval{font-size:12.5px}
   }
+
+  /* --- 2026-12-28 교정: 세대수 표 헤더 겹침 (M3) --- */
+  .refbox table.needtbl th.num{white-space:normal}
+  @media (max-width:560px){
+    .refbox table.needtbl th:nth-child(1),.refbox table.needtbl td:nth-child(1){width:21%}
+    .refbox table.needtbl th:nth-child(2),.refbox table.needtbl td:nth-child(2){width:31%}
+    .refbox table.needtbl th:nth-child(3),.refbox table.needtbl td:nth-child(3){width:26%}
+    .refbox table.needtbl th:nth-child(4),.refbox table.needtbl td:nth-child(4){width:22%}
+  }
 </style>
 </head>
 
