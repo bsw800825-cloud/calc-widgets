@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장기거주주택 양도소득 기본공제 2,500만 원 계산기 (거주 10년·양도가액 30억 이하·2027년 양도세)</title>
+<meta name="description" content="2027년 1월 1일부터 요건을 갖춘 1세대 1주택(보유기간 중 거주 10년 이상·양도가액 30억 원 이하·비특수관계인)의 양도소득 기본공제가 연 250만 원에서 연 2,500만 원으로 늘어나는 것을 판정·계산하는 계산기입니다. 양도소득금액·보유기간·거주기간·양도가액·1세대 1주택 여부·양수인 유형·소유 형태·양도 예정일을 넣으면 요건 5항목을 판정하고, 8구간 누진세율로 종전(250만 원)과 개정(2,500만 원)의 과세표준·산출세액·절세액(지방소득세 10% 별도)을 계산합니다. 공동명의 안분(배우자 공동명의는 안분 제외·시행령 확인 필요), &#x27;초과 공제분은 장기거주주택 양도소득금액에만&#x27; 경고, 제95조 2028년 시행 전 안내 포함. 근거: 소득세법 제103조(법률 제22151호, 2026-12-22 공포)·부칙 제1조·제13조, 기준일 2026-12-29.">
+<link rel="canonical" href="https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="장기거주주택 양도소득 기본공제 2,500만 원 계산기">
+<meta property="og:description" content="2027-01-01 시행 · 거주 10년 이상·양도가액 30억 이하 1세대 1주택 · 기본공제 250만→2,500만 원(추가 2,250만) · 추가분은 장기거주주택 양도소득금액에만 · 2027년 양도분은 제95조 개정 전 · 기준일 2026-12-29.">
+<meta property="og:url" content="https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="장기거주주택 양도소득 기본공제 2,500만 원 계산기">
+<meta name="twitter:description" content="2027-01-01 시행 · 기본공제 250만→2,500만 원 · 거주 10년·양도가액 30억 이하 · 배우자 공동명의는 안분 제외(시행령 확인 필요) · 기준일 2026-12-29.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "장기거주주택 양도소득 기본공제 2,500만 원 계산기",
+      "url": "https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "생활 계산기",
+      "operatingSystem": "웹 브라우저 (PC·모바일)",
+      "inLanguage": "ko",
+      "description": "2027년 1월 1일 시행 소득세법 제103조 장기거주주택 기본공제 특례(연 250만→2,500만 원) 계산기. 양도소득금액·보유기간·거주기간·양도가액·1세대 1주택 여부·양수인 유형·소유 형태·양도 예정일을 입력하면 요건 5가지를 판정하고, 8구간 누진세율로 종전·개정 과세표준과 산출세액, 절세액(지방소득세 10% 별도)을 계산합니다. 공동명의 안분(배우자 공동명의 안분 제외·시행령 확인 필요), 초과 공제분은 장기거주주택 양도소득금액에만 적용, 2027년 양도분은 제95조 개정(2028-01-01 시행) 전 안내. 근거: 소득세법 제103조(법률 제22151호, 2026-12-22 공포), 기준일 2026-12-29.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "생활 계산기",
+        "url": "https://bsw800825-cloud.github.io/calc-widgets/"
+      },
+      "isRelatedTo": {
+        "@type": "Article",
+        "name": "2,500만 원 공제·거주 10년, 2027년 양도세부터 달라지는 1세대 1주택과 2028년 차이",
+        "url": "https://financemoneylab.tistory.com/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "파이낸스 머니 랩"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2,500만 원 기본공제는 언제 양도하는 주택부터 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1월 1일 이후 양도분부터입니다. 부칙 제13조가 제103조 제1항 단서와 제4항·제5항 개정규정을 법 시행 이후 양도분부터 적용하도록 했습니다. 2026년 12월 31일까지 양도한 자산은 종전 규정(연 250만 원)을 따릅니다. 양도 시점은 계약일이 아니라 대금청산일 등을 기준으로 판단하므로 계약일만 보고 정하면 안 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "거주기간 10년은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법에는 '보유기간 중 거주기간이 10년 이상'이라고만 되어 있고 계산 방법은 대통령령에 맡겨져 있습니다. 주민등록 기간만으로 결론 내리지 말고 실제 거주 사실과 시행령 기준을 확인하세요. 이 계산기는 입력한 거주기간 숫자로 10년 이상 여부만 판정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부부 공동명의라면 부부가 각각 2,500만 원씩 공제받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제103조 제4항은 2인 이상이 함께 가진 장기거주주택의 공제액을 지분 비율대로 나누도록 하면서 거주자와 배우자의 공동소유를 그 대상에서 빼고 있습니다. 조문상으로는 부부 공동소유가 안분 대상에서 빠져 있으나, 각자 2,500만 원 공제가 최종 적용되는지는 시행령과 국세청 해석을 확인해야 합니다. 늘어나는 부분은 각자의 해당 주택 양도소득금액에서만 뺄 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "다른 부동산을 함께 팔아도 추가 2,250만 원을 공제받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 250만 원을 넘는 부분(최대 2,250만 원)은 장기거주주택의 양도소득금액에서만 뺍니다. 같은 해에 다른 부동산을 팔아도 그쪽 양도소득에는 쓸 수 없습니다. 여러 자산을 팔았다면 제103조 제2항의 공제 순서(감면소득금액이 아닌 양도소득금액에서 먼저, 그 안에서는 먼저 판 자산부터)도 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "양도가액 30억 원은 양도소득금액 기준인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 양도소득금액이 아니라 집을 판 가격인 양도가액이 30억 원 이하인지로 판정합니다. 양도가액과 양도소득금액을 섞어 보면 요건 판정이 달라질 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "대통령령으로 정하는 특수관계인에게 팔면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대통령령으로 정하는 특수관계인에게 양도하면 2,500만 원 공제 대상에서 제외됩니다. 특수관계인의 범위는 시행령에서 정하므로 시행령 공포 후 확인이 필요합니다. 파는 사람이 비거주자인 경우에도 대상이 아닙니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2028년 양도분과 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본공제 확대(제103조)는 2027년 1월 1일부터 적용되지만, 장기거주 소득공제와 장기보유 소득공제를 담은 제95조 개정규정은 2028년 1월 1일에야 시행됩니다. 2027년에 파는 집은 늘어난 기본공제를 적용하되 장기보유특별공제는 종전 제95조 방식으로 계산합니다. 2028년 양도분은 개정 제95조와 경과규정에 따라 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지방소득세도 함께 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "개인지방소득세는 양도소득세 산출세액의 10%로 계산합니다. 양도소득세가 855만 원 줄면 지방소득세도 85만 5,000원 줄어 합계 940만 5,000원이 줄어듭니다. 다만 공제로 세율 구간이 내려가면 2,250만 원 전체에 한 세율을 곱할 수 없고, 종전·개정 산출세액을 누진세율로 각각 계산해 차액을 구해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  html{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    color:#1f2937;font-size:13.5px;line-height:1.45;-webkit-text-size-adjust:100%;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  .wrap{
+    max-width:760px;margin:0 auto;padding:0 14px 13px;
+    background:linear-gradient(180deg,#fbfcfe 0%,#f7f9fc 100%);
+    border:1px solid #d7e0ea;border-radius:14px;
+  }
+  .lead{margin-top:8px;font-size:11.5px;color:#5b6b80;line-height:1.6}
+  .lead b{color:#1e3a5f;font-weight:700}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .grid2 > *{min-width:0}
+  .grid2 .wide{grid-column:1 / -1}
+  .fld{min-width:0}
+  label.f{display:block;font-size:11.5px;color:#475569;font-weight:600}
+  label.f .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  input[type=number],input[type=date],select{
+    display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;
+    font-size:13px;font-family:inherit;color:#111827;background:#fff;
+    -webkit-appearance:none;appearance:none;
+    border:1px solid #c7d3e0;border-radius:8px;font-variant-numeric:tabular-nums;
+  }
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]:focus,input[type=date]:focus,select:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+
+  .chips{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:10.5px;font-weight:700;color:#475569;background:#fff;
+    border:1px solid #cbd5e1;border-radius:14px;padding:3px 8px;cursor:pointer;
+    line-height:1.3;min-width:0;white-space:nowrap;
+  }
+  .chip:hover{background:#f1f5f9;color:#1e3a5f}
+  .chip:active{background:#e2e8f0}
+  .tiernote{margin-top:4px;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+  .tiernote b{color:#1e3a5f;font-weight:700}
+  .refbox{margin-top:9px;font-size:10.5px;color:#5b6b80;line-height:1.6;background:#f4f7fb;border:1px solid #e3eaf3;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+  .refbox b{color:#1e3a5f;font-weight:700}
+
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+  .seg2 label{display:block;min-width:0;position:relative}
+  .seg2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg2 span{
+    display:block;text-align:center;font-size:11.5px;font-weight:700;color:#475569;
+    background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 6px;
+    cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .result{margin-top:12px;border:1px solid #d7e0ea;border-radius:11px;overflow:hidden;background:#fff}
+  .rows{display:grid;grid-template-columns:1fr}
+  .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 12px;border-bottom:1px solid #eef2f7}
+  .r:last-child{border-bottom:0}
+  .r .k{font-size:12px;color:#475569;min-width:0}
+  .r .k i{font-style:normal;font-size:10px;color:#94a3b8;margin-left:4px;white-space:nowrap}
+  .r .v{font-size:13px;font-weight:700;color:#1f2937;text-align:right;white-space:nowrap;letter-spacing:-0.2px}
+  .r .v span{font-size:11px;font-weight:600;color:#64748b;margin-left:3px}
+  .r .v.ww{white-space:normal}
+  .r.hot{background:#f2f7fb}
+  .r.hot .v{color:#1e3a5f}
+  .cond{padding:8px 12px 9px;border-top:1px solid #eef2f7;background:#fcfdfe;font-size:11px;color:#5b6b80;line-height:1.6;overflow-wrap:anywhere}
+  .cond b{color:#1e3a5f;font-weight:700}
+
+  .disc{margin-top:10px;font-size:10px;color:#8b98a9;line-height:1.6}
+  .disc b{color:#64748b;font-weight:600}
+
+  /* --- 단독 검색노출·결과복사 공통 --- */
+  .copybar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid #e2e8f0;background:#fff}
+  .copybtn{font:inherit;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;cursor:pointer;line-height:1.2}
+  @media (min-width:561px){.copybtn{font-size:12.5px;padding:8px 12px}}
+  .copybtn:hover{background:#e2e8f0}
+  .copybtn.done{background:#eaf5ee;border-color:#9ac7ab;color:#1c6b3c}
+  .copybtn.ghost{background:#fff}
+  .copyhint{font-size:10.5px;color:#94a3b8;line-height:1.4}
+  .standalone-only{max-width:760px;margin:14px auto 26px;padding:0 14px;font-family:inherit;color:#1f2937}
+  .in-iframe .standalone-only{display:none !important}
+  .cta{display:block;text-decoration:none;color:#1e3a5f;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px}
+  .cta:hover{background:#f1f5f9}
+  .cta b{display:block;font-size:13px;letter-spacing:-0.2px}
+  .cta span{display:block;margin-top:4px;font-size:12px;color:#475569;line-height:1.45}
+  .faq{margin-top:16px;border-top:1px solid #e2e8f0;padding-top:12px}
+  .faq h2{font-size:13px;font-weight:700;color:#1e3a5f;margin:0 0 6px}
+  .faq dl{margin:0}
+  .faq dt{font-size:12.5px;font-weight:700;color:#1f2937;margin-top:10px}
+  .faq dd{margin:4px 0 0;font-size:12px;color:#475569;line-height:1.6}
+  .faq .src{margin:14px 0 0;font-size:10.5px;color:#94a3b8;line-height:1.5}
+  .faq .src a{color:#1e3a5f}
+  .nextbar{display:flex;align-items:center;gap:7px;margin:0 12px 12px;padding:8px 11px;
+           border:1px solid #dbe4ee;border-radius:9px;background:#f8fbfe;
+           font-size:12px;line-height:1.3;text-decoration:none;color:#1e3a5f;overflow:hidden}
+  .nextbar:hover{background:#eef5fb;border-color:#a9c1d8}
+  .nextbar .nl{flex:none;font-size:10.5px;font-weight:700;color:#7d8b9c;letter-spacing:-0.2px}
+  .nextbar .nt{flex:1 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nextbar .na{flex:none;font-weight:700;color:#1e3a5f}
+  @media (max-width:560px){
+    .nextbar{margin:0 10px 10px;padding:8px 9px;font-size:11.5px}
+    .nextbar .nl{display:none}
+  }
+
+  /* --- 공통: 프리셋·옵션·3칸 카드·비교표 --- */
+  .hero{margin:0 -14px 10px;padding:13px 14px 12px;background:linear-gradient(135deg,#15304d 0%,#1e3a5f 62%,#274a72 100%);border-radius:13px 13px 0 0;color:#fff}
+  .hero h1{font-size:16px;font-weight:700;letter-spacing:-0.3px;line-height:1.35;color:#fff}
+  .hero .badge{display:inline-block;margin-top:6px;max-width:100%;font-size:10px;font-weight:700;color:#dbe7f5;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.30);border-radius:18px;padding:2px 8px;line-height:1.45;letter-spacing:-0.1px}
+  .hero .sub{margin-top:7px;font-size:11px;color:#c8d8ea;line-height:1.55}
+  .hero .sub b{color:#fff;font-weight:700}
+  .yearbadge{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fdf0cf;background:rgba(200,169,97,.20);border:1px solid rgba(200,169,97,.55);border-radius:14px;padding:2px 8px;line-height:1.4}
+  .yearbadge[hidden]{display:none !important}
+
+  .presetlab{font-size:11.5px;font-weight:700;color:#475569;margin:0 0 5px}
+  .presetlab span{font-weight:400;color:#94a3b8;font-size:10px;margin-left:3px}
+  .presets{display:grid;gap:5px}
+  .preset{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-width:0;font-size:11.5px;font-weight:700;color:#1e3a5f;background:#f8fbfe;border:1px solid #c3d3e3;border-radius:8px;padding:8px 9px;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}
+  .preset span{flex:1 1 auto;min-width:0}
+  .preset:after{content:"\2192";flex:none;font-weight:700;color:#1e3a5f}
+  .preset:hover{background:#eaf2fa;border-color:#9fb9d3}
+  .preset.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .preset.on:after{color:#fff}
+  .preset:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  @media (min-width:561px){ .presets{grid-template-columns:1fr 1fr 1fr} }
+
+  .optrow{margin-top:9px}
+  .optrow .lbl{font-size:11.5px;font-weight:600;color:#475569}
+  .optrow .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .opts{display:grid;gap:5px;margin-top:5px}
+  .opts label{display:block;min-width:0;position:relative}
+  .opts input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .opts span{display:block;font-size:11.5px;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+  .opts span b{color:#1e3a5f;font-weight:700}
+  .opts span em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#7d8ea6;margin-left:4px}
+  .opts input:checked + span{border-color:#1e3a5f;background:#eef4fb;box-shadow:inset 0 0 0 1px #1e3a5f}
+  .opts input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.2)}
+
+  .anote{margin-top:9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe;font-size:11px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .anote summary{cursor:pointer;padding:7px 26px 7px 10px;font-weight:700;color:#1e3a5f;list-style:none;position:relative;font-size:11px}
+  .anote summary::-webkit-details-marker{display:none}
+  .anote summary:after{content:"+";position:absolute;right:10px;top:6px;font-weight:700;color:#64748b;font-size:13px}
+  .anote[open] summary:after{content:"−"}
+  .anote .ab{padding:7px 10px 9px;border-top:1px solid #e3eaf3;font-size:10.5px;color:#5b6b80;line-height:1.6}
+  .anote .ab b{color:#1e3a5f;font-weight:700}
+
+  .warn{margin-top:9px;padding:7px 10px;background:#fff7e6;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+  .warn[hidden]{display:none !important}
+  .warn .wb{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 5px;margin-right:5px;font-size:10px;vertical-align:1px}
+
+  .hl{padding:11px 12px 10px;background:linear-gradient(160deg,#17324f,#1e3a5f);color:#fff}
+  .hl .k{font-size:10.5px;font-weight:700;color:#9fc0e0;letter-spacing:.3px}
+  .hl .v{margin-top:1px;font-size:19px;font-weight:700;letter-spacing:-0.45px;line-height:1.3;overflow-wrap:anywhere}
+  .hl .b{margin-top:4px;font-size:11px;color:#c3d3e6;line-height:1.5;overflow-wrap:anywhere}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid #e3eaf3;background:#fff}
+  .rc{padding:9px 10px 9px;min-width:0;border-right:1px solid #eef2f7}
+  .rc:last-child{border-right:0}
+  .rc .rk{font-size:10.5px;font-weight:700;color:#64748b;line-height:1.35}
+  .rc .rv{margin-top:2px;font-size:17px;font-weight:700;color:#1e3a5f;letter-spacing:-0.4px;line-height:1.25;overflow-wrap:anywhere}
+  .rc .rv small{font-size:10.5px;font-weight:600;color:#64748b;margin-left:2px;letter-spacing:0}
+  .rc .rs{margin-top:3px;font-size:10px;color:#64748b;line-height:1.45;overflow-wrap:anywhere}
+  .rc.win{background:#eef4fb}
+  .rc.win .rv{color:#14304f}
+
+  .tblwrap{width:100%;background:#fff}
+  table.cmpt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmpt th,.cmpt td{padding:6px 7px;font-size:11px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid #eef2f7;word-break:keep-all;overflow-wrap:anywhere}
+  .cmpt thead th{background:#f4f7fb;color:#475569;font-weight:700;font-size:10.5px;border-bottom:1px solid #dbe4ee}
+  .cmpt thead th:first-child{width:62px;color:#94a3b8;font-weight:600}
+  .cmpt tbody th{width:62px;font-weight:700;color:#64748b;font-size:10.5px;background:#fcfdfe}
+  .cmpt tbody td{color:#1f2937}
+  .cmpt tbody tr:nth-child(even) td{background:#fafcfe}
+  .cmpt tbody tr.final td{font-weight:700;color:#1e3a5f;background:#f2f7fb}
+  .cmpt tbody tr:last-child th,.cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt.four thead th:first-child,.cmpt.four tbody th{width:88px}
+  .cmpt.four thead th+th,.cmpt.four td{text-align:right}
+  .cmpt.four thead th:nth-child(2){text-align:right}
+  .cmpt.four tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+  .neg{color:#b45309}
+  .pos{color:#1c6b3c}
+  .free{color:#1c6b3c;font-weight:700}
+
+  .rows{border-top:1px solid #eef2f7}
+
+  /*EMBED-CSS*/
+  .embedtoast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 24px)}
+  .embedtoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /*EMBED-CSS-END*/
+
+  @media (max-width:560px){
+    body{font-size:12.5px}
+    .wrap{padding-left:11px;padding-right:11px}
+    .hero{margin:0 -11px 9px;padding:12px 11px 11px;border-radius:12px 12px 0 0}
+    .hero h1{font-size:14px}
+    .hero .sub{font-size:10.5px}
+    .hero .badge{font-size:9.5px;padding:2px 7px}
+    .presetlab{font-size:10.5px}
+    .presetlab span{display:none}
+    .preset{font-size:10.5px;padding:7px 8px}
+    label.f{font-size:10.5px}
+    input[type=number],input[type=date],select{font-size:12.5px;padding:6px 7px}
+    .opts span{font-size:10.5px;padding:6px 8px}
+    .anote summary{font-size:10.5px}
+    .hl .v{font-size:17px}
+    .cards3{grid-template-columns:1fr 1fr}
+    .rc:nth-child(2){border-right:0}
+    .rc.win{grid-column:1 / -1;border-top:1px solid #e3eaf3}
+    .rc .rv{font-size:15px}
+    .rc .rk{font-size:10px}
+    .r{padding:6px 10px}
+    .r .k{font-size:11px;overflow-wrap:anywhere}
+    .r .k i{display:block;margin-left:0;font-size:9.5px}
+    .r .v{font-size:12px}
+    .r .v.ww{min-width:0;overflow-wrap:anywhere}
+    .cond{padding:7px 10px;font-size:10.5px}
+    .cmpt th,.cmpt td{padding:5px 5px;font-size:10.5px}
+    .cmpt thead th{font-size:10px}
+    .cmpt thead th:first-child,.cmpt tbody th{width:54px}
+    .cmpt tbody th{font-size:10px}
+    table.cmpt.four thead th:first-child,table.cmpt.four tbody th{width:84px;font-size:9.5px;line-height:1.4}
+    table.cmpt.four th,table.cmpt.four td{font-size:10px;padding:5px 4px}
+    table.cmpt.four td{font-size:9.5px}
+  }
+  @media (max-width:355px){
+    .grid2{grid-template-columns:1fr}
+  }
+
+  /* --- 2026-12-18 신규 5종 공통 보강 --- */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  .nexts .nextbar:last-child{margin-bottom:0}
+  .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:70px}
+  .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:84px}
+  .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:136px}
+  .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:112px}
+  .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:96px}
+  .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:56px}
+  .cmpt.cmp4 thead th+th,.cmpt.cmp4 td{text-align:left}
+  .cmpt td.hlcell,.cmpt tbody th.hlcell{background:#eef4fb;color:#14304f;font-weight:700}
+  .cmpt thead th.hlcell{background:#1e3a5f;color:#fff}
+  .cmpt td.on{background:#eef4fb}
+  .cmpt thead th.on{background:#1e3a5f;color:#fff}
+  .cmpt.cmp4 tbody tr.final td{background:#f2f7fb}
+  .cmpt.small th,.cmpt.small td{font-size:10px}
+  .refbox table,.anote .ab table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th,.anote .ab td,.anote .ab th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th,.anote .ab th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td,.anote .ab tr:last-child td{border-bottom:0}
+  @media (min-width:561px){ .presets.p2x2{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){
+    .cmpt.t3w thead th:first-child,.cmpt.t3w tbody th{width:60px}
+    .cmpt.t4w thead th:first-child,.cmpt.t4w tbody th{width:68px}
+    .cmpt.chkw thead th:first-child,.cmpt.chkw tbody th{width:112px}
+    .cmpt.two2 thead th:first-child,.cmpt.two2 tbody th{width:92px}
+    .cmpt.wsv thead th:first-child,.cmpt.wsv tbody th{width:74px}
+    .cmpt.cmp4 thead th:first-child,.cmpt.cmp4 tbody th{width:46px}
+    .cmpt.small th,.cmpt.small td{font-size:9.5px;padding:4px 4px}
+  }
+  /* --- 2026-12-19 문화누리카드 위젯: 탭·제외 체크·4열 표 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .tabs2 label{display:block;min-width:0;position:relative}
+  .tabs2 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .tabs2 span{display:block;text-align:center;font-size:12px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:9px;padding:9px 6px;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs2 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .tabs2 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .tabpanel{margin-top:3px}
+  .tabpanel[hidden]{display:none !important}
+  .exbox{margin-top:9px;padding:8px 10px 9px;border:1px solid #dbe4ee;border-radius:8px;background:#f8fbfe}
+  .exbox .lbl{font-size:11.5px;font-weight:700;color:#475569}
+  .exbox .lbl .hint{font-weight:400;color:#94a3b8;font-size:10.5px;margin-left:2px}
+  .exi{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:11px;color:#334155;font-weight:600;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+  .exi input{flex:none;width:14px;height:14px;margin-top:1px;accent-color:#1e3a5f;cursor:pointer}
+  .warn2{margin:0 0 8px;padding:7px 10px;background:#fdf6e7;border:1px solid #f0dfb8;border-radius:8px;color:#8a5a12;font-size:10.5px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+  .warn2 b{font-weight:700}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:92px}
+  .cmpt.per4 thead th:nth-child(2),.cmpt.per4 td:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 td:nth-child(3),.cmpt.per4 thead th:nth-child(4),.cmpt.per4 td:nth-child(4){text-align:right;white-space:nowrap}
+  .cmpt.per4 thead th:first-child,.cmpt.per4 thead th:nth-child(2){text-align:left}
+  .cmpt.per4 thead th:nth-child(3),.cmpt.per4 thead th:nth-child(4){text-align:right}
+  .cmpt tbody tr.dim td,.cmpt tbody tr.dim th{color:#94a3b8}
+  .cmpt.sect th{background:#eef4fb !important;color:#14304f !important;font-size:10.5px !important;font-weight:700;letter-spacing:-0.1px}
+  @media (max-width:560px){
+    .tabs2 span{font-size:11px;padding:8px 4px}
+    .exbox .lbl{font-size:10.5px}
+    .exi{font-size:10.5px}
+    .cmpt.per4 thead th:first-child,.cmpt.per4 tbody th{width:62px}
+    .cmpt.per4 th,.cmpt.per4 td{font-size:9.5px;padding:4px 3px}
+  }
+
+  /* --- 2026-12-29 (티2 87호) 장기거주주택 양도소득 기본공제 2,500만 원 계산기 --- */
+  .hero h1{word-break:keep-all;overflow-wrap:anywhere}
+  .thebs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 9px}
+  .thebs .tb{display:inline-block;font-size:9.5px;font-weight:700;color:#14304f;background:#e7eef6;border:1px solid #c9d8e8;border-radius:11px;padding:2px 8px;line-height:1.55;white-space:nowrap}
+  .chips .chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  /* 선택 버튼 2개: 310px에서도 글자 잘림 없이 줄바꿈 */
+  .seg2 label{display:flex}
+  .seg2 span{flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;display:flex;align-items:center;justify-content:center}
+  /* 소유 형태 3버튼 */
+  .seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:5px}
+  .seg3 label{display:block;min-width:0;position:relative}
+  .seg3 input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+  .seg3 span{display:block;text-align:center;font-size:11px;font-weight:700;color:#475569;background:#fff;border:1px solid #c7d3e0;border-radius:8px;padding:6px 3px;cursor:pointer;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+  .seg3 span b{display:block;font-weight:700;font-size:11px;letter-spacing:-.1px}
+  .seg3 span small{display:block;font-size:9px;font-weight:600;color:#7d8ea6;line-height:1.3;margin-top:1px}
+  .seg3 input:checked + span{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .seg3 input:checked + span small{color:#c8d8ea}
+  .seg3 input:focus-visible + span{box-shadow:0 0 0 2px rgba(30,58,95,.25)}
+  .fld[hidden]{display:none !important}
+
+  /* 상단 주의 카드 */
+  .warncard{margin:0 0 10px;padding:8px 11px 9px;background:#fff7e6;border:1px solid #f0c97a;border-radius:9px;color:#7a4d0f;font-size:10.5px;line-height:1.6;overflow-wrap:anywhere}
+  .warncard .wcTag{display:inline-block;background:#b45309;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;font-size:9.5px;font-weight:700;vertical-align:1.5px;line-height:1.5}
+  .warncard b{font-size:10.5px;font-weight:700;color:#6b3f08;letter-spacing:-.1px}
+  .warncard .wct{display:block;margin-top:3px;font-size:10px;font-weight:600;color:#8a5a12;line-height:1.55}
+
+  .refbox a{color:#1e3a5f}
+  .refbox table{width:100%;border-collapse:collapse;margin-top:5px;table-layout:fixed}
+  .refbox td,.refbox th{padding:3px 5px;border-bottom:1px solid #e3eaf3;font-size:10px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .refbox th{color:#1e3a5f;font-weight:700}
+  .refbox tr:last-child td{border-bottom:0}
+  .refbox table.ptbl td.hlc,.refbox table.ptbl th.hlc{background:#eef4fb;font-weight:700;color:#14304f}
+  .refbox table.ptbl th.hlc{background:#1e3a5f;color:#fff}
+  .refbox table.ptbl.k3 th:nth-child(1),.refbox table.ptbl.k3 td:nth-child(1){width:50%}
+  .refbox table.ptbl.k3 th:nth-child(2),.refbox table.ptbl.k3 td:nth-child(2){width:16%}
+  .refbox table.ptbl.k3 th:nth-child(3),.refbox table.ptbl.k3 td:nth-child(3){width:34%}
+  .refbox table.ptbl.k4 th:nth-child(1),.refbox table.ptbl.k4 td:nth-child(1){width:35%}
+  .refbox table.ptbl.k4 th:nth-child(2),.refbox table.ptbl.k4 td:nth-child(2){width:11%}
+  .refbox table.ptbl.k4 th:nth-child(3),.refbox table.ptbl.k4 td:nth-child(3){width:27%}
+  .refbox table.ptbl.k4 th:nth-child(4),.refbox table.ptbl.k4 td:nth-child(4){width:27%}
+  .refbox table.ptbl.k3b th:nth-child(1),.refbox table.ptbl.k3b td:nth-child(1){width:27%}
+  .refbox table.ptbl.k3b th:nth-child(2),.refbox table.ptbl.k3b td:nth-child(2){width:22%}
+  .refbox table.ptbl.k3b th:nth-child(3),.refbox table.ptbl.k3b td:nth-child(3){width:51%}
+
+  .exccta{display:block;padding:7px 12px;border-bottom:1px solid #e3eaf3;background:#f8fafc;text-decoration:none;color:#1e3a5f;font-size:11px;font-weight:600;line-height:1.5;letter-spacing:-0.15px;overflow-wrap:anywhere}
+  .exccta:hover{background:#eef4fb}
+  .exccta .tag{display:inline-block;margin-right:5px;font-size:9.5px;font-weight:700;color:#476176;background:#e7eef6;border:1px solid #c9d8e8;border-radius:4px;padding:1px 5px;vertical-align:1.5px;letter-spacing:.1px}
+
+  /* 판정 배지 박스 */
+  .vbox{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:8px 12px;border-bottom:1px solid #e3eaf3;background:#f8fbfe}
+  .vbox .vb{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 8px;line-height:1.45;letter-spacing:-.1px;overflow-wrap:anywhere}
+  .vbox.new{background:#f2faf5}
+  .vbox.new .vb{background:#1c6b3c;color:#fff;border:1px solid #1c6b3c}
+  .vbox.ok .vb{background:#e7f1fb;color:#14304f;border:1px solid #b9cfe6}
+  .vbox.no .vb{background:#b45309;color:#fff;border:1px solid #b45309}
+  .vbox .vs{flex:1 1 150px;min-width:0;font-size:10.5px;color:#5b6b80;line-height:1.5;overflow-wrap:anywhere}
+
+  /* 제95조 카드 · 공동명의 안분 카드 */
+  .y95card{margin:8px 10px 0;padding:8px 10px 9px;background:#eef4fb;border:1px solid #c3d5e8;border-radius:9px;color:#14304f;font-size:10.5px;line-height:1.6;overflow-wrap:anywhere}
+  .y95card .ycTag{display:inline-block;background:#1e3a5f;color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;font-size:9.5px;font-weight:700;vertical-align:1.5px;line-height:1.5}
+  .y95card b{font-weight:700;color:#0f2a47}
+  .owncard{background:#f4f8ff;border-color:#c9d8e8}
+
+  /* 요건 판정 체크리스트 */
+  .chklist{margin:8px 10px 0;border:1px solid #dbe4ee;border-radius:10px;background:#fff;overflow:hidden}
+  .chkhead{padding:6px 10px;background:#f4f7fb;border-bottom:1px solid #e3eaf3;font-size:10.5px;font-weight:700;color:#1e3a5f;line-height:1.45;overflow-wrap:anywhere}
+  .ck{display:flex;align-items:flex-start;gap:7px;padding:6px 10px;border-bottom:1px solid #eef2f7}
+  .ck:last-of-type{border-bottom:0}
+  .ck .ckb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:700;color:#fff;background:#b45309;margin-top:1px;line-height:1}
+  .ck.ok .ckb{background:#1c6b3c}
+  .ck .ckt{flex:1 1 auto;min-width:0;font-size:10.5px;color:#334155;line-height:1.45;overflow-wrap:anywhere}
+  .ck .ckt b{display:block;font-size:11px;color:#14304f;font-weight:700;line-height:1.4}
+  .ck .ckt span{display:block;font-size:10px;color:#64748b;line-height:1.45}
+  .ck .ckv{flex:none;font-size:10.5px;font-weight:700;color:#b45309;white-space:nowrap;margin-top:1px}
+  .ck.ok .ckv{color:#1c6b3c}
+  .chkfoot{padding:5px 10px 6px;background:#fafcfe;border-top:1px solid #eef2f7;font-size:9.5px;color:#7d8ea6;line-height:1.5;overflow-wrap:anywhere}
+
+  /* 종전 vs 개정 3열 비교표 */
+  .cmpt.cmp3w thead th:first-child,.cmpt.cmp3w tbody th{width:96px}
+  .cmpt.cmp3w thead th:first-child{text-align:left}
+  .cmpt.cmp3w thead th:nth-child(2),.cmpt.cmp3w td:nth-child(2),
+  .cmpt.cmp3w thead th:nth-child(3),.cmpt.cmp3w td:nth-child(3){text-align:right}
+  .cmpt.cmp3w tbody tr.final td{background:#f2f7fb;font-weight:700;color:#1e3a5f}
+  .cmpt.cmp3w tbody tr.final th{color:#1e3a5f;background:#f2f7fb}
+
+  @media (max-width:560px){
+    .refbox table{font-size:9.5px}
+    .refbox table.ptbl th,.refbox table.ptbl td{font-size:9.5px;padding:3px 3px}
+    .seg3{gap:4px}
+    .seg3 span{padding:5px 2px;font-size:10px}
+    .seg3 span b{font-size:10px}
+    .seg3 span small{font-size:8.5px}
+    .vbox{padding:7px 10px}
+    .vbox .vb{font-size:10px}
+    .vbox .vs{flex:1 1 100%}
+    .cmpt.cmp3w thead th:first-child,.cmpt.cmp3w tbody th{width:64px}
+    .cmpt.cmp3w th,.cmpt.cmp3w td{font-size:9.5px;padding:4px 3px}
+    .cmpt.cmp3w thead th{font-size:9.5px}
+  }
+</style>
+</head>
+
+<body>
+<script>if(window.top!==window.self){document.body.classList.add('in-iframe');}</script>
+<div class="wrap">
+  <div class="hero">
+    <h1>장기거주주택 양도소득 기본공제 2,500만 원 계산기</h1>
+    <div class="badge">기준일 2026.12.29 · 소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 2027-01-01 시행 · 거주 10년 이상·양도가액 30억 원 이하 1세대 1주택</div>
+    <p class="sub"><b>양도소득금액</b>·<b>보유·거주기간</b>·<b>양도가액</b>·<b>소유 형태</b>를 넣으면 <b>요건 5가지</b>를 판정하고, <b>종전 250만 원</b>과 <b>개정 2,500만 원</b>의 과세표준·산출세액·절세액(<b>지방소득세 10% 별도</b>)을 8구간 누진세율로 계산합니다.</p>
+  </div>
+
+  <div class="thebs" aria-label="장기거주주택 양도소득 기본공제 2,500만 원 핵심 기준">
+    <span class="tb">2027-01-01 시행</span>
+    <span class="tb">기본공제 250만→2,500만</span>
+    <span class="tb">추가 공제 2,250만 원</span>
+    <span class="tb">거주 10년·양도가액 30억 이하</span>
+    <span class="tb">2027년 양도분은 제95조 개정 전</span>
+  </div>
+
+  <div class="warncard" id="topWarn" role="note">
+    <span class="wcTag">주의</span><b>초과 공제분(최대 2,250만 원)은 장기거주주택 양도소득금액에서만 — 같은 해에 판 다른 부동산 양도소득에는 쓸 수 없습니다</b>
+    <span class="wct">제103조 제1항 단서: 250만 원을 넘는 부분은 장기거주주택의 양도소득금액에서만 뺍니다. 같은 해에 다른 부동산을 함께 팔아도 늘어난 2,250만 원을 나눠 쓸 수 없습니다. 2027년 양도분의 장기보유특별공제는 종전 제95조로 계산합니다(제95조 개정은 2028-01-01 시행).</span>
+  </div>
+
+  <div class="presetlab">3초 내 상황 고르기 <span>예시를 누르면 조건이 채워집니다</span></div>
+  <div class="presets p2x2" id="presets">
+    <button type="button" class="preset" data-preset="p1"><span>사례 1 · 양도소득금액 2억 원 · 요건 충족 → 양도소득세 855만 원 절세</span></button>
+    <button type="button" class="preset" data-preset="p2"><span>사례 2 · 양도소득금액 12억 원 · 요건 충족 → 1,012만 5,000원 절세</span></button>
+    <button type="button" class="preset" data-preset="p3"><span>보유 15년·거주 8년 → 거주 10년 미달, 종전 250만 원</span></button>
+    <button type="button" class="preset" data-preset="p4"><span>그 외 공동명의 50% → 공제 1,250만 원 안분</span></button>
+  </div>
+
+  <div class="grid2">
+    <div class="fld wide">
+      <label class="f" for="income">장기거주주택 양도소득금액 (원) <span class="hint">양도차익에서 필요경비·장기보유특별공제 등을 뺀 금액 · 예: 200000000 = 2억 원</span></label>
+      <input type="number" id="income" inputmode="numeric" min="0" max="5000000000000" step="1000000" value="200000000">
+      <div class="chips" id="incomeChips">
+        <button type="button" class="chip" data-target="income" data-val="100000000">1억</button>
+        <button type="button" class="chip" data-target="income" data-val="200000000">2억</button>
+        <button type="button" class="chip" data-target="income" data-val="500000000">5억</button>
+        <button type="button" class="chip" data-target="income" data-val="1200000000">12억</button>
+      </div>
+    </div>
+    <div class="fld wide">
+      <label class="f" for="price">양도가액 (원) <span class="hint">집을 판 가격 — 30억 원 이하 요건 · 양도소득금액이 아님</span></label>
+      <input type="number" id="price" inputmode="numeric" min="0" max="5000000000000" step="10000000" value="1500000000">
+      <div class="chips" id="priceChips">
+        <button type="button" class="chip" data-target="price" data-val="1000000000">10억</button>
+        <button type="button" class="chip" data-target="price" data-val="1500000000">15억</button>
+        <button type="button" class="chip" data-target="price" data-val="2000000000">20억</button>
+        <button type="button" class="chip" data-target="price" data-val="3000000000">30억</button>
+        <button type="button" class="chip" data-target="price" data-val="3500000000">35억</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="hold">보유기간 (년)</label>
+      <input type="number" id="hold" inputmode="numeric" min="0" max="80" step="1" value="15">
+      <div class="chips" id="holdChips">
+        <button type="button" class="chip" data-target="hold" data-val="5">5년</button>
+        <button type="button" class="chip" data-target="hold" data-val="10">10년</button>
+        <button type="button" class="chip" data-target="hold" data-val="15">15년</button>
+        <button type="button" class="chip" data-target="hold" data-val="20">20년</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label class="f" for="reside">거주기간 (년) <span class="hint">보유기간 중 거주</span></label>
+      <input type="number" id="reside" inputmode="numeric" min="0" max="80" step="1" value="12">
+      <div class="chips" id="resideChips">
+        <button type="button" class="chip" data-target="reside" data-val="8">8년</button>
+        <button type="button" class="chip" data-target="reside" data-val="10">10년</button>
+        <button type="button" class="chip" data-target="reside" data-val="12">12년</button>
+        <button type="button" class="chip" data-target="reside" data-val="15">15년</button>
+      </div>
+    </div>
+    <div class="fld wide">
+      <div class="f" id="onehouseLab">1세대 1주택 여부 <span class="hint">대통령령으로 정하는 1세대 1주택</span></div>
+      <div class="seg2" role="radiogroup" aria-labelledby="onehouseLab">
+        <label><input type="radio" name="onehouse" value="yes" checked><span>예 — 1세대 1주택</span></label>
+        <label><input type="radio" name="onehouse" value="no"><span>아니오</span></label>
+      </div>
+    </div>
+    <div class="fld wide">
+      <div class="f" id="buyerLab">양수인 유형 <span class="hint">특수관계인에게 팔면 제외</span></div>
+      <div class="seg2" role="radiogroup" aria-labelledby="buyerLab">
+        <label><input type="radio" name="buyer" value="normal" checked><span>일반 양수인</span></label>
+        <label><input type="radio" name="buyer" value="related"><span>대통령령 특수관계인</span></label>
+      </div>
+    </div>
+    <div class="fld wide">
+      <div class="f" id="ownLab">소유 형태 <span class="hint">제103조 제4항 공동소유 안분</span></div>
+      <div class="seg3" role="radiogroup" aria-labelledby="ownLab">
+        <label><input type="radio" name="own" value="single" checked><span><b>단독 소유</b><small>안분 없음</small></span></label>
+        <label><input type="radio" name="own" value="spouse"><span><b>부부 공동명의</b><small>안분 제외 · 시행령 확인</small></span></label>
+        <label><input type="radio" name="own" value="other"><span><b>그 외 공동명의</b><small>지분율 안분</small></span></label>
+      </div>
+    </div>
+    <div class="fld wide" id="shareRow" hidden>
+      <label class="f" for="share">내 지분율 (%) <span class="hint">그 외 공동명의 — 2,500만 원 × 지분율</span></label>
+      <input type="number" id="share" inputmode="numeric" min="1" max="100" step="1" value="50">
+      <div class="chips" id="shareChips">
+        <button type="button" class="chip" data-target="share" data-val="25">25%</button>
+        <button type="button" class="chip" data-target="share" data-val="33">33%</button>
+        <button type="button" class="chip" data-target="share" data-val="50">50%</button>
+        <button type="button" class="chip" data-target="share" data-val="70">70%</button>
+      </div>
+    </div>
+    <div class="fld wide">
+      <div class="f" id="whenLab">양도 예정일 <span class="hint">부칙 제13조 — 2027년 1월 1일 이후 양도분부터</span></div>
+      <div class="seg2" role="radiogroup" aria-labelledby="whenLab">
+        <label><input type="radio" name="when" value="after" checked><span>2027년 1월 1일 이후 양도</span></label>
+        <label><input type="radio" name="when" value="before"><span>2027년 이전 양도</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="hl">
+      <div class="k">2027-01-01 시행 · 거주 10년 이상 1세대 1주택 · 양도가액 30억 이하 → 연 2,500만 원 (종전 250만 원)</div>
+      <div class="v" id="hlV">-</div>
+      <div class="b" id="hlB"></div>
+    </div>
+
+    <div class="vbox ok" id="verdictBox">
+      <span class="vb" id="verdictBadge">-</span>
+      <span class="vs" id="verdictSub"></span>
+    </div>
+
+    <a class="exccta" id="excCta" href="https://financemoneylab.tistory.com/" target="_blank" rel="noopener"><span class="tag">원문 확인</span>2,500만 원 공제·거주 10년, 2027년 양도세부터 달라지는 1세대 1주택과 2028년 차이 →</a>
+
+    <div class="cards3">
+      <div class="rc win">
+        <div class="rk">적용 기본공제</div>
+        <div class="rv" id="cardAv">-</div>
+        <div class="rs" id="cardAs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">양도소득세 절세액 <span style="font-weight:600">(지방세 별도)</span></div>
+        <div class="rv" id="cardBv">-</div>
+        <div class="rs" id="cardBs"></div>
+      </div>
+      <div class="rc">
+        <div class="rk">산출세액 (종전 → 개정)</div>
+        <div class="rv" id="cardCv">-</div>
+        <div class="rs" id="cardCs"></div>
+      </div>
+    </div>
+
+    <div class="y95card" id="y95Card"></div>
+
+    <div class="chklist" id="chkList"></div>
+
+    <div class="y95card owncard" id="ownNote"></div>
+
+    <div class="warn" id="warnBox" hidden></div>
+
+    <div class="tblwrap">
+      <table class="cmpt cmp3w" aria-label="장기거주주택 양도소득 기본공제 종전·개정 계산 내역">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">종전 (250만 원)</th><th scope="col">개정 (2,500만 원)</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cond" id="cond"></div>
+  </div>
+
+  <div class="refbox" id="refNote"></div>
+
+  <div class="refbox" id="rateTable">
+    <b>2027년 양도소득세 일반 기본세율 — 8구간 누진세율 (소득세법 제55조)</b>
+    <table class="ptbl k3">
+      <tr><th>과세표준</th><th>세율</th><th>누진공제</th></tr>
+      <tr><td>1,400만 원 이하</td><td>6%</td><td>없음</td></tr>
+      <tr><td>1,400만 원 초과~5,000만 원 이하</td><td>15%</td><td>126만 원</td></tr>
+      <tr><td>5,000만 원 초과~8,800만 원 이하</td><td>24%</td><td>576만 원</td></tr>
+      <tr><td>8,800만 원 초과~1억 5,000만 원 이하</td><td>35%</td><td>1,544만 원</td></tr>
+      <tr><td>1억 5,000만 원 초과~3억 원 이하</td><td>38%</td><td>1,994만 원</td></tr>
+      <tr><td>3억 원 초과~5억 원 이하</td><td>40%</td><td>2,594만 원</td></tr>
+      <tr><td>5억 원 초과~10억 원 이하</td><td>42%</td><td>3,594만 원</td></tr>
+      <tr><td>10억 원 초과</td><td>45%</td><td>6,594만 원</td></tr>
+    </table>
+    <div class="tiernote">산출세액 = 과세표준 × 세율 − 누진공제 · 개인지방소득세는 양도소득세 산출세액의 10%로 따로 계산합니다. 보유기간이 짧은 자산이나 중과 대상 주택·토지에는 다른 세율이 붙을 수 있습니다.</div>
+  </div>
+
+  <div class="refbox" id="saveTable">
+    <b>과세표준 구간별 기본공제 확대 효과 — 추가 2,250만 원 × 세율 (구간 유지 가정)</b>
+    <table class="ptbl k4">
+      <tr><th>과세표준</th><th>세율</th><th>양도소득세 감소</th><th>지방세 포함 합계</th></tr>
+      <tr><td>1,400만 원 이하</td><td>6%</td><td>135만 원</td><td>148만 5,000원</td></tr>
+      <tr><td>1,400만~5,000만 원</td><td>15%</td><td>337만 5,000원</td><td>371만 2,500원</td></tr>
+      <tr><td>5,000만~8,800만 원</td><td>24%</td><td>540만 원</td><td>594만 원</td></tr>
+      <tr><td>8,800만~1억 5,000만 원</td><td>35%</td><td>787만 5,000원</td><td>866만 2,500원</td></tr>
+      <tr><td>1억 5,000만~3억 원</td><td>38%</td><td>855만 원</td><td>940만 5,000원</td></tr>
+      <tr><td>3억 원~5억 원</td><td>40%</td><td>900만 원</td><td>990만 원</td></tr>
+      <tr><td>5억 원~10억 원</td><td>42%</td><td>945만 원</td><td>1,039만 5,000원</td></tr>
+      <tr><td>10억 원 초과</td><td>45%</td><td>1,012만 5,000원</td><td>1,113만 7,500원</td></tr>
+    </table>
+    <div class="tiernote">공제 전후 과세표준이 같은 세율 구간이면 2,250만 원에 그 세율을 곱한 만큼 줄어듭니다. 공제 때문에 세율 구간이 내려가면 2,250만 원 전체에 한 세율을 곱할 수 없고, 공제 전과 후의 산출세액을 누진세율로 각각 계산해 차액을 구해야 합니다.</div>
+  </div>
+
+  <div class="refbox" id="ownTable">
+    <b>공동소유·분할 양도에 따른 공제 안분 — 제103조 제4항</b>
+    <table class="ptbl k3b">
+      <tr><th>소유·양도 형태</th><th>제103조 제4항</th><th>확인할 사항</th></tr>
+      <tr><td>단독 소유 주택 양도</td><td>안분 규정 해당 없음</td><td>장기거주주택 기본 요건 확인</td></tr>
+      <tr><td>거주자와 배우자의 공동소유</td><td>안분 대상에서 제외</td><td>조문상 각자 2,500만 원 적용 여부는 시행령·국세청 해석 확인 필요 (본인 양도소득금액 범위)</td></tr>
+      <tr><td>배우자가 아닌 2인 이상 공동소유</td><td>안분 적용</td><td>보유 지분 비율대로 공제액 계산 — 안분 방식은 시행령 확인 필요</td></tr>
+      <tr><td>장기거주주택 분할 양도</td><td>안분 적용</td><td>분할 양도 비율대로 공제액 계산</td></tr>
+    </table>
+    <div class="tiernote">제103조 제4항은 2인 이상이 함께 가진 장기거주주택을 양도하거나 나누어 양도할 때 공제액을 지분 비율 또는 분할 양도 비율대로 나누도록 하면서 거주자와 배우자의 공동소유를 그 대상에서 빼고 있습니다.</div>
+  </div>
+
+  <div class="refbox" id="howto">
+    <b>제도 한눈에 — 2027-01-01 시행 (소득세법 제103조, 법률 제22151호, 2026-12-22 공포)</b><br>
+    · <b>대상</b>: 대통령령으로 정하는 1세대 1주택 중 보유기간 중 10년 이상 거주 · 양도가액 30억 원 이하 · 대통령령 특수관계인 외 · 거주자(비거주자 제외)<br>
+    · <b>공제액</b>: 연 <b>2,500만 원</b> (종전 250만 원에 2,500만 원을 더 얹는 것이 아니라 250만 원을 포함한 금액 → 늘어나는 금액 최대 <b>2,250만 원</b>)<br>
+    · <b>250만 원을 넘는 부분</b>은 장기거주주택의 양도소득금액에서만 공제 — 같은 해 다른 부동산 양도소득에는 쓸 수 없음<br>
+    · 거주기간 계산 방식·특수관계인 범위·일시적 2주택·상속주택 같은 1세대 1주택 특례 범위는 <b>시행령</b> 확인<br>
+    · 같은 해 여러 자산을 팔았다면 제103조 제2항의 공제 순서(감면소득금액이 아닌 양도소득금액에서 먼저, 그 안에서는 먼저 판 자산부터)<br>
+    · <b>2027년 양도분</b>은 제95조 개정(장기거주 소득공제·장기보유 소득공제, 2028-01-01 시행) 전이라 장기보유특별공제는 종전 제95조로 계산<br>
+    · <b>양도 시점</b>은 계약일이 아니라 대금청산일 등을 기준으로 판단
+  </div>
+
+  <div class="refbox" id="srcNote">
+    <b>공식 출처</b> · <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=010300&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 소득세법 제103조(2027-01-01 시행)</a> · <a href="https://law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292829" target="_blank" rel="noopener">법률 제22151호 소득세법 일부개정법률 및 부칙</a> · 소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 시행령 미공포 항목은 확인 필요 · 기준일 2026-12-29
+  </div>
+
+  <div class="disc" id="guardbox">
+    <b>참고용 계산</b> · 일반 기본세율(8구간 누진세율)이 적용되는 일반 양도소득 기준입니다. 단기보유 자산·다주택 중과 주택·비사업용 토지처럼 세율이 따로 정해진 자산은 이 계산으로 절세액을 알 수 없습니다. · 지방소득세는 양도소득세 산출세액의 10%로 계산했습니다. · 실제 신고세액은 양도차익·필요경비·장기보유특별공제·감면·다른 자산 양도 내역에 따라 달라집니다. · 시행령이 공포되기 전 항목(거주기간 계산, 특수관계인 범위, 1세대 1주택 범위, 공동소유 안분)은 시행령·국세청 해석으로 확인하세요. · 파는 사람이 비거주자이면 대상이 아닙니다. · 출처: <b>소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 시행령 미공포 항목은 확인 필요</b>. 기준일 2026-12-29.
+  </div>
+
+  <div class="copybar">
+    <button class="copybtn" id="copyBtn" type="button">📋 결과 복사</button>
+    <button class="copybtn ghost" id="linkBtn" type="button">🔗 내 조건 링크 복사</button>
+    <button class="copybtn ghost" id="pngBtn" type="button">🖼️ PNG 카드 저장</button>
+    <button class="copybtn ghost" id="sheetBtn" type="button">📑 시트·노션 표 복사</button>
+    <button class="copybtn ghost" id="csvBtn" type="button">📊 CSV 다운로드</button>
+    <button class="copybtn ghost" id="embedBtn" type="button">&lt;/&gt; Embed this tool</button>
+    <span class="copyhint">입력값·결과·기준 링크가 함께 복사됩니다. 카톡·카페에 붙여넣어 쓰세요.</span>
+    <div class="embedtoast" id="embedToast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="nexts">
+    <a class="nextbar" href="https://financemoneylab.tistory.com/entry/dependent-deduction-300-750-2027-yearend-settlement" data-post="https://financemoneylab.tistory.com/entry/dependent-deduction-300-750-2027-yearend-settlement" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 2027년 연말정산 부양가족 기본공제 완화와 소득 기준</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://financemoneylab.tistory.com/entry/2026-mortgage-interest-tax-deduction-600m-limit" data-post="https://financemoneylab.tistory.com/entry/2026-mortgage-interest-tax-deduction-600m-limit" target="_blank" rel="noopener">
+      <span class="nl">함께 보면 좋은 글</span>
+      <span class="nt">📄 주택담보대출 이자 소득공제 6억 원 기준과 적용 조건</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://financemoneylab.tistory.com/" data-post="https://financemoneylab.tistory.com/" target="_blank" rel="noopener">
+      <span class="nl">원문 글</span>
+      <span class="nt">📰 2,500만 원 공제·거주 10년, 2027년 양도세부터 달라지는 1세대 1주택과 2028년 차이</span>
+      <span class="na">→</span>
+    </a>
+    <a class="nextbar" href="https://bsw800825-cloud.github.io/calc-widgets/map/" target="_blank" rel="noopener">
+      <span class="nl">계산기 전체</span>
+      <span class="nt">🧮 계산기 지도 — 전체 계산기 목록</span>
+      <span class="na">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="standalone-only">
+  <a class="cta" href="https://financemoneylab.tistory.com/" target="_blank" rel="noopener">
+    <b>파이낸스 머니 랩 — 2,500만 원 공제·거주 10년, 2027년 양도세부터 달라지는 1세대 1주택과 2028년 차이 →</b>
+    <span>2027년부터 달라지는 장기거주주택 양도소득 기본공제 2,500만 원 요건과, 추가 2,250만 원이 장기거주주택 양도소득금액에만 쓰이는 이유, 2027년 양도분(종전 제95조)과 2028년 양도분(개정 제95조)의 차이를 정리한 해설 글입니다.</span>
+  </a>
+  <section class="faq">
+    <h2>자주 묻는 질문</h2>
+    <dl>
+      <dt>2,500만 원 기본공제는 언제 양도하는 주택부터 적용되나요?</dt>
+      <dd>2027년 1월 1일 이후 양도분부터입니다. 부칙 제13조가 제103조 제1항 단서와 제4항·제5항 개정규정을 법 시행 이후 양도분부터 적용하도록 했습니다. 2026년 12월 31일까지 양도한 자산은 종전 규정(연 250만 원)을 따릅니다. 양도 시점은 계약일이 아니라 대금청산일 등을 기준으로 판단하므로 계약일만 보고 정하면 안 됩니다.</dd>
+      <dt>거주기간 10년은 어떻게 계산하나요?</dt>
+      <dd>법에는 &#x27;보유기간 중 거주기간이 10년 이상&#x27;이라고만 되어 있고 계산 방법은 대통령령에 맡겨져 있습니다. 주민등록 기간만으로 결론 내리지 말고 실제 거주 사실과 시행령 기준을 확인하세요. 이 계산기는 입력한 거주기간 숫자로 10년 이상 여부만 판정합니다.</dd>
+      <dt>부부 공동명의라면 부부가 각각 2,500만 원씩 공제받을 수 있나요?</dt>
+      <dd>제103조 제4항은 2인 이상이 함께 가진 장기거주주택의 공제액을 지분 비율대로 나누도록 하면서 거주자와 배우자의 공동소유를 그 대상에서 빼고 있습니다. 조문상으로는 부부 공동소유가 안분 대상에서 빠져 있으나, 각자 2,500만 원 공제가 최종 적용되는지는 시행령과 국세청 해석을 확인해야 합니다. 늘어나는 부분은 각자의 해당 주택 양도소득금액에서만 뺄 수 있습니다.</dd>
+      <dt>다른 부동산을 함께 팔아도 추가 2,250만 원을 공제받을 수 있나요?</dt>
+      <dd>아니요. 250만 원을 넘는 부분(최대 2,250만 원)은 장기거주주택의 양도소득금액에서만 뺍니다. 같은 해에 다른 부동산을 팔아도 그쪽 양도소득에는 쓸 수 없습니다. 여러 자산을 팔았다면 제103조 제2항의 공제 순서(감면소득금액이 아닌 양도소득금액에서 먼저, 그 안에서는 먼저 판 자산부터)도 확인하세요.</dd>
+      <dt>양도가액 30억 원은 양도소득금액 기준인가요?</dt>
+      <dd>아니요. 양도소득금액이 아니라 집을 판 가격인 양도가액이 30억 원 이하인지로 판정합니다. 양도가액과 양도소득금액을 섞어 보면 요건 판정이 달라질 수 있습니다.</dd>
+      <dt>대통령령으로 정하는 특수관계인에게 팔면 어떻게 되나요?</dt>
+      <dd>대통령령으로 정하는 특수관계인에게 양도하면 2,500만 원 공제 대상에서 제외됩니다. 특수관계인의 범위는 시행령에서 정하므로 시행령 공포 후 확인이 필요합니다. 파는 사람이 비거주자인 경우에도 대상이 아닙니다.</dd>
+      <dt>2028년 양도분과 무엇이 다른가요?</dt>
+      <dd>기본공제 확대(제103조)는 2027년 1월 1일부터 적용되지만, 장기거주 소득공제와 장기보유 소득공제를 담은 제95조 개정규정은 2028년 1월 1일에야 시행됩니다. 2027년에 파는 집은 늘어난 기본공제를 적용하되 장기보유특별공제는 종전 제95조 방식으로 계산합니다. 2028년 양도분은 개정 제95조와 경과규정에 따라 계산합니다.</dd>
+      <dt>지방소득세도 함께 줄어드나요?</dt>
+      <dd>개인지방소득세는 양도소득세 산출세액의 10%로 계산합니다. 양도소득세가 855만 원 줄면 지방소득세도 85만 5,000원 줄어 합계 940만 5,000원이 줄어듭니다. 다만 공제로 세율 구간이 내려가면 2,250만 원 전체에 한 세율을 곱할 수 없고, 종전·개정 산출세액을 누진세율로 각각 계산해 차액을 구해야 합니다.</dd>
+    </dl>
+    <p class="src">출처: <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&joNo=010300&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11" target="_blank" rel="noopener">국가법령정보센터 소득세법 제103조</a> · 소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 시행령 미공포 항목은 확인 필요 · 기준일 2026-12-29.</p>
+  </section>
+</div>
+
+
+<script>
+/*P1JS*/
+(function(){
+  var CFG={slug:"long-residence-basic-deduction-2500",site:"https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/",cardNote:"참고용 계산입니다. 2026-12-29 기준 소득세법 제103조(법률 제22151호, 2026-12-22 공포)·부칙 제1조·제13조에 따른 것이며, 일반 기본세율(8구간 누진세율) 기준입니다. 실제 세액은 양도차익·필요경비·장기보유특별공제·감면·다른 자산 양도 내역에 따라 달라집니다."};
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function all(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));}
+  function controls(){
+    return all('.wrap input, .wrap select').filter(function(el){
+      var t=(el.type||'').toLowerCase();
+      if(t==='range'||t==='button'||t==='submit'||t==='reset'||t==='file'||t==='hidden') return false;
+      if(el.disabled) return false;
+      if(el.closest&&el.closest('ul.chk')) return false;
+      if(el.classList&&el.classList.contains('dchk')) return false;
+      return true;
+    });
+  }
+  function keyOf(el){
+    if(el.id) return el.id;
+    if((el.type||'')==='radio'&&el.name) return el.name;
+    return '';
+  }
+  function fire(el){
+    try{ el.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  }
+  /* 현재 입력 상태 → 쿼리스트링 */
+  function collect(){
+    var p=new URLSearchParams(), seen={};
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||seen[k]) return;
+      seen[k]=1;
+      var t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        var r=q('input[type=radio][name="'+k+'"]:checked');
+        if(r) p.set(k,r.value);
+      }else if(t==='checkbox'){
+        p.set(k, el.checked?'1':'0');
+      }else if(el.tagName==='SELECT'){
+        p.set(k, el.value);
+      }else{
+        p.set(k, String(el.value||'').replace(/,/g,'').trim());
+      }
+    });
+    if(CFG.extraParams) CFG.extraParams(p,d);
+    return p;
+  }
+  function linkUrl(){
+    var qs=collect().toString();
+    return CFG.site+(qs?'?'+qs:'');
+  }
+  window.cwShareUrl=linkUrl;
+  /* 로드 시 쿼리스트링 → 입력값 반영 */
+  function applyParams(){
+    var p;
+    try{ p=new URLSearchParams(location.search); }catch(e){ return; }
+    if(!p.toString()) return;
+    controls().forEach(function(el){
+      var k=keyOf(el);
+      if(!k||!p.has(k)) return;
+      var v=p.get(k), t=(el.type||'').toLowerCase();
+      if(t==='radio'){
+        if(el.value===v){ el.checked=true; fire(el); }
+      }else if(t==='checkbox'){
+        el.checked=(v==='1'||v==='true'||v==='on'); fire(el);
+      }else if(el.tagName==='SELECT'){
+        var found=false,i;
+        for(i=0;i<el.options.length;i++){ if(el.options[i].value===v){ found=true; break; } }
+        if(found){ el.value=v; fire(el); }
+      }else{
+        el.value=v; fire(el);
+      }
+    });
+    if(CFG.extraApply) CFG.extraApply(p,d);
+  }
+  /* 꼬리 물기: iframe에서는 티스토리 원문 글, 단독에서는 허브 */
+  if(window.top!==window.self){
+    var nb=q('.nextbar');
+    if(nb&&nb.getAttribute('data-post')) nb.href=nb.getAttribute('data-post');
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done');
+    btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta);
+    cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var linkBtn=q('#linkBtn');
+  if(linkBtn) linkBtn.addEventListener('click',function(){
+    copyText(linkUrl(),function(ok){ flash(linkBtn, ok?'링크 복사됨!':'복사 실패','🔗 내 조건 링크 복사'); });
+  });
+
+  /* ---- 결과 카드 PNG ---- */
+  var FF='"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",AppleGothic,sans-serif';
+  function cardText(){
+    var m=window.__cw||{}, out=[];
+    try{ if(m.summary) out=m.summary(); }catch(e){}
+    out=(out||[]).map(function(s){ return String(s||'').replace(/\s+/g,' ').trim(); }).filter(Boolean);
+    if(!out.length){
+      var s=q('.result .sum')||q('.result');
+      if(s) out=[s.textContent.replace(/\s+/g,' ').trim().slice(0,120)];
+    }
+    return out.slice(0,3);
+  }
+  function today(){
+    var t=new Date();
+    return t.getFullYear()+'.'+('0'+(t.getMonth()+1)).slice(-2)+'.'+('0'+t.getDate()).slice(-2);
+  }
+  function wrapLines(ctx,text,maxW,font,maxLines){
+    ctx.font=font;
+    var words=String(text||'').replace(/\s+/g,' ').trim().split(' ').filter(function(w){ return w.length; });
+    var lines=[], cur='', i, w, truncated=false, take;
+    for(i=0;i<words.length;i++){
+      w=words[i];
+      if(ctx.measureText(cur?cur+' '+w:w).width<=maxW){ cur=cur?cur+' '+w:w; continue; }
+      if(cur){ lines.push(cur); cur=''; if(lines.length>=maxLines){ truncated=true; break; } }
+      while(ctx.measureText(w).width>maxW){
+        take=w.length;
+        while(take>1&&ctx.measureText(w.slice(0,take)).width>maxW) take--;
+        lines.push(w.slice(0,take));
+        w=w.slice(take);
+        if(lines.length>=maxLines){ truncated=true; break; }
+      }
+      if(truncated) break;
+      cur=w;
+    }
+    if(!truncated&&cur) lines.push(cur);
+    if(truncated&&lines.length){
+      var last=lines[lines.length-1];
+      while(last.length&&ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1);
+      lines[lines.length-1]=last+'…';
+    }
+    return lines.length?lines:[''];
+  }
+  function makeCard(){
+    var m=window.__cw||{};
+    var NAME=m.NAME||(q('.hero h1')?q('.hero h1').textContent.trim():document.title);
+    var SITE=m.SITE||(location.origin+location.pathname);
+    var POST=m.POST||'';
+    var L=cardText();
+    var W=1000, PAD=52, S=2;
+    var F_T='700 30px '+FF, F_S='15px '+FF, F_L='700 12px '+FF, F_C='16.5px '+FF, F_E='17px '+FF, F_F='12.5px '+FF;
+    var mc=d.createElement('canvas').getContext('2d');
+
+    /* 큰 줄에서 괄호 설명은 아래 작은 줄로 내린다 */
+    var main=L[1]||'', tail='', pi=main.indexOf(' (');
+    if(pi>=8&&main.length-pi<=200){ tail=main.slice(pi+1); main=main.slice(0,pi); }
+    var F_M='700 '+(main.length>26?24:27)+'px '+FF;
+    var MH=(main.length>26?34:39);
+
+    var tL=wrapLines(mc,NAME,W-2*PAD,F_T,2);
+    var sL=wrapLines(mc,'생활 계산기 · bsw800825-cloud.github.io/calc-widgets',W-2*PAD,F_S,1);
+    var cL=L[0]?wrapLines(mc,L[0],W-2*PAD,F_C,2):[];
+    var mL=main?wrapLines(mc,main,W-2*PAD,F_M,2):[];
+    var nL=tail?wrapLines(mc,tail,W-2*PAD,'15.5px '+FF,2):[];
+    var eL=L[2]?wrapLines(mc,L[2],W-2*PAD,F_E,2):[];
+    var qL=wrapLines(mc,CFG.cardNote||'참고용 계산 결과입니다. 실제 기준은 공식 기관 안내를 확인하세요.',W-2*PAD,F_F,2);
+    var MAP=m.MAP||'';
+    function noScheme(u){ return String(u||'').replace(/^https?:\/\//,''); }
+    var srcTxt=(POST?'원문 '+noScheme(POST):'계산기 '+noScheme(SITE))+(MAP?'  ·  계산기 지도 '+noScheme(MAP):'');
+    var F_SRC=F_F, srcW=0;
+    mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width;
+    while(F_SRC>9.5&&srcW>W-2*PAD){ F_SRC=Math.round((F_SRC-0.5)*10)/10; mc.font='500 '+F_SRC+'px '+FF; srcW=mc.measureText(srcTxt).width; }
+    var fL=wrapLines(mc,srcTxt,W-2*PAD,'500 '+F_SRC+'px '+FF,srcW<=W-2*PAD?1:2);
+    var gL=wrapLines(mc,SITE+'  ·  '+today(),W-2*PAD,F_F,1);
+
+    var headerH=30+tL.length*38+6+sL.length*21+26;
+    var y=headerH+24, cTop=0,mTop=0,nTop=0,eTop=0,qTop=0,fTop=0,gTop=0,i;
+    if(cL.length){ cTop=y+17; y+=17+cL.length*23+18; }
+    if(mL.length){
+      mTop=y; y+=mL.length*MH;
+      if(nL.length){ y+=9; nTop=y; y+=nL.length*22; }
+      y+=18;
+    }
+    if(eL.length){ eTop=y; y+=eL.length*26+20; }
+    var divY=y;
+    qTop=divY+17; y=qTop+qL.length*17+7;
+    fTop=y; y+=fL.length*17+4;
+    gTop=y; y+=gL.length*17;
+    var totalH=y+30;
+
+    var cv=d.createElement('canvas');
+    cv.width=W*S; cv.height=Math.round(totalH*S);
+    var x=cv.getContext('2d');
+    x.scale(S,S);
+    x.textBaseline='top';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,totalH);
+    /* 헤더 */
+    x.fillStyle='#1e3a5f'; x.fillRect(0,0,W,headerH);
+    var ty=30;
+    x.fillStyle='#ffffff'; x.font=F_T;
+    for(i=0;i<tL.length;i++){ x.fillText(tL[i],PAD,ty); ty+=38; }
+    ty+=6;
+    x.fillStyle='#b9cbe0'; x.font=F_S;
+    for(i=0;i<sL.length;i++){ x.fillText(sL[i],PAD,ty); ty+=21; }
+    /* 내 조건 */
+    if(cL.length){
+      x.fillStyle='#94a3b8'; x.font=F_L; x.fillText('내 조건',PAD,headerH+24);
+      x.fillStyle='#475569'; x.font=F_C;
+      for(i=0;i<cL.length;i++){ x.fillText(cL[i],PAD,cTop+i*23); }
+    }
+    /* 핵심 결과 */
+    if(mL.length){
+      x.fillStyle='#14304f'; x.font=F_M;
+      for(i=0;i<mL.length;i++){ x.fillText(mL[i],PAD,mTop+i*MH); }
+    }
+    if(nL.length){
+      x.fillStyle='#64748b'; x.font='15.5px '+FF;
+      for(i=0;i<nL.length;i++){ x.fillText(nL[i],PAD,nTop+i*22); }
+    }
+    /* 보조 결과 */
+    if(eL.length){
+      x.fillStyle='#334155'; x.font=F_E;
+      for(i=0;i<eL.length;i++){ x.fillText(eL[i],PAD,eTop+i*26); }
+    }
+    /* 구분선 */
+    x.strokeStyle='#e2e8f0'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(PAD,divY+0.5); x.lineTo(W-PAD,divY+0.5); x.stroke();
+    /* 꼬리말 */
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<qL.length;i++){ x.fillText(qL[i],PAD,qTop+i*17); }
+    x.fillStyle='#64748b'; x.font='500 '+F_SRC+'px '+FF;
+    for(i=0;i<fL.length;i++){ x.fillText(fL[i],PAD,fTop+i*17); }
+    x.fillStyle='#94a3b8'; x.font=F_F;
+    for(i=0;i<gL.length;i++){ x.fillText(gL[i],PAD,gTop+i*17); }
+    x.strokeStyle='#e2e8f0'; x.strokeRect(0.5,0.5,W-1,totalH-1);
+    window.__cwCardMeta={srcText:srcTxt,srcFont:F_SRC,srcWidth:Math.round(srcW),maxWidth:W-2*PAD,srcLines:fL.length,srcLineText:fL.slice(),width:cv.width,height:cv.height,mapUrl:MAP};
+    return cv;
+  }
+  window.cwMakeCard=makeCard;
+  var pngBtn=q('#pngBtn');
+  if(pngBtn) pngBtn.addEventListener('click',function(){
+    try{
+      var cv=makeCard();
+      var a=d.createElement('a');
+      a.download=CFG.slug+'-result.png';
+      a.href=cv.toDataURL('image/png');
+      d.body.appendChild(a); a.click(); d.body.removeChild(a);
+      flash(pngBtn,'카드 저장됨','🖼️ PNG 카드 저장');
+    }catch(e){
+      flash(pngBtn,'저장 실패','🖼️ PNG 카드 저장');
+    }
+  });
+
+  if(d.readyState==='loading'){ d.addEventListener('DOMContentLoaded',applyParams); }
+  else{ applyParams(); }
+})();
+/*P1JS-END*/
+</script>
+
+<script>
+/* 2026-12-29: 장기거주주택 양도소득 기본공제 2,500만 원 계산기 (티2 financemoneylab 62호, 기준일 2026-12-29) */
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SITE_URL='https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/';
+  var POST_URL='https://financemoneylab.tistory.com/';
+  var MAP_URL='https://bsw800825-cloud.github.io/calc-widgets/map/';
+  var NAME='장기거주주택 양도소득 기본공제 2,500만 원 계산기';
+
+/*PURE_START*/
+  var BASE_DED=2500000;        /* 종전·일반 양도소득 기본공제 연 250만 원 */
+  var LONG_DED=25000000;       /* 장기거주주택 기본공제 연 2,500만 원 */
+  var EXTRA_MAX=22500000;      /* 추가 공제 최대 2,250만 원 */
+  var PRICE_CAP=3000000000;    /* 양도가액 30억 원 이하 */
+  var RESIDE_MIN=10;           /* 보유기간 중 거주기간 10년 이상 */
+  var BR=[
+    {up:14000000, rate:6, ded:0},
+    {up:50000000, rate:15, ded:1260000},
+    {up:88000000, rate:24, ded:5760000},
+    {up:150000000, rate:35, ded:15440000},
+    {up:300000000, rate:38, ded:19940000},
+    {up:500000000, rate:40, ded:25940000},
+    {up:1000000000, rate:42, ded:35940000},
+    {up:Infinity, rate:45, ded:65940000}
+  ];
+  var OWN={
+    single:{label:'단독 소유', short:'단독 소유'},
+    spouse:{label:'부부 공동명의', short:'부부 공동명의'},
+    other:{label:'그 외 공동명의', short:'그 외 공동명의'}
+  };
+
+  function fmtNum(n){
+    var neg=n<0; n=Math.abs(n);
+    var r=Math.round(n*100)/100;
+    var str=(Math.abs(r-Math.round(r))<1e-9)?String(Math.round(r)):String(r);
+    var p=str.split('.');
+    p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (neg?'-':'')+p.join('.');
+  }
+  function fmtWon(won){ return fmtNum(Math.round(won))+'원'; }
+  /* 원 → "1억 2,345만 6,789원" · "855만 원" · "85만 5,000원" 표기 */
+  function fmtKrw(won){
+    won=Math.round(won);
+    if(won===0) return '0원';
+    var neg=won<0; won=Math.abs(won);
+    if(won<10000) return (neg?'-':'')+fmtNum(won)+'원';
+    var eok=Math.floor(won/100000000);
+    var man=Math.floor((won%100000000)/10000);
+    var rest=won%10000;
+    var out='';
+    if(eok>0) out+=fmtNum(eok)+'억 ';
+    if(man>0) out+=fmtNum(man)+'만 ';
+    if(rest>0) out+=fmtNum(rest)+'원';
+    if(rest===0) out=out.replace(/\s+$/,'')+' 원';
+    return (neg?'-':'')+out;
+  }
+  function parseNum(v, max){
+    var s=String(v==null?'':v).replace(/[^0-9.]/g,'');
+    if(s===''||s==='.') return {n:null, clamped:false};
+    var n=parseFloat(s);
+    if(!isFinite(n)) return {n:null, clamped:false};
+    if(n<0) return {n:0, clamped:true};
+    if(n>max) return {n:max, clamped:true};
+    return {n:n, clamped:false};
+  }
+
+  function bracketOf(p){
+    for(var i=0;i<BR.length;i++){ if(p<=BR[i].up) return i; }
+    return BR.length-1;
+  }
+  function calcTax(p){
+    if(!(p>0)) return {tax:0, rateIdx:-1, rate:0, ded:0, base:0};
+    var i=bracketOf(p), b=BR[i];
+    var t=Math.round(p*b.rate/100)-b.ded;
+    if(t<0) t=0;
+    return {tax:t, rateIdx:i, rate:b.rate, ded:b.ded, base:p};
+  }
+
+  function computeCore(inp){
+    var inP=parseNum(inp.income, 5000000000000); var incomeBlank=(inP.n===null); var income=incomeBlank?0:Math.round(inP.n);
+    var hoP=parseNum(inp.hold, 80); var holdBlank=(hoP.n===null); var hold=holdBlank?0:Math.floor(hoP.n);
+    var reP=parseNum(inp.reside, 80); var resideBlank=(reP.n===null); var reside=resideBlank?0:Math.floor(reP.n);
+    var prP=parseNum(inp.price, 5000000000000); var priceBlank=(prP.n===null); var price=priceBlank?0:Math.round(prP.n);
+    var onehouse=(inp.onehouse!=='no');
+    var related=(inp.buyer==='related');
+    var own=(inp.own==='spouse'||inp.own==='other')?inp.own:'single';
+    var shP=parseNum(inp.share, 100); var shareBlank=(shP.n===null); var share=shareBlank?50:Math.round(shP.n*100)/100;
+    if(share<1) share=1; if(share>100) share=100;
+    var after=(inp.when!=='before');
+
+    /* ---- 5가지 요건 ---- */
+    var c1=onehouse;
+    var c2=(reside>=RESIDE_MIN);
+    var c3=(price>0 && price<=PRICE_CAP);
+    var c4=!related;
+    var c5=after;
+    var eligible=(c1&&c2&&c3&&c4&&c5);
+    var failList=[];
+    if(!c1) failList.push('1세대 1주택 아님');
+    if(!c2) failList.push(resideBlank?'거주기간 미입력':('거주기간 '+reside+'년 < 10년'));
+    if(!c3) failList.push(priceBlank?'양도가액 미입력':(price>PRICE_CAP?('양도가액 '+fmtKrw(price)+' > 30억 원'):'양도가액 0원'));
+    if(!c4) failList.push('대통령령 특수관계인에게 양도');
+    if(!c5) failList.push('2027년 이전 양도');
+
+    /* ---- 공제액 ---- */
+    var oldDed=Math.min(BASE_DED, income);
+    var capLong=LONG_DED;
+    if(own==='other'){ capLong=Math.round(LONG_DED*share/100); }
+    var newLimit=eligible?capLong:BASE_DED;
+    var newDed=Math.min(newLimit, income);
+    var extra=Math.max(0, newDed-oldDed);
+    var capped=(eligible && newLimit>income);
+
+    var oldBase=Math.max(0, income-oldDed);
+    var newBase=Math.max(0, income-newDed);
+    var ot=calcTax(oldBase), nt=calcTax(newBase);
+    var oldLocal=Math.round(ot.tax*0.1), newLocal=Math.round(nt.tax*0.1);
+    var oldTotal=ot.tax+oldLocal, newTotal=nt.tax+newLocal;
+    var saveTax=ot.tax-nt.tax, saveLocal=oldLocal-newLocal, saveTotal=saveTax+saveLocal;
+    var sameBracket=(ot.rateIdx===nt.rateIdx) && oldBase>0;
+
+    /* ---- 헤드라인 ---- */
+    var hlV, hlB, vClass, vBadge, vSub;
+    if(after && eligible && extra>0){
+      hlV='요건 충족 · 기본공제 '+fmtKrw(newDed)+' — 양도소득세 '+fmtKrw(saveTax)+' 절세';
+      hlB='종전: 양도소득금액 '+fmtKrw(income)+' − 공제 '+fmtKrw(oldDed)+' = 과세표준 '+fmtKrw(oldBase)+' · 산출세액 '+fmtKrw(ot.tax)+' / 개정: 공제 '+fmtKrw(newDed)+' = 과세표준 '+fmtKrw(newBase)+' · 산출세액 '+fmtKrw(nt.tax)+'. 양도소득세 '+fmtKrw(saveTax)+' 절세, 지방소득세 '+fmtKrw(saveLocal)+' 별도(합계 '+fmtKrw(saveTotal)+').'+(sameBracket?(' 공제 전후 모두 '+nt.rate+'% 구간이라 추가 공제 '+fmtKrw(extra)+' × '+nt.rate+'% = '+fmtKrw(saveTax)+'.'):(' 공제로 세율 구간이 '+(ot.rate||0)+'%에서 '+nt.rate+'%로 바뀌어 누진세율로 각각 계산했습니다.'));
+      vClass='vbox new';
+      vBadge='요건 충족 — 기본공제 '+fmtKrw(newDed)+'';
+      vSub='5가지 요건 모두 충족 · 종전 250만 원 대비 +'+fmtKrw(extra)+' · 초과 공제분은 장기거주주택 양도소득금액에서만 · '+(shareOwnNote(own,share));
+    }else if(after && !eligible){
+      hlV='요건 미충족 — 종전 기본공제 '+fmtKrw(oldDed)+'만 적용';
+      hlB='미충족 사유: '+failList.join(' · ')+'. 요건을 채우지 못하면 종전 규정대로 연 250만 원만 공제합니다.';
+      vClass='vbox no';
+      vBadge='요건 미충족 — 종전 250만 원';
+      vSub='미충족: '+failList.join(' · ');
+    }else if(!after && eligible){
+      hlV='2027년 1월 1일 이후 양도분부터 — 지금은 종전 250만 원';
+      hlB='양도 예정일이 2027년 이전이라 제103조 개정규정이 적용되지 않습니다(부칙 제13조). 요건은 이미 충족하므로 2027년 1월 1일 이후 양도하면 2,500만 원 공제(추가 2,250만 원)를 받을 수 있습니다.';
+      vClass='vbox no';
+      vBadge='2027년 이전 양도 — 종전 250만 원';
+      vSub='부칙 제13조: 법 시행 이후 양도분부터 적용 — 요건 4가지는 충족, 양도 시점만 2027년 이전';
+    }else{
+      hlV='2027년 이전 양도·요건 미충족 — 종전 250만 원';
+      hlB='양도 예정일이 2027년 이전이고 요건도 미충족입니다: '+failList.join(' · ')+'.';
+      vClass='vbox no';
+      vBadge='종전 250만 원 적용';
+      vSub='2027년 이전 양도: '+failList.join(' · ');
+    }
+
+    /* ---- 3칸 카드 ---- */
+    var cardAV, cardAS;
+    if(!after){ cardAV='250만 원'; cardAS='2027년 이전 양도 — 제103조 개정규정 미적용 · 250만 원을 포함해 2,500만 원이 상한'; }
+    else if(!eligible){ cardAV='250만 원'; cardAS='요건 미충족 — 종전 기본공제 250만 원 · 요건 충족 시 2,500만 원'; }
+    else if(own==='other'){ cardAV=fmtKrw(newDed); cardAS='2,500만 원 × 지분 '+fmtNum(share)+'% 안분 — 250만 원 + 추가 '+fmtKrw(Math.max(0,newDed-BASE_DED))+(capped?' (양도소득금액 한도)':''); }
+    else { cardAV=fmtKrw(newDed); cardAS='250만 원 + 추가 '+fmtKrw(extra)+(capped?' (양도소득금액 한도)':'')+(own==='spouse'?' · 부부 공동명의 각자 적용(시행령 확인 필요)':'')+' · 초과분은 장기거주주택 양도소득금액에서만'; }
+    var cardBV=fmtKrw(saveTax), cardBS;
+    if(saveTax>0){
+      cardBS='지방소득세 '+fmtKrw(saveLocal)+' 별도(합계 '+fmtKrw(saveTotal)+') · '+(sameBracket?('추가 공제 '+fmtKrw(extra)+' × '+nt.rate+'%'):('세율 구간 '+ot.rate+'% → '+nt.rate+'% · 누진세율로 각각 계산'));
+    }else{
+      var potNewDed=Math.min(capLong, income);
+      var potTax=calcTax(Math.max(0, income-potNewDed)).tax;
+      var potSave=ot.tax-potTax;
+      cardBS='절세 없음 — 종전과 같은 250만 원 공제'+((after&&!eligible&&potSave>0)?(' · 요건을 채우면 양도소득세 '+fmtKrw(potSave)+' 절세 가능'):'');
+    }
+    var cardCV=fmtKrw(ot.tax)+' → '+fmtKrw(nt.tax);
+    var cardCS='과세표준 '+fmtKrw(oldBase)+' → '+fmtKrw(newBase)+' · 세율 '+(ot.rate||0)+'% → '+(nt.rate||0)+'% · 지방소득세 '+fmtKrw(oldLocal)+' → '+fmtKrw(newLocal);
+
+    /* ---- 제95조 카드 ---- */
+    var y95;
+    if(after){
+      y95='<b>2027년 양도분은 제95조 개정(장기거주 소득공제·장기보유 소득공제) 시행 전</b> — 개정 제95조는 2028년 1월 1일 시행입니다(부칙 제1조). 2027년에 파는 집은 늘어난 기본공제(제103조)만 적용되고, 장기보유특별공제는 종전 제95조 방식으로 계산합니다. 2028년 양도분부터 개정 제95조와 경과규정에 따라 계산법이 달라집니다.';
+    }else{
+      y95='<b>2027년 이전 양도분 — 기본공제 확대(제103조)와 제95조 개정 모두 시행 전</b> — 종전 규정으로 계산합니다. 제103조 개정은 2027년 1월 1일, 제95조 개정(장기거주 소득공제·장기보유 소득공제)은 2028년 1월 1일 시행입니다.';
+    }
+
+    /* ---- 공동명의 안분 카드 ---- */
+    var ownHtml;
+    if(own==='single'){
+      ownHtml='<span class="ycTag">공동명의 안분</span><b>단독 소유 — 제103조 제4항 안분 규정 해당 없음</b>. 요건을 갖추면 연 2,500만 원 전액(양도소득금액 한도)을 공제합니다.';
+    }else if(own==='spouse'){
+      ownHtml='<span class="ycTag">공동명의 안분</span><b>부부 공동명의 — 제103조 제4항의 안분 대상에서 배우자 공동소유는 빠져 있습니다</b>. 조문상 배우자 공동소유는 공제액을 지분 비율로 나누지 않으며 요건을 갖추면 각자 2,500만 원 공제가 적용되는 구조입니다. 다만 최종 적용 여부는 시행령·국세청 해석 확인이 필요합니다. 250만 원을 넘는 부분은 각자의 해당 주택 양도소득금액에서만 뺄 수 있습니다.';
+    }else{
+      ownHtml='<span class="ycTag">공동명의 안분</span><b>그 외 공동명의 — 지분 '+fmtNum(share)+'% 안분</b>: 2,500만 원 × '+fmtNum(share)+'% = <b>'+fmtKrw(capLong)+'</b> (안분 공제 한도). 종전 기본공제 250만 원은 거주자별로 적용하고 늘어난 공제만 지분 비율대로 안분해 계산했습니다. 안분 방식은 시행령 확인이 필요합니다.';
+    }
+
+    /* ---- 경고 ---- */
+    var warns=[];
+    warns.push('초과 공제분(최대 2,250만 원)은 장기거주주택 양도소득금액에서만 뺍니다 — 같은 해에 판 다른 부동산·양도소득에는 쓸 수 없습니다(제103조 제1항 단서).');
+    if(after) warns.push('2027년 양도분은 제95조 개정(장기거주 소득공제·장기보유 소득공제) 시행 전입니다 — 장기보유특별공제는 종전 제95조로 계산합니다(2028-01-01 시행).');
+    if(!after) warns.push('2027년 1월 1일 이전 양도분은 종전 규정(기본공제 250만 원)을 적용합니다(부칙 제13조).');
+    if(own==='spouse') warns.push('배우자 공동소유는 조문상 제103조 제4항 안분 대상에서 빠져 있으나, 각자 2,500만 원 공제의 최종 적용 여부는 시행령·국세청 해석 확인이 필요합니다.');
+    if(own==='other') warns.push('그 외 공동명의는 지분 비율('+fmtNum(share)+'%)대로 공제액을 안분했습니다 — 종전 250만 원은 거주자별 적용, 안분 방식은 시행령 확인 필요.');
+    if(capped) warns.push('양도소득금액('+fmtKrw(income)+')보다 공제액이 커서 양도소득금액 한도까지만 공제했습니다.');
+    if(reside>hold) warns.push('거주기간('+reside+'년)이 보유기간('+hold+'년)보다 깁니다 — 보유기간 중 거주기간 기준이므로 보유기간을 확인하세요.');
+    if(!c1) warns.push('1세대 1주택 요건 미충족 — 대통령령으로 정하는 1세대 1주택에 해당해야 합니다(일시적 2주택·상속주택 특례는 시행령 확인).');
+    if(!c4) warns.push('특수관계인에게 양도하면 2,500만 원 공제 대상에서 제외됩니다(특수관계인의 범위는 시행령 확인).');
+    if(price>PRICE_CAP) warns.push('양도가액이 30억 원을 초과합니다 — 양도소득금액이 아니라 집을 판 가격(양도가액) 기준입니다.');
+    if(incomeBlank) warns.push('양도소득금액이 비어 있어 0원으로 계산했습니다.');
+    if(priceBlank) warns.push('양도가액이 비어 있어 0원으로 계산했습니다.');
+    if(holdBlank||resideBlank) warns.push('보유·거주기간이 비어 있어 0년으로 계산했습니다.');
+    if(inP.clamped||prP.clamped) warns.push('금액은 0~5조 원 범위로 계산했습니다.');
+    if(hoP.clamped||reP.clamped) warns.push('기간은 0~80년 범위로 계산했습니다.');
+    if(shareBlank&&own==='other') warns.push('지분율이 비어 있어 50%로 계산했습니다.');
+    if(own==='other'&&(shP.clamped||(shP.n!==null&&(shP.n<1||shP.n>100)))) warns.push('지분율은 1~100% 범위로 계산했습니다.');
+
+    var condTxt='양도소득금액 '+fmtKrw(income)+' · 보유 '+hold+'년 · 거주 '+reside+'년 · 양도가액 '+fmtKrw(price)+' · 1세대 1주택 '+(onehouse?'예':'아니오')+' · '+(related?'특수관계인':'일반 양수인')+' · '+OWN[own].label+(own==='other'?('(지분 '+fmtNum(share)+'%)'):'')+' · '+(after?'2027년 이후 양도':'2027년 이전 양도');
+
+    var ck=[
+      {ok:c1, t:'1세대 1주택', d:'대통령령으로 정하는 1세대 1주택 — 입력: '+(onehouse?'예':'아니오')+' (일시적 2주택·상속주택 특례는 시행령 확인)'},
+      {ok:c2, t:'거주 10년 이상', d:'보유기간 중 거주기간 10년 이상 — 보유 '+hold+'년 · 거주 '+reside+'년'},
+      {ok:c3, t:'양도가액 30억 원 이하', d:'양도소득금액이 아니라 집을 판 가격 기준 — 양도가액 '+fmtKrw(price)},
+      {ok:c4, t:'비특수관계인 양수인', d:'대통령령으로 정하는 특수관계인에게 팔면 제외 — '+(related?'특수관계인':'일반 양수인')},
+      {ok:c5, t:'2027년 1월 1일 이후 양도', d:'부칙 제13조 — '+(after?'2027년 1월 1일 이후 양도':'2027년 이전 양도')}
+    ];
+
+    return {
+      income:income, incomeBlank:incomeBlank, hold:hold, holdBlank:holdBlank, reside:reside, resideBlank:resideBlank, price:price, priceBlank:priceBlank,
+      onehouse:onehouse, related:related, own:own, ownLabel:OWN[own].label, share:share, shareBlank:shareBlank, after:after,
+      c1:c1, c2:c2, c3:c3, c4:c4, c5:c5, eligible:eligible, failList:failList,
+      oldDed:oldDed, newDed:newDed, newLimit:newLimit, capLong:capLong, extra:extra, capped:capped,
+      oldBase:oldBase, newBase:newBase, oldRate:ot.rate, newRate:nt.rate, oldDedTax:ot.ded, newDedTax:nt.ded,
+      oldTax:ot.tax, newTax:nt.tax, oldLocal:oldLocal, newLocal:newLocal, oldTotal:oldTotal, newTotal:newTotal,
+      saveTax:saveTax, saveLocal:saveLocal, saveTotal:saveTotal, sameBracket:sameBracket,
+      hlV:hlV, hlB:hlB, vClass:vClass, vBadge:vBadge, vSub:vSub,
+      cardAV:cardAV, cardAS:cardAS, cardBV:cardBV, cardBS:cardBS, cardCV:cardCV, cardCS:cardCS,
+      y95:y95, ownHtml:ownHtml, ck:ck, condTxt:condTxt, warns:warns
+    };
+  }
+  function shareOwnNote(own, share){
+    if(own==='spouse') return '부부 공동명의 — 안분 대상 제외(시행령 확인 필요)';
+    if(own==='other') return '그 외 공동명의 — 지분 '+fmtNum(share)+'% 안분';
+    return '단독 소유 — 안분 없음';
+  }
+/*PURE_END*/
+
+  function setTxt(id,t){ var e=$(id); if(e) e.textContent=t; }
+  function setHtml(id,t){ var e=$(id); if(e) e.innerHTML=t; }
+  function checkedVal(name, dflt){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:dflt; }
+
+  function render(){
+    var inp={
+      income: $('income') ? $('income').value : '',
+      hold: $('hold') ? $('hold').value : '',
+      reside: $('reside') ? $('reside').value : '',
+      price: $('price') ? $('price').value : '',
+      onehouse: checkedVal('onehouse','yes'),
+      buyer: checkedVal('buyer','normal'),
+      own: checkedVal('own','single'),
+      share: $('share') ? $('share').value : '',
+      when: checkedVal('when','after')
+    };
+    var r=computeCore(inp);
+
+    /* 공유 지분 입력칸: 그 외 공동명의일 때만 */
+    var sr=$('shareRow'); if(sr){ sr.hidden=(r.own!=='other'); }
+
+    setTxt('hlV', r.hlV);
+    setTxt('hlB', r.hlB);
+    setTxt('cardAv', r.cardAV); setTxt('cardAs', r.cardAS);
+    setTxt('cardBv', r.cardBV); setTxt('cardBs', r.cardBS);
+    setTxt('cardCv', r.cardCV); setTxt('cardCs', r.cardCS);
+
+    var vb=$('verdictBox');
+    if(vb){ vb.className=r.vClass; setTxt('verdictBadge', r.vBadge); setTxt('verdictSub', r.vSub); }
+
+    setHtml('y95Card', '<span class="ycTag">제95조</span>'+r.y95);
+    setHtml('ownNote', r.ownHtml);
+
+    /* 체크리스트 */
+    if($('chkList')){
+      var h='<div class="chkhead">장기거주주택 기본공제 2,500만 원 요건 판정 — 5가지 모두 충족해야 적용 (현재: '+(r.eligible?'충족':'미충족')+')</div>';
+      for(var i=0;i<r.ck.length;i++){
+        var it=r.ck[i];
+        h+='<div class="ck'+(it.ok?' ok':'')+'"><span class="ckb" aria-hidden="true">'+(it.ok?'✓':'✕')+'</span><div class="ckt"><b>'+(i+1)+'. '+it.t+'</b><span>'+it.d+'</span></div><span class="ckv">'+(it.ok?'충족':'미충족')+'</span></div>';
+      }
+      h+='<div class="chkfoot">※ 파는 사람이 비거주자이면 대상에서 빠집니다(제103조 제1항) — 이 계산기는 거주자 기준입니다. ※ 거주기간 계산 방식·특수관계인 범위·1세대 1주택 범위는 시행령 확인이 필요합니다.</div>';
+      $('chkList').innerHTML=h;
+    }
+
+    /* 경고 */
+    var wb=$('warnBox');
+    if(wb){
+      if(r.warns && r.warns.length){
+        wb.hidden=false;
+        var wh=[];
+        for(var wi=0;wi<r.warns.length;wi++) wh.push('<span class="wb">'+(wi===0?'주의':'참고')+'</span>'+r.warns[wi]);
+        wb.innerHTML=wh.join('<br>');
+      }else{ wb.hidden=true; wb.innerHTML=''; }
+    }
+
+    /* 종전 vs 개정 표 */
+    var dedTxtOld='250만 원';
+    var dedTxtNew;
+    if(!r.after) dedTxtNew='250만 원 (2027년 이전 양도 — 종전과 동일)';
+    else if(!r.eligible) dedTxtNew='250만 원 (요건 미충족 — 종전과 동일)';
+    else if(r.own==='other') dedTxtNew='2,500만 원 × 지분 '+fmtNum(r.share)+'% = '+fmtKrw(r.newDed)+' (안분)';
+    else if(r.own==='spouse') dedTxtNew='2,500만 원 (부부 공동명의 — 안분 제외, 각자 적용 여부 시행령 확인 필요)';
+    else dedTxtNew='2,500만 원 (250만 원 + 추가 '+fmtKrw(r.extra)+')';
+    if(r.capped) dedTxtNew+=' — 양도소득금액 한도 적용';
+
+    var rows=[];
+    rows.push(['양도소득금액', fmtKrw(r.income), fmtKrw(r.income)]);
+    rows.push(['적용 기본공제', dedTxtOld, dedTxtNew]);
+    rows.push(['추가 공제액', '—', fmtKrw(r.extra)+(r.extra>0?' (장기거주주택 양도소득금액에서만)':'')]);
+    rows.push(['과세표준', fmtKrw(r.oldBase), fmtKrw(r.newBase)]);
+    rows.push(['적용 세율', (r.oldRate||0)+'%', (r.newRate||0)+'%']);
+    rows.push(['누진공제', r.oldBase>0?fmtKrw(r.oldDedTax):'—', r.newBase>0?fmtKrw(r.newDedTax):'—']);
+    rows.push(['양도소득세 산출세액', fmtKrw(r.oldTax), fmtKrw(r.newTax)]);
+    rows.push(['개인지방소득세 (10%)', fmtKrw(r.oldLocal), fmtKrw(r.newLocal)]);
+    rows.push(['합계 세부담', fmtKrw(r.oldTotal), fmtKrw(r.newTotal)]);
+    rows.push(['절세액 (개정 − 종전)', '—', '양도소득세 '+fmtKrw(r.saveTax)+' + 지방소득세 '+fmtKrw(r.saveLocal)+' = '+fmtKrw(r.saveTotal), true]);
+
+    var tb='', j;
+    for(j=0;j<rows.length;j++){ tb+='<tr'+(rows[j][3]?' class="final"':'')+'><th scope="row">'+rows[j][0]+'</th><td>'+rows[j][1]+'</td><td>'+rows[j][2]+'</td></tr>'; }
+    if($('cmpBody')) $('cmpBody').innerHTML=tb;
+
+    if($('cond')){
+      var c1=[];
+      c1.push('<b>요건 판정</b> 1세대 1주택 '+(r.c1?'충족':'미충족')+' · 거주 '+r.reside+'년 '+(r.c2?'충족(10년 이상)':'미충족(10년 미달)')+' · 양도가액 '+fmtKrw(r.price)+' '+(r.c3?'충족(30억 원 이하)':'미충족')+' · '+(r.c4?'일반 양수인 충족':'특수관계인 미충족')+' · '+(r.c5?'2027년 이후 양도 충족':'2027년 이전 양도 미충족')+' → '+(r.eligible?'5가지 모두 충족':'미충족 사유: '+r.failList.join(' · '))+'.');
+      c1.push('<b>공제</b> 종전 연 250만 원(내 한도 '+fmtKrw(r.oldDed)+') → 개정 연 '+fmtKrw(r.newLimit)+(r.own==='other'?(' = 2,500만 원 × 지분 '+fmtNum(r.share)+'%'):'')+' · 내 적용 '+fmtKrw(r.newDed)+' · 추가 '+fmtKrw(r.extra)+'.');
+      c1.push('<b>세액</b> 과세표준 '+fmtKrw(r.oldBase)+' → '+fmtKrw(r.newBase)+' · 산출세액 '+fmtKrw(r.oldTax)+' → '+fmtKrw(r.newTax)+' (세율 '+(r.oldRate||0)+'% → '+(r.newRate||0)+'%, 누진공제 '+fmtKrw(r.oldDedTax)+' → '+fmtKrw(r.newDedTax)+') · 양도소득세 절세 '+fmtKrw(r.saveTax)+' + 지방소득세 '+fmtKrw(r.saveLocal)+' = '+fmtKrw(r.saveTotal)+'.');
+      c1.push('<b>초과 공제분</b> 250만 원을 넘는 '+fmtKrw(Math.max(0,r.newDed-BASE_DED))+'은 장기거주주택 양도소득금액에서만 뺍니다 — 같은 해에 판 다른 부동산 양도소득에는 쓸 수 없습니다(제103조 제1항 단서).');
+      c1.push('<b>소유 형태</b> '+r.ownLabel+(r.own==='other'?('(지분 '+fmtNum(r.share)+'%)'):'')+' — '+(r.own==='single'?'안분 규정 해당 없음':(r.own==='spouse'?'제103조 제4항 안분 대상에서 제외 — 각자 적용 여부는 시행령·국세청 해석 확인 필요':'지분 비율대로 공제액 안분 — 종전 250만 원은 거주자별 적용, 안분 방식은 시행령 확인 필요'))+'.');
+      c1.push('<b>시행 시점</b> 제103조 개정 2027-01-01 시행 · 제95조 개정(장기거주 소득공제·장기보유 소득공제) 2028-01-01 시행 · 출처: 소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 시행령 미공포 항목은 확인 필요.');
+      $('cond').innerHTML=c1.join(' ');
+    }
+
+    if($('refNote')){
+      $('refNote').innerHTML='<b>기준일 2026-12-29 · 소득세법 제103조(법률 제22151호, 2026-12-22 공포)·부칙 제1조·제13조 기준</b> · 지금 입력: '+r.condTxt+' → '+(r.eligible?'요건 충족 · 기본공제 '+fmtKrw(r.newDed)+' · 양도소득세 절세 '+fmtKrw(r.saveTax):('기본공제 '+fmtKrw(r.newDed)+' (개정 미적용 또는 요건 미충족)'));
+    }
+
+    /* 칩 강조 */
+    var chipDefs=[['#incomeChips .chip', r.income, r.incomeBlank], ['#priceChips .chip', r.price, r.priceBlank], ['#holdChips .chip', r.hold, r.holdBlank], ['#resideChips .chip', r.reside, r.resideBlank], ['#shareChips .chip', r.share, r.shareBlank]];
+    for(var ci=0;ci<chipDefs.length;ci++){
+      var els=document.querySelectorAll(chipDefs[ci][0]);
+      for(var cj=0;cj<els.length;cj++){
+        var on=(!chipDefs[ci][2] && String(els[cj].getAttribute('data-val'))===String(chipDefs[ci][1]));
+        if(on) els[cj].classList.add('on'); else els[cj].classList.remove('on');
+      }
+    }
+    /* 프리셋 강조 */
+    var sp=presetSpec(), pbs=document.querySelectorAll('.preset');
+    for(var pj=0;pj<pbs.length;pj++){
+      var pk=pbs[pj].getAttribute('data-preset'), pv=sp[pk], onp=false;
+      if(pv){ onp=(r.income===pv.income && r.hold===pv.hold && r.reside===pv.reside && r.price===pv.price && r.onehouse===(pv.onehouse==='yes') && r.related===(pv.buyer==='related') && r.own===pv.own && (pv.own!=='other'||r.share===pv.share) && r.after===(pv.when==='after')); }
+      if(onp) pbs[pj].classList.add('on'); else pbs[pj].classList.remove('on');
+    }
+
+    window.__cwCalc={
+      ready:true, income:r.income, incomeBlank:r.incomeBlank, hold:r.hold, holdBlank:r.holdBlank, reside:r.reside, resideBlank:r.resideBlank,
+      price:r.price, priceBlank:r.priceBlank, onehouse:r.onehouse, related:r.related, own:r.own, ownLabel:r.ownLabel, share:r.share, shareBlank:r.shareBlank, after:r.after,
+      c1:r.c1, c2:r.c2, c3:r.c3, c4:r.c4, c5:r.c5, eligible:r.eligible, failList:r.failList.slice(),
+      oldDed:r.oldDed, newDed:r.newDed, newLimit:r.newLimit, capLong:r.capLong, extra:r.extra, capped:r.capped,
+      oldBase:r.oldBase, newBase:r.newBase, oldRate:r.oldRate, newRate:r.newRate, oldDedTax:r.oldDedTax, newDedTax:r.newDedTax,
+      oldTax:r.oldTax, newTax:r.newTax, oldLocal:r.oldLocal, newLocal:r.newLocal, oldTotal:r.oldTotal, newTotal:r.newTotal,
+      saveTax:r.saveTax, saveLocal:r.saveLocal, saveTotal:r.saveTotal, sameBracket:r.sameBracket,
+      hlV:r.hlV, hlB:r.hlB, vClass:r.vClass, vBadge:r.vBadge, vSub:r.vSub,
+      cardAV:r.cardAV, cardAS:r.cardAS, cardBV:r.cardBV, cardBS:r.cardBS, cardCV:r.cardCV, cardCS:r.cardCS,
+      condTxt:r.condTxt, warns:r.warns.slice()
+    };
+
+    window.__cwSummary=function(){
+      var c=window.__cwCalc; if(!c||!c.ready) return [];
+      var l1=c.condTxt;
+      var l2=c.hlV;
+      var l3='종전 과세표준 '+fmtKrw(c.oldBase)+'·산출세액 '+fmtKrw(c.oldTax)+' → 개정 과세표준 '+fmtKrw(c.newBase)+'·산출세액 '+fmtKrw(c.newTax)+' · 양도소득세 '+fmtKrw(c.saveTax)+' 절세 · 지방소득세 '+fmtKrw(c.saveLocal)+' 별도';
+      return [l1,l2,l3];
+    };
+  }
+
+  function summary(){ return window.__cwSummary?window.__cwSummary():[]; }
+  window.__cw={summary:summary,POST:POST_URL,SITE:SITE_URL,MAP:MAP_URL,NAME:NAME};
+
+  function presetSpec(){
+    return {
+      p1:{income:200000000, hold:15, reside:12, price:1500000000, onehouse:'yes', buyer:'normal', own:'single', share:50, when:'after'},
+      p2:{income:1200000000, hold:20, reside:15, price:2500000000, onehouse:'yes', buyer:'normal', own:'single', share:50, when:'after'},
+      p3:{income:200000000, hold:15, reside:8, price:1500000000, onehouse:'yes', buyer:'normal', own:'single', share:50, when:'after'},
+      p4:{income:200000000, hold:15, reside:12, price:1500000000, onehouse:'yes', buyer:'normal', own:'other', share:50, when:'after'}
+    };
+  }
+
+  function setRadio(name, val){
+    var els=document.querySelectorAll('input[name="'+name+'"]'), i;
+    for(i=0;i<els.length;i++){ els[i].checked=(els[i].value===String(val)); }
+  }
+
+  function applyPreset(p){
+    if($('income')) $('income').value=String(p.income);
+    if($('hold')) $('hold').value=String(p.hold);
+    if($('reside')) $('reside').value=String(p.reside);
+    if($('price')) $('price').value=String(p.price);
+    if($('share')) $('share').value=String(p.share);
+    setRadio('onehouse', p.onehouse);
+    setRadio('buyer', p.buyer);
+    setRadio('own', p.own);
+    setRadio('when', p.when);
+    render();
+  }
+
+  var pBtns=document.querySelectorAll('.preset');
+  for(var pi=0;pi<pBtns.length;pi++){
+    (function(btn){
+      btn.addEventListener('click',function(){
+        var sp=presetSpec(), p=sp[btn.getAttribute('data-preset')]; if(!p) return;
+        applyPreset(p);
+      });
+    })(pBtns[pi]);
+  }
+
+  /* 빠른 선택 칩 */
+  var chips=document.querySelectorAll('.chips .chip[data-target]');
+  for(var ci2=0;ci2<chips.length;ci2++){
+    (function(ch){
+      ch.addEventListener('click',function(){
+        var t=ch.getAttribute('data-target'), v=ch.getAttribute('data-val');
+        var el=$(t); if(el){ el.value=v; render(); }
+      });
+    })(chips[ci2]);
+  }
+
+  /* ---- 결과 복사 ---- */
+  (function(){
+    var btn=$('copyBtn'); if(!btn) return;
+    btn.addEventListener('click',function(){
+      var c=window.__cwCalc||{}; if(!c.ready) return;
+      var lines=['['+NAME+' — 2026-12-29 기준 · 소득세법 제103조(법률 제22151호, 2026-12-22 공포)]'];
+      lines.push('내 조건: '+c.condTxt);
+      lines.push('결론: '+c.hlV+' — '+c.hlB);
+      lines.push('요건(5가지): 1세대 1주택 '+(c.c1?'충족':'미충족')+' · 거주 10년 '+(c.c2?'충족':'미충족')+' · 양도가액 30억 이하 '+(c.c3?'충족':'미충족')+' · 비특수관계인 '+(c.c4?'충족':'미충족')+' · 2027년 이후 양도 '+(c.c5?'충족':'미충족')+(c.eligible?'':' — 미충족: '+c.failList.join(' · ')));
+      lines.push('공제: 종전 250만 원 → 개정 '+(c.newLimit===2500000?'250만 원(미적용)':fmtKrw(c.newLimit))+' · 내 적용 '+fmtKrw(c.newDed)+' · 추가 '+fmtKrw(c.extra));
+      lines.push('세액: 과세표준 '+fmtKrw(c.oldBase)+' → '+fmtKrw(c.newBase)+' · 산출세액 '+fmtKrw(c.oldTax)+' → '+fmtKrw(c.newTax)+' (세율 '+(c.oldRate||0)+'% → '+(c.newRate||0)+'%)');
+      lines.push('절세액: 양도소득세 '+fmtKrw(c.saveTax)+' + 지방소득세 '+fmtKrw(c.saveLocal)+' = '+fmtKrw(c.saveTotal));
+      lines.push('※ 초과 공제분은 장기거주주택 양도소득금액에서만 — 같은 해에 판 다른 부동산 양도소득에는 쓸 수 없습니다.');
+      lines.push('※ 2027년 양도분은 제95조 개정(장기거주 소득공제) 시행 전 — 장기보유특별공제는 종전 제95조로 계산.');
+      lines.push('※ 부부 공동명의는 조문상 안분 대상에서 빠져 있으나 최종 적용 여부는 시행령·국세청 해석 확인 필요 · 그 외 공동명의는 지분 비율 안분.');
+      lines.push('※ 출처: 소득세법 제103조(법률 제22151호, 2026-12-22 공포) · 시행령 미공포 항목은 확인 필요');
+      lines.push('원문: '+POST_URL);
+      lines.push('계산기: '+SITE_URL);
+      var txt=lines.join('\n');
+      function done(ok){ btn.classList.add('done'); btn.textContent=ok?'복사됨!':'복사 실패'; setTimeout(function(){ btn.classList.remove('done'); btn.textContent='📋 결과 복사'; },2000); }
+      function fallback(t){
+        var ta=document.createElement('textarea'), ok=false; ta.value=t; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+        document.body.appendChild(ta); ta.select(); try{ ta.setSelectionRange(0,t.length); }catch(e){}
+        try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(ok);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); },function(){ fallback(txt); }); } else { fallback(txt); }
+    });
+  })();
+
+  var wrap=document.querySelector('.wrap');
+  if(wrap){
+    wrap.addEventListener('input',render);
+    wrap.addEventListener('change',render);
+  }
+
+  render();
+})();
+</script>
+
+<script>
+/*CSVBAR*/
+/* 2026-12-18: 결과를 구글 시트·노션 표(TSV)로 복사 / UTF-8 BOM CSV 저장 */
+(function(){
+  var d=document;
+  function q(s,r){return (r||d).querySelector(s);}
+  function clean(s){ return String(s==null?'':s).replace(/[\t\r\n]+/g,' ').trim(); }
+  function rows(){
+    var c=window.__cwCalc||{}, m=window.__cw||{};
+    var R=[['구분','항목','값']];
+    if(!c.ready){ R.push(['안내','','조건을 입력하면 계산됩니다']); return R; }
+    R.push(['내 조건', '양도소득금액', c.income + '원']);
+    R.push(['내 조건', '보유기간', c.hold + '년']);
+    R.push(['내 조건', '거주기간', c.reside + '년']);
+    R.push(['내 조건', '양도가액', c.price + '원']);
+    R.push(['내 조건', '1세대 1주택', c.onehouse ? '예' : '아니오']);
+    R.push(['내 조건', '양수인 유형', c.related ? '대통령령 특수관계인' : '일반 양수인']);
+    R.push(['내 조건', '소유 형태', c.ownLabel + (c.own === 'other' ? ' (지분 ' + c.share + '%)' : '')]);
+    R.push(['내 조건', '양도 예정일', c.after ? '2027년 1월 1일 이후' : '2027년 이전']);
+    R.push(['요건', '1세대 1주택', c.c1 ? '충족' : '미충족']);
+    R.push(['요건', '거주 10년 이상', c.c2 ? '충족' : '미충족']);
+    R.push(['요건', '양도가액 30억 원 이하', c.c3 ? '충족' : '미충족']);
+    R.push(['요건', '비특수관계인', c.c4 ? '충족' : '미충족']);
+    R.push(['요건', '2027년 1월 1일 이후 양도', c.c5 ? '충족' : '미충족']);
+    R.push(['결과', '2,500만 원 공제 요건', c.eligible ? '모두 충족' : ('미충족 — ' + c.failList.join(' · '))]);
+    R.push(['결과', '적용 기본공제 (종전 → 개정)', c.oldDed + '원 → ' + c.newDed + '원 (추가 ' + c.extra + '원)']);
+    R.push(['결과', '과세표준 (종전 → 개정)', c.oldBase + '원 → ' + c.newBase + '원']);
+    R.push(['결과', '양도소득세 산출세액 (종전 → 개정)', c.oldTax + '원 → ' + c.newTax + '원']);
+    R.push(['결과', '개인지방소득세 (종전 → 개정)', c.oldLocal + '원 → ' + c.newLocal + '원']);
+    R.push(['결과', '절세액', '양도소득세 ' + c.saveTax + '원 + 지방소득세 ' + c.saveLocal + '원 = ' + c.saveTotal + '원']);
+    R.push(['안내', '요약', c.hlV]);
+    R.push(['안내', '공통 기준', '2026-12-29 기준 소득세법 제103조(법률 제22151호, 2026-12-22 공포)·부칙 제1조·제13조. 초과 공제분(최대 2,250만 원)은 장기거주주택 양도소득금액에서만 공제. 2027년 양도분은 제95조 개정(2028-01-01 시행) 전이라 장기보유특별공제는 종전 제95조. 부부 공동명의는 안분 대상 제외(시행령 확인 필요), 그 외 공동명의는 지분 비율 안분. 시행령 미공포 항목은 확인 필요.']);
+
+    if(m.POST) R.push(['참고','원문 글', m.POST]);
+    if(m.SITE) R.push(['참고','계산기', m.SITE]);
+    return R;
+  }
+  function tsv(){ return rows().map(function(r){ return r.map(clean).join('\t'); }).join('\n'); }
+  function csv(){
+    return '\ufeff'+rows().map(function(r){
+      return r.map(function(c){ return '"'+clean(c).replace(/"/g,'""')+'"'; }).join(',');
+    }).join('\r\n');
+  }
+  function slug(){
+    var p=location.pathname.replace(/\/+$/,'').split('/'), s=p[p.length-1];
+    return s&&/^[a-z0-9-]+$/i.test(s)?s:'calc-widget';
+  }
+  function flash(btn,label,orig){
+    if(!btn) return;
+    btn.classList.add('done'); btn.textContent=label;
+    setTimeout(function(){ btn.classList.remove('done'); btn.textContent=orig; },2000);
+  }
+  function fallbackCopy(txt,cb){
+    var ta=d.createElement('textarea'), ok=false;
+    ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    d.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    try{ ok=d.execCommand('copy'); }catch(e){}
+    d.body.removeChild(ta); cb(ok);
+  }
+  function copyText(txt,cb){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ cb(true); },function(){ fallbackCopy(txt,cb); });
+    }else{ fallbackCopy(txt,cb); }
+  }
+  var sb=q('#sheetBtn'), cb2=q('#csvBtn');
+  if(sb) sb.addEventListener('click',function(){
+    copyText(tsv(),function(ok){ flash(sb,ok?'표 복사됨!':'복사 실패','📑 시트·노션 표 복사'); });
+  });
+  if(cb2) cb2.addEventListener('click',function(){
+    try{
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=d.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download=slug()+'-result.csv';
+      d.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); d.body.removeChild(a); },500);
+      flash(cb2,'CSV 저장됨','📊 CSV 다운로드');
+    }catch(e){ flash(cb2,'저장 실패','📊 CSV 다운로드'); }
+  });
+  window.cwTableRows=rows;
+  window.cwTsv=tsv;
+  window.cwCsv=csv;
+})();
+/*CSVBAR-END*/
+</script>
+
+
+<script>
+/* 2026-12-18: Embed 코드 복사 — iframe + 출처 백링크 */
+(function(){
+  var btn=document.getElementById('embedBtn'); if(!btn) return;
+  var toast=document.getElementById('embedToast');
+  var m=(window.__cw||{});
+  var SITE=m.SITE||'https://bsw800825-cloud.github.io/calc-widgets/long-residence-basic-deduction-2500/';
+  var POST=m.POST||'https://financemoneylab.tistory.com/';
+  var NAME=m.NAME||'장기거주주택 양도소득 기본공제 2,500만 원 계산기';
+  var POSTTEXT='2,500만 원 공제·거주 10년, 2027년 양도세부터 달라지는 1세대 1주택과 2028년 차이';
+  var LABEL='<\/> Embed this tool', timer=null;
+  function code(){
+    var w=document.querySelector('.wrap');
+    var h=Math.max(600, Math.ceil((w?w.getBoundingClientRect().height:1200)+2));
+    return '<iframe src="'+SITE+'" height="'+h+'" style="width:100%;border:0;" scrolling="yes" title="'+NAME+'"></iframe>\n<p><a href="'+POST+'" target="_blank" rel="noopener">'+POSTTEXT+'</a></p>';
+  }
+  function done(ok){
+    btn.classList.add('done');
+    btn.textContent=ok?'✅ Embed 코드 복사됨':'복사 실패 — 다시 눌러 주세요';
+    if(ok && toast){ toast.textContent='Embed 코드가 복사됐습니다'; toast.classList.add('show'); }
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      btn.classList.remove('done'); btn.textContent=LABEL;
+      if(toast) toast.classList.remove('show');
+    },2200);
+  }
+  function fallback(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0,txt.length); }catch(e){}
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var CODE=code();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CODE).then(function(){ done(true); },function(){ fallback(CODE); });
+    } else { fallback(CODE); }
+  });
+})();
+</script>
+
+
+<script>
+/* calc-widget-resize: report natural content height to the embedding Tistory/ Blogger page.
+   Child margins are included, so the iframe can shrink as well as grow (a collapsed
+   bottom margin or a removed scrollbar no longer leaves white space). */
+(function(){
+  var last = -1;
+  function contentHeight(){
+    var b = document.body;
+    if (!b) return 0;
+    var sy = window.scrollY || 0;
+    var bcs = window.getComputedStyle(b);
+    var pb = parseFloat(bcs.paddingBottom) || 0;
+    var h = b.getBoundingClientRect().height + (parseFloat(bcs.marginTop) || 0) + (parseFloat(bcs.marginBottom) || 0);
+    for (var i = 0; i < b.children.length; i++){
+      var c = b.children[i];
+      if (!c.getClientRects().length) continue;
+      var r = c.getBoundingClientRect();
+      var mb = parseFloat(window.getComputedStyle(c).marginBottom) || 0;
+      if (r.bottom + sy + mb + pb > h) h = r.bottom + sy + mb + pb;
+    }
+    return Math.ceil(h);
+  }
+  function sendHeight(){
+    var h = contentHeight();
+    if (h > 100 && window.parent !== window && Math.abs(h - last) > 2) {
+      last = h;
+      window.parent.postMessage({ type: 'calc-widget-resize', height: h, path: location.pathname }, '*');
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined' && document.body) new ResizeObserver(sendHeight).observe(document.body);
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  document.addEventListener('click', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  document.addEventListener('change', function(){ setTimeout(sendHeight, 30); setTimeout(sendHeight, 220); });
+  setTimeout(sendHeight, 100);
+  setTimeout(sendHeight, 400);
+  setTimeout(sendHeight, 1200);
+})();
+</script>
+</body>
+</html>
